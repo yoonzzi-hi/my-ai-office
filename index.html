@@ -916,6 +916,7 @@
   .office-conn.live{background:#E7F4EA;border-color:#A9C9A5;color:#2F6B45}
   .office-conn.cache{background:#FFF4D6;border-color:#E7CF8F;color:#8A5B0B}
   .office-conn.stale{background:#FFE4E0;border-color:#E8B2A8;color:#A33A2B}
+  .office-conn.local{background:#F3F1E6;border-color:#DFD9C8;color:#6E6650}
   .office-conn.busy{background:#E8F0FD;border-color:#AFC6EA;color:#2B4E86}
   .office-conn .oc-sub{font-weight:700;opacity:.82}
   /* ---- 피클 업무 요약 카드 (피클 캐릭터 터치) ---- */
@@ -980,6 +981,7 @@
     .office-conn.live,.pill.conn-live{background:#1E3326;border-color:#3F6B4E;color:#9FD3AF}
     .office-conn.cache,.pill.conn-cache{background:#352B14;border-color:#6E5B2C;color:#E8C77E}
     .office-conn.stale,.pill.conn-stale{background:#3A201C;border-color:#7A4238;color:#F0A99B}
+    .office-conn.local{background:#2A2A24;border-color:#55523F;color:#C7C0A6}
     .office-conn.busy,.pill.conn-busy{background:#1C2740;border-color:#3F5480;color:#A9C2EA}
     .oh-sum .os.caveat{color:#F0A99B}
   }
@@ -1214,6 +1216,9 @@
   .v76-cpill.live{background:#E7F4EA;border-color:#A9C9A5;color:#2F6B45}
   .v76-cpill.cache{background:#FFF4D6;border-color:#E7CF8F;color:#8A5B0B}
   .v76-cpill.stale{background:#FFE4E0;border-color:#E8B2A8;color:#A33A2B}
+  /* v8.2 — GAS 미연결(로컬 모드)은 장애가 아니라 기본 상태라서 빨간 경고 대신 차분한 회색조 */
+  .v76-cpill.local{background:#F3F1E6;border-color:#DFD9C8;color:#6E6650}
+  .v76-cpill.local .dot{background:#B9B29A}
   .v76-cpill.busy{background:#E8F0FD;border-color:#AFC6EA;color:#2B4E86}
   .v76-cpill .cd{font-variant-numeric:tabular-nums;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;opacity:.9}
   .v76-more{appearance:none;border:1.5px dashed var(--line-2);background:transparent;color:var(--muted);
@@ -1233,6 +1238,7 @@
     .v76-cpill.live{background:#1E3326;border-color:#3F6B4E;color:#9FD3AF}
     .v76-cpill.cache{background:#352B14;border-color:#6E5B2C;color:#E8C77E}
     .v76-cpill.stale{background:#3A201C;border-color:#7A4238;color:#F0A99B}
+    .v76-cpill.local{background:#2A2A24;border-color:#55523F;color:#C7C0A6}
     .v76-cpill.busy{background:#1C2740;border-color:#3F5480;color:#A9C2EA}
   }
 
@@ -3233,13 +3239,21 @@
     chairFront:  { x: 70.6, y: 70.2, zone: "lounge", label: "협업 스툴 앞" },
     loS:         { x: 58.4, y: 70.6, zone: "lounge", label: "협업 테이블 아래쪽", spot: 1 },
     meetHost:    { x: 65.2, y: 73.0, zone: "lounge", label: "회의 진행 자리", spot: 1 },
+    /* v8.2 — AI 직원 회의 전용 스탠딩 슬롯 4개(원형 협업 테이블 둘레).
+       예전에는 스툴 좌석(tableSeat1~3)에 앉혀 발이 테이블 상판에 얹혀 보였고
+       4명이 한 덩어리로 겹쳤다. 지금은 테이블을 둘러서고 서로 7.9% 이상 떨어진다.
+       (3사 AI 공통 권고: 테이블 반지름 + 여유 반경의 고정 슬롯 4개) */
+    meetS1:      { x: 61.25, y: 58.1, zone: "lounge", label: "회의 자리 뒤왼쪽" },
+    meetS2:      { x: 69.2,  y: 58.1, zone: "lounge", label: "회의 자리 뒤오른쪽" },
+    meetS3:      { x: 57.1,  y: 70.0, zone: "lounge", label: "회의 자리 앞왼쪽" },
+    meetS4:      { x: 74.6,  y: 70.0, zone: "lounge", label: "회의 자리 앞오른쪽" },
 
     /* --- 정원 (현관 계단 → 징검다리 → 벤치) --- */
-    stairTop:    { x: 44.4, y: 80.6, zone: "pass",   label: "현관 계단 위", elev: 1 },
-    stairS1:     { x: 44.4, y: 82.2, zone: "stairs", label: "계단 1단", elev: 1, stair: "down" },
-    stairS2:     { x: 44.4, y: 83.8, zone: "stairs", label: "계단 2단", elev: 1, stair: "down" },
-    stairS3:     { x: 44.4, y: 85.4, zone: "stairs", label: "계단 3단", elev: 1, stair: "down" },
-    stairMid:    { x: 44.8, y: 88.0, zone: "garden", label: "계단 아래", elev: 0 },
+    stairTop:    { x: 44.4, y: 82.0, zone: "pass",   label: "현관 계단 위", elev: 1 },
+    stairS1:     { x: 44.4, y: 83.2, zone: "stairs", label: "계단 1단", elev: 1, stair: "down" },
+    stairS2:     { x: 44.4, y: 84.4, zone: "stairs", label: "계단 2단", elev: 1, stair: "down" },
+    stairS3:     { x: 44.4, y: 85.6, zone: "stairs", label: "계단 3단", elev: 1, stair: "down" },
+    stairMid:    { x: 44.8, y: 87.4, zone: "garden", label: "계단 아래", elev: 0 },
     gWcorner:    { x: 41.6, y: 90.6, zone: "garden", label: "징검다리 왼쪽" },
     flowerW:     { x: 33.6, y: 90.4, zone: "garden", label: "서쪽 화단 앞", spot: 1 },
     gA:          { x: 47.2, y: 91.2, zone: "garden", label: "징검다리" },
@@ -3378,6 +3392,10 @@
     ["museFront", "museDesk"], ["museFront", "tableRight"],
     ["aiSW2", "aiSW3"], ["aiSW3", "tableLeft"], ["tableLeft", "tF1"], ["tableLeft", "loS"],
     ["loS", "meetHost"], ["meetHost", "chairFront"], ["chairFront", "tableRight"],
+    /* v8.2 — 회의 전용 슬롯 연결 */
+    ["aiS1", "meetS1"], ["aiE1", "meetS1"], ["aiE1", "meetS2"], ["aiE2", "meetS2"],
+    ["tableLeft", "meetS3"], ["loS", "meetS3"], ["meetHost", "meetS3"],
+    ["meetHost", "meetS4"], ["chairFront", "meetS4"], ["tableRight", "meetS4"],
     ["tF1", "tableSeat1"], ["tableRight", "tableSeat2"], ["loS", "tableSeat3"], ["chairFront", "chairSeat"],
     /* 정원 */
     ["doorIn", "doorMid"], ["doorMid", "stairTop"], ["stairTop", "stairS1"], ["stairS1", "stairS2"],
@@ -5183,6 +5201,19 @@
     if (!p.el || p.hold || p.travelling) return;
     var post = offPostOf(p);
     if (!post || p.node === post || p.targetNode === post) return;
+    /* v8.2 — 책상 자리로 돌아갈 때는 책상 '앉'에 서지 않고 의자에 앉는다.
+       예전엔 offTravel 로 좌석 노드(책상 안쪽)까지 걸어가 서 있는 채로 남아,
+       발이 책상 상판에 얹혀 캐릭터가 책상 위에 떠 보였다(실기기 영상 GPT·클로드·뮤즈).
+       offGo 는 좌석 앞 노드로 걸어간 뒤 회전→낙하→착석 순서로 앉힌다. */
+    if (OFF_SEATS[post] && OFF_SEATS[post].kind === "work") {
+      if (p.posture === "sit" && p.seatId === post) return;
+      p.targetNode = post;
+      offGo(p, post, 120000).then(function () {
+        if (p.targetNode === post) p.targetNode = null;
+        offBadge(p);
+      });
+      return;
+    }
     p.targetNode = post;
     offTravel(p, post).then(function () {
       if (p.targetNode === post) p.targetNode = null;
@@ -6607,68 +6638,74 @@
   var EMO_REGISTRY = [
     { id: "walk", charId: "*", emotion: "walk", posture: "stand", path: "chars/{char}.webp",
       cells: [[0, 0], [1, 0], [2, 0], [3, 0]], frameCount: 4, frameSize: 256, fps: 6,
-      displaySize: 170.4, anchor: [128, 243], directions: ["front", "left"],
+      displaySize: 140, anchor: [128, 243], directions: ["front", "left"],
       enabled: true, returnState: "idle",
       note: "사용자 제공 새 걷기 4프레임(6명 공통 규격) · 좌로 걸을 때만 좌우 반전, 뒤·앞 전용 프레임 없음" },
     { id: "stand", charId: "*", emotion: "idle", posture: "stand", path: "chars/{char}.webp",
       cells: [[0, 0]], frameCount: 1, frameSize: 256, fps: 0,
-      displaySize: 170.4, anchor: [128, 243], directions: ["front", "left", "right"],
+      displaySize: 140, anchor: [128, 243], directions: ["front", "left", "right"],
       enabled: true, returnState: "idle",
       note: "새 걷기 시트의 정지 프레임 — 대기·대화·생각·기쁨·졸기 공통 기본 자세(호흡 트윈만 적용)" },
-    /* v8.1 — 45° 착석·타이핑 시트(chars/<slug>-work45.webp, 8인 전원). 구 정면 착석 컷 대체.
-       캐릭터 bbox y=39~242·중심 x=128, 하체가 책상·모니터 마스크(CV_MASKS) 뒤로 가려지도록
-       기존 170.4px의 약 0.70배(≈120px)로 축소해 방석에 앉힌다. */
+    /* v8.2 — 45° 착석·타이핑 시트(chars/<slug>-work45.webp, 8인 전원).
+       v8.1 은 이 시트만 122px(0.72배)로 줄여 그렸는데, 실측하면 걷기 시트와 같은 256셀에서
+       **bbox 높이 204px·머리 폭 156~174px 로 똑같이** 그려져 있다(작가가 같은 축척으로 그린 시트).
+       그래서 122px 로 줄이면 머리 폭이 104 → 78px 로 25~30% 작아져, 일어서는 순간 캐릭터가
+       갑자기 커지며 책상 위로 떠 보였다(실기기 107초 영상).
+       → v8.2 는 모든 상태를 **140px 한 값**으로 통일했다(걷기·서기·착석·소파·감정 동일).
+       45° 배경의 책상·조리대가 그려진 축척에 170.4px 는 조금 컸고(서 있는 캐릭터가 가구보다
+       커 보임), 122px 는 작았다. 140px 는 두 실측의 중간값이며 상태 전환에서 크기가 변하지 않는다.
+       (지시서·3사 AI 공통 권고: '머리 폭 기준으로 상태별 크기를 통일할 것') */
     { id: "work", charId: "*", emotion: "work", posture: "sit", path: "chars/{char}-work45.webp",
       cells: [[0, 0], [1, 0], [2, 0], [3, 0]], frameCount: 4, frameSize: 256, fps: 3.6,
-      displaySize: 122, anchor: [128, 243], directions: ["front"],
-      enabled: true, returnState: "work", note: "새 45° 책상 착석·타이핑 4프레임(8인 전원) · 0.72배 축소 · 책상·모니터 마스크가 하체를 가린다" },
+      displaySize: 140, anchor: [128, 243], directions: ["front"],
+      enabled: true, returnState: "work", note: "45° 책상 착석·타이핑 4프레임(8인 전원) · 다른 상태와 같은 140px(머리 폭 일치) · 책상·모니터 마스크가 하체를 가린다" },
     { id: "sofa", charId: "*", emotion: "rest", posture: "sit", path: "chars/{char}.webp",
       cells: [[4, 2], [5, 2], [6, 2], [7, 2]], frameCount: 4, frameSize: 256, fps: 2.4,
-      displaySize: 170.4, anchor: [128, 243], directions: ["front"],
+      displaySize: 140, anchor: [128, 243], directions: ["front"],
       enabled: true, returnState: "idle", note: "사용자 제공 소파·벤치 착석 + 다리 흔들기 4프레임" },
     /* V7.2 — 사용자 제공 커피 마시기 4프레임. 기존 아틀라스를 건드리지 않고
        캐릭터별 별도 시트(chars/<slug>-coffee.webp, 1024×256)로 얹는다.
        path 의 {char} 가 캐릭터 slug 로 바뀐다 — 다른 모션도 같은 방식으로 추가할 수 있다. */
     { id: "coffee", charId: "*", emotion: "coffee", posture: "stand", path: "chars/{char}-coffee.webp",
       cells: [[0, 0], [1, 0], [2, 0], [3, 0]], frameCount: 4, frameSize: 256, fps: 3.2,
-      displaySize: 170.4, anchor: [128, 243], directions: ["front"],
+      displaySize: 140, anchor: [128, 243], directions: ["front"],
       enabled: true, returnState: "idle",
       note: "사용자 제공 커피 마시기 4프레임(머그 준비→들기→마시기→미소) · 발 기준선 243 공통" },
     /* ── 보관(비활성): 기존 감정·대화 프레임 — 파일은 그대로 두고 화면에서만 뺀다 ── */
     { id: "talk", charId: "*", emotion: "talk", posture: "stand", path: "chars/{char}.webp",
-      cells: [[5, 0], [6, 0]], frameCount: 2, frameSize: 256, fps: 3.8, displaySize: 170.4,
+      cells: [[5, 0], [6, 0]], frameCount: 2, frameSize: 256, fps: 3.8, displaySize: 140,
       anchor: [128, 243], directions: ["front"], enabled: false, returnState: "idle",
       note: "구 대화 프레임 — 143~190px 로 작고 잘려 보여 비활성(새 시트 오면 cells만 교체)" },
     { id: "think", charId: "*", emotion: "think", posture: "stand", path: "chars/{char}.webp",
-      cells: [[7, 0]], frameCount: 1, frameSize: 256, fps: 0, displaySize: 170.4,
+      cells: [[7, 0]], frameCount: 1, frameSize: 256, fps: 0, displaySize: 140,
       anchor: [128, 243], directions: ["front"], enabled: false, returnState: "idle",
       note: "구 '생각 중' 컷 — 저해상도·작은 크기로 비활성" },
     { id: "sleep", charId: "*", emotion: "sleep", posture: "stand", path: "chars/{char}.webp",
-      cells: [[0, 1]], frameCount: 1, frameSize: 256, fps: 0, displaySize: 170.4,
+      cells: [[0, 1]], frameCount: 1, frameSize: 256, fps: 0, displaySize: 140,
       anchor: [128, 243], directions: ["front"], enabled: false, returnState: "idle",
       note: "구 '졸기' 컷 — 캐릭터마다 106~180px 로 제각각이라 비활성" },
     { id: "cheer", charId: "*", emotion: "cheer", posture: "stand", path: "chars/{char}.webp",
-      cells: [[1, 1], [2, 1]], frameCount: 2, frameSize: 256, fps: 4.2, displaySize: 170.4,
+      cells: [[1, 1], [2, 1]], frameCount: 2, frameSize: 256, fps: 4.2, displaySize: 140,
       anchor: [128, 243], directions: ["front"], enabled: false, returnState: "idle",
       note: "구 '만세/기쁨' 컷 — 그림체·크기가 달라 비활성(폴짝+파티클로 대신 표현)" },
     { id: "coffee_legacy", charId: "*", emotion: "coffee", posture: "stand", path: "chars/{char}.webp",
-      cells: [[3, 1]], frameCount: 1, frameSize: 256, fps: 0, displaySize: 170.4,
+      cells: [[3, 1]], frameCount: 1, frameSize: 256, fps: 0, displaySize: 140,
       anchor: [128, 243], directions: ["front"], enabled: false, returnState: "idle",
       note: "구 '커피' 컷(보관) — V7.2 새 커피 4프레임과 id 가 겹치지 않게 분리. 재활성 금지" },
     { id: "panic", charId: "*", emotion: "panic", posture: "stand", path: "chars/{char}.webp",
-      cells: [[4, 1]], frameCount: 1, frameSize: 256, fps: 0, displaySize: 170.4,
+      cells: [[4, 1]], frameCount: 1, frameSize: 256, fps: 0, displaySize: 140,
       anchor: [128, 243], directions: ["front"], enabled: false, returnState: "idle",
       note: "구 '당황' 컷 — 비활성(땀방울 소품으로 대신)" },
     { id: "side", charId: "*", emotion: "side", posture: "stand", path: "chars/{char}.webp",
-      cells: [[5, 1]], frameCount: 1, frameSize: 256, fps: 0, displaySize: 170.4,
+      cells: [[5, 1]], frameCount: 1, frameSize: 256, fps: 0, displaySize: 140,
       anchor: [128, 243], directions: ["left", "right"], enabled: false, returnState: "idle",
       note: "구 옆모습 컷 — 잘려 보여 비활성(좌우는 진행 방향 반전으로 처리)" },
     { id: "back", charId: "*", emotion: "back", posture: "stand", path: "chars/{char}.webp",
-      cells: [[6, 1]], frameCount: 1, frameSize: 256, fps: 0, displaySize: 170.4,
+      cells: [[6, 1]], frameCount: 1, frameSize: 256, fps: 0, displaySize: 140,
       anchor: [128, 243], directions: ["back"], enabled: false, returnState: "idle",
       note: "구 뒷모습 컷 — 잘려 보여 비활성" },
     { id: "blink", charId: "*", emotion: "blink", posture: "stand", path: "chars/{char}.webp",
-      cells: null, frameCount: 0, frameSize: 256, fps: 0, displaySize: 170.4,
+      cells: null, frameCount: 0, frameSize: 256, fps: 0, displaySize: 140,
       anchor: [128, 243], directions: ["front"], enabled: false, returnState: "idle",
       note: "눈 감은 전용 프레임이 시트에 없어 슬롯만 비워 둠(시트 오면 등록)" }
   ];
@@ -6709,7 +6746,7 @@
         cells: [[0, 0], [1, 0], [2, 0], [3, 0]], frameCount: 4, frameSize: 256,
         fps: Math.round(1000 / sp.frameMs * 100) / 100, frameMs: sp.frameMs,
         repeat: sp.repeat, loop: sp.loop, priority: sp.priority, cooldownMs: sp.cooldownMs,
-        displaySize: 170.4, anchor: [128, 243], directions: ["front"],
+        displaySize: 140, anchor: [128, 243], directions: ["front"],
         enabled: true, returnState: "idle", note: sp.note
       });
     });
@@ -9984,7 +10021,12 @@
       return { cls: "cache", icon: "🟡", label: "저장본", sub: a !== null ? v76Ago(a) : "" };
     }
     if (state.source === "stale") {
-      return { cls: "stale", icon: "🔴", label: "연결 지연", sub: state.fetchedAt ? hhmm(state.fetchedAt) + " 기준" : "기록 없음" };
+      /* v8.2 — GAS 웹앱 미연결은 '오류'가 아니라 '로컬 모드'다.
+         예전에는 빨간 점이 두 개(아이콘+dot) 찍힌 '연결 지연 · 기록 없음'과 '재시도 N초'
+         카운트다운이 항상 따라불어 화면이 고장난 것처럼 보였다(실기기 영상).
+         기능은 그대로 두고 표시만 차분하게 바꾼다. */
+      return { cls: "stale", local: true, icon: "", label: "로컬 모드",
+        sub: state.fetchedAt ? hhmm(state.fetchedAt) + " 기준" : "시트 연결 전" };
     }
     return { cls: "", icon: "⚪", label: "연결 확인 중", sub: "" };
   }
@@ -10026,10 +10068,11 @@
     var c = v76ConnState();
     var cd = v76CooldownLeft();
     var html = '<div class="v76-conn">'
-      + '<button type="button" class="v76-cpill ' + c.cls + '" id="v76-connpill" aria-label="연결 상태 자세히">'
-      + '<i class="dot"></i>' + esc(c.icon + " " + c.label)
+      + '<button type="button" class="v76-cpill ' + c.cls + (c.local ? " local" : "") + '" id="v76-connpill" aria-label="연결 상태 자세히">'
+      + '<i class="dot"></i>' + esc((c.icon ? c.icon + " " : "") + c.label)
       + (c.sub ? ' <span class="cd">· ' + esc(c.sub) + "</span>" : "") + "</button>"
-      + (cd > 0 ? '<span class="v76-cpill busy" id="v76-cdpill"><i class="dot"></i>재시도 <i class="cd" data-cd="1">'
+      /* v8.2 — 로컬 모드일 때는 재시도 카운트다운을 배지로 띄우지 않는다(자세히에만 표시) */
+      + (cd > 0 && !c.local ? '<span class="v76-cpill busy" id="v76-cdpill"><i class="dot"></i>재시도 <i class="cd" data-cd="1">'
         + cd + "</i>초</span>" : "")
       + '<button type="button" class="v76-more" id="v76-connmore" aria-expanded="'
       + (V76.connOpen ? "true" : "false") + '">' + (V76.connOpen ? "접기 ▴" : "자세히 ▾") + "</button>"
@@ -10044,8 +10087,8 @@
     var pill = $("office-conn");
     if (pill) {
       pill.hidden = false;
-      pill.className = "office-conn " + c.cls;
-      pill.innerHTML = '<i class="led"></i>' + esc(c.icon + " " + c.label);
+      pill.className = "office-conn " + c.cls + (c.local ? " local" : "");
+      pill.innerHTML = '<i class="led"></i>' + esc((c.icon ? c.icon + " " : "") + c.label);
       pill.title = "마지막 정상 시트 조회 " + (state.fetchedAt || "기록 없음")
         + (state.attemptAt ? " · 마지막 시도 " + state.attemptAt : "");
     }
@@ -10855,9 +10898,9 @@
     }
     picked = picked.slice(0, 3);
 
-    var seatIds = ["tableSeat1", "tableSeat2", "tableSeat3"];
+    var seatIds = [];                       /* v8.2 — 회의는 전원 서서: 스툴 좌석을 쓰지 않는다 */
     /* V7.7 — 서 있는 자리는 앉은 사람의 앞을 막지 않는 옆 자리로 (sofaFrontR 은 소파 정면) */
-    var standIds = ["meetHost", "loS", "chairFront"];
+    var standIds = ["meetS1", "meetS2", "meetS4", "meetS3"];   /* 테이블 둘레 4슬롯 — 뒤쪽부터 채워 테이블·화병이 보이게 */
     var assigned = [];
     var usedSeat = {};
     picked.forEach(function (p) {
@@ -10904,10 +10947,14 @@
     /* V7.7 — 진행자(피클)는 소파·안락의자 정면이 아니라 커피 테이블 앞에 선다 */
     pk.targetNode = "meetHost";
     var moves = [offTravel(pk, "meetHost")];
-    assigned.forEach(function (m) {
+    /* v8.2 — 한꺼번에 출발하면 중앙에서 엉키므로 160ms 씩 차례로 출발한다 */
+    assigned.forEach(function (m, i) {
       m.p.hold = true;
       offHush(m.p);
-      moves.push(offGo(m.p, m.spot, 40000));
+      moves.push(offSleep(i * 160).then(function () {
+        if (!V76.meeting) return null;
+        return offGo(m.p, m.spot, 40000);
+      }));
     });
 
     Promise.all(moves).then(function () {
@@ -12779,10 +12826,10 @@
       var sr = stage.getBoundingClientRect();
       var center0 = g.ar.left + g.ar.width / 2;
       var half = w / 2;
-      if (center0 > sr.left + 6 && center0 < sr.right - 6) {
-        if (center0 + bx * z - half < sr.left + 3) bx = (sr.left + 3 - (center0 - half)) / z;
-        else if (center0 + bx * z + half > sr.right - 3) bx = (sr.right - 3 - (center0 + half)) / z;
-      }
+      /* v8.2 — 경계 클램프는 캐릭터가 캔버스 밖에 걸쳐 있어도 항상 적용한다.
+         (예전에는 center0 이 스테이지 안일 때만 해서 오른쪽 끝·하단 캐릭터의 풍선이 잘렸다) */
+      if (center0 + bx * z - half < sr.left + 3) bx = (sr.left + 3 - (center0 - half)) / z;
+      else if (center0 + bx * z + half > sr.right - 3) bx = (sr.right - 3 - (center0 + half)) / z;
     }
     el.style.setProperty("--bx", Math.round(bx) + "px");
     var tx = Math.max(-(w / 2 - 9), Math.min(w / 2 - 9, -bx * z));
@@ -12822,6 +12869,12 @@
         r = rec();
         if (r.top >= sr.top + 3) break;
       }
+    }
+    /* v8.2 — 폭을 줄여도 위가 모자라면 말풍선을 아래로 당긴다(캔버스 위 잘림 방지) */
+    r = rec();
+    if (r.top < sr.top + 3) {
+      b.dy -= (sr.top + 3 - r.top) / z;      /* --by = baseBy - b.dy → dy 감소 = 아래로 */
+      v79ApplyBubble(p);
     }
 
     /* 2) 다른 캐릭터의 머리 전체 실루엣 */
@@ -13093,13 +13146,17 @@
       if (!r.w) { apply(r); return; }
       if (p._nameCollide) { p._nameCollide = false; p.el.classList.remove("name-collide"); }
       var cand = r.docked
-        ? [[0, 0], [18, 0], [-18, 0], [34, 0], [-34, 0], [48, 0], [-48, 0]]
-        : [[0, 0], [0, 12], [20, 0], [-20, 0], [20, 12], [-20, 12],
-           [38, 0], [-38, 0], [38, 12], [-38, 12], [52, 0], [-52, 0]];
+        ? [[0, 0], [0, -14], [16, 0], [-16, 0], [0, 14], [24, 0], [-24, 0]]
+        : [[0, 0], [0, -14], [0, -26], [18, 0], [-18, 0], [18, -14], [-18, -14],
+           [18, 14], [-18, 14], [24, 0], [-24, 0]];
+      /* v8.2 — 이름표가 캐릭터에서 떨어져 보이지 않게 이동 한계를 52→24 월드px 로 좁히고,
+         아래로 밀기 전에 위로 올리는 후보를 먼저 본다(캔버스 아래 잘림 방지). */
       var picked = null;
       for (var c = 0; c < cand.length; c++) {
         var rr = rectOf(r, cand[c][0], r.dyBase + cand[c][1]);
         if (rr.left < sr.left + 2 || rr.right > sr.right - 2) continue;
+        /* v8.2 — 위·아래도 캔버스 안에 들어와야 한다(하단 이름표 잘림 방지) */
+        if (rr.top < sr.top + 2 || rr.bottom > sr.bottom - 2) continue;
         var bad = false;
         for (var k = 0; k < done.length && !bad; k++) {
           if (v791Hit(rr, done[k], 1)) bad = true;
@@ -13274,7 +13331,7 @@
   function v791ExtendApi() {
     if (!window.MYAIOFFICE) { if (++v791Tries < 80) setTimeout(v791ExtendApi, 300); return; }
     var api = window.MYAIOFFICE;
-    api.version = "7.9.1";
+    api.version = "8.2";
     api.v791Say = function (id, text, ms, force) {
       var p = offById[id];
       if (!p) return null;
@@ -13341,9 +13398,29 @@
   v791ExtendApi();
   /* V7.9의 검증 API 가 나중에 version 을 7.9 로 되돌리므로 마지막에 다시 박는다 */
   setTimeout(function () {
-    if (window.MYAIOFFICE) window.MYAIOFFICE.version = "7.9.1";
+    if (window.MYAIOFFICE) window.MYAIOFFICE.version = "8.2";
   }, 1200);
 
+  /* =====================================================================
+     V8.2 — 실기기 107초 영상(2026-12-16) 검수 반영
+     ---------------------------------------------------------------------
+     윤찌 님 지시: "오피스 화면에 여러 가지 수정사항 발생 → GPT·클로드·그록에게 물어 수집해 한 번에 적용"
+     영상 실측 결함과 수정
+       ① work45(122px) ↔ 걷기/서기(170.4px) 상태 전환 때 캐릭터가 40% 커지며 책상 위로 떠 보임
+          → 모든 상태를 140px 한 값으로 통일 (work45 시트는 걷기와 같은 축척으로 그려져 있었다)
+       ② 업무 중 직원이 책상 안쪽 좌석 노드에 '서서' 있어 발이 상판에 얹힘
+          → offGoPost 가 좌석 앞 노드로 걷고 앉기(offGo)로 돌아가게 수정
+       ③ AI 직원 회의 때 4명이 한 덩어리로 겹치고 테이블 위에 선 것처럼 보임
+          → 테이블 둘레 전용 스탠딩 슬롯 meetS1~4(월드 735,465 / 830,465 / 685,560 / 895,560)
+             + 160ms 시차 출발, 뒤쪽 슬롯부터 채워 테이블·화병이 보이게
+       ④ 이름표가 캐릭터에서 멀리 떨어지고(최대 52px) 캔버스 아래로 잘림
+          → 이동 한계 24 world px, 후보에 '위로 올리기' 추가, 위·아래 경계 검사
+       ⑤ 말풍선이 캔버스 위·오른쪽으로 잘림
+          → 좌우 클램프를 항상 적용하고, 폭을 줄여도 위가 모자라면 아래로 당긴다
+       ⑥ 현관 문틀에 걸쳐 서 보임 → 계단 노드를 한 단 내림(80.6% → 82.0%)
+       ⑦ GAS 미연결 때 빨간 '연결 지연 · 기록 없음' + 재시도 카운트다운이 계속 떠서 고장처럼 보임
+          → '로컬 모드 · 시트 연결 전' 회색 칩으로 (재시도·기능 동작은 그대로, 카운트다운은 '자세히'에만)
+     ===================================================================== */
   /* ---------- 5) 검증용 API ---------- */
   var v79Tries = 0;
   function v79ExtendApi() {

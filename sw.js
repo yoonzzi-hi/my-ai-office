@@ -1,4 +1,4 @@
-const CACHE_NAME = "my-ai-office-pwa-v3";
+const CACHE_NAME = "my-ai-office-pwa-v4";   /* v8.2 — 140px 통일·회의 슬롯·라벨/말풍선 클램프 */
 const STATIC_ASSETS = [
   "./",
   "./index.html",
