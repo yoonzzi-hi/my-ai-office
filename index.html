@@ -10,6 +10,28 @@
 <meta name="theme-color" content="#FAF6EF">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="gas-adapter.js"></script>
+<script>
+/* V8.0 — GAS 웹앱 주소가 아직 설정되지 않았을 때 api/refresh·api/pipe 가 정적 호스팅에서 404를 내지 않도록
+   네트워크를 타지 않고 즉시 실패(기존 catch 경로와 같은 결과)로 돌려준다. 주소를 설정하면 gas-adapter 가 먼저 가로챈다. */
+(function () {
+  try {
+    var g = window.GASAdapter;
+    if (!g || !window.fetch) return;
+    if (g.isWrapped && g.isWrapped()) return;
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem("gasAdapter.config.v1") || "null"); } catch (e) {}
+    if (saved && saved.webAppUrl) return;
+    var of = window.fetch;
+    window.fetch = function (input) {
+      var u = String((input && input.url) ? input.url : input);
+      if (/(^|\/)api\/(refresh|pipe)(\?|$)/.test(u)) {
+        return Promise.reject(new Error("GAS 웹앱 주소가 아직 설정되지 않았어요"));
+      }
+      return of.apply(window, arguments);
+    };
+  } catch (e) {}
+})();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%A5%92%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -1360,6 +1382,17 @@
   .act-bubble.show{z-index:7}
   /* 방향 전환 표시 — 개발자 모드에서만 색이 보인다 */
   body.dev-mode .actor[data-turn="1"] .act-dot{box-shadow:0 0 0 2px #2F7BD6,0 0 0 3px rgba(255,249,236,.9)}
+
+  /* V8.0 — 배경·날씨 전환기(보기 줄)와 비·눈 배경 톤 */
+  .todbar{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;margin-left:2px;min-width:0}
+  .todbar button{font:inherit;font-size:10.5px;font-weight:800;line-height:1;padding:6px 9px;border-radius:999px;
+    border:1.5px solid #E2CFAB;background:rgba(255,252,244,.95);color:#6B4A2B;cursor:pointer;white-space:nowrap}
+  .todbar button[aria-checked="true"]{background:#7A5211;border-color:#7A5211;color:#FFF9EE}
+  .todbar .tt-now{font-size:10px;color:var(--muted);white-space:nowrap;margin-left:2px}
+  .office-zoomrow{flex-wrap:wrap;row-gap:5px}
+  .office-inner[data-tod="rain"]::after{background:linear-gradient(180deg,rgba(80,100,130,.10),rgba(40,60,90,.08))}
+  .office-inner[data-tod="snow"]::after{background:linear-gradient(180deg,rgba(190,215,240,.10),rgba(120,150,190,.08))}
+  body.office-immersive .office-zoomrow .todbar{order:0}
 </style>
 </head>
 <body>
@@ -1414,11 +1447,20 @@
             <button type="button" data-z="out" aria-label="축소">−</button>
             <button type="button" data-z="fs" aria-label="몰입모드" title="몰입모드 — 사무실을 화면 가득">⤢</button>
           </div>
+          <span class="todbar" id="tod-bar" role="radiogroup" aria-label="배경·날씨">
+            <button type="button" role="radio" data-tod="auto" aria-checked="true">자동</button>
+            <button type="button" role="radio" data-tod="am" aria-checked="false">오전</button>
+            <button type="button" role="radio" data-tod="pm" aria-checked="false">오후</button>
+            <button type="button" role="radio" data-tod="night" aria-checked="false">밤</button>
+            <button type="button" role="radio" data-tod="rain" aria-checked="false">비</button>
+            <button type="button" role="radio" data-tod="snow" aria-checked="false">눈</button>
+            <span class="tt-now" id="tod-now-top"></span>
+          </span>
         </div>
         <div class="office-stage" id="office-stage">
           <div class="office-inner" id="office-inner">
             <img class="office-bg" id="bg-b" src="bg-am.jpg" alt="" draggable="false" aria-hidden="true">
-            <img class="office-bg on" id="bg-a" src="bg-am.jpg" alt="아침 햇살 AI 사무실 — 북쪽 책상 줄, 대표 책상, 중앙 라운지, 남쪽 정원" draggable="false">
+            <img class="office-bg on" id="bg-a" src="bg-am.jpg" alt="MY AI OFFICE — 대표실, 탕비실, AI 사무실, 정원이 있는 3D 클레이 오피스" draggable="false">
             <div class="tod-glow" id="tod-glow" aria-hidden="true">
               <i class="tg-in tg-ceil"></i><i class="tg-in tg-ceil2"></i><i class="tg-in tg-desk"></i>
               <i class="tg-in tg-lounge"></i><i class="tg-in tg-food"></i><i class="tg-win"></i>
@@ -1548,6 +1590,8 @@
               <button type="button" role="radio" data-tod="am" aria-checked="false">오전</button>
               <button type="button" role="radio" data-tod="pm" aria-checked="false">오후</button>
               <button type="button" role="radio" data-tod="night" aria-checked="false">밤</button>
+              <button type="button" role="radio" data-tod="rain" aria-checked="false">비</button>
+              <button type="button" role="radio" data-tod="snow" aria-checked="false">눈</button>
             </span>
             <span class="tt-now" id="tod-now"></span>
           </div>
@@ -3084,201 +3128,255 @@
 
   /* ================= 2.5D 오피스 (2차) ================= */
 
-  /* ===== 이동 노드(Waypoint) 그래프 =====
-     배경 이미지(bg-am/pm/night.jpg, 3:2) 위의 실제 바닥 좌표(% 단위).
-     캐릭터는 노드와 노드 사이만 걸으며, 두 지점 이동은 BFS 최단 경로를
-     한 노드씩 차례로(transition 체이닝) 따라간다. 벽·파티션·책상은
-     어떤 노드 구간에도 포함되지 않으므로 절대 가로지르지 않는다. */
+  /* ===== 이동 노드(Waypoint) 그래프 — 새 3D 클레이 오피스(1200×800) =====
+     대표실(좌상) · 탕비실(좌하) · 복도(L자) · AI 사무실(우) · 정원(아래).
+     실내는 '대표실 아치 · AI 사무실 아치 · 탕비실 우측 통로 · 현관'으로만 이어진다.
+     정원은 현관 더블도어(계단)로만 출입하고 탕비실로 바로 이어지지 않는다. */
   var OFF_NODES = {
-    /* --- 북쪽 책상 줄 (좌→우: 윤찌, 은진, GPT, 제미나이, 클로드) --- */
-    yunjiDesk:   { x: 19.53, y: 39.06, zone: "office", label: "윤찌 대표 책상", seat: "work" },
-    yunjiFront:  { x: 19.53, y: 51.27, zone: "office", label: "윤찌 책상 앞" },
-    wifeDesk:    { x: 35.94, y: 39.65, zone: "office", label: "은진 책상", seat: "work" },
-    wifeFront:   { x: 35.94, y: 51.27, zone: "office", label: "은진 책상 앞" },
-    gptDesk:     { x: 55.99, y: 38.67, zone: "office", label: "GPT 책상",  seat: "work" },
-    gptFront:    { x: 55.99, y: 44.90, zone: "office", label: "GPT 책상 앞" },
-    geminiDesk:  { x: 69.99, y: 38.87, zone: "office", label: "제미나이 책상", seat: "work" },
-    geminiFront: { x: 69.99, y: 46.68, zone: "office", label: "제미나이 책상 앞" },
-    claudeDesk:  { x: 84.64, y: 38.48, zone: "office", label: "클로드 책상", seat: "work" },
-    claudeFront: { x: 84.64, y: 45.12, zone: "office", label: "클로드 책상 앞" },
+    /* --- 대표실 --- */
+    yunjiDesk:   { x: 21.0, y: 27.4, zone: "office", label: "윤찌 대표 책상", seat: "work" },
+    yunjiFront:  { x: 23.6, y: 39.4, zone: "office", label: "윤찌 책상 앞" },
+    wifeDesk:    { x: 30.3, y: 21.7, zone: "office", label: "은진 책상", seat: "work" },
+    wifeFront:   { x: 34.2, y: 33.6, zone: "office", label: "은진 책상 앞" },
+    repMid:      { x: 28.6, y: 38.4, zone: "office", label: "대표실 가운데" },
+    repRug:      { x: 40.4, y: 36.6, zone: "office", label: "대표실 소파 앞" },
+    sofaFront:   { x: 44.4, y: 32.4, zone: "lounge", label: "소파 왼쪽 앞" },
+    sofaSeat:    { x: 42.6, y: 24.8, zone: "lounge", label: "2인 소파 왼쪽에 앉음", seat: "sofa" },
+    sofaFrontR:  { x: 47.4, y: 32.4, zone: "lounge", label: "소파 오른쪽 앞" },
+    sofaSeatR:   { x: 45.9, y: 24.8, zone: "lounge", label: "2인 소파 오른쪽에 앉음", seat: "sofa" },
+    repArchIn:   { x: 32.6, y: 43.2, zone: "pass", label: "대표실 아치 안" },
+    repArch:     { x: 33.8, y: 47.2, zone: "pass", label: "대표실↔복도 아치문" },
+    repArchHall: { x: 35.4, y: 51.4, zone: "pass", label: "복도 (대표실 아치 앞)" },
 
-    /* --- 비서 책상 (남서쪽 큰 책상) --- */
-    pickleDesk:  { x: 17.71, y: 64.06, zone: "office", label: "피클 비서석", seat: "work" },
-    pickleFront: { x: 26.04, y: 74.41, zone: "office", label: "피클 비서석 앞" },
+    /* --- 복도 --- */
+    hub:         { x: 38.6, y: 53.2, zone: "pass", label: "복도" },
+    hallW:       { x: 38.9, y: 55.4, zone: "pass", label: "복도" },
+    aiArchHall:  { x: 41.8, y: 54.6, zone: "pass", label: "복도 (AI 사무실 아치 앞)" },
+    aiArch:      { x: 44.8, y: 51.6, zone: "pass", label: "AI 사무실↔복도 아치문" },
+    aiArchIn:    { x: 50.6, y: 46.4, zone: "pass", label: "AI 사무실 아치 안" },
+    hubM:        { x: 40.4, y: 57.6, zone: "pass", label: "복도" },
+    hallMid:     { x: 41.0, y: 61.8, zone: "pass", label: "복도 가운데" },
+    hallLow:     { x: 41.2, y: 66.0, zone: "pass", label: "복도 (현관 앞)" },
+    doorIn:      { x: 42.8, y: 69.4, zone: "pass", label: "현관 안" },
+    doorMid:     { x: 44.2, y: 75.2, zone: "pass", label: "현관 더블도어" },
+    hallPantry:  { x: 35.4, y: 70.6, zone: "pass", label: "복도 (탕비실 입구)" },
+    pantryGate:  { x: 32.4, y: 71.8, zone: "pass", label: "탕비실↔복도 통로" },
 
-    /* --- 북쪽 복도 (책상 앞 가로 통로) --- */
-    lane1:       { x: 15.17, y: 51.27, zone: "office", label: "복도 서쪽 끝" },
-    lane2:       { x: 28.65, y: 51.27, zone: "office", label: "복도" },
-    laneW2:      { x: 46.22, y: 51.27, zone: "office", label: "복도" },
-    lane3:       { x: 46.22, y: 45.20, zone: "office", label: "복도" },
-    lane4:       { x: 62.83, y: 44.90, zone: "office", label: "복도" },
-    lane5:       { x: 77.15, y: 51.27, zone: "office", label: "복도" },
-    lane6:       { x: 92.74, y: 51.27, zone: "office", label: "복도 동쪽 끝" },
+    /* --- 탕비실 --- */
+    pantryP:            { x: 30.4, y: 72.4, zone: "lounge", label: "탕비실 바테이블 앞" },
+    pantryStool1Front:  { x: 25.0, y: 72.9, zone: "lounge", label: "탕비실 스툴 앞" },
+    pantryStool1:       { x: 25.1, y: 69.2, zone: "lounge", label: "탕비실 스툴 왼쪽", seat: "sofa" },
+    pantryStool2Front:  { x: 29.6, y: 68.9, zone: "lounge", label: "탕비실 스툴 앞" },
+    pantryStool2:       { x: 28.5, y: 66.4, zone: "lounge", label: "탕비실 스툴 오른쪽", seat: "sofa" },
+    pantryW:            { x: 21.2, y: 73.0, zone: "lounge", label: "탕비실 서쪽" },
+    loBar:              { x: 17.2, y: 69.8, zone: "lounge", label: "커피머신 앞", spot: 1 },
+    loBar2:             { x: 30.4, y: 70.6, zone: "lounge", label: "탕비실 입구", spot: 1 },
 
-    /* --- 중앙 통로 (책상 줄 ↔ 라운지·정원) --- */
-    wPass:       { x: 43.35, y: 46.00, zone: "pass", label: "쇼파 옆 통로" },
-    wLow:        { x: 43.35, y: 67.38, zone: "pass", label: "라운지 서쪽" },
-    pickleEast:  { x: 38.41, y: 72.27, zone: "pass", label: "비서석 동쪽" },
-    ePass:       { x: 85.29, y: 57.62, zone: "pass", label: "회상 테이블 옆" },
-    eLow:        { x: 85.29, y: 68.36, zone: "pass", label: "라운지 동쪽" },
-    meetSpot:    { x: 81.06, y: 69.34, zone: "lounge", label: "회상 테이블", spot: 1 },
-    tableLeft:   { x: 71.80, y: 67.20, zone: "lounge", label: "원형 테이블 왼쪽", spot: 1 },
-    tableRight:  { x: 84.20, y: 66.60, zone: "lounge", label: "원형 테이블 오른쪽", spot: 1 },
-    loBar:       { x: 92.40, y: 61.50, zone: "lounge", label: "커피머신 앞", spot: 1 },
-    loBar2:      { x: 95.10, y: 64.10, zone: "lounge", label: "커피머신 옆", spot: 1 },
+    /* --- AI 사무실: 책상 6석 --- */
+    gptDesk:     { x: 68.0, y: 31.4, zone: "office", label: "GPT 책상", seat: "work" },
+    gptFront:    { x: 65.2, y: 42.4, zone: "office", label: "GPT 책상 앞" },
+    geminiDesk:  { x: 78.3, y: 37.5, zone: "office", label: "제미나이 책상", seat: "work" },
+    geminiFront: { x: 75.8, y: 48.4, zone: "office", label: "제미나이 책상 앞" },
+    claudeDesk:  { x: 87.0, y: 43.2, zone: "office", label: "클로드 책상", seat: "work" },
+    claudeFront: { x: 84.2, y: 56.2, zone: "office", label: "클로드 책상 앞" },
+    pickleDesk:  { x: 60.0, y: 40.9, zone: "office", label: "피클 비서석", seat: "work" },
+    pickleFront: { x: 59.4, y: 54.8, zone: "office", label: "피클 비서석 앞" },
+    grokDesk:    { x: 70.2, y: 46.3, zone: "office", label: "그록 책상", seat: "work" },
+    grokFront:   { x: 66.8, y: 58.2, zone: "office", label: "그록 책상 앞" },
+    museDesk:    { x: 80.0, y: 52.6, zone: "office", label: "뮤즈 책상", seat: "work" },
+    museFront:   { x: 76.4, y: 64.2, zone: "office", label: "뮤즈 책상 앞" },
 
-    /* --- 라운지 (소파 · 안락의자 · 커피 테이블) --- */
-    /* V7.7 실측(zoom-sofa.png): 소파 쿠션 47.6~57.4%, 좌석면 y 54.3%, 앞바닥 58.8%.
-       두 자리를 쿠션 중앙(49.35 · 55.60)으로 옮기고, 발은 앞바닥(57.4%)에 두어
-       앉았을 때 엉덩이가 쿠션에 닿게 했다. */
-    sofaFront:   { x: 48.45, y: 64.40, zone: "lounge", label: "소파 왼쪽 앞" },
-    sofaSeat:    { x: 48.45, y: 57.40, zone: "lounge", label: "2인 소파 왼쪽에 앉음", seat: "sofa" },
-    sofaFrontR:  { x: 55.95, y: 64.40, zone: "lounge", label: "소파 오른쪽 앞" },
-    sofaSeatR:   { x: 55.95, y: 57.40, zone: "lounge", label: "2인 소파 오른쪽에 앉음", seat: "sofa" },
-    /* V7.7 실측(zoom-chair.png): 안락의자는 60.9~65.2%, 좌석면 56.3%, 앞바닥 60.6%.
-       V7.6 은 x 67.71 로 의자 오른쪽 바닥에 앉아 있었다. */
-    chairFront:  { x: 63.00, y: 62.60, zone: "lounge", label: "안락의자 앞" },
-    chairSeat:   { x: 63.00, y: 58.30, zone: "lounge", label: "안락의자에 앉음", seat: "sofa" },
-    /* 회의 진행(피클)이 서는 자리 — 앉은 사람보다 카메라 쪽(남쪽)에 서서
-       얼굴·상체를 가리지 않는다. (y 71 이면 머리 위가 소파 좌석 아래로 내려온다) */
-    meetHost:    { x: 50.60, y: 71.20, zone: "lounge", label: "회의 진행 자리", spot: 1 },
-    loCoffee:    { x: 40.04, y: 63.48, zone: "lounge", label: "커피 브레이크", spot: 1 },
-    loWest:      { x: 40.04, y: 67.38, zone: "lounge", label: "라운지 서쪽" },
-    loS:         { x: 55.34, y: 71.29, zone: "lounge", label: "라운지 남쪽", spot: 1 },
-    loSE:        { x: 65.10, y: 69.83, zone: "lounge", label: "러그 동쪽", spot: 1 },
+    /* --- AI 사무실 통로: 서쪽 벽 → 북서쪽 → 책상 줄 사이 → 동쪽 --- */
+    aiW0:        { x: 50.4, y: 47.0, zone: "office", label: "AI 사무실 서쪽" },
+    aiW1:        { x: 50.8, y: 43.5, zone: "office", label: "AI 사무실 서쪽" },
+    aiW2:        { x: 51.6, y: 39.5, zone: "office", label: "AI 사무실 북서쪽" },
+    aiC1:        { x: 52.8, y: 37.4, zone: "office", label: "AI 사무실 북서쪽" },
+    aiC2:        { x: 54.6, y: 34.8, zone: "office", label: "AI 사무실 북서쪽" },
+    aiC3:        { x: 56.4, y: 35.4, zone: "office", label: "AI 사무실 북쪽 통로" },
+    aiT1:        { x: 58.2, y: 37.8, zone: "office", label: "AI 사무실 북쪽 통로" },
+    aiT2:        { x: 60.4, y: 38.4, zone: "office", label: "AI 사무실 북쪽 통로" },
+    aiT3:        { x: 62.6, y: 40.2, zone: "office", label: "AI 사무실 통로" },
+    aiT4:        { x: 63.8, y: 42.0, zone: "office", label: "AI 사무실 통로" },
+    aiM1:        { x: 68.8, y: 44.8, zone: "office", label: "AI 사무실 가운데 통로" },
+    aiM2:        { x: 70.4, y: 45.6, zone: "office", label: "AI 사무실 가운데 통로" },
+    aiM3:        { x: 73.8, y: 47.2, zone: "office", label: "AI 사무실 가운데 통로" },
+    aiM4:        { x: 77.4, y: 49.6, zone: "office", label: "AI 사무실 가운데 통로" },
+    aiM5:        { x: 81.6, y: 51.6, zone: "office", label: "AI 사무실 가운데 통로" },
+    aiM6:        { x: 85.6, y: 55.6, zone: "office", label: "AI 사무실 동쪽 통로" },
+    aiR1:        { x: 84.6, y: 58.6, zone: "office", label: "AI 사무실 동쪽 통로" },
 
-    /* --- 정원 (계단 → 잔디 산책로 → 벤치) ---
-       계단은 3단 노드(stairS1~S3)로 나누어 내려갈수록 y(화면 높이)가 실제로 내려간다.
-       정원으로 가는 길은 stairTop 하나뿐이라 어떤 경로도 계단을 건너뛸 수 없다. */
-    /* V7.1 실측 보정: 계단 걷는 중심선 x=228(19.0%), 디딤판 앞턱
-       596 → 621 → 641 → 661 → 685. 이전 값(22.78%·600~647)은 오른쪽 난간 위에
-       서 있었고 발 높이가 실제 단보다 빨리 내려가 계단 중턱에서 떠 보였다. */
-    /* V7.7 실측(zoom-stairs.png): 디딤판 앞턱 74.9 → 76.4 → 77.9 → 79.4 → 80.9 → 82.4 → 84.0%,
-       계단 폭 15.4~23.3%(중심 19.3%). 세 노드를 실제 디딤판에 맞추고, 계단 아래는 잔디(84.9%). */
-    stairTop:    { x: 19.20, y: 74.60, zone: "pass",   label: "정원 계단 위", elev: 1 },
-    stairS1:     { x: 19.20, y: 77.20, zone: "stairs", label: "계단 1단", elev: 1, stair: "down" },
-    stairS2:     { x: 19.20, y: 79.70, zone: "stairs", label: "계단 2단", elev: 1, stair: "down" },
-    stairS3:     { x: 19.20, y: 82.20, zone: "stairs", label: "계단 3단", elev: 1, stair: "down" },
-    stairMid:    { x: 19.20, y: 84.90, zone: "garden", label: "계단 아래", elev: 0 },
-    /* V7.7 — 계단 옆 화단(25.6~33.6%, 앞턱 86.4%)을 돌아가는 잔디 길.
-       V7.6 의 stairMid→flowerW 직선은 화단 모서리를 통과해 캐릭터가 화단에 가려졌다. */
-    gWcorner:    { x: 24.60, y: 88.40, zone: "garden", label: "화단 왼쪽 잔디" },
-    gA:          { x: 23.44, y: 86.43, zone: "garden", label: "잔디 산책로" },
-    gB:          { x: 31.25, y: 91.80, zone: "garden", label: "징검다리" },
-    gC:          { x: 41.67, y: 94.53, zone: "garden", label: "징검다리" },
-    gTreeW:      { x: 36.46, y: 87.89, zone: "garden", label: "나무 아래", spot: 1 },
-    gTreeE:      { x: 54.04, y: 87.89, zone: "garden", label: "나무 아래", spot: 1 },
-    gD:          { x: 58.59, y: 92.77, zone: "garden", label: "잔디 산책로" },
-    gE:          { x: 67.71, y: 90.82, zone: "garden", label: "잔디 산책로" },
-    /* V7.2: 벤치 좌석을 좌우 대칭으로 바로잡음 — 이전 76.6/80.9 는 둘 다 왼쪽에 몰려
-       몸이 겹쳐 보였다. 벤치 등판 895~1050 · 앞판 889~1056 의 중앙(972) 기준 좌우 배치. */
-    /* V7.7 실측(zoom-bench.png): 벤치 좌판 76.5~84.2%(좌석면 82.5~83.4%), 다리 바닥 88.2%.
-       두 자리를 좌판 안쪽(78.6 · 82.6)으로 모으고, 발은 벤치 앞(86.2%)에 두어
-       앉은 엉덩이가 좌판(83%대)에 닿게 했다. */
-    benchFront:  { x: 77.40, y: 89.00, zone: "garden", label: "정원 벤치 앞" },
-    benchSeat:   { x: 79.50, y: 86.20, zone: "garden", label: "벤치 왼쪽에 앉음", seat: "bench" },
-    benchFront2: { x: 84.20, y: 89.00, zone: "garden", label: "정원 벤치 앞" },
-    benchSeat2:  { x: 82.20, y: 86.20, zone: "garden", label: "벤치 오른쪽에 앉음", seat: "bench" },
-    flowerW:     { x: 29.80, y: 88.90, zone: "garden", label: "꽃 화단 앞", spot: 1 },
-    flowerE:     { x: 61.60, y: 89.80, zone: "garden", label: "꽃 화단 앞", spot: 1 }
+    /* --- AI 사무실 남쪽 통로 · 원형 협업 테이블 --- */
+    aiSW0:       { x: 51.8, y: 52.4, zone: "office", label: "AI 사무실 남서쪽 통로" },
+    aiSW1:       { x: 53.8, y: 54.6, zone: "office", label: "AI 사무실 남서쪽 통로" },
+    aiSW2:       { x: 56.4, y: 56.2, zone: "office", label: "AI 사무실 남서쪽 통로" },
+    aiSW3:       { x: 57.8, y: 59.4, zone: "office", label: "협업 테이블 왼쪽" },
+    aiS1:        { x: 63.4, y: 56.2, zone: "office", label: "AI 사무실 남쪽 통로" },
+    aiE1:        { x: 70.8, y: 58.8, zone: "office", label: "협업 테이블 위쪽" },
+    aiE2:        { x: 74.6, y: 61.6, zone: "office", label: "협업 테이블 오른쪽" },
+    tableLeft:   { x: 57.6, y: 67.0, zone: "lounge", label: "원형 테이블 왼쪽", spot: 1 },
+    tableRight:  { x: 72.0, y: 65.4, zone: "lounge", label: "원형 테이블 오른쪽", spot: 1 },
+    tF1:         { x: 58.8, y: 64.2, zone: "lounge", label: "협업 테이블 왼쪽 앞" },
+    tableSeat1:  { x: 61.1, y: 63.4, zone: "lounge", label: "협업 스툴 (왼쪽 위)", seat: "sofa" },
+    tableSeat2:  { x: 69.9, y: 63.4, zone: "lounge", label: "협업 스툴 (오른쪽 위)", seat: "sofa" },
+    tableSeat3:  { x: 62.2, y: 68.6, zone: "lounge", label: "협업 스툴 (왼쪽 아래)", seat: "sofa" },
+    chairSeat:   { x: 68.6, y: 68.6, zone: "lounge", label: "협업 스툴 (오른쪽 아래)", seat: "sofa" },
+    chairFront:  { x: 70.6, y: 70.2, zone: "lounge", label: "협업 스툴 앞" },
+    loS:         { x: 58.4, y: 70.6, zone: "lounge", label: "협업 테이블 아래쪽", spot: 1 },
+    meetHost:    { x: 65.2, y: 73.0, zone: "lounge", label: "회의 진행 자리", spot: 1 },
+
+    /* --- 정원 (현관 계단 → 징검다리 → 벤치) --- */
+    stairTop:    { x: 44.4, y: 80.6, zone: "pass",   label: "현관 계단 위", elev: 1 },
+    stairS1:     { x: 44.4, y: 82.2, zone: "stairs", label: "계단 1단", elev: 1, stair: "down" },
+    stairS2:     { x: 44.4, y: 83.8, zone: "stairs", label: "계단 2단", elev: 1, stair: "down" },
+    stairS3:     { x: 44.4, y: 85.4, zone: "stairs", label: "계단 3단", elev: 1, stair: "down" },
+    stairMid:    { x: 44.8, y: 88.0, zone: "garden", label: "계단 아래", elev: 0 },
+    gWcorner:    { x: 41.6, y: 90.6, zone: "garden", label: "징검다리 왼쪽" },
+    flowerW:     { x: 33.6, y: 90.4, zone: "garden", label: "서쪽 화단 앞", spot: 1 },
+    gA:          { x: 47.2, y: 91.2, zone: "garden", label: "징검다리" },
+    gTreeW:      { x: 51.2, y: 87.6, zone: "garden", label: "중앙 화단 왼쪽", spot: 1 },
+    gB:          { x: 52.2, y: 91.3, zone: "garden", label: "징검다리" },
+    gC:          { x: 56.0, y: 91.5, zone: "garden", label: "징검다리" },
+    gD:          { x: 60.5, y: 92.0, zone: "garden", label: "징검다리", spot: 1 },
+    flowerE:     { x: 66.0, y: 91.6, zone: "garden", label: "동쪽 화단 앞", spot: 1 },
+    gF:          { x: 67.4, y: 91.0, zone: "garden", label: "징검다리" },
+    gTreeE:      { x: 69.0, y: 92.4, zone: "garden", label: "동쪽 화단 앞", spot: 1 },
+    gG:          { x: 70.4, y: 88.9, zone: "garden", label: "징검다리" },
+    gH:          { x: 72.9, y: 86.1, zone: "garden", label: "징검다리" },
+    gK:          { x: 74.5, y: 84.3, zone: "garden", label: "징검다리" },
+    gE:          { x: 80.1, y: 85.2, zone: "garden", label: "정원 벤치 앞", spot: 1 },
+    benchFront:  { x: 82.6, y: 84.4, zone: "garden", label: "정원 벤치 앞" },
+    benchSeat:   { x: 81.6, y: 81.4, zone: "garden", label: "벤치 왼쪽에 앉음", seat: "bench" },
+    benchFront2: { x: 85.2, y: 83.4, zone: "garden", label: "정원 벤치 앞" },
+    benchSeat2:  { x: 84.8, y: 80.0, zone: "garden", label: "벤치 오른쪽에 앉음", seat: "bench" }
   };
 
   /* 좌석: 앞 노드(걸어서 도착) → 앉는 노드. kind 로 모션·가구 레이어가 정해진다. */
   var OFF_SEATS = {
-    yunjiDesk:    { kind: "work",  front: "yunjiFront",  cap: 1 },
-    wifeDesk:  { kind: "work",  front: "wifeFront",  cap: 1 },
-    gptDesk:     { kind: "work",  front: "gptFront",   cap: 1 },
-    geminiDesk:  { kind: "work",  front: "geminiFront", cap: 1 },
-    claudeDesk:  { kind: "work",  front: "claudeFront", cap: 1 },
-    pickleDesk:    { kind: "work",  front: "pickleFront", cap: 1 },
-    sofaSeat:    { kind: "sofa",  front: "sofaFront",  cap: 1 },   /* 2인 소파 왼쪽 */
-    sofaSeatR:   { kind: "sofa",  front: "sofaFrontR", cap: 1 },   /* 2인 소파 오른쪽 */
-    chairSeat:   { kind: "sofa",  front: "chairFront", cap: 1 },   /* 1인 안락의자 */
-    benchSeat:   { kind: "bench", front: "benchFront",  cap: 1 },  /* 정원 벤치 왼쪽 */
-    benchSeat2:  { kind: "bench", front: "benchFront2", cap: 1 }   /* 정원 벤치 오른쪽 */
+    yunjiDesk:    { kind: "work",  front: "yunjiFront",   cap: 1 },
+    wifeDesk:     { kind: "work",  front: "wifeFront",    cap: 1 },
+    gptDesk:      { kind: "work",  front: "gptFront",     cap: 1 },
+    geminiDesk:   { kind: "work",  front: "geminiFront",  cap: 1 },
+    claudeDesk:   { kind: "work",  front: "claudeFront",  cap: 1 },
+    pickleDesk:   { kind: "work",  front: "pickleFront",  cap: 1 },
+    grokDesk:     { kind: "work",  front: "grokFront",    cap: 1 },
+    museDesk:     { kind: "work",  front: "museFront",    cap: 1 },
+    sofaSeat:     { kind: "sofa",  front: "sofaFront",    cap: 1 },   /* 2인 소파 왼쪽 */
+    sofaSeatR:    { kind: "sofa",  front: "sofaFrontR",   cap: 1 },   /* 2인 소파 오른쪽 */
+    pantryStool1: { kind: "sofa",  front: "pantryStool1Front", cap: 1 }, /* 탕비실 스툴 왼쪽 */
+    pantryStool2: { kind: "sofa",  front: "pantryStool2Front", cap: 1 }, /* 탕비실 스툴 오른쪽 */
+    tableSeat1:   { kind: "sofa",  front: "tF1",          cap: 1 },   /* 협업 스툴 왼쪽 위 */
+    tableSeat2:   { kind: "sofa",  front: "tableRight",   cap: 1 },   /* 협업 스툴 오른쪽 위 */
+    tableSeat3:   { kind: "sofa",  front: "loS",          cap: 1 },   /* 협업 스툴 왼쪽 아래 */
+    chairSeat:    { kind: "sofa",  front: "chairFront",   cap: 1 },   /* 협업 스툴 오른쪽 아래 */
+    benchSeat:    { kind: "bench", front: "benchFront",   cap: 1 },   /* 정원 벤치 왼쪽 */
+    benchSeat2:   { kind: "bench", front: "benchFront2",  cap: 1 }    /* 정원 벤치 오른쪽 */
   };
 
-  /* 좌석별 상세 정의(Section 4) — 고유 ID·가구·접근/착석/기상·엉덩이 기준점·높이·방향·인원·예약.
-     hipDX·hipDY 는 착석 노드 기준 엉덩이가 닿는 보정값(세계 %). 개발자 모드에서 십자선으로 보인다. */
+  /* 좌석별 상세 정의(Section 4) — 고유 ID·가구·접근/착석·엉덩이 기준점·높이·방향·인원·예약. */
   var OFF_SEAT_INFO = {
-    yunjiDesk:   { id: "seat-desk-yunji",    furniture: "대표 책상 의자",  face: "모니터(북)",  hipDX: 0,   hipDY: -1.4, height: 42, approach: "yunjiFront",   stand: "yunjiFront",   reserved: false },
-    wifeDesk:    { id: "seat-desk-wife",     furniture: "은진 책상 의자",  face: "모니터(북)",  hipDX: 0,   hipDY: -1.4, height: 42, approach: "wifeFront",    stand: "wifeFront",    reserved: false },
-    gptDesk:     { id: "seat-desk-gpt",      furniture: "GPT 책상 의자",   face: "모니터(북)",  hipDX: 0,   hipDY: -1.4, height: 42, approach: "gptFront",     stand: "gptFront",     reserved: false },
-    geminiDesk:  { id: "seat-desk-gemini",   furniture: "제미나이 책상 의자", face: "모니터(북)", hipDX: 0,  hipDY: -1.4, height: 42, approach: "geminiFront",  stand: "geminiFront",  reserved: false },
-    claudeDesk:  { id: "seat-desk-claude",   furniture: "클로드 책상 의자", face: "모니터(북)", hipDX: 0,   hipDY: -1.4, height: 42, approach: "claudeFront",  stand: "claudeFront",  reserved: false },
-    pickleDesk:  { id: "seat-desk-pickle",   furniture: "피클 비서 책상",   face: "모니터(북)",  hipDX: 0,   hipDY: -1.2, height: 41, approach: "pickleFront",  stand: "pickleFront",  reserved: false },
-    sofaSeat:    { id: "seat-sofa-left",     furniture: "2인 소파(왼쪽)",  face: "남(정원)",    hipDX: 0,   hipDY: 0,    height: 30, approach: "sofaFront",   stand: "sofaFront",    reserved: false },
-    sofaSeatR:   { id: "seat-sofa-right",    furniture: "2인 소파(오른쪽)", face: "남(정원)",   hipDX: 0,   hipDY: 0,    height: 30, approach: "sofaFrontR",  stand: "sofaFrontR",   reserved: false },
-    chairSeat:   { id: "seat-armchair",      furniture: "1인 안락의자",     face: "남(정원)",    hipDX: 0,   hipDY: 0,    height: 30, approach: "chairFront",  stand: "chairFront",   reserved: false },
-    benchSeat:   { id: "seat-bench-left",    furniture: "정원 벤치(왼쪽)", face: "남(정원)",    hipDX: 0,   hipDY: 0,    height: 26, approach: "benchFront",  stand: "benchFront",   reserved: false },
-    benchSeat2:  { id: "seat-bench-right",   furniture: "정원 벤치(오른쪽)", face: "남(정원)",   hipDX: 0,   hipDY: 0,    height: 26, approach: "benchFront2", stand: "benchFront2",  reserved: false }
+    yunjiDesk:    { id: "seat-desk-yunji",    furniture: "윤찌 대표 책상 의자", face: "모니터(남서)", hipDX: 0, hipDY: -1.2, height: 42, approach: "yunjiFront",   stand: "yunjiFront",   reserved: false },
+    wifeDesk:     { id: "seat-desk-wife",     furniture: "은진 책상 의자",     face: "모니터(남서)", hipDX: 0, hipDY: -1.2, height: 42, approach: "wifeFront",    stand: "wifeFront",    reserved: false },
+    gptDesk:      { id: "seat-desk-gpt",      furniture: "GPT 책상 의자",      face: "모니터(남서)", hipDX: 0, hipDY: -1.2, height: 42, approach: "gptFront",     stand: "gptFront",     reserved: false },
+    geminiDesk:   { id: "seat-desk-gemini",   furniture: "제미나이 책상 의자", face: "모니터(남서)", hipDX: 0, hipDY: -1.2, height: 42, approach: "geminiFront",  stand: "geminiFront",  reserved: false },
+    claudeDesk:   { id: "seat-desk-claude",   furniture: "클로드 책상 의자",   face: "모니터(남서)", hipDX: 0, hipDY: -1.2, height: 42, approach: "claudeFront",  stand: "claudeFront",  reserved: false },
+    pickleDesk:   { id: "seat-desk-pickle",   furniture: "피클 비서 책상 의자", face: "모니터(남서)", hipDX: 0, hipDY: -1.2, height: 42, approach: "pickleFront",  stand: "pickleFront",  reserved: false },
+    grokDesk:     { id: "seat-desk-grok",     furniture: "그록 책상 의자",     face: "모니터(남서)", hipDX: 0, hipDY: -1.2, height: 42, approach: "grokFront",    stand: "grokFront",    reserved: false },
+    museDesk:     { id: "seat-desk-muse",     furniture: "뮤즈 책상 의자",     face: "모니터(남서)", hipDX: 0, hipDY: -1.2, height: 42, approach: "museFront",    stand: "museFront",    reserved: false },
+    sofaSeat:     { id: "seat-sofa-left",     furniture: "2인 소파(왼쪽)",      face: "남(정원)",   hipDX: 0, hipDY: 0, height: 30, approach: "sofaFront",    stand: "sofaFront",    reserved: false },
+    sofaSeatR:    { id: "seat-sofa-right",    furniture: "2인 소파(오른쪽)",    face: "남(정원)",   hipDX: 0, hipDY: 0, height: 30, approach: "sofaFrontR",   stand: "sofaFrontR",   reserved: false },
+    pantryStool1: { id: "seat-pantry-stool-1", furniture: "탕비실 스툴(왼쪽)",   face: "바테이블",   hipDX: 0, hipDY: 0, height: 30, approach: "pantryStool1Front", stand: "pantryStool1Front", reserved: false },
+    pantryStool2: { id: "seat-pantry-stool-2", furniture: "탕비실 스툴(오른쪽)", face: "바테이블",   hipDX: 0, hipDY: 0, height: 30, approach: "pantryStool2Front", stand: "pantryStool2Front", reserved: false },
+    tableSeat1:   { id: "seat-table-1",       furniture: "협업 테이블 스툴(왼쪽 위)", face: "테이블", hipDX: 0, hipDY: 0, height: 30, approach: "tF1",          stand: "tF1",           reserved: false },
+    tableSeat2:   { id: "seat-table-2",       furniture: "협업 테이블 스툴(오른쪽 위)", face: "테이블", hipDX: 0, hipDY: 0, height: 30, approach: "tableRight", stand: "tableRight", reserved: false },
+    tableSeat3:   { id: "seat-table-3",       furniture: "협업 테이블 스툴(왼쪽 아래)", face: "테이블", hipDX: 0, hipDY: 0, height: 30, approach: "loS",        stand: "loS",         reserved: false },
+    chairSeat:    { id: "seat-table-4",       furniture: "협업 테이블 스툴(오른쪽 아래)", face: "테이블", hipDX: 0, hipDY: 0, height: 30, approach: "chairFront", stand: "chairFront", reserved: false },
+    benchSeat:    { id: "seat-bench-left",    furniture: "정원 벤치(왼쪽)",     face: "남(정원)",   hipDX: 0, hipDY: 0, height: 26, approach: "benchFront",   stand: "benchFront",   reserved: false },
+    benchSeat2:   { id: "seat-bench-right",   furniture: "정원 벤치(오른쪽)",   face: "남(정원)",   hipDX: 0, hipDY: 0, height: 26, approach: "benchFront2",  stand: "benchFront2",  reserved: false }
   };
 
-  /* 가구 앞 레이어 — 배경(bg-am/pm/night.jpg)의 같은 픽셀을 캐릭터 앞에 다시 깔아
-     책상·소파·벤치 뒤에 선 캐릭터의 아랫도리를 자연스럽게 가린다.
-     세 배경 모두 가구 위치가 동일하므로 좌표 하나를 공유한다. */
+  /* 가구 충돌(지나가면 안 되는) 영역 — 책상은 아이소메트릭 마름모 다각형(poly), 나머지는 사각형.
+     offPathAudit 이 링크가 이 영역을 가로지르는지 검사한다. */
+  var OFF_DESK_POLY = [[0, 0.30], [0.47, 0], [1, 0.42], [1, 0.86], [0.53, 1], [0, 0.80]];
+  function offDeskPoly(x0, y0, x1, y1) {
+    var w = x1 - x0, h = y1 - y0;
+    return OFF_DESK_POLY.map(function (p) {
+      return [Math.round((x0 + p[0] * w) * 100) / 100, Math.round((y0 + p[1] * h) * 100) / 100];
+    });
+  }
+  function offDeskOcc(id, x0, y0, x1, y1) {
+    /* 다각형을 중심 기준 0.86 배로 살짝 줄여 경로 감사에 쓴다(모서리 통로 오탐 방지) */
+    var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    var poly = offDeskPoly(x0, y0, x1, y1).map(function (p) {
+      return [Math.round((cx + (p[0] - cx) * 0.86) * 100) / 100, Math.round((cy + (p[1] - cy) * 0.86) * 100) / 100];
+    });
+    return { id: id, x0: x0, y0: y0, x1: x1, y1: y1, poly: poly };
+  }
   var OFF_OCC = [
-    { id: "yunjidesk",   x0: 9.76,  y0: 38.60, x1: 29.95, y1: 49.41 },
-    { id: "wifedesk", x0: 28.97, y0: 41.20, x1: 43.10, y1: 47.85 },
-    { id: "gptdesk",    x0: 50.13, y0: 39.90, x1: 62.96, y1: 45.12 },
-    { id: "geminidesk", x0: 63.48, y0: 40.10, x1: 76.63, y1: 45.31 },
-    { id: "claudedesk", x0: 78.45, y0: 39.70, x1: 91.28, y1: 43.36 },
-    { id: "pickledesk",   x0: 12.70, y0: 66.00, x1: 36.98, y1: 73.24 },
-    { id: "sofafront",  x0: 44.27, y0: 54.20, x1: 60.87, y1: 64.65 },
-    /* V7.7 — 안락의자 실제 크기(60.4~66.9%, 51.6~61.0%). V7.6 의 73.57 까지 잡은 상자는
-       의자 앞 통로를 막아 chairFront 노드를 의자 오른쪽 바닥으로 밀어냈다. */
-    { id: "chairfront", x0: 60.40, y0: 51.60, x1: 66.90, y1: 61.00 },
-    { id: "benchfront", x0: 73.24, y0: 77.15, x1: 82.36, y1: 88.38 },
-    /* V7.7 — 정원 화단·안락의자도 '지나가면 안 되는' 영역으로 감사에 넣는다 */
-    { id: "planter-h", x0: 25.10, y0: 75.30, x1: 33.80, y1: 86.40 },
-    { id: "planter-a", x0: 51.60, y0: 75.50, x1: 61.40, y1: 82.90 },
-    { id: "planter-b", x0: 60.60, y0: 75.00, x1: 71.90, y1: 86.60 },
-    { id: "bench", x0: 75.40, y0: 78.40, x1: 85.60, y1: 88.40 }
+    offDeskOcc("desk-yunji", 15.6, 28.2, 27.4, 37.4),
+    offDeskOcc("desk-wife", 27.3, 22.0, 39.0, 31.4),
+    offDeskOcc("desk-gpt", 59.4, 29.0, 70.0, 41.4),
+    offDeskOcc("desk-gemini", 69.8, 35.0, 79.5, 47.5),
+    offDeskOcc("desk-claude", 81.0, 44.4, 90.2, 54.2),
+    offDeskOcc("desk-pickle", 51.2, 39.0, 62.4, 52.4),
+    offDeskOcc("desk-grok", 61.8, 43.2, 73.2, 57.0),
+    offDeskOcc("desk-muse", 72.6, 49.4, 83.5, 62.8),
+    { id: "sofa",         x0: 39.4, y0: 16.3, x1: 50.2, y1: 28.5 },
+    { id: "coffee-table", x0: 38.2, y0: 25.6, x1: 43.4, y1: 31.9 },
+    { id: "bar-table",    x0: 17.6, y0: 59.6, x1: 29.4, y1: 70.6 },
+    { id: "collab-table", x0: 60.8, y0: 58.8, x1: 69.6, y1: 68.2 },
+    { id: "bench",        x0: 79.6, y0: 73.4, x1: 88.2, y1: 83.2 },
+    { id: "bed-L",        x0: 27.6, y0: 80.4, x1: 36.0, y1: 88.6 },
+    { id: "bed-C",        x0: 53.2, y0: 80.4, x1: 69.8, y1: 87.0 },
+    { id: "bed-R-hyd",    x0: 71.4, y0: 72.8, x1: 79.2, y1: 80.4 },
+    { id: "bed-R-purple", x0: 80.0, y0: 69.0, x1: 90.5, y1: 75.0 },
+    { id: "bed-R-hedge",  x0: 79.0, y0: 86.0, x1: 90.5, y1: 90.5 },
+    { id: "tree",         x0: 86.4, y0: 56.0, x1: 97.0, y1: 82.0 },
+    { id: "fridge",       x0: 4.0,  y0: 48.0, x1: 11.5, y1: 70.0 },
+    { id: "counter",      x0: 10.0, y0: 45.0, x1: 24.0, y1: 62.0 },
+    { id: "pantry-wall",  x0: 23.8, y0: 46.5, x1: 32.6, y1: 69.2 }
   ];
   OFF_OCC.forEach(function (o) { o.y = o.y1; });
 
   /* 노드 연결(양방향) — 모두 실제로 걸어갈 수 있는 바닥 구간만 */
   var OFF_LINKS = [
-    /* 북쪽 복도 */
-    ["lane1", "lane2"], ["lane2", "laneW2"], ["laneW2", "lane3"], ["lane3", "lane4"],
-    ["lane4", "lane5"], ["lane5", "lane6"],
-    /* 책상 앞 노드 ↔ 복도 */
-    ["yunjiFront", "lane1"], ["yunjiFront", "lane2"],
-    ["wifeFront", "lane2"], ["wifeFront", "laneW2"],
-    ["gptFront", "lane3"], ["gptFront", "lane4"],
-    ["geminiFront", "lane4"], ["geminiFront", "lane5"],
-    ["claudeFront", "lane5"], ["claudeFront", "lane6"],
-    /* 책상 좌석 ↔ 앞 노드 */
-    ["yunjiDesk", "yunjiFront"],
-    ["wifeDesk", "wifeFront"],
-    ["gptDesk", "gptFront"],
-    ["geminiDesk", "geminiFront"],
-    ["claudeDesk", "claudeFront"],
-    ["pickleDesk", "pickleFront"],
-    /* 중앙 통로 */
-    ["lane3", "wPass"], ["wPass", "wLow"],
-    ["wLow", "loWest"], ["wLow", "sofaFront"],
-    ["loWest", "loCoffee"], ["loWest", "pickleEast"],
-    ["pickleEast", "pickleFront"], ["pickleEast", "loS"],
-    ["loS", "sofaFront"], ["loS", "sofaFrontR"], ["sofaFront", "sofaFrontR"],
-    ["wLow", "meetHost"], ["meetHost", "loS"],
-    ["sofaFrontR", "sofaSeatR"], ["loS", "loSE"], ["loS", "loCoffee"],
-    ["loSE", "chairFront"], ["loSE", "loS"],
-    ["eLow", "chairFront"], ["eLow", "meetSpot"], ["eLow", "ePass"],
-    ["loBar", "ePass"], ["loBar", "lane6"], ["loBar", "loBar2"], ["loBar2", "eLow"],
-    ["tableLeft", "loSE"], ["tableLeft", "meetSpot"],
-    ["tableRight", "eLow"], ["tableRight", "meetSpot"],
-    ["meetSpot", "loSE"],
-    ["ePass", "lane5"], ["ePass", "lane6"],
+    /* 대표실 */
+    ["yunjiDesk", "yunjiFront"], ["wifeDesk", "wifeFront"],
+    ["yunjiFront", "repMid"], ["wifeFront", "repMid"],
+    ["repMid", "repArchIn"], ["repArchIn", "repArch"], ["repArch", "repArchHall"],
+    ["repArchIn", "repRug"], ["repRug", "sofaFront"], ["sofaFront", "sofaFrontR"],
+    ["sofaFront", "sofaSeat"], ["sofaFrontR", "sofaSeatR"],
+    /* 복도 */
+    ["repArchHall", "hub"], ["hub", "hallW"], ["hub", "hubM"], ["hub", "aiArchHall"],
+    ["aiArchHall", "aiArch"], ["aiArch", "aiArchIn"],
+    ["hubM", "hallMid"], ["hallMid", "hallLow"],
+    ["hallLow", "doorIn"], ["hallLow", "hallPantry"], ["hallPantry", "pantryGate"],
+    /* 탕비실 (우측 통로 → 바테이블 옆) */
+    ["pantryGate", "pantryP"], ["pantryP", "pantryStool1Front"], ["pantryStool1Front", "pantryStool1"],
+    ["pantryP", "pantryStool2Front"], ["pantryStool2Front", "pantryStool2"],
+    ["pantryStool2Front", "loBar2"], ["pantryP", "loBar2"],
+    ["pantryStool1Front", "pantryW"], ["pantryW", "loBar"],
+    /* AI 사무실: 서쪽 → 북서쪽 → 책상 줄 사이 */
+    ["aiArchIn", "aiW0"], ["aiW0", "aiW1"], ["aiW1", "aiW2"], ["aiW2", "aiC1"], ["aiC1", "aiC2"],
+    ["aiC2", "aiC3"], ["aiC3", "aiT1"], ["aiT1", "aiT2"], ["aiT2", "aiT3"], ["aiT3", "aiT4"],
+    ["aiT4", "gptFront"], ["gptFront", "aiM1"], ["aiM1", "aiM2"], ["aiM2", "aiM3"], ["aiM3", "geminiFront"],
+    ["geminiFront", "aiM4"], ["aiM4", "aiM5"], ["aiM5", "aiM6"], ["aiM6", "claudeFront"], ["claudeFront", "aiR1"],
+    ["gptDesk", "gptFront"], ["geminiDesk", "geminiFront"], ["claudeDesk", "claudeFront"],
+    /* AI 사무실: 아치 안 → 남서쪽 → 아래쪽 통로 → 협업 테이블 */
+    ["aiArchIn", "aiSW0"], ["aiSW0", "aiSW1"], ["aiSW1", "aiSW2"], ["aiSW2", "pickleFront"],
+    ["pickleFront", "pickleDesk"], ["pickleFront", "aiS1"], ["aiS1", "grokFront"], ["grokFront", "grokDesk"],
+    ["grokFront", "aiE1"], ["aiE1", "aiE2"], ["aiE2", "tableRight"], ["aiE2", "museFront"],
+    ["museFront", "museDesk"], ["museFront", "tableRight"],
+    ["aiSW2", "aiSW3"], ["aiSW3", "tableLeft"], ["tableLeft", "tF1"], ["tableLeft", "loS"],
+    ["loS", "meetHost"], ["meetHost", "chairFront"], ["chairFront", "tableRight"],
+    ["tF1", "tableSeat1"], ["tableRight", "tableSeat2"], ["loS", "tableSeat3"], ["chairFront", "chairSeat"],
     /* 정원 */
-    ["pickleFront", "stairTop"], ["stairTop", "stairS1"], ["stairS1", "stairS2"],
+    ["doorIn", "doorMid"], ["doorMid", "stairTop"], ["stairTop", "stairS1"], ["stairS1", "stairS2"],
     ["stairS2", "stairS3"], ["stairS3", "stairMid"],
-    ["stairMid", "gWcorner"], ["gWcorner", "flowerW"], ["gWcorner", "gA"], ["flowerW", "gA"],
-    ["stairMid", "gA"], ["gA", "gB"], ["gB", "gC"],
-    ["gB", "gTreeW"], ["gC", "gD"], ["gD", "gTreeE"], ["gD", "gE"],
-    ["gD", "flowerE"], ["flowerE", "gE"],
-    ["gE", "benchFront"], ["benchFront", "benchSeat"],
-    ["gE", "benchFront2"], ["benchFront2", "benchSeat2"]
+    ["stairMid", "gWcorner"], ["stairMid", "gA"], ["gWcorner", "flowerW"], ["gWcorner", "gA"],
+    ["flowerW", "gA"], ["gA", "gB"], ["gA", "gTreeW"], ["gTreeW", "gB"], ["gB", "gC"], ["gC", "gD"],
+    ["gD", "gF"], ["gD", "flowerE"], ["gF", "flowerE"], ["gF", "gTreeE"], ["gF", "gG"],
+    ["gG", "gH"], ["gH", "gK"], ["gK", "gE"], ["gE", "benchFront"], ["benchFront", "benchFront2"],
+    ["benchFront", "benchSeat"], ["benchFront2", "benchSeat2"]
   ];
 
   var OFF_ADJ = {};
@@ -3306,20 +3404,32 @@
     return Math.sqrt(dx * dx + dy * dy);
   }
 
-  /* ----- 경로 검증: 노드 링크가 가구(오클루더) 사각형을 가로지르는지 확인 -----
+  /* 점이 충돌 영역 안인가 — poly(다각형)가 있으면 다각형, 없으면 사각형 */
+  function offPointInOcc(o, x, y) {
+    if (o.poly) {
+      var inside = false, poly = o.poly;
+      for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        var xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+        if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+    return x > o.x0 + 0.6 && x < o.x1 - 0.6 && y > o.y0 + 0.6 && y < o.y1 - 0.6;
+  }
+
+  /* ----- 경로 검증: 노드 링크가 가구(오클루더) 영역을 가로지르는지 확인 -----
      좌석 노드로 들어가는 마지막 구간(의자로 앉는 동작)은 가구 안으로 들어가는 것이 정상이라 제외한다. */
   function offPathAudit() {
     var bad = [];
     OFF_LINKS.forEach(function (pair) {
       var a = OFF_NODES[pair[0]], b = OFF_NODES[pair[1]];
-      if (!a || !b) return;
+      if (!a || !b) { bad.push("MISSING " + pair.join("→")); return; }
       if (OFF_SEATS[pair[0]] || OFF_SEATS[pair[1]]) return;
       for (var t = 0.15; t <= 0.86; t += 0.1) {
         var x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
         for (var i = 0; i < OFF_OCC.length; i++) {
-          var o = OFF_OCC[i];
-          if (x > o.x0 + 0.6 && x < o.x1 - 0.6 && y > o.y0 + 0.6 && y < o.y1 - 0.6) {
-            bad.push(pair.join("→") + " @ " + o.id);
+          if (offPointInOcc(OFF_OCC[i], x, y)) {
+            bad.push(pair.join("→") + " @ " + OFF_OCC[i].id);
             i = OFF_OCC.length;
             t = 2;
           }
@@ -3327,6 +3437,40 @@
       }
     });
     return bad;
+  }
+
+  /* 전체 연결·참조 감사 — 빠진 참조 노드와 hub 에서 닿지 않는 노드를 찾는다 */
+  function offAuditAll() {
+    var missing = [], required = [
+      "yunjiDesk", "wifeDesk", "gptDesk", "geminiDesk", "claudeDesk", "pickleDesk", "grokDesk", "museDesk",
+      "yunjiFront", "wifeFront", "gptFront", "geminiFront", "claudeFront", "pickleFront", "grokFront", "museFront",
+      "sofaSeat", "sofaSeatR", "sofaFront", "sofaFrontR", "chairSeat", "chairFront",
+      "benchSeat", "benchSeat2", "benchFront", "benchFront2",
+      "loBar", "loBar2", "tableLeft", "tableRight", "meetHost", "loS",
+      "flowerW", "flowerE", "gTreeW", "gTreeE", "gA", "gC", "gD", "gE",
+      "stairTop", "stairS1", "stairS2", "stairS3", "stairMid", "hallW", "hub"
+    ];
+    required.forEach(function (id) { if (!OFF_NODES[id]) missing.push(id); });
+    Object.keys(OFF_SEATS).forEach(function (id) {
+      if (!OFF_NODES[id]) missing.push("seat:" + id);
+      var f = OFF_SEATS[id].front;
+      if (f && !OFF_NODES[f]) missing.push("front:" + f);
+    });
+    OFF_PEOPLE.forEach(function (p) { if (!OFF_NODES[p.homeKey]) missing.push("home:" + p.homeKey); });
+    OFF_LINKS.forEach(function (pair) {
+      if (!OFF_NODES[pair[0]] || !OFF_NODES[pair[1]]) missing.push("link:" + pair.join("→"));
+    });
+    /* hub 에서 BFS 도달성 */
+    var seen = { hub: 1 }, q = ["hub"];
+    while (q.length) {
+      var cur = q.shift(), nb = OFF_ADJ[cur] || [];
+      for (var i = 0; i < nb.length; i++) if (!seen[nb[i]]) { seen[nb[i]] = 1; q.push(nb[i]); }
+    }
+    var unreachable = Object.keys(OFF_NODES).filter(function (id) { return !seen[id]; });
+    /* hub → 정원 경로가 현관(doorMid)을 지나는지 */
+    var path = (typeof offBfsPath === "function") ? (offBfsPath("hub", "benchSeat2") || []) : [];
+    return { bad: offPathAudit(), missing: missing, unreachable: unreachable,
+      hubToGarden: path, gardenViaDoor: path.indexOf("doorMid") >= 0, nodes: Object.keys(OFF_NODES).length };
   }
 
   /* 겹칩 방지 — 서 있거나 앉은 두 사람이 2.4%p 이내로 붙으면 살짝 비켜 서게 한다 */
@@ -3356,9 +3500,11 @@
     { id: "yunji",  name: "윤찌",     role: "대표",        kind: "boss",   slug: "boss",   homeKey: "yunjiDesk",    workIcon: "💻", restIcon: "☕" },
     { id: "wife",   name: "은진",     role: "와이프",      kind: "family", slug: "wife",   homeKey: "wifeDesk",     workIcon: "📋", restIcon: "☕" },
     { id: "pickle", name: "피클",     role: "비서",        kind: "sec",    slug: "pickle", homeKey: "pickleDesk",   workIcon: "💻", restIcon: "☕" },
-    { id: "gemini", name: "제미나이", role: "조사·요약",   kind: "ai",     slug: "gemini", homeKey: "geminiDesk",  workIcon: "✨", restIcon: "💤" },
-    { id: "gpt",    name: "GPT",    role: "기획·글쓰기", kind: "ai",     slug: "gpt",    homeKey: "gptDesk",     workIcon: "💻", restIcon: "☕" },
-    { id: "claude", name: "클로드",   role: "검토·구조화", kind: "ai",     slug: "claude", homeKey: "claudeDesk",  workIcon: "✨", restIcon: "💤" }
+    { id: "gemini", name: "제미나이", role: "조사·요약",   kind: "ai",     slug: "gemini", homeKey: "geminiDesk",   workIcon: "✨", restIcon: "💤" },
+    { id: "gpt",    name: "GPT",      role: "기획·글쓰기", kind: "ai",     slug: "gpt",    homeKey: "gptDesk",      workIcon: "💻", restIcon: "☕" },
+    { id: "claude", name: "클로드",   role: "검토·구조화", kind: "ai",     slug: "claude", homeKey: "claudeDesk",   workIcon: "✨", restIcon: "💤" },
+    { id: "grok",   name: "그록",     role: "정보·분석",   kind: "ai",     slug: "grok",   homeKey: "grokDesk",     workIcon: "⚡", restIcon: "☕" },
+    { id: "muse",   name: "뮤즈",     role: "창작·음악",   kind: "ai",     slug: "muse",   homeKey: "museDesk",     workIcon: "🎵", restIcon: "☕" }
   ].map(function (p) {
     p.duty = null;        /* 업무대장 상태에서 정해지는 오늘의 역할 */
     p.dutyKind = "";      /* run · review · sec · appr · err · assigned · free */
@@ -3366,7 +3512,7 @@
     p.restKind = "coffee"; /* 휴게실에서 커피/졸기 중 무엇을 할지 */
     p.collab = null;      /* 복수 담당(멀티 AI) 업무의 협업 상대 */
     p.err = []; p.review = []; p.sec = []; p.appr = []; p.done = [];
-    p.emoIcon = ({ pickle: "🥒", gemini: "⭐", claude: "🧡" })[p.id] || "";
+    p.emoIcon = ({ pickle: "🥒", gemini: "⭐", claude: "🧡", gpt: "🧠", grok: "⚡", muse: "🎵" })[p.id] || "";
     return p;
   });
   var OFF_LINES = {
@@ -3375,21 +3521,134 @@
     pickle: { home: ["업무는 제가 정리할게요 🥒", "다들 자리 확인했어요!"], rest: ["잠깐 쉬는 중이에요", "커피 충전 중 ☕"] },
     gemini: { home: ["자료 조사 중이에요 ✨", "표로 정리해 볼게요"], rest: ["머리 식히고 올게요 🍃", "정원 공기 좋네요"] },
     gpt:    { home: ["문장 다듬는 중이에요 🧠", "초안 두 개로 비교해 볼까요?"], rest: ["아이디어 충전 중", "소파가 포근해요"] },
-    claude: { home: ["빠진 곳이 없는지 보고 있어요 📐", "구조를 다시 잡아볼게요"], rest: ["잠깐 정리하고 올게요", "산책 한 바퀴 🌿"] }
+    claude: { home: ["빠진 곳이 없는지 보고 있어요 📐", "구조를 다시 잡아볼게요"], rest: ["잠깐 정리하고 올게요", "산책 한 바퀴 🌿"] },
+    grok:   { home: ["새 소식 빠르게 훑어볼게요 ⚡", "관련 자료 찾아 정리할게요"], rest: ["잠깐 충전하고 올게요 ⚡", "바리스타 실력 좋네요 ☕"] },
+    muse:   { home: ["아이디어 메모 중이에요 🎵", "다음 영상 구상해 볼게요"], rest: ["머릿속이 맑아지네요 🎵", "커피 한 잔의 여유 ☕"] }
   };
 
-  /* ----- 시간대별 배경 (KST) : 오전 06-11 / 오후 11-18 / 밤 18-06 ----- */
-  var BG_SRC = { am: "bg-am.jpg", pm: "bg-pm.jpg", night: "bg-night.jpg" };
-  var BG_LABEL = { am: "오전", pm: "오후", night: "밤" };
-  var BG_TINTED = { am: "bg-am.jpg", pm: "bg-pm.jpg", night: "bg-night.jpg" };
+  /* hub 의 반대편 복도 끝(예전 hallW 자리) — 다른 노드가 없을 때 돌아가는 기본값 */
+  /* ----- 배경 5종 (시간대 + 실시간 날씨) -----
+     오전 06-11 / 오후 11-18 / 밤 18-06 (KST) · 비 · 눈
+     자동 모드: Open-Meteo 현재 날씨(15분 캐시) → 비/눈이면 rain/snow, 아니면 KST 시간대.
+     수동 모드: 사용자가 고른 배경 고정(localStorage "office_tod"). */
+  var BG_SRC = { am: "bg-am.jpg", pm: "bg-pm.jpg", night: "bg-night.jpg", rain: "bg-rain.jpg", snow: "bg-snow.jpg" };
+  var BG_LABEL = { am: "오전", pm: "오후", night: "밤", rain: "비", snow: "눈" };
+  var BG_TINTED = BG_SRC;
+  var BG_KEYS = ["am", "pm", "night", "rain", "snow"];
   var offTodOverride = null;
   function offKstNow() {
     return new Date(Date.now() + (9 * 60 + new Date().getTimezoneOffset()) * 60000);
   }
-  function offTodNow() {
-    if (offTodOverride) return offTodOverride;
+
+  /* ----- 실시간 날씨(Open-Meteo · API 키 없음 · 무료) -----
+     current.weather_code(WMO) + is_day 를 15분 캐시. 실패하면 60분까지 옛 값 → 없으면 시간대 폴백. */
+  var OFF_WEATHER_URL = "https://api.open-meteo.com/v1/forecast?latitude=35.0606&longitude=126.5198&current=weather_code,is_day";
+  var OFF_WEATHER_TTL = 15 * 60 * 1000;      /* 갱신 주기 15분 */
+  var OFF_WEATHER_STALE = 60 * 60 * 1000;    /* 실패 시 옛 값 유지 한도 60분 */
+  var OFF_WEATHER_RETRY = 60 * 1000;         /* 실패 후 재시도 간격 1분 */
+  var offWeather = { code: null, isDay: null, ts: 0, kind: "clear", failAt: 0, busy: false, error: "" };
+  function offWeatherKindOf(code) {
+    if (code == null || code === "" || !isFinite(Number(code))) return "";
+    code = Number(code);
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || (code >= 95 && code <= 99)) return "rain";
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "snow";
+    return "clear";
+  }
+  function offWeatherLoad() {
+    try {
+      var raw = localStorage.getItem("office_weather_v1");
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o || typeof o.code !== "number" || !o.ts) return;
+      if (Date.now() - o.ts > OFF_WEATHER_STALE) return;
+      offWeather.code = o.code; offWeather.isDay = o.isDay; offWeather.ts = o.ts;
+      offWeather.kind = offWeatherKindOf(o.code) || "clear";
+    } catch (e) {}
+  }
+  function offWeatherSave() {
+    try {
+      localStorage.setItem("office_weather_v1", JSON.stringify({ code: offWeather.code, isDay: offWeather.isDay, ts: offWeather.ts }));
+    } catch (e) {}
+  }
+  function offWeatherRefresh(force) {
+    if (offWeather.busy) return;
+    var now = Date.now();
+    if (!force && offWeather.ts && now - offWeather.ts < OFF_WEATHER_TTL) return;
+    if (!force && offWeather.failAt && now - offWeather.failAt < OFF_WEATHER_RETRY) return;
+    if (typeof fetch !== "function") return;
+    offWeather.busy = true;
+    var done = false;
+    var finish = function () { if (done) return false; done = true; clearTimeout(timer); offWeather.busy = false; return true; };
+    var timer = setTimeout(function () {
+      if (!finish()) return;
+      offWeather.failAt = Date.now(); offWeather.error = "timeout";
+    }, 8000);
+    try {
+      fetch(OFF_WEATHER_URL, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+        if (done) return;
+        var cur = j && j.current ? j.current : null;
+        var code = cur ? Number(cur.weather_code) : NaN;
+        if (cur == null || !isFinite(code)) { if (finish()) { offWeather.failAt = Date.now(); offWeather.error = "bad-data"; } return; }
+        offWeather.code = code;
+        offWeather.isDay = (cur.is_day != null && isFinite(Number(cur.is_day))) ? Number(cur.is_day) : null;
+        offWeather.ts = Date.now();
+        offWeather.failAt = 0; offWeather.error = "";
+        offWeather.kind = offWeatherKindOf(code) || "clear";
+        offWeatherSave();
+        finish();
+        try { offTodApply(); } catch (e) {}
+      }).catch(function () {
+        if (finish()) { offWeather.failAt = Date.now(); offWeather.error = "fetch"; }
+      });
+    } catch (e) {
+      if (finish()) { offWeather.failAt = Date.now(); offWeather.error = "fetch"; }
+    }
+  }
+  function offWeatherValid() {
+    return !!(offWeather.ts && offWeatherKindOf(offWeather.code));
+  }
+  function offWeatherTimerStart() {
+    try { offWeatherRefresh(false); } catch (e) {}
+    setInterval(function () { try { offWeatherRefresh(false); } catch (e) {} }, 60 * 1000);
+  }
+  function offTodAutoNow() {
+    if (offWeatherValid()) {
+      var k = offWeatherKindOf(offWeather.code);
+      if (k === "rain" || k === "snow") return k;
+    }
     var h = offKstNow().getHours();
     return h >= 6 && h < 11 ? "am" : h >= 11 && h < 18 ? "pm" : "night";
+  }
+  function offTodNow() {
+    if (offTodOverride && BG_SRC[offTodOverride]) return offTodOverride;
+    return offTodAutoNow();
+  }
+  function offTodLabel(tod) {
+    var k = offKstNow();
+    var hm = String(k.getHours()).padStart(2, "0") + ":" + String(k.getMinutes()).padStart(2, "0");
+    if (offTodOverride) return BG_LABEL[tod] + " · KST " + hm;
+    var wtxt = "";
+    if (offWeatherValid()) {
+      var wk = offWeatherKindOf(offWeather.code);
+      var cd = Number(offWeather.code);
+      wtxt = wk === "rain" ? "비" : wk === "snow" ? "눈" : ((cd >= 1 && cd <= 48) ? "흐림" : "맑음");
+    }
+    if (wtxt === "비" || wtxt === "눈") wtxt = "";
+    return "자동" + (wtxt ? " · " + wtxt : "") + " · " + BG_LABEL[tod] + " · KST " + hm;
+  }
+  function offTodSyncUI(tod) {
+    var cur = offTodOverride || "auto";
+    ["tod-seg", "tod-bar"].forEach(function (id) {
+      var seg = $(id);
+      if (!seg) return;
+      Array.prototype.forEach.call(seg.querySelectorAll("button[data-tod]"), function (bt) {
+        bt.setAttribute("aria-checked", bt.getAttribute("data-tod") === cur ? "true" : "false");
+      });
+    });
+    var lbl = $("tod-now");
+    if (lbl) lbl.textContent = offTodLabel(tod);
+    var lbl2 = $("tod-now-top");
+    if (lbl2) lbl2.textContent = offTodLabel(tod);
   }
   function offTodApply() {
     var tod = offTodNow();
@@ -3411,32 +3670,27 @@
         else offEl.addEventListener("load", swap, { once: true });
       }
     }
-    var lbl = $("tod-now");
-    if (lbl) {
-      var k = offKstNow();
-      lbl.textContent = BG_LABEL[tod] + " · KST "
-        + String(k.getHours()).padStart(2, "0") + ":" + String(k.getMinutes()).padStart(2, "0");
-    }
-    var seg = $("tod-seg");
-    if (seg) {
-      Array.prototype.forEach.call(seg.querySelectorAll("button"), function (bt) {
-        var v = bt.getAttribute("data-tod");
-        bt.setAttribute("aria-checked", (offTodOverride || "auto") === v ? "true" : "false");
-      });
-    }
+    offTodSyncUI(tod);
     return tod;
+  }
+  function offTodSet(v) {
+    offTodOverride = (v && v !== "auto" && BG_SRC[v]) ? v : null;
+    try { localStorage.setItem("office_tod", offTodOverride || "auto"); } catch (e) {}
+    return offTodApply();
   }
   function offTodLoad() {
     try {
       var v = localStorage.getItem("office_tod");
-      offTodOverride = (v === "am" || v === "pm" || v === "night") ? v : null;
+      offTodOverride = (v === "am" || v === "pm" || v === "night" || v === "rain" || v === "snow") ? v : null;
     } catch (e) {}
   }
   /* 시간대별 잡담 한 줄 */
   var OFF_TOD_LINES = {
     am: ["좋은 아침이에요 ☀️", "오늘 할 일 채웠나요?", "아침 커피 최고예요 ☕"],
     pm: ["오후 집중 타임 💪", "나란히 힘내요", "창문 열어 환기해요 🌤"],
-    night: ["밤 사무실 분위기 있네요 🌙", "무리하지 말아요", "야근용 간식 있어요 🍪"]
+    night: ["밤 사무실 분위기 있네요 🌙", "무리하지 말아요", "야근용 간식 있어요 🍪"],
+    rain: ["비 오는 날 사무실 감성 좋네요 ☔", "우산 챙겨야겠어요 🌂", "창밖 빗소리 듣기 좋아요"],
+    snow: ["눈이 와요! ❄️", "창밖이 하얗네요 ⛄", "길 미끄러우니 조심해요"]
   };
 
   /* ----- 업무대장 상태 → 캐릭터 행동 (지시사항 5번) -----
@@ -3644,7 +3898,9 @@
     pickle: { file: "v4/pickle.webp", cols: 8, rows: 6, frames: { bench_1: [0,0], bench_2: [1,0], bench_3: [2,0], bench_4: [3,0], blink_1: [4,0], blink_2: [5,0], blink_3: [6,0], blink_4: [7,0], coffee_1: [0,1], coffee_2: [1,1], coffee_3: [2,1], coffee_4: [3,1], dir_1: [4,1], dir_2: [5,1], dir_3: [6,1], dir_4: [7,1], done_1: [0,2], done_2: [1,2], done_3: [2,2], done_4: [3,2], idle: [4,2], sleepy_1: [5,2], sleepy_2: [6,2], sleepy_3: [7,2], sleepy_4: [0,3], sofa_1: [1,3], sofa_2: [2,3], sofa_3: [3,3], sofa_4: [4,3], talk_1: [5,3], talk_2: [6,3], talk_3: [7,3], talk_4: [0,4], think_1: [1,4], think_2: [2,4], think_3: [3,4], think_4: [4,4], walk_1: [5,4], walk_2: [6,4], walk_3: [7,4], walk_4: [0,5], work_1: [1,5], work_2: [2,5], work_3: [3,5], work_4: [4,5] } },
     gpt: { file: "v4/gpt.webp", cols: 8, rows: 6, frames: { bench_1: [0,0], bench_2: [1,0], bench_3: [2,0], bench_4: [3,0], blink_1: [4,0], blink_2: [5,0], blink_3: [6,0], blink_4: [7,0], coffee_1: [0,1], coffee_2: [1,1], coffee_3: [2,1], coffee_4: [3,1], dir_1: [4,1], dir_2: [5,1], dir_3: [6,1], dir_4: [7,1], done_1: [0,2], done_2: [1,2], done_3: [2,2], done_4: [3,2], idle: [4,2], sleepy_1: [5,2], sleepy_2: [6,2], sleepy_3: [7,2], sleepy_4: [0,3], sofa_1: [1,3], sofa_2: [2,3], sofa_3: [3,3], sofa_4: [4,3], talk_1: [5,3], talk_2: [6,3], talk_3: [7,3], talk_4: [0,4], think_1: [1,4], think_2: [2,4], think_3: [3,4], think_4: [4,4], walk_1: [5,4], walk_2: [6,4], walk_3: [7,4], walk_4: [0,5], work_1: [1,5], work_2: [2,5], work_3: [3,5], work_4: [4,5] } },
     gemini: { file: "v4/gemini.webp", cols: 8, rows: 6, frames: { bench_1: [0,0], bench_2: [1,0], bench_3: [2,0], bench_4: [3,0], blink_1: [4,0], blink_2: [5,0], blink_3: [6,0], blink_4: [7,0], coffee_1: [0,1], coffee_2: [1,1], coffee_3: [2,1], coffee_4: [3,1], dir_1: [4,1], dir_2: [5,1], dir_3: [6,1], dir_4: [7,1], done_1: [0,2], done_2: [1,2], done_3: [2,2], done_4: [3,2], idle: [4,2], sleepy_1: [5,2], sleepy_2: [6,2], sleepy_3: [7,2], sleepy_4: [0,3], sofa_1: [1,3], sofa_2: [2,3], sofa_3: [3,3], sofa_4: [4,3], talk_1: [5,3], talk_2: [6,3], talk_3: [7,3], talk_4: [0,4], think_1: [1,4], think_2: [2,4], think_3: [3,4], think_4: [4,4], walk_1: [5,4], walk_2: [6,4], walk_3: [7,4], walk_4: [0,5], work_1: [1,5], work_2: [2,5], work_3: [3,5], work_4: [4,5] } },
-    claude: { file: "v4/claude.webp", cols: 8, rows: 6, frames: { bench_1: [0,0], bench_2: [1,0], bench_3: [2,0], bench_4: [3,0], blink_1: [4,0], blink_2: [5,0], blink_3: [6,0], blink_4: [7,0], coffee_1: [0,1], coffee_2: [1,1], coffee_3: [2,1], coffee_4: [3,1], dir_1: [4,1], dir_2: [5,1], dir_3: [6,1], dir_4: [7,1], done_1: [0,2], done_2: [1,2], done_3: [2,2], done_4: [3,2], idle: [4,2], sleepy_1: [5,2], sleepy_2: [6,2], sleepy_3: [7,2], sleepy_4: [0,3], sofa_1: [1,3], sofa_2: [2,3], sofa_3: [3,3], sofa_4: [4,3], talk_1: [5,3], talk_2: [6,3], talk_3: [7,3], talk_4: [0,4], think_1: [1,4], think_2: [2,4], think_3: [3,4], think_4: [4,4], walk_1: [5,4], walk_2: [6,4], walk_3: [7,4], walk_4: [0,5], work_1: [1,5], work_2: [2,5], work_3: [3,5], work_4: [4,5] } }
+    claude: { file: "v4/claude.webp", cols: 8, rows: 6, frames: { bench_1: [0,0], bench_2: [1,0], bench_3: [2,0], bench_4: [3,0], blink_1: [4,0], blink_2: [5,0], blink_3: [6,0], blink_4: [7,0], coffee_1: [0,1], coffee_2: [1,1], coffee_3: [2,1], coffee_4: [3,1], dir_1: [4,1], dir_2: [5,1], dir_3: [6,1], dir_4: [7,1], done_1: [0,2], done_2: [1,2], done_3: [2,2], done_4: [3,2], idle: [4,2], sleepy_1: [5,2], sleepy_2: [6,2], sleepy_3: [7,2], sleepy_4: [0,3], sofa_1: [1,3], sofa_2: [2,3], sofa_3: [3,3], sofa_4: [4,3], talk_1: [5,3], talk_2: [6,3], talk_3: [7,3], talk_4: [0,4], think_1: [1,4], think_2: [2,4], think_3: [3,4], think_4: [4,4], walk_1: [5,4], walk_2: [6,4], walk_3: [7,4], walk_4: [0,5], work_1: [1,5], work_2: [2,5], work_3: [3,5], work_4: [4,5] } },
+    grok: { file: "chars/grok.webp", cols: 4, rows: 1, frames: { idle: [0,0], walk_1: [0,0], walk_2: [1,0], walk_3: [2,0], walk_4: [3,0], work_1: [0,0], work_2: [0,0], work_3: [0,0], work_4: [0,0], sofa_1: [0,0], sofa_2: [0,0], sofa_3: [0,0], sofa_4: [0,0], coffee_1: [0,0], coffee_2: [0,0], coffee_3: [0,0], coffee_4: [0,0], bench_1: [0,0], bench_2: [0,0], bench_3: [0,0], bench_4: [0,0], think_1: [0,0], think_2: [0,0], think_3: [0,0], think_4: [0,0], done_1: [0,0], done_2: [0,0], done_3: [0,0], done_4: [0,0], talk_1: [0,0], talk_2: [0,0], talk_3: [0,0], talk_4: [0,0], dir_1: [0,0], dir_2: [0,0], dir_3: [0,0], dir_4: [0,0], sleepy_1: [0,0], sleepy_2: [0,0], sleepy_3: [0,0], sleepy_4: [0,0], blink_1: [0,0], blink_2: [0,0] } },
+    muse: { file: "chars/muse.webp", cols: 4, rows: 1, frames: { idle: [0,0], walk_1: [0,0], walk_2: [1,0], walk_3: [2,0], walk_4: [3,0], work_1: [0,0], work_2: [0,0], work_3: [0,0], work_4: [0,0], sofa_1: [0,0], sofa_2: [0,0], sofa_3: [0,0], sofa_4: [0,0], coffee_1: [0,0], coffee_2: [0,0], coffee_3: [0,0], coffee_4: [0,0], bench_1: [0,0], bench_2: [0,0], bench_3: [0,0], bench_4: [0,0], think_1: [0,0], think_2: [0,0], think_3: [0,0], think_4: [0,0], done_1: [0,0], done_2: [0,0], done_3: [0,0], done_4: [0,0], talk_1: [0,0], talk_2: [0,0], talk_3: [0,0], talk_4: [0,0], dir_1: [0,0], dir_2: [0,0], dir_3: [0,0], dir_4: [0,0], sleepy_1: [0,0], sleepy_2: [0,0], sleepy_3: [0,0], sleepy_4: [0,0], blink_1: [0,0], blink_2: [0,0] } }
   };
   var AI_SET = function (p) { return {
     idle: ["idle"], blink: ["blink_1", "blink_2"],
@@ -3675,7 +3931,8 @@
   var OFF_FRAMES = {
     boss: Object.assign({}, HUMAN_SET, { celebrate: ["happy"], talk: ["wink"] }),
     wife: Object.assign({}, HUMAN_SET, { celebrate: ["cheer"], talk: ["wink"], coffee: ["focus"] }),
-    pickle: AI_SET(), gpt: AI_SET(), gemini: AI_SET(), claude: AI_SET()
+    pickle: AI_SET(), gpt: AI_SET(), gemini: AI_SET(), claude: AI_SET(),
+    grok: AI_SET(), muse: AI_SET()
   };
 
   /* ----- 모션 18종 레지스트리 (V6 전수 검증) --------------------------------
@@ -4526,12 +4783,12 @@
       return;
     }
     if (kind === "sofa") {
-      var sofa = ["sofaSeat", "chairSeat"].filter(function (id) { return offSeatFree(id, p); });
+      var sofa = (offWalkOnly(p) ? [] : ["sofaSeat", "chairSeat"]).filter(function (id) { return offSeatFree(id, p); });
       if (sofa.length) { offGo(p, offPick(sofa), 20000 + Math.random() * 40000); return; }
       p.nextAt = Date.now() + 12000; return;
     }
     if (kind === "bench") {
-      var bench = ["benchSeat", "benchSeat2"].filter(function (id) { return offSeatFree(id, p); });
+      var bench = (offWalkOnly(p) ? [] : ["benchSeat", "benchSeat2"]).filter(function (id) { return offSeatFree(id, p); });
       if (bench.length) { offGo(p, offPick(bench), 20000 + Math.random() * 40000); return; }
       p.nextAt = Date.now() + 12000; return;
     }
@@ -6478,23 +6735,24 @@
 
   /* 좌석별 보정 — 앉았을 때 발 위치(dx·dy 세계 px), 가림 깊이, 책상 윗면(타이핑 손) */
   var CV_SEATS = {
-    yunjiDesk:  { dx: 0,  dy: -25, depth: 330, deskTop: 248, deskX: 233 },
-    wifeDesk:   { dx: 0,  dy: -22, depth: 330, deskTop: 256, deskX: 452 },
-    gptDesk:    { dx: 0,  dy: -34, depth: 306, deskTop: 236, deskX: 670 },
-    geminiDesk: { dx: 0,  dy: -30, depth: 312, deskTop: 242, deskX: 840 },
-    claudeDesk: { dx: 0,  dy: -20, depth: 316, deskTop: 249, deskX: 1057 },
-    pickleDesk: { dx: 0,  dy: -16, depth: 526, deskTop: 457, deskX: 251 },
-    /* V7: 엉덩이가 실제 쿠션에 닿도록 앉은 화면의 발 기준점을 아래로 내렸다
-       (이전 -55/-24는 캐릭터가 쿠션 위로 떠 보였다) */
-    /* V7.2: 두 사람이 동시에 앉을 때 소파 쿠션·팔걸이가 캐릭터 아래로 보이도록 dy 를 16 → -14 로.
-       (dy +16 이면 소파 앞 인방까지 가려 '소파 앞에 선' 것처럼 보였다) */
-    sofaSeat:   { dx: 0,  dy: -14, depth: 452 },
-    sofaSeatR:  { dx: 0,  dy: -14, depth: 456 },
-    chairSeat:  { dx: -6, dy: 12, depth: 500 },
-    /* V7.2: 벤치 앞판(base 700)이 캐릭터 발(684)보다 앞에 오도록 dy 를 16 → 0 으로 —
-       다리가 앞판에 가려져 '벤치에 앉은' 자세가 된다 */
-    benchSeat:  { dx: 0,  dy: 0, depth: 688 },
-    benchSeat2: { dx: 0,  dy: 0, depth: 692 }
+    yunjiDesk:   { dx: 0, dy: 0,  depth: 227 },
+    wifeDesk:    { dx: 0, dy: 0,  depth: 182 },
+    gptDesk:     { dx: 0, dy: 0,  depth: 259 },
+    geminiDesk:  { dx: 0, dy: 0,  depth: 308 },
+    claudeDesk:  { dx: 0, dy: 0,  depth: 354 },
+    pickleDesk:  { dx: 0, dy: 0,  depth: 335 },
+    grokDesk:    { dx: 0, dy: 0,  depth: 378 },
+    museDesk:    { dx: 0, dy: 0,  depth: 429 },
+    sofaSeat:    { dx: 0, dy: -14, depth: 204 },
+    sofaSeatR:   { dx: 0, dy: -14, depth: 206 },
+    pantryStool1:{ dx: 0, dy: -10, depth: 558 },
+    pantryStool2:{ dx: 0, dy: -10, depth: 536 },
+    tableSeat1:  { dx: 0, dy: -10, depth: 512 },
+    tableSeat2:  { dx: 0, dy: -10, depth: 512 },
+    tableSeat3:  { dx: 0, dy: -10, depth: 554 },
+    chairSeat:   { dx: 0, dy: -10, depth: 554 },
+    benchSeat:   { dx: 0, dy: -8,  depth: 650 },
+    benchSeat2:  { dx: 0, dy: -8,  depth: 640 }
   };
 
   /* 가구 마스크 메타(아틀라스 사각형 + 세계 좌표 + 깊이)
@@ -6502,46 +6760,52 @@
      · g = 가구 그룹(충돌 영역 OFF_OCC 와 별도로 관리)
      · 정원 계단은 전체 1장 → 좌/우 난간 2장으로 분리(디딤판은 캐릭터 뒤에 깔린다) */
   var CV_MASKS = [
-    {id:"desk-yunji",ax:0,ay:151,x0:119,y0:248,w:229,h:104,base:350,z:0,g:"desk"},
-    {id:"mon-yunji",ax:341,ay:785,x0:209,y0:247,w:85,h:57,base:320,z:4,g:"monitor"},
-    {id:"desk-wife",ax:276,ay:151,x0:357,y0:256,w:191,h:96,base:350,z:0,g:"desk"},
-    {id:"mon-wife",ax:169,ay:785,x0:397,y0:251,w:87,h:58,base:320,z:4,g:"monitor"},
-    {id:"desk-gpt",ax:0,ay:354,x0:577,y0:236,w:187,h:92,base:326,z:0,g:"desk"},
-    {id:"mon-gpt",ax:0,ay:848,x0:645,y0:231,w:85,h:56,base:296,z:4,g:"monitor"},
-    {id:"desk-gemini",ax:189,ay:354,x0:747,y0:242,w:187,h:92,base:332,z:0,g:"desk"},
-    {id:"mon-gemini",ax:87,ay:848,x0:813,y0:237,w:85,h:56,base:302,z:4,g:"monitor"},
-    {id:"desk-claude",ax:282,ay:448,x0:987,y0:249,w:141,h:89,base:336,z:0,g:"desk"},
-    {id:"mon-claude",ax:290,ay:848,x0:1047,y0:243,w:79,h:54,base:306,z:4,g:"monitor"},
-    {id:"desk-pickle",ax:0,ay:448,x0:141,y0:457,w:221,h:91,base:546,z:0,g:"desk"},
-    {id:"mon-pickle",ax:0,ay:715,x0:246,y0:434,w:71,h:68,base:516,z:4,g:"monitor"},
-    {id:"sofa-back",ax:250,ay:715,x0:543,y0:367,w:175,h:61,base:426,z:-2,g:"sofa"},
-    {id:"sofa-front",ax:0,ay:906,x0:543,y0:415,w:175,h:42,base:455,z:2,g:"sofa"},
-    {id:"chair-back",ax:174,ay:848,x0:727,y0:413,w:77,h:55,base:466,z:-2,g:"armchair"},
-    /* V7.7 — 안락의자 앞판 base 505(63.1%)는 의자 바닥(60.6%)보다 낮아 앉은 캐릭터를 덮었다 */
-    {id:"chair-front",ax:258,ay:785,x0:725,y0:449,w:81,h:58,base:470,z:2,g:"armchair"},
-    {id:"shelf-l",ax:90,ay:0,x0:423,y0:370,w:91,h:110,base:478,z:0,g:"shelf"},
-    {id:"shelf-r",ax:0,ay:257,x0:863,y0:375,w:70,h:95,base:468,z:0,g:"shelf"},
-    {id:"table",ax:207,ay:541,x0:843,y0:431,w:195,h:83,base:512,z:0,g:"table"},
-    {id:"table-rug",ax:177,ay:906,x0:583,y0:479,w:123,h:40,base:515,z:2,g:"table"},
-    {id:"table-chair-l",ax:225,ay:257,x0:849,y0:445,w:59,h:93,base:536,z:2,g:"table"},
-    {id:"table-chair-r",ax:223,ay:448,x0:991,y0:451,w:57,h:91,base:540,z:2,g:"table"},
-    {id:"counter",ax:0,ay:632,x0:1055,y0:385,w:135,h:81,base:464,z:0,g:"coffee"},
-    {id:"coffee-machine",ax:137,ay:632,x0:1097,y0:329,w:97,h:81,base:408,z:2,g:"coffee"},
-    {id:"bench-back",ax:236,ay:632,x0:895,y0:599,w:155,h:69,base:666,z:-2,g:"bench"},
-    /* V7.7 — 앉은 캐릭터(깊이 698~700)가 벤치 앞판 뒤로 사라지지 않도록 base 를 좌판 앞턱으로 */
-    {id:"bench-front",ax:0,ay:785,x0:889,y0:641,w:167,h:61,base:690,z:2,g:"bench"},
-    {id:"tree-trunk",ax:393,ay:632,x0:461,y0:637,w:67,h:69,base:702,z:0,g:"tree"},
-    {id:"tree-canopy",ax:72,ay:257,x0:423,y0:539,w:151,h:95,base:702,z:3,g:"tree"},
-    {id:"tree-bed",ax:73,ay:715,x0:413,y0:675,w:175,h:63,base:736,z:2,g:"tree"},
-    /* V7.7 — 화단 앞턱(86.4%)보다 아래에 있는 캐릭터는 화단 앞에 서므로 가리지 않는다.
-       (V7.6 base 706=88.25% 는 화단 앞 잔디까지 덮어 캐릭터가 화단에 파묻혀 보였다) */
-    {id:"planter-h",ax:183,ay:0,x0:297,y0:603,w:109,h:105,base:686,z:0,g:"planter"},
-    {id:"planter-a",ax:286,ay:257,x0:599,y0:595,w:111,h:93,base:684,z:0,g:"planter"},
-    {id:"planter-b",ax:0,ay:541,x0:653,y0:589,w:205,h:89,base:672,z:0,g:"planter"},
-    {id:"lamp-1",ax:231,ay:151,x0:877,y0:587,w:43,h:101,base:686,z:0,g:"lamp"},
-    {id:"lamp-2",ax:253,ay:848,x0:1005,y0:655,w:35,h:55,base:708,z:0,g:"lamp"},
-    {id:"stair-wall-l",ax:0,ay:0,x0:135,y0:555,w:51,h:149,base:700,z:0,g:"stairs"},
-    {id:"stair-wall-r",ax:53,ay:0,x0:269,y0:577,w:35,h:115,base:690,z:0,g:"stairs"},
+    { id: "desk-yunji-1", poly: [[187.2,247.7],[235.3,231.7],[235.3,293.9],[187.2,284.5]], base: 289.2, z: 0, g: "desk" },
+    { id: "desk-yunji-2", poly: [[233.9,232.2],[253.8,225.6],[282.1,237.3],[282.1,296.1],[262.2,299.2],[233.9,293.6]], base: 298.4, z: 0, g: "desk" },
+    { id: "desk-yunji-3", poly: [[280.7,236.7],[328.8,256.5],[328.8,288.9],[280.7,296.3]], base: 292.6, z: 0, g: "desk" },
+    { id: "desk-wife-1", poly: [[327.6,198.6],[375.3,182.2],[375.3,245.8],[327.6,236.2]], base: 241.0, z: 0, g: "desk" },
+    { id: "desk-wife-2", poly: [[373.9,182.7],[393.6,176.0],[421.7,187.9],[421.7,248.1],[402.0,251.2],[373.9,245.5]], base: 250.3, z: 0, g: "desk" },
+    { id: "desk-wife-3", poly: [[420.3,187.3],[468.0,207.6],[468.0,240.7],[420.3,248.3]], base: 244.5, z: 0, g: "desk" },
+    { id: "desk-gpt-1", poly: [[712.8,261.8],[756.0,240.2],[756.0,324.1],[712.8,311.4]], base: 317.7, z: 0, g: "desk" },
+    { id: "desk-gpt-2", poly: [[754.8,240.9],[772.6,232.0],[798.0,247.7],[798.0,327.1],[780.2,331.2],[754.8,323.7]], base: 330.1, z: 0, g: "desk" },
+    { id: "desk-gpt-3", poly: [[796.8,246.9],[840.0,273.7],[840.0,317.3],[796.8,327.4]], base: 322.3, z: 0, g: "desk" },
+    { id: "desk-gemini-1", poly: [[837.6,310.0],[877.2,288.3],[877.2,372.8],[837.6,360.0]], base: 366.4, z: 0, g: "desk" },
+    { id: "desk-gemini-2", poly: [[876.0,288.9],[892.3,280.0],[915.6,295.8],[915.6,375.8],[899.3,380.0],[876.0,372.5]], base: 378.9, z: 0, g: "desk" },
+    { id: "desk-gemini-3", poly: [[914.4,295.1],[954.0,322.0],[954.0,366.0],[914.4,376.1]], base: 371.1, z: 0, g: "desk" },
+    { id: "desk-claude-1", poly: [[962.4,368.5],[1004.0,347.3],[1004.0,429.8],[962.4,417.3]], base: 423.5, z: 0, g: "desk" },
+    { id: "desk-claude-2", poly: [[1002.8,347.9],[1019.9,339.2],[1044.4,354.7],[1044.4,432.7],[1027.3,436.8],[1002.8,429.4]], base: 435.7, z: 0, g: "desk" },
+    { id: "desk-claude-3", poly: [[1043.2,353.9],[1084.8,380.2],[1084.8,423.1],[1043.2,433.0]], base: 428.1, z: 0, g: "desk" },
+    { id: "desk-pickle-1", poly: [[614.4,344.2],[660.1,320.9],[660.1,411.5],[614.4,397.8]], base: 404.6, z: 0, g: "desk" },
+    { id: "desk-pickle-2", poly: [[658.8,321.6],[677.6,312.0],[704.4,329.0],[704.4,414.7],[685.6,419.2],[658.8,411.1]], base: 418.0, z: 0, g: "desk" },
+    { id: "desk-pickle-3", poly: [[703.1,328.1],[748.8,357.0],[748.8,404.2],[703.1,415.0]], base: 409.6, z: 0, g: "desk" },
+    { id: "desk-grok-1", poly: [[741.6,378.7],[788.1,354.8],[788.1,448.1],[741.6,433.9]], base: 441.0, z: 0, g: "desk" },
+    { id: "desk-grok-2", poly: [[786.7,355.5],[805.9,345.6],[833.3,363.1],[833.3,451.4],[814.1,456.0],[786.7,447.7]], base: 454.8, z: 0, g: "desk" },
+    { id: "desk-grok-3", poly: [[831.9,362.2],[878.4,392.0],[878.4,440.5],[831.9,451.7]], base: 446.1, z: 0, g: "desk" },
+    { id: "desk-muse-1", poly: [[871.2,427.4],[915.7,404.1],[915.7,494.7],[871.2,481.0]], base: 487.8, z: 0, g: "desk" },
+    { id: "desk-muse-2", poly: [[914.4,404.8],[932.7,395.2],[958.8,412.2],[958.8,497.9],[940.5,502.4],[914.4,494.3]], base: 501.2, z: 0, g: "desk" },
+    { id: "desk-muse-3", poly: [[957.5,411.3],[1002.0,440.2],[1002.0,487.4],[957.5,498.2]], base: 492.8, z: 0, g: "desk" },
+    { id: "sofa-back", poly: [[472.8,130.4],[603.6,130.4],[603.6,198.4],[472.8,198.4]], base: 175.0, z: 0, g: "sofa" },
+    { id: "sofa-front", poly: [[471.6,174.4],[603.6,174.4],[603.6,230.4],[471.6,230.4]], base: 230.0, z: 2, g: "sofa" },
+    { id: "coffee-table", poly: [[522.0,229.6],[515.8,244.2],[499.6,253.2],[479.6,253.2],[463.4,244.2],[457.2,229.6],[463.4,215.0],[479.6,206.0],[499.6,206.0],[515.8,215.0]], base: 254.4, z: 0, g: "table" },
+    { id: "bar-table", poly: [[285.6,475.2],[352.8,505.6],[352.8,548.8],[280.8,587.2],[214.8,560.0],[213.6,521.6]], base: 588.0, z: 0, g: "bar" },
+    { id: "pantry-stool-1", poly: [[322.2,564.8],[318.2,581.3],[307.7,591.4],[294.7,591.4],[284.2,581.3],[280.2,564.8],[284.2,548.3],[294.7,538.2],[307.7,538.2],[318.2,548.3]], base: 597.6, z: 2, g: "bar" },
+    { id: "pantry-stool-2", poly: [[363.0,547.2],[359.0,563.7],[348.5,573.8],[335.5,573.8],[325.0,563.7],[321.0,547.2],[325.0,530.7],[335.5,520.6],[348.5,520.6],[359.0,530.7]], base: 575.2, z: 2, g: "bar" },
+    { id: "collab-table", poly: [[832.2,516.8],[825.8,536.6],[808.5,551.1],[784.8,556.4],[761.1,551.1],[743.8,536.6],[737.4,516.8],[743.8,497.0],[761.1,482.5],[784.8,477.2],[808.5,482.5],[825.8,497.0]], base: 555.2, z: 0, g: "table" },
+    { id: "collab-stool-1", poly: [[749.4,510.4],[746.3,522.6],[738.2,530.2],[728.2,530.2],[720.1,522.6],[717.0,510.4],[720.1,498.2],[728.2,490.6],[738.2,490.6],[746.3,498.2]], base: 530.4, z: 2, g: "table" },
+    { id: "collab-stool-2", poly: [[855.0,510.4],[851.9,522.6],[843.8,530.2],[833.8,530.2],[825.7,522.6],[822.6,510.4],[825.7,498.2],[833.8,490.6],[843.8,490.6],[851.9,498.2]], base: 530.4, z: 2, g: "table" },
+    { id: "collab-stool-3", poly: [[766.2,550.4],[762.4,562.6],[752.5,570.2],[740.3,570.2],[730.4,562.6],[726.6,550.4],[730.4,538.2],[740.3,530.6],[752.5,530.6],[762.4,538.2]], base: 570.4, z: 2, g: "table" },
+    { id: "collab-stool-4", poly: [[843.0,550.4],[839.2,562.6],[829.3,570.2],[817.1,570.2],[807.2,562.6],[803.4,550.4],[807.2,538.2],[817.1,530.6],[829.3,530.6],[839.2,538.2]], base: 570.4, z: 2, g: "table" },
+    { id: "bench-back", poly: [[957.6,587.2],[1048.8,584.0],[1058.4,638.4],[967.2,646.4]], base: 620.0, z: 0, g: "bench" },
+    { id: "bench-front", poly: [[956.4,648.0],[1058.4,620.8],[1058.4,667.2],[958.8,680.0]], base: 680.0, z: 2, g: "bench" },
+    { id: "tree", poly: [[1036.8,448.0],[1164.0,448.0],[1164.0,656.0],[1036.8,656.0]], base: 656.0, z: 0, g: "tree" },
+    { id: "bed-L", poly: [[331.2,643.2],[432.0,643.2],[432.0,708.8],[331.2,708.8]], base: 708.8, z: 0, g: "planter" },
+    { id: "bed-C", poly: [[638.4,643.2],[837.6,643.2],[837.6,696.0],[638.4,696.0]], base: 696.0, z: 0, g: "planter" },
+    { id: "bed-R-hyd", poly: [[856.8,582.4],[950.4,582.4],[950.4,643.2],[856.8,643.2]], base: 643.2, z: 0, g: "planter" },
+    { id: "bed-R-purple", poly: [[960.0,552.0],[1086.0,552.0],[1086.0,600.0],[960.0,600.0]], base: 600.0, z: 0, g: "planter" },
+    { id: "bed-R-hedge", poly: [[948.0,688.0],[1086.0,688.0],[1086.0,724.0],[948.0,724.0]], base: 724.0, z: 0, g: "planter" },
+    { id: "lamp", poly: [[914.4,652.0],[948.0,652.0],[948.0,718.4],[914.4,718.4]], base: 718.4, z: 0, g: "lamp" },
+    { id: "arch-rep-col", poly: [[446.4,288.0],[465.6,288.0],[465.6,395.2],[446.4,395.2]], base: 395.2, z: 0, g: "wall" },
+    { id: "arch-ai-col", poly: [[576.0,355.2],[602.4,355.2],[602.4,440.0],[576.0,440.0]], base: 440.0, z: 0, g: "wall" }
   ];
 
   var CV = {
@@ -6584,7 +6848,6 @@
     /* 1단계 — 첫 화면에 바로 필요한 것: 지금 시간대 배경 1장 · 가구 마스크 · 캐릭터 기본 시트 6장.
        나머지 배경 2장과 커피·감정 시트는 첫 프레임 뒤에 받는다(모바일 초기 로딩 단축). */
     jobs.push(cvImage(BG_SRC[tod0]).then(function (im) { CV.bg[tod0] = im; }));
-    jobs.push(cvImage('masks.png').then(function (im) { CV.maskAtlas = im; }));
     OFF_PEOPLE.forEach(function (p) {
       jobs.push(cvImage('chars/' + p.slug + '.webp').then(function (im) { CV.atlas[p.slug] = im; }));
     });
@@ -6613,6 +6876,7 @@
           OFF_PEOPLE.forEach(function (p) {
             if (!perChar && e.charId && e.charId !== "*" && e.charId !== p.slug) return;
             var src = cvAtlasSrcOf(e, p.slug);
+            if (offWalkOnly(p) && src !== 'chars/' + p.slug + '.webp') return;   /* 걷기 시트만 있는 캐릭터는 보조 시트 없음 */
             if (src === 'chars/' + p.slug + '.webp' || wanted[src] || CV.emo[src]) return;
             wanted[src] = 1;
             late.push(cvImage(src).then(function (im) { CV.emo[src] = im; }).catch(function () {
@@ -6627,7 +6891,7 @@
           setTimeout(function () { try { offEmoBoot(); } catch (err) {} }, 480);
         }).catch(function () {});
       }, 200);
-      ['am', 'pm', 'night'].forEach(function (k) {
+      BG_KEYS.forEach(function (k) {
         if (k === tod0 || CV.bg[k]) return;
         cvImage(BG_SRC[k]).then(function (im) { CV.bg[k] = im; }).catch(function () {});
       });
@@ -6637,31 +6901,58 @@
     });
   }
 
-  /* 현재 배경 픽셀을 마스크 알파로 잘라 '가구 앞면' 캔버스를 34장 만든다 */
+  /* 가구 가림 마스크 — CV_MASKS 의 다각형(poly, 세계 px)으로 클립해서 지금 배경 픽셀을 잘라낸다.
+     배경(am/pm/night/rain/snow)이 바뀔 때마다(cvTod) 다시 만든다. */
   function cvBuildMasks() {
     var bg = CV.bg[CV.tod];
-    if (!bg || !CV.maskAtlas) return;
+    if (!bg) return;
     for (var i = 0; i < CV_MASKS.length; i++) {
       var m = CV_MASKS[i];
+      if (!m.poly || m.poly.length < 3) continue;
+      var poly = m.poly;
+      var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      for (var k = 0; k < poly.length; k++) {
+        if (poly[k][0] < x0) x0 = poly[k][0];
+        if (poly[k][0] > x1) x1 = poly[k][0];
+        if (poly[k][1] < y0) y0 = poly[k][1];
+        if (poly[k][1] > y1) y1 = poly[k][1];
+      }
+      x0 = Math.floor(x0); y0 = Math.floor(y0);
+      x1 = Math.ceil(x1); y1 = Math.ceil(y1);
+      var w = Math.max(1, Math.min(CV_W - x0, x1 - x0));
+      var h = Math.max(1, Math.min(CV_H - y0, y1 - y0));
+      m.x0 = x0; m.y0 = y0; m.w = w; m.h = h;
       var c = CV.maskCv[m.id] || (CV.maskCv[m.id] = document.createElement('canvas'));
-      if (c.width !== m.w || c.height !== m.h) { c.width = m.w; c.height = m.h; }
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
       var g = c.getContext('2d');
       g.setTransform(1, 0, 0, 1, 0, 0);
-      g.clearRect(0, 0, m.w, m.h);
-      g.drawImage(bg, -m.x0, -m.y0, CV_W, CV_H);
-      g.globalCompositeOperation = 'destination-in';
-      g.drawImage(CV.maskAtlas, m.ax, m.ay, m.w, m.h, 0, 0, m.w, m.h);
       g.globalCompositeOperation = 'source-over';
+      g.globalAlpha = 1;
+      g.clearRect(0, 0, w, h);
+      g.save();
+      g.beginPath();
+      for (var p = 0; p < poly.length; p++) {
+        var px = poly[p][0] - x0, py = poly[p][1] - y0;
+        if (p === 0) g.moveTo(px, py); else g.lineTo(px, py);
+      }
+      g.closePath();
+      g.clip();
+      g.drawImage(bg, -x0, -y0, CV_W, CV_H);
+      g.restore();
     }
+    CV.maskCanvasTod = CV.tod;
   }
 
   function cvTod(tod) {
     if (CV.tod === tod && CV.maskCanvasTod === tod) return;
     CV.tod = tod;
     if (!CV.ready) return;
+    /* 배경 이미지가 아직 없으면 마스크를 굽지 않고 null 로 둔다 — 로드되면 cvFrame 이 다시 부른다 */
+    if (!CV.bg[tod]) { CV.maskCanvasTod = null; return; }
     try { cvBuildMasks(); CV.maskCanvasTod = tod; }
     catch (e) {
       CV.err++;
+      CV.maskCanvasTod = null;
       if (window.console) console.warn('[office-canvas] masks', e && e.message);
     }
   }
@@ -6676,8 +6967,12 @@
     return !!(p.node && CV_SEATS[p.node]);
   }
 
+  /* 캐릭터 능력값 — grok·muse 는 걷기 4프레임(1024×256)만 있어 착석·전용모션 대신 stand 프레임을 쓴다 */
+  var CV_CAPS = { grok: { walkOnly: 1 }, muse: { walkOnly: 1 } };
+  function offWalkOnly(p) { return !!(p && CV_CAPS[p.slug] && CV_CAPS[p.slug].walkOnly); }
   function cvKeyOf(p, mode) {
     var m = mode || p.mode || 'idle';
+    if (offWalkOnly(p)) return m === 'walk' ? 'walk' : 'stand';
     var seated = cvIsSeated(p);
     /* V7.3 — 감정 오버레이. 걷는 중·시험 중·실제로 앉아 있을 때(posture=sit)는 양보하고,
        책상 앞에 서 있는 동안은 감정이 그 위에 재생된다. 시트가 아직 없으면 기본 자세 유지. */
@@ -7200,6 +7495,7 @@
 
     var tod = offTodNow();
     if (tod !== CV.tod) cvTod(tod);
+    else if (CV.maskCanvasTod !== tod && CV.bg[tod]) cvTod(tod);   /* 배경 로드가 늦게 끝난 경우 재시도 */
 
     var dpr = Math.min(window.devicePixelRatio || 1, 3);
     var zoom = Math.max(1, offZoom || 1);
@@ -7287,6 +7583,7 @@
       ctx.fillRect(0, 0, CV_W, CV_H);
       cvNightLamps(0.28);
     }
+    if (tod === 'rain' || tod === 'snow') cvWeatherDraw(tod, t, dt);
     if (offDev) cvDevOverlay(items);
 
     CV.acc += dt; CV.n++;
@@ -7337,6 +7634,53 @@
       ctx.ellipse(L[0] * CV_W, L[1] * CV_H, L[2], L[3], 0, 0, Math.PI * 2);
       ctx.fill();
     });
+    ctx.restore();
+  }
+
+  /* ----- 비·눈 파티클 (V8.0) — 집 바깥(실외)에만 그린다 ----- */
+  var CV_WEATHER = { rain: null, snow: null };
+  var CV_HOUSE_POLY = [[2,54],[9,44],[29,21],[44,11],[53,11],[68,20],[88,30],[99,42],[99,51],[89,62],[84,66],[75,70],[62,73],[51,73],[48,70],[46,70],[44,72],[44,79],[36,80],[30,76],[20,72],[9,68],[2,60]];
+  function cvWeatherSeed(kind) {
+    var arr = [], i;
+    if (kind === 'rain') {
+      for (i = 0; i < 110; i++) arr.push({ x: Math.random() * CV_W, y: Math.random() * CV_H, v: 520 + Math.random() * 380, len: 12 + Math.random() * 14, a: 0.25 + Math.random() * 0.35, w: 0.9 + Math.random() * 1.1 });
+    } else {
+      for (i = 0; i < 80; i++) arr.push({ x: Math.random() * CV_W, y: Math.random() * CV_H, v: 26 + Math.random() * 42, r: 1.2 + Math.random() * 2.6, ph: Math.random() * 6.28, a: 0.55 + Math.random() * 0.4 });
+    }
+    return arr;
+  }
+  function cvWeatherDraw(tod, t, dt) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var arr = CV_WEATHER[tod] || (CV_WEATHER[tod] = cvWeatherSeed(tod));
+    var d = Math.min(0.05, dt || 0.016);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, CV_W, CV_H);
+    ctx.moveTo(CV_HOUSE_POLY[0][0] / 100 * CV_W, CV_HOUSE_POLY[0][1] / 100 * CV_H);
+    for (var h = 1; h < CV_HOUSE_POLY.length; h++) ctx.lineTo(CV_HOUSE_POLY[h][0] / 100 * CV_W, CV_HOUSE_POLY[h][1] / 100 * CV_H);
+    ctx.closePath();
+    ctx.clip('evenodd');
+    if (tod === 'rain') {
+      ctx.lineCap = 'round';
+      ctx.lineWidth = 1.2;
+      for (var i = 0; i < arr.length; i++) {
+        var p = arr[i];
+        p.y += p.v * d; p.x -= p.v * 0.14 * d;
+        if (p.y > CV_H + 30) { p.y = -30 - Math.random() * 40; p.x = Math.random() * (CV_W + 120); }
+        if (p.x < -30) p.x += CV_W + 60;
+        ctx.strokeStyle = 'rgba(214,232,255,' + p.a.toFixed(2) + ')';
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.len * 0.14, p.y + p.len); ctx.stroke();
+      }
+    } else {
+      for (var j = 0; j < arr.length; j++) {
+        var f = arr[j];
+        f.y += f.v * d;
+        f.x += Math.sin(t * 0.9 + f.ph) * 14 * d;
+        if (f.y > CV_H + 8) { f.y = -8 - Math.random() * 20; f.x = Math.random() * CV_W; }
+        ctx.fillStyle = 'rgba(255,255,255,' + f.a.toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
     ctx.restore();
   }
 
@@ -7854,6 +8198,8 @@
   function offSceneSofa() {
     if (OFF_MEET_CHAT || OFF_MEET || offLock) return false;
     var free = offTwoFree(2); if (!free) return false;
+    free = free.filter(function (p) { return !offWalkOnly(p); });
+    if (free.length < 2) return false;
     var a = offPick(free), b = offPick(free.filter(function (p) { return p !== a; }));
     if (!a || !b) return false;
     if (!offSeatFree("sofaSeat", a) || !offSeatFree("sofaSeatR", b)) return false;
@@ -8918,20 +9264,21 @@
     offLoadPrefs();
     offMotionPrefs();
     offTodLoad();
+    offWeatherLoad();
     offTodApply();
     cvBoot();
-    var todSeg = $("tod-seg");
-    if (todSeg) {
-      todSeg.addEventListener("click", function (event) {
-        var bt = event.target.closest("button");
+    offWeatherTimerStart();
+    ["tod-seg", "tod-bar"].forEach(function (id) {
+      var segEl = $(id);
+      if (!segEl) return;
+      segEl.addEventListener("click", function (event) {
+        var bt = event.target.closest("button[data-tod]");
         if (!bt) return;
         var v = bt.getAttribute("data-tod");
-        offTodOverride = v === "auto" ? null : v;
-        try { localStorage.setItem("office_tod", offTodOverride || "auto"); } catch (e) {}
-        offTodApply();
-        toast(offTodOverride ? "배경을 " + BG_LABEL[offTodOverride] + "로 고정했어요" : "배경이 현재 시간대를 따라가요");
+        var t = offTodSet(v);
+        toast(offTodOverride ? "배경을 " + BG_LABEL[t] + "(으)로 고정했어요" : "배경이 현재 날씨·시간대를 따라가요");
       });
-    }
+    });
     if (!offFrameTimer) offFrameTimer = setInterval(function () {
       try { offFrameTick(); } catch (e) {}
     }, 85);
@@ -9010,12 +9357,21 @@
       bubbles: function () {
         return offSpeaking().map(function (e) { return { id: e.p.id, text: e.p.bubbleEl.textContent, until: e.until }; });
       },
-      tod: function (v) {
-        offTodOverride = v === "auto" ? null : v;
-        try { localStorage.setItem("office_tod", offTodOverride || "auto"); } catch (e) {}
-        return offTodApply();
-      },
+      tod: function (v) { return offTodSet(v); },
       todNow: function () { return offTodNow(); },
+      weather: function (o) {
+        if (o && o.code != null) {
+          offWeather.code = Number(o.code);
+          offWeather.isDay = (o.isDay == null) ? null : Number(o.isDay);
+          offWeather.ts = Date.now(); offWeather.failAt = 0;
+          offWeather.kind = offWeatherKindOf(offWeather.code) || "clear";
+          offWeatherSave(); offTodApply();
+        }
+        return { code: offWeather.code, isDay: offWeather.isDay, kind: offWeather.kind,
+          ts: offWeather.ts, busy: !!offWeather.busy, error: offWeather.error, tod: offTodNow(), label: offTodLabel(offTodNow()) };
+      },
+      weatherRefresh: function (force) { offWeatherRefresh(force !== false); return offWeather.busy; },
+      auditAll: function () { return offAuditAll(); },
       testReset: function () { offTestReset(); offTestRender(); },
       resetNoHome: function () { offTestReset(true); offTestRender(); },
       testState: function () { return { id: OFF_MTEST.id, key: OFF_MTEST.key }; },
@@ -10453,7 +10809,7 @@
     }
     picked = picked.slice(0, 3);
 
-    var seatIds = ["sofaSeat", "sofaSeatR", "chairSeat"];
+    var seatIds = ["tableSeat1", "tableSeat2", "tableSeat3"];
     /* V7.7 — 서 있는 자리는 앉은 사람의 앞을 막지 않는 옆 자리로 (sofaFrontR 은 소파 정면) */
     var standIds = ["meetHost", "loS", "chairFront"];
     var assigned = [];
@@ -11542,14 +11898,9 @@
        ② 그 아래를 끝까지 채운다(앞판·옆면의 구멍을 모두 막는다).
      → 배경을 그대로 다시 칠하므로 이음매가 없고, 캐릭터는 책상의 실제
        실루엣을 따라 잘린다(직선으로 잘리는 느낌 없음). */
-  var V78_DESK = [
-    { seat: "yunjiDesk",  mask: "desk-yunji",  id: "dfront-yunji",  x0: 106, x1: 366, y0: 244, y1: 372, base: 350, cut: 248, lift: 32 },
-    { seat: "wifeDesk",   mask: "desk-wife",   id: "dfront-wife",   x0: 340, x1: 558, y0: 252, y1: 370, base: 350, cut: 256, lift: 32 },
-    { seat: "gptDesk",    mask: "desk-gpt",    id: "dfront-gpt",    x0: 566, x1: 770, y0: 232, y1: 354, base: 326, cut: 236, lift: 32 },
-    { seat: "geminiDesk", mask: "desk-gemini", id: "dfront-gemini", x0: 736, x1: 944, y0: 238, y1: 352, base: 332, cut: 242, lift: 32 },
-    { seat: "claudeDesk", mask: "desk-claude", id: "dfront-claude", x0: 932, x1: 1124, y0: 245, y1: 356, base: 336, cut: 249, lift: 32 },
-    { seat: "pickleDesk", mask: "desk-pickle", id: "dfront-pickle", x0: 136, x1: 452, y0: 453, y1: 572, base: 546, cut: 457, lift: 32 }
-  ];
+  /* V8.0 — 새 배경(3D 클레이 아이소메트릭)에서는 V7.8/V7.9 의 old 책상 전용 보정을 쓰지 않는다.
+     책상 가림은 CV_MASKS 다각형이 담당한다. */
+  var V78_DESK = [];
 
   V78_DESK.forEach(function (d) {
     CV_MASKS.push({ id: d.id, ax: 0, ay: 0, x0: d.x0, y0: d.y0, w: d.x1 - d.x0, h: d.y1 - d.y0,
@@ -11843,6 +12194,7 @@
     if (cvIsSeated(p)) {
       var sid = (p.posture === "sit" && p.seatId) ? p.seatId : p.node;
       var kind = (OFF_SEATS[sid] || {}).kind;
+      if (offWalkOnly(p)) return "IDLE";   /* 걷기 시트만 있는 캐릭터는 착석 전용 프레임 없음 */
       return kind === "work" ? "TYPING" : "SIT_IDLE";
     }
     if (p.mode === "coffee" || p.mode === "drink") return "DRINK";
@@ -11973,18 +12325,9 @@
 
   /* 책상별 실측값 — cover: 상판 뒷모서리(이 아래로 캐릭터를 가린다),
      label: 이름표 윗선(앞판 위), foot: 캐릭터 발을 상판 뒷모서리 아래로 내리는 깊이 */
-  var V79_DESK = {
-    yunjiDesk:  { cover: 277, label: 322, foot: 5 },
-    wifeDesk:   { cover: 276, label: 314, foot: 5 },
-    gptDesk:    { cover: 274, label: 313, foot: 5 },
-    geminiDesk: { cover: 271, label: 307, foot: 5 },
-    claudeDesk: { cover: 275, label: 311, foot: 5 },
-    pickleDesk: { cover: 470, label: 503, foot: 5 }
-  };
+  var V79_DESK = {};
   /* 좌석 × 캐릭터 미세 보정(px). 양수 = 더 아래로 */
-  var V79_SEAT_ADJ = {
-    yunjiDesk: {}, wifeDesk: {}, gptDesk: {}, geminiDesk: {}, claudeDesk: {}, pickleDesk: {}
-  };
+  var V79_SEAT_ADJ = {};
 
   /* ---------- 1) 책상 앞면 가림: 상판 뒷모서리 아래로만 채운다 ---------- */
   function v79BuildDeskMasks() {
@@ -12159,7 +12502,9 @@
     gpt:    { stand: 39, walk: 61, work: 33, sofa: 32, coffee: 33, emo: 16, min: 16 },
     gemini: { stand: 39, walk: 42, work: 36, sofa: 42, coffee: 59, emo: 31, min: 31 },
     claude: { stand: 35, walk: 42, work: 30, sofa: 43, coffee: 51, emo: 28, min: 28 },
-    pickle: { stand: 38, walk: 77, work: 51, sofa: 48, coffee: 54, emo: 29, min: 29 }
+    pickle: { stand: 38, walk: 77, work: 51, sofa: 48, coffee: 54, emo: 29, min: 29 },
+    grok:   { stand: 39, walk: 36, work: 39, sofa: 39, coffee: 39, emo: 39, min: 36 },
+    muse:   { stand: 40, walk: 35, work: 40, sofa: 40, coffee: 40, emo: 40, min: 35 }
   };
   function v79HeadPx(p) {
     var t = V79_HEAD[p.slug] || {};
