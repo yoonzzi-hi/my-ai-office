@@ -1,0 +1,24 @@
+{
+  "name": "MY AI OFFICE",
+  "short_name": "AI 오피스",
+  "description": "피클 · GPT · 제미나이 · 클로드 · 그록 · 뮤즈가 함께 일하는 2.5D AI 오피스",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6EF",
+  "theme_color": "#FAF6EF",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
