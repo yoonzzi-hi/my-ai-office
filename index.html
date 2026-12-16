@@ -1767,6 +1767,11 @@
           <p>업무를 접수하고 배분하며, 진행을 점검하고 승인·보고까지 책임집니다. 대장의 모든 줄을 관리합니다.</p>
           <div class="taglist"><span class="tag">업무 배분</span><span class="tag">진행 점검</span><span class="tag">보고</span></div>
         </article>
+        <article class="agent muse">
+          <div class="agent-top"><div class="avatar"><img src="v4/muse-idle.webp" alt=""></div><div><h3>뮤즈</h3><div class="role">부총괄 · 피클 백업/기획·지시 정리</div></div></div>
+          <p>피클의 한도가 다 찼을 때 업무를 이어받아 기획·지시를 정리합니다. 현황판의 <b>📋 현재 상태 복사</b> 내용을 붙여넣으면 바로 이어서 맡을 수 있습니다.</p>
+          <div class="taglist"><span class="tag">피클 백업</span><span class="tag">기획 보조</span><span class="tag">지시 정리</span></div>
+        </article>
         <article class="agent gemini">
           <div class="agent-top"><div class="avatar"><img src="v4/gemini-idle.webp" alt=""></div><div><h3>제미나이</h3><div class="role">조사 · 요약</div></div></div>
           <p>자료를 찾아 요약하고, 여러 선택지를 비교해 표로 정리합니다. 근거가 필요한 일에 먼저 붙습니다.</p>
@@ -1781,6 +1786,11 @@
           <div class="agent-top"><div class="avatar"><img src="v4/claude-idle.webp" alt=""></div><div><h3>클로드</h3><div class="role">검토 · 구조화</div></div></div>
           <p>긴 문서를 끝까지 읽고 빠진 곳과 어긋난 곳을 짚습니다. 복잡한 내용을 구조로 정리합니다.</p>
           <div class="taglist"><span class="tag">문서 검토</span><span class="tag">논리 점검</span><span class="tag">정리</span></div>
+        </article>
+        <article class="agent grok">
+          <div class="agent-top"><div class="avatar"><img src="v4/grok-idle.webp" alt=""></div><div><h3>그록</h3><div class="role">정보 · 분석</div></div></div>
+          <p>새 소식과 자료를 빠르게 훑어 핵심을 정리하고, 검수 관점에서 빠진 내용을 짚습니다.</p>
+          <div class="taglist"><span class="tag">정보 수집</span><span class="tag">분석</span><span class="tag">검수</span></div>
         </article>
       </div>
 
@@ -3504,7 +3514,7 @@
     { id: "gpt",    name: "GPT",      role: "기획·글쓰기", kind: "ai",     slug: "gpt",    homeKey: "gptDesk",      workIcon: "💻", restIcon: "☕" },
     { id: "claude", name: "클로드",   role: "검토·구조화", kind: "ai",     slug: "claude", homeKey: "claudeDesk",   workIcon: "✨", restIcon: "💤" },
     { id: "grok",   name: "그록",     role: "정보·분석",   kind: "ai",     slug: "grok",   homeKey: "grokDesk",     workIcon: "⚡", restIcon: "☕" },
-    { id: "muse",   name: "뮤즈",     role: "창작·음악",   kind: "ai",     slug: "muse",   homeKey: "museDesk",     workIcon: "🎵", restIcon: "☕" }
+    { id: "muse",   name: "뮤즈",     role: "부총괄",      kind: "ai",     slug: "muse",   homeKey: "museDesk",     workIcon: "🎵", restIcon: "☕" }
   ].map(function (p) {
     p.duty = null;        /* 업무대장 상태에서 정해지는 오늘의 역할 */
     p.dutyKind = "";      /* run · review · sec · appr · err · assigned · free */
@@ -3947,11 +3957,11 @@
     { k: "turn",    l: "방향 전환",       icon: "🧭", status: "partial",
       note: "진행 방향 반전 + 회전 트윈으로 표현 — 전용 회전 프레임은 없음" },
     { k: "sit",     l: "앉기",           icon: "🪑", status: "done",
-      note: "책상: 사용자 제공 착석·타이핑 4프레임 / 소파·벤치: 사용자 제공 착석 4프레임 · 의자 앞에서 방향 전환 후 착석" },
+      note: "책상: 새 45° 착석·타이핑 4프레임(chars/<slug>-work45.webp, 8인 전원) / 소파·벤치: 착석 4프레임(6인) · grok·muse는 walk/stand 시트 · 의자 앞에서 방향 전환 후 착석" },
     { k: "stand",   l: "일어나기",       icon: "🧍", status: "partial",
       note: "착석 → 몸 들기 → 방향 전환 → 걷기. 전용 '일어서기' 프레임은 없음" },
     { k: "work",    l: "컴퓨터 타이핑",   icon: "⌨️", status: "done",
-      note: "사용자 제공 책상 착석·타이핑 4프레임(6명 전원) — 두 손이 번갈아 움직이고 책상·모니터 마스크가 앞을 가린다" },
+      note: "새 45° 책상 착석·타이핑 4프레임(chars/<slug>-work45.webp, 8명 전원 · 0.72배 축소) — 두 손이 번갈아 움직이고 책상·모니터 마스크가 하체·무릎을 가린다" },
     { k: "mouse",   l: "마우스 조작",     icon: "🖱️", status: "unimpl",
       note: "손으로 마우스를 다루는 전용 프레임이 없어 미구현 (걷기로 대체하지 않음)" },
     { k: "read",    l: "서류 읽기",       icon: "📄", status: "partial",
@@ -6605,10 +6615,13 @@
       displaySize: 170.4, anchor: [128, 243], directions: ["front", "left", "right"],
       enabled: true, returnState: "idle",
       note: "새 걷기 시트의 정지 프레임 — 대기·대화·생각·기쁨·졸기 공통 기본 자세(호흡 트윈만 적용)" },
-    { id: "work", charId: "*", emotion: "work", posture: "sit", path: "chars/{char}.webp",
-      cells: [[0, 2], [1, 2], [2, 2], [3, 2]], frameCount: 4, frameSize: 256, fps: 3.6,
-      displaySize: 170.4, anchor: [128, 243], directions: ["front"],
-      enabled: true, returnState: "work", note: "사용자 제공 책상 착석·타이핑 4프레임" },
+    /* v8.1 — 45° 착석·타이핑 시트(chars/<slug>-work45.webp, 8인 전원). 구 정면 착석 컷 대체.
+       캐릭터 bbox y=39~242·중심 x=128, 하체가 책상·모니터 마스크(CV_MASKS) 뒤로 가려지도록
+       기존 170.4px의 약 0.70배(≈120px)로 축소해 방석에 앉힌다. */
+    { id: "work", charId: "*", emotion: "work", posture: "sit", path: "chars/{char}-work45.webp",
+      cells: [[0, 0], [1, 0], [2, 0], [3, 0]], frameCount: 4, frameSize: 256, fps: 3.6,
+      displaySize: 122, anchor: [128, 243], directions: ["front"],
+      enabled: true, returnState: "work", note: "새 45° 책상 착석·타이핑 4프레임(8인 전원) · 0.72배 축소 · 책상·모니터 마스크가 하체를 가린다" },
     { id: "sofa", charId: "*", emotion: "rest", posture: "sit", path: "chars/{char}.webp",
       cells: [[4, 2], [5, 2], [6, 2], [7, 2]], frameCount: 4, frameSize: 256, fps: 2.4,
       displaySize: 170.4, anchor: [128, 243], directions: ["front"],
@@ -6735,14 +6748,15 @@
 
   /* 좌석별 보정 — 앉았을 때 발 위치(dx·dy 세계 px), 가림 깊이, 책상 윗면(타이핑 손) */
   var CV_SEATS = {
-    yunjiDesk:   { dx: 0, dy: 0,  depth: 227 },
-    wifeDesk:    { dx: 0, dy: 0,  depth: 182 },
-    gptDesk:     { dx: 0, dy: 0,  depth: 259 },
-    geminiDesk:  { dx: 0, dy: 0,  depth: 308 },
-    claudeDesk:  { dx: 0, dy: 0,  depth: 354 },
-    pickleDesk:  { dx: 0, dy: 0,  depth: 335 },
-    grokDesk:    { dx: 0, dy: 0,  depth: 378 },
-    museDesk:    { dx: 0, dy: 0,  depth: 429 },
+    /* v8.1 — 45° work45 시트의 엉덩이/발 기준점([128,243])이 의자 방석 중앙에 닿도록 보정 */
+    yunjiDesk:   { dx: -12, dy: 20, depth: 227 },
+    wifeDesk:    { dx: -8,  dy: 20, depth: 182 },
+    gptDesk:     { dx: -6, dy: 18, depth: 259 },
+    geminiDesk:  { dx: -6, dy: 18, depth: 308 },
+    claudeDesk:  { dx: -6, dy: 18, depth: 354 },
+    pickleDesk:  { dx: -6, dy: 18, depth: 335 },
+    grokDesk:    { dx: 16, dy: 16, depth: 420 },   /* 얼굴이 모니터 마스크에 가리지 않게 오른쪽으로, 제미나이 책상(378) 앞으로 */
+    museDesk:    { dx: 10, dy: 12, depth: 470 },   /* 클로드 책상(436) 앞, 자기 책상 마스크(487.8) 뒤 */
     sofaSeat:    { dx: 0, dy: -14, depth: 204 },
     sofaSeatR:   { dx: 0, dy: -14, depth: 206 },
     pantryStool1:{ dx: 0, dy: -10, depth: 558 },
@@ -6850,6 +6864,11 @@
     jobs.push(cvImage(BG_SRC[tod0]).then(function (im) { CV.bg[tod0] = im; }));
     OFF_PEOPLE.forEach(function (p) {
       jobs.push(cvImage('chars/' + p.slug + '.webp').then(function (im) { CV.atlas[p.slug] = im; }));
+      /* v8.1 — 45° 착석·타이핑 시트도 첫 화면에 함께 받는다(책상 착석 직후 구 시트가 스치는 것 방지) */
+      var wsrc = 'chars/' + p.slug + '-work45.webp';
+      jobs.push(cvImage(wsrc).then(function (im) { CV.emo[wsrc] = im; }).catch(function () {
+        CV.emoErr = (CV.emoErr || 0) + 1;
+      }));
     });
     Promise.all(jobs).then(function () {
       CV.canvas = $('office-canvas');
@@ -6876,7 +6895,7 @@
           OFF_PEOPLE.forEach(function (p) {
             if (!perChar && e.charId && e.charId !== "*" && e.charId !== p.slug) return;
             var src = cvAtlasSrcOf(e, p.slug);
-            if (offWalkOnly(p) && src !== 'chars/' + p.slug + '.webp') return;   /* 걷기 시트만 있는 캐릭터는 보조 시트 없음 */
+            if (offBareSheet(p) && src !== 'chars/' + p.slug + '.webp') return;  /* grok·muse 는 기본 걷기 시트와 work45 만 있다 */
             if (src === 'chars/' + p.slug + '.webp' || wanted[src] || CV.emo[src]) return;
             wanted[src] = 1;
             late.push(cvImage(src).then(function (im) { CV.emo[src] = im; }).catch(function () {
@@ -6967,12 +6986,15 @@
     return !!(p.node && CV_SEATS[p.node]);
   }
 
-  /* 캐릭터 능력값 — grok·muse 는 걷기 4프레임(1024×256)만 있어 착석·전용모션 대신 stand 프레임을 쓴다 */
-  var CV_CAPS = { grok: { walkOnly: 1 }, muse: { walkOnly: 1 } };
-  function offWalkOnly(p) { return !!(p && CV_CAPS[p.slug] && CV_CAPS[p.slug].walkOnly); }
+  /* 캐릭터 능력값 — v8.1: grok·muse 도 work45 시트가 생겨 책상 착석·타이핑이 정상 동작한다.
+     다만 이 둘의 기본 시트(chars/<slug>.webp)는 걷기·대기 4프레임뿐이라 소파·벤치·커피·감정 전용 시트가 없다
+     → 비책상 좌석에서는 sofa 셀 대신 walk/stand 시트의 stand 프레임을 쓴다. */
+  var CV_CAPS = { grok: { bareSheet: 1 }, muse: { bareSheet: 1 } };
+  function offBareSheet(p) { return !!(p && CV_CAPS[p.slug] && CV_CAPS[p.slug].bareSheet); }
+  function offWalkOnly(p) { return false; }   /* v8.1 부터 걷기 전용 제한 없음(호환용) */
   function cvKeyOf(p, mode) {
     var m = mode || p.mode || 'idle';
-    if (offWalkOnly(p)) return m === 'walk' ? 'walk' : 'stand';
+    var bare = offBareSheet(p);
     var seated = cvIsSeated(p);
     /* V7.3 — 감정 오버레이. 걷는 중·시험 중·실제로 앉아 있을 때(posture=sit)는 양보하고,
        책상 앞에 서 있는 동안은 감정이 그 위에 재생된다. 시트가 아직 없으면 기본 자세 유지. */
@@ -6985,12 +7007,14 @@
     if (seated) {
       var seat = (p.posture === 'sit' && p.seatId) ? OFF_SEATS[p.seatId] : OFF_SEATS[p.node];
       var atDesk = !!(seat && seat.kind === 'work');
-      return atDesk ? 'work' : 'sofa';
+      if (atDesk) return 'work';
+      /* v8.1 — 소파·벤치·스툴 등 비책상 휴식: 전용 시트가 없는 grok·muse 는 walk/stand 시트 */
+      return bare ? 'stand' : 'sofa';
     }
     if (m === 'walk') return 'walk';
     /* V7.2 — 커피 마시기: 서서 마시는 전용 4프레임(휴게실·커피머신·정원 벤치 옆).
-       시트가 없는 캐릭터만 기본 자세로 대체된다. */
-    if ((m === 'coffee' || m === 'drink') && CV_SLOTS.coffee && CV_SLOTS.coffee.length) return 'coffee';
+       시트가 없는 캐릭터(grok·muse)는 기본 자세로 대체된다. */
+    if ((m === 'coffee' || m === 'drink') && !bare && CV_SLOTS.coffee && CV_SLOTS.coffee.length) return 'coffee';
     /* 표정·대화·졸기·기쁨 등은 전용 컷이 비활성이라 '새 시트 정지 프레임'(stand)으로
        모은다 — 작은 아이콘·저해상도 썸네일로 교체하지 않는다. */
     return 'stand';
@@ -7863,6 +7887,28 @@
         work: ["세부 사항을 다시 확인하고 있어요.", "오류가 없는지 꼼꼼히 검토할게요.", "검토 결과를 정리했습니다."],
         rest: ["잠깐 정리하고 올게요 📐", "산책 한 바퀴 🌿"],
         close: ["검토 결과 정리해서 남겨 두었습니다."]
+      }
+    },
+    grok: {
+      label: "정보 · 빠르고 직관적", talkRate: 0.04,
+      weight: { desk: 62, sofa: 6, bench: 4, garden: 10, chat: 12, coffee: 6 },
+      actions: ["자료 찾기", "정보 분석", "검수"],
+      lines: {
+        greet: ["새 소식부터 훑어볼게요 ⚡", "출근했습니다. 흐름 확인할게요."],
+        work: ["관련 자료를 빠르게 찾아 정리할게요.", "핵심만 추려서 공유할게요 ⚡", "검수할 부분을 표시해 둘게요."],
+        rest: ["잠깐 충전하고 올게요 ⚡", "바람 쐬고 오겠습니다"],
+        close: ["오늘 찾은 자료 정리해 두었습니다."]
+      }
+    },
+    muse: {
+      label: "부총괄 · 피클 백업/기획·지시 정리", talkRate: 0.04,
+      weight: { desk: 68, sofa: 6, bench: 3, garden: 8, chat: 10, coffee: 5 },
+      actions: ["지시 정리", "기획 보조", "업무 백업"],
+      lines: {
+        greet: ["피클 백업 준비됐어요 🎵", "부총괄 뮤즈, 출근했습니다!"],
+        work: ["피클 대신 지시를 정리하고 있어요.", "다음 업무 흐름을 확인 중이에요.", "상태를 이어받아 정리해 둘게요."],
+        rest: ["잠깐 머릿속을 정리하고 올게요 🎵", "커피 한 잔의 여유 ☕"],
+        close: ["오늘 지시 정리해 두었어요. 수고하셨어요!"]
       }
     }
   };
@@ -11182,6 +11228,134 @@
 
   /* ---------------------------------------------------------------- 초기화 */
 
+  /* 📋 현재 상태 복사 — 피클 한도가 찼을 때 뮤즈(부총괄)에게 바로 바통을 넘길 수 있도록
+     시각·날씨/모드·역할표·업무 현황·지시 템플릿을 한 번에 복사한다. */
+  function v76CopyStateText() {
+    var k = offKstNow();
+    var wk = ["일", "월", "화", "수", "목", "금", "토"][k.getDay()];
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var dateStr = k.getFullYear() + "-" + pad(k.getMonth() + 1) + "-" + pad(k.getDate()) + " (" + wk + ") "
+      + pad(k.getHours()) + ":" + pad(k.getMinutes()) + " KST";
+    var tod = offTodNow();
+    var wLabel = "";
+    if (offWeatherValid()) {
+      var wk2 = offWeatherKindOf(offWeather.code);
+      var cd = Number(offWeather.code);
+      wLabel = wk2 === "rain" ? "비" : wk2 === "snow" ? "눈" : ((cd >= 1 && cd <= 48) ? "흐림" : "맑음");
+    }
+    var modeLabel = (offTodOverride ? "배경 고정" : "자동(날씨·시간대 연동)") + " · 배경 " + BG_LABEL[tod] + (wLabel ? " · 날씨 " + wLabel : "");
+    var tasks = Array.isArray(state.tasks) ? state.tasks.slice() : [];
+    var counts = { wait: 0, run: 0, review: 0, appr: 0, done: 0, other: 0 };
+    tasks.forEach(function (t) {
+      var key = statusKey(t.status).key;
+      if (counts[key] !== undefined) counts[key]++; else counts.other++;
+    });
+    var connLabel = state.source === "stale" ? "저장본" : (state.source === "live" ? "실시간" : (state.source || "확인 전"));
+    var lines = [];
+    lines.push("📋 MY AI OFFICE 현재 상태");
+    lines.push("");
+    lines.push("① 현재 시각·날씨/모드");
+    lines.push("- 날짜·시간: " + dateStr);
+    lines.push("- 화면 모드: " + modeLabel);
+    lines.push("- 업무대장 연결: " + connLabel + (state.fetchedAt ? " · 마지막 확인 " + agoText(state.fetchedAt) : ""));
+    lines.push("");
+    lines.push("② AI 직원 역할표");
+    lines.push("- 피클: 총괄 (업무 접수·배분·진행 점검·보고)");
+    lines.push("- 뮤즈: 부총괄 (피클 백업 / 기획·지시 정리)");
+    lines.push("- 클로드: 코드");
+    lines.push("- 지피티(GPT): 디자인");
+    lines.push("- 제미나이: 검수");
+    lines.push("- 그록: 검수");
+    lines.push("- 윤찌 대표(대표) · 은진(와이프): 사무실 주인");
+    lines.push("");
+    lines.push("③ 현재 불러온 업무 목록 (총 " + tasks.length + "건 · 대기 " + counts.wait + " · 진행 " + (counts.run + counts.review + counts.appr) + " · 완료 " + counts.done + ")");
+    if (!tasks.length) {
+      lines.push("- 지금 불러온 업무가 없습니다. 업무대장을 새로고침하거나, 이어서 지시할 업무를 아래에 적어 주세요.");
+    } else {
+      var order = { run: 0, review: 1, appr: 2, wait: 3, done: 4 };
+      var sorted = tasks.slice().sort(function (a, b) {
+        return (order[statusKey(a.status).key] === undefined ? 9 : order[statusKey(a.status).key])
+          - (order[statusKey(b.status).key] === undefined ? 9 : order[statusKey(b.status).key]);
+      });
+      sorted.slice(0, 20).forEach(function (t) {
+        var extra = [];
+        if (t.ai) extra.push("담당 " + t.ai);
+        if (t.priority) extra.push("우선순위 " + t.priority);
+        if (t.dueDate) extra.push("마감 " + t.dueDate);
+        lines.push("- [" + (t.status || "대기") + "] " + t.id + " " + t.title + (extra.length ? " (" + extra.join(" · ") + ")" : ""));
+      });
+      if (sorted.length > 20) lines.push("- … 외 " + (sorted.length - 20) + "건 (전체는 현황판에서 확인)");
+    }
+    lines.push("");
+    lines.push("④ 이어서 지시할 프롬프트 템플릿 (뮤즈에게)");
+    lines.push("위 현재 상태를 이어받아 주세요. 피클 대신 부총괄 뮤즈로서 다음을 진행해 주세요:");
+    lines.push("1) 먼저 위 업무 현황을 확인하고, 아래에 이어서 지시하는 업무를 정리해 주세요.");
+    lines.push("2) 필요하면 클로드(코드)·지피티(디자인)·제미나이·그록(검수)에게 역할을 나눠 맡겨 주세요.");
+    lines.push("3) 결과는 업무대장과 현황판에 남겨 주세요.");
+    lines.push("");
+    lines.push("▶ 이어서 지시: (여기에 하고 싶은 일을 적어 주세요)");
+    return lines.join("\n");
+  }
+
+  function v76CopyTextFallback(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      ta.style.top = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function v76CopyManual(text) {
+    var box = $("v76-copy-manual");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "v76-copy-manual";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-label", "현재 상태 직접 복사");
+      box.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(40,25,10,.45);display:flex;align-items:center;justify-content:center;padding:16px";
+      box.innerHTML = '<div style="background:#FFFDF6;border:1.5px solid #E7D5B6;border-radius:14px;padding:12px;width:min(520px,100%);box-shadow:0 16px 34px -20px rgba(60,35,10,.7)">'
+        + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><b style="font-size:13px;color:#4A3016">📋 직접 복사</b>'
+        + '<span style="font-size:10.5px;color:#7A6244">아래 내용을 길게 눌러 전체 선택 후 복사해 주세요.</span>'
+        + '<button type="button" id="v76-copy-manual-x" style="margin-left:auto;border:0;background:transparent;font-size:14px;cursor:pointer">✕</button></div>'
+        + '<textarea id="v76-copy-manual-ta" readonly style="width:100%;height:240px;font-size:16px;line-height:1.45;border:1.5px solid #E7D5B6;border-radius:10px;padding:8px;color:#4A3016;background:#fff"></textarea></div>';
+      document.body.appendChild(box);
+      box.addEventListener("click", function (ev) {
+        if (ev.target === box || ev.target.id === "v76-copy-manual-x") box.hidden = true;
+      });
+    }
+    box.hidden = false;
+    var ta = $("v76-copy-manual-ta");
+    if (ta) { ta.value = text; ta.focus(); ta.select(); }
+  }
+
+  function v76CopyState() {
+    var text = v76CopyStateText();
+    var done = function (ok) {
+      if (ok) toast("현재 상태 복사 완료! 뮤즈에 붙여넣어 지시를 이어가세요.");
+      else toast("복사에 실패했어요. 다시 눌러 주세요.");
+    };
+    var fallback = function () {
+      if (v76CopyTextFallback(text)) done(true);
+      else { v76CopyManual(text); toast("복사가 막혀 직접 복사 창을 열었어요."); }
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      } else fallback();
+    } catch (e) { fallback(); }
+  }
+
   function v76BuildDom() {
     /* 연결 상세(펼쳐보기) — hero-strip 아래 */
     var strip = document.querySelector(".hero-strip");
@@ -11199,6 +11373,7 @@
       row.className = "v76-actions";
       row.innerHTML = '<button class="obtn hot" id="v76-call-btn" type="button">🥒 피클 호출</button>'
         + '<button class="obtn" id="v76-meet-btn" type="button">🗣 AI 직원 회의</button>'
+        + '<button class="obtn" id="v76-copy-btn" type="button" title="현재 시각·날씨/모드·역할표·업무 현황·지시 템플릿을 복사해 뮤즈에게 붙여넣을 수 있게 합니다">📋 현재 상태 복사</button>'
         + '<button class="obtn" id="v76-inbox-btn" type="button">🔔 업무 알림<b class="nb" id="v76-inbox-n" hidden>0</b></button>'
         + '<span class="sp"></span>'
         + '<button class="obtn" id="v76-pure-btn" type="button" title="조작 UI를 숨기고 사무실만 봅니다">👀 감상 모드</button>';
@@ -11324,6 +11499,8 @@
     if (callBtn) callBtn.addEventListener("click", function () { v76PickleCall(); });
     var meetBtn = $("v76-meet-btn");
     if (meetBtn) meetBtn.addEventListener("click", function () { v76MeetingStart({}); });
+    var copyBtn = $("v76-copy-btn");
+    if (copyBtn) copyBtn.addEventListener("click", function () { v76CopyState(); });
     var inboxBtn = $("v76-inbox-btn");
     if (inboxBtn) inboxBtn.addEventListener("click", function () { v76InboxOpen("all"); });
     var pureBtn = $("v76-pure-btn");
@@ -12497,14 +12674,15 @@
   /* ---------- 4) 말풍선 — 머리 '전체 실루엣' 위에만 ---------- */
   /* 스프라이트별 머리 꼭대기(256셀 기준 px). 알파 실측값. */
   var V79_HEAD = {
-    boss:   { stand: 38, walk: 40, work: 31, sofa: 28, coffee: 34, emo: 14, min: 14 },
-    wife:   { stand: 36, walk: 62, work: 36, sofa: 37, coffee: 44, emo: 26, min: 26 },
-    gpt:    { stand: 39, walk: 61, work: 33, sofa: 32, coffee: 33, emo: 16, min: 16 },
-    gemini: { stand: 39, walk: 42, work: 36, sofa: 42, coffee: 59, emo: 31, min: 31 },
-    claude: { stand: 35, walk: 42, work: 30, sofa: 43, coffee: 51, emo: 28, min: 28 },
-    pickle: { stand: 38, walk: 77, work: 51, sofa: 48, coffee: 54, emo: 29, min: 29 },
+    /* v8.1 — work 는 새 45° 시트(chars/<slug>-work45.webp) 알파 실측 머리 꼭대기(256셀 기준 px) */
+    boss:   { stand: 38, walk: 40, work: 39, sofa: 28, coffee: 34, emo: 14, min: 14 },
+    wife:   { stand: 36, walk: 62, work: 39, sofa: 37, coffee: 44, emo: 26, min: 26 },
+    gpt:    { stand: 39, walk: 61, work: 40, sofa: 32, coffee: 33, emo: 16, min: 16 },
+    gemini: { stand: 39, walk: 42, work: 40, sofa: 42, coffee: 59, emo: 31, min: 31 },
+    claude: { stand: 35, walk: 42, work: 39, sofa: 43, coffee: 51, emo: 28, min: 28 },
+    pickle: { stand: 38, walk: 77, work: 39, sofa: 48, coffee: 54, emo: 29, min: 29 },
     grok:   { stand: 39, walk: 36, work: 39, sofa: 39, coffee: 39, emo: 39, min: 36 },
-    muse:   { stand: 40, walk: 35, work: 40, sofa: 40, coffee: 40, emo: 40, min: 35 }
+    muse:   { stand: 40, walk: 35, work: 39, sofa: 40, coffee: 40, emo: 40, min: 35 }
   };
   function v79HeadPx(p) {
     var t = V79_HEAD[p.slug] || {};
@@ -12513,12 +12691,43 @@
     if (/_/.test(k)) return t.emo != null ? t.emo : (t.min != null ? t.min : 36);
     return t.min != null ? t.min : 36;
   }
-  function v79HeadBox(p) {
+  /* v8.1 — 실제로 그려지는 스프라이트 박스(표시 크기·좌석 dx/dy 반영).
+     .actor DOM 박스는 구 170.4px 기준이라 work45(122px) 캐릭터의 머리·이름표·말풍선 충돌 판정이
+     어긋나므로, 캔버스가 그리는 실제 위치·크기로 환산한다. */
+  function v79SpriteBox(p) {
     var r = p.el.getBoundingClientRect();
+    if (!r.width) return r;
+    var key = p.cvKey || "stand";
+    var meta = CV_FRAME_META[key] || {};
+    var disp = meta.displaySize || CV_BOX;
+    var pxz = r.width / CV_BOX;           /* 화면(줌 포함) px / 월드 px */
+    var seat = null;
+    try { seat = cvSeatOf(p); } catch (e) { seat = null; }
+    var ax = r.left + r.width / 2 + ((seat && seat.dx) || 0) * pxz;   /* 스프라이트 앵커 x(중심 128) */
+    var ay = r.bottom + ((seat && seat.dy) || 0) * pxz;               /* 스프라이트 앵커 y(발 기준선 243) */
+    var side = disp * pxz;
+    /* 앵커 [128,243] — 셀(256)의 아래쪽으로 13/256 만큼 더 걸쳐 있다 */
+    var top = ay - (243 / 256) * side;
+    return { left: ax - side / 2, right: ax + side / 2, top: top, bottom: top + side };
+  }
+  function v79HeadBox(p) {
+    var r = v79SpriteBox(p);
     var f = v79HeadPx(p) / 256;
     var top = r.top + r.height * f;
     return { left: r.left + r.width * 0.17, right: r.right - r.width * 0.17,
       top: top, bottom: top + (r.bottom - top) * 0.60 };
+  }
+  /* 말풍선용 — .actor 박스(170.4px) 기준 머리 꼭대기 비율 */
+  function v79HeadFrac(p) {
+    var key = p.cvKey || "stand";
+    var meta = CV_FRAME_META[key] || {};
+    var disp = meta.displaySize || CV_BOX;
+    if (disp === CV_BOX) return v79HeadPx(p) / 256;
+    var seat = null;
+    try { seat = cvSeatOf(p); } catch (e) { seat = null; }
+    var dy = (seat && seat.dy) || 0;
+    var topWorld = (disp / 256) * v79HeadPx(p);
+    return (CV_BOX - (243 / 256) * disp + dy + topWorld) / CV_BOX;
   }
   function v79RectOf(el) {
     var t = el.style.transition;
@@ -12536,7 +12745,7 @@
     var z = Math.max(1, offZoom || 1);
     var ar = p.el.getBoundingClientRect();
     var boxH = ar.height / z;
-    var f = v79HeadPx(p) / 256;
+    var f = v79HeadFrac(p);
     var footDy = (p.footDy || 0) / 1;
     return {
       z: z, ar: ar, boxH: boxH, f: f, footDy: footDy,
@@ -12801,21 +13010,8 @@
   }
 
   function v791HeadOf(r, p) {
-    /* 분석적 머리 박스 — DOM 재측정 없이 (fps 보호) */
-    var f = v79HeadPx(p) / 256;
-    var top = r.top + r.height * f;
-    var box = { left: r.left + r.width * 0.17, right: r.right - r.width * 0.17,
-      top: top, bottom: top + (r.bottom - top) * 0.60 };
-    var d = v79DeskOfSeat(v79SeatIdOf(p));
-    if (d) {
-      var stage = $("office-stage");
-      if (stage && stage.clientHeight) {
-        var sr = stage.getBoundingClientRect();
-        var cut = sr.top + (d.cover / CV_H) * stage.clientHeight;
-        if (box.bottom > cut) box.bottom = Math.max(box.top + 1, cut);
-      }
-    }
-    return box;
+    /* v8.1 — 실제 스프라이트 박스 기준 머리 박스(표시 크기·좌석 보정 반영) */
+    return v79HeadBox(p);
   }
 
   function v791LabelLayout(stage) {

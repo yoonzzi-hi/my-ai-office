@@ -1,4 +1,4 @@
-const CACHE_NAME = "my-ai-office-pwa-v2";
+const CACHE_NAME = "my-ai-office-pwa-v3";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -11,6 +11,14 @@ const STATIC_ASSETS = [
   "./bg-snow.jpg",
   "./chars/grok.webp",
   "./chars/muse.webp",
+  "./chars/boss-work45.webp",
+  "./chars/wife-work45.webp",
+  "./chars/pickle-work45.webp",
+  "./chars/gpt-work45.webp",
+  "./chars/gemini-work45.webp",
+  "./chars/claude-work45.webp",
+  "./chars/grok-work45.webp",
+  "./chars/muse-work45.webp",
   "./v4/grok-idle.webp",
   "./v4/muse-idle.webp",
   "./icon-192.png",
@@ -20,8 +28,8 @@ const STATIC_ASSETS = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
-      /* 한 파일이 실패해도 나머지는 캐시한다 */
-      Promise.all(STATIC_ASSETS.map((u) => cache.add(u).catch(() => {})))
+      /* 한 파일이 실패해도 나머지는 캐시한다 · HTTP 캐시를 건너뛰고 새 파일을 받는다 */
+      Promise.all(STATIC_ASSETS.map((u) => cache.add(new Request(new URL(u, self.registration.scope).href, { cache: "reload" })).catch(() => {})))
     ).catch(() => {})
   );
   self.skipWaiting();
