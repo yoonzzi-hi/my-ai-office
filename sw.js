@@ -1,4 +1,4 @@
-const CACHE_NAME = "my-ai-office-pwa-v5";   /* v8.3 — 8인 착석 정렬·뮤즈 3/4 걷기·벤치 2인 착석·휴게시트 제한 */
+const CACHE_NAME = "my-ai-office-pwa-v6";   /* v8.4 — 모니터 가림 마스크·대표실 의자 정렬·그록/뮤즈 착석·테이블 앞자리 깊이 */
 const STATIC_ASSETS = [
   "./",
   "./index.html",
