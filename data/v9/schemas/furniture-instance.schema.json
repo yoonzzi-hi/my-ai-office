@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "v9 furniture instance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "defId", "x", "y", "facing", "rotation"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "defId": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "x": { "type": "integer", "minimum": 0 },
+    "y": { "type": "integer", "minimum": 0 },
+    "facing": { "enum": ["SW", "SE", "NE", "NW"] },
+    "rotation": { "enum": [0] }
+  }
+}

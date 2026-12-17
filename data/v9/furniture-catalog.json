@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "v9-catalog-001",
+  "defs": [
+    {
+      "id": "desk-a",
+      "name": "업무 데스크 A",
+      "variants": {
+        "SW": {
+          "footprint": { "w": 2, "d": 1 },
+          "colliders": [
+            { "x": 0, "y": 0, "w": 2, "d": 1 }
+          ],
+          "parts": [
+            {
+              "id": "chair-back",
+              "role": "chair",
+              "src": "assets/v9/furniture/desk-a/chair-back.png",
+              "size": { "w": 320, "h": 256 },
+              "anchorPx": { "x": 160, "y": 214 },
+              "local": { "x": 0.8, "y": -0.5, "z": 0 },
+              "bounds": { "minX": 0.45, "maxX": 1.15, "minY": -0.95, "maxY": -0.1, "minZ": 0, "maxZ": 0.97 },
+              "localOrder": 10,
+              "note": "의자 등받이·좌판·다리. anchor = 좌석 ground point"
+            },
+            {
+              "id": "desk-top",
+              "role": "desk",
+              "src": "assets/v9/furniture/desk-a/desk-top.png",
+              "size": { "w": 320, "h": 256 },
+              "anchorPx": { "x": 160, "y": 214 },
+              "local": { "x": 1.0, "y": 0.5, "z": 0 },
+              "bounds": { "minX": 0, "maxX": 2, "minY": 0, "maxY": 1, "minZ": 0, "maxZ": 0.59 },
+              "localOrder": 30,
+              "note": "책상 상판 + 앞면 두께 + 다리. anchor = footprint ground center, top surface z=0.50"
+            },
+            {
+              "id": "monitor",
+              "role": "monitor",
+              "src": "assets/v9/furniture/desk-a/monitor.png",
+              "size": { "w": 320, "h": 256 },
+              "anchorPx": { "x": 160, "y": 214 },
+              "local": { "x": 0.3, "y": 0.7, "z": 0.5 },
+              "bounds": { "minX": 0.15, "maxX": 0.45, "minY": 0.55, "maxY": 0.85, "minZ": 0.5, "maxZ": 1.06 },
+              "localOrder": 40,
+              "emissive": { "color": "#FFE27A", "radiusPx": 46 },
+              "note": "모니터 받침+본체(뒷면). anchor = 책상 상면(z=0.5) 위 받침 하단"
+            }
+          ],
+          "slots": [
+            {
+              "id": "seat_1",
+              "groundLocal": { "x": 0.8, "y": -0.5 },
+              "seatHeightPx": 28.8,
+              "pxOffset": { "x": 0, "y": 0 },
+              "entryLocal": { "x": 0.8, "y": -1.5 },
+              "facing": "SW",
+              "capacity": 1
+            }
+          ],
+          "order": ["chair-back", "actor:seat_1", "desk-top", "monitor"]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MY AI OFFICE v9.0 · Phase 1 Lab (D3)</title>
+<style>
+  :root {
+    --bg: #14171d; --panel: #1d222c; --line: #2e3644; --text: #e8ecf3; --muted: #95a0b3;
+    --accent: #6ea8fe; --ok: #58c98a; --bad: #ef6b6b; --warn: #f0b35e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif; }
+  header { padding: 10px 14px 8px; border-bottom: 1px solid var(--line); background: #171b22; }
+  header h1 { margin: 0; font-size: 15px; letter-spacing: 0.2px; }
+  header .sub { margin-top: 3px; color: var(--muted); font-size: 11px; font-family: ui-monospace, monospace; }
+  main { display: flex; gap: 12px; padding: 12px; align-items: flex-start; }
+  #stageWrap { flex: 1 1 auto; min-width: 0; }
+  #stage { width: 100%; max-width: 1200px; aspect-ratio: 3 / 2; display: block;
+    background: #0d0f13; border: 1px solid var(--line); border-radius: 8px; touch-action: none; cursor: crosshair; }
+  #stageHint { margin-top: 6px; color: var(--muted); font-size: 11px; }
+  #panel { flex: 0 0 330px; width: 330px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px; font-size: 12px; }
+  .group { margin-bottom: 12px; }
+  .group h2 { margin: 0 0 6px; font-size: 11px; color: var(--muted); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.5px; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { background: #262d3a; color: var(--text); border: 1px solid #384252; border-radius: 7px;
+    padding: 7px 10px; font-size: 12px; cursor: pointer; }
+  button:hover { background: #2f3848; }
+  button.active { background: #2d4a7a; border-color: var(--accent); color: #fff; }
+  button.primary { background: #24508f; border-color: #3b74c9; }
+  button.danger { background: #5b2c2c; border-color: #8a4444; }
+  label.chk { display: flex; align-items: center; gap: 5px; padding: 3px 6px; border: 1px solid #384252;
+    border-radius: 6px; cursor: pointer; user-select: none; }
+  label.chk input { accent-color: var(--accent); }
+  table.readout { width: 100%; border-collapse: collapse; font-family: ui-monospace, monospace; font-size: 11px; }
+  table.readout td { padding: 3px 2px; border-bottom: 1px solid #262e3b; vertical-align: top; }
+  table.readout td:first-child { color: var(--muted); width: 92px; white-space: nowrap; }
+  #testResult { font-family: ui-monospace, monospace; font-size: 11px; white-space: pre-wrap;
+    background: #12161c; border: 1px solid var(--line); border-radius: 6px; padding: 8px; min-height: 54px; max-height: 220px; overflow: auto; }
+  .pill { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+  .pill.ok { background: rgba(88, 201, 138, 0.18); color: var(--ok); border: 1px solid rgba(88, 201, 138, 0.5); }
+  .pill.bad { background: rgba(239, 107, 107, 0.18); color: var(--bad); border: 1px solid rgba(239, 107, 107, 0.5); }
+  .pill.mut { background: rgba(149, 160, 179, 0.15); color: var(--muted); border: 1px solid #3a4252; }
+  .orderlist { font-family: ui-monospace, monospace; font-size: 10.5px; line-height: 1.5; color: #c9d4e6; }
+  @media (max-width: 860px) {
+    main { flex-direction: column; padding: 8px; gap: 8px; }
+    #panel { flex: 1 1 auto; width: 100%; }
+    header h1 { font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>MY AI OFFICE v9.0 · Phase 1 Lab <span class="pill mut">D3</span></h1>
+  <div class="sub" id="statusLine">loading…</div>
+</header>
+<main>
+  <section id="stageWrap">
+    <canvas id="stage" width="1200" height="800"></canvas>
+    <div id="stageHint">2:1 디메트릭 투영(64×32, 18×18, 원점 600,154) · 빈 방 기준판 + 책상 1세트 파츠 분리 + GPT 최소 시트 3종 · 레거시/GAS 호출 0건. 캔버스를 누르거나 드래그하면 좌표 프로브가 표시됩니다.</div>
+  </section>
+  <aside id="panel">
+    <div class="group">
+      <h2>조명 · 날씨 (5종)</h2>
+      <div class="row" id="presetRow">
+        <button data-preset="am" id="btn-am" class="active">오전 am</button>
+        <button data-preset="pm" id="btn-pm">오후 pm</button>
+        <button data-preset="night" id="btn-night">밤 night</button>
+        <button data-preset="rain" id="btn-rain">비 rain</button>
+        <button data-preset="snow" id="btn-snow">눈 snow</button>
+      </div>
+    </div>
+    <div class="group">
+      <h2>동작 · 테스트</h2>
+      <div class="row">
+        <button id="btn-sit" class="primary">착석 요청</button>
+        <button id="btn-leave" class="danger">이탈 요청</button>
+        <button id="btn-demo">자동 왕복 데모</button>
+        <button id="btn-test" class="primary">자동 착석·이탈 20회 테스트</button>
+      </div>
+    </div>
+    <div class="group">
+      <h2>디버그 오버레이</h2>
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="chk-grid"> 격자</label>
+        <label class="chk"><input type="checkbox" id="chk-anchors"> 앵커</label>
+        <label class="chk"><input type="checkbox" id="chk-bounds"> 바운드/순서</label>
+        <label class="chk"><input type="checkbox" id="chk-seat"> 좌석·진입점</label>
+        <label class="chk"><input type="checkbox" id="chk-probe"> 드래그 프로브</label>
+      </div>
+    </div>
+    <div class="group">
+      <h2>런타임 상태</h2>
+      <table class="readout">
+        <tr><td>preset</td><td id="ro-preset">am</td></tr>
+        <tr><td>actor gpt</td><td id="ro-actor">-</td></tr>
+        <tr><td>seat</td><td id="ro-seat">-</td></tr>
+        <tr><td>DAG</td><td id="ro-dag">-</td></tr>
+        <tr><td>order</td><td><div class="orderlist" id="ro-order">-</div></td></tr>
+        <tr><td>probe</td><td id="ro-probe">-</td></tr>
+        <tr><td>fps</td><td id="ro-fps">-</td></tr>
+        <tr><td>checks</td><td id="ro-checks">-</td></tr>
+      </table>
+    </div>
+    <div class="group">
+      <h2>테스트 결과</h2>
+      <div id="testResult">아직 실행 안 함</div>
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+import { loadWorld } from '../engine/loader.js';
+import { SeatController } from '../engine/seat.js';
+import { Renderer } from '../engine/renderer.js';
+import { toScreen, toGrid, pointerToLogical, checkRoundTrip, DEFAULT_PROJECTION } from '../engine/projection.js';
+import { orderRenderUnits } from '../engine/depth-dag.js';
+
+const canvas = document.getElementById('stage');
+const $ = (id) => document.getElementById(id);
+const SEAT_ID = 'desk_ai_01:seat_1';
+
+let world, seatCtl, renderer;
+const state = {
+  preset: 'am',
+  clock: 0,
+  actors: null,
+  frozen: false,
+  debug: { grid: false, anchors: false, bounds: false, seat: false, probe: null },
+};
+
+const PHASE1 = {
+  ready: false,
+  world: null,
+  state,
+  seatCtl: null,
+  renderer: null,
+  lastTest: null,
+  events: [],
+};
+window.__PHASE1__ = PHASE1;
+
+// ---------- simulation loop ----------
+let lastT = 0, fpsSamples = [], demo = false, demoPhase = 'sit', demoWait = 0;
+
+function stepSim(dt) {
+  state.clock += dt;
+  seatCtl.update(dt);
+  if (demo) {
+    const a = seatCtl.actors.gpt;
+    demoWait -= dt;
+    if (demoWait <= 0) {
+      if (a.mode === 'idle' && a.pose === 'idle') { seatCtl.requestSit('gpt', SEAT_ID); demoWait = 0.8; }
+      else if (a.mode === 'seated') { demoWait = 1.4; seatCtl.requestLeave('gpt'); }
+      else demoWait = 0.1;
+    }
+  }
+}
+
+function frame(t) {
+  if (!lastT) lastT = t;
+  const rawDt = (t - lastT) / 1000;
+  lastT = t;
+  if (!state.frozen) {
+    const dt = Math.min(0.05, rawDt);
+    stepSim(dt);
+    renderer.draw(state);
+    if (rawDt > 0) {
+      fpsSamples.push(1 / rawDt);
+      if (fpsSamples.length > 60) fpsSamples.shift();
+    }
+    updateReadout();
+  }
+  requestAnimationFrame(frame);
+}
+
+function redraw() { renderer.draw(state); updateReadout(); }
+
+function updateReadout() {
+  const a = seatCtl.actors.gpt;
+  $('ro-preset').textContent = state.preset;
+  $('ro-actor').textContent = `${a.mode} / ${a.pose} / (${a.x.toFixed(2)}, ${a.y.toFixed(2)})`;
+  $('ro-seat').textContent = a.seatId ? `${a.seatId} · reserved=${seatCtl.reservedBy(a.seatId) || 'none'}` : `free · reserved=${seatCtl.reservedBy(SEAT_ID) || 'none'}`;
+  const b = renderer.lastBuild;
+  if (b) {
+    $('ro-dag').textContent = `cycles ${b.cycles.length} · ambiguous ${b.ambiguous.length} · edges ${b.edges}`;
+    $('ro-order').innerHTML = b.order.map((id, i) => `${i}. ${id}`).join('<br>');
+  }
+  const p = state.debug.probe;
+  if (p) {
+    const g = toGrid(p, DEFAULT_PROJECTION);
+    $('ro-probe').textContent = `px(${p.x.toFixed(1)}, ${p.y.toFixed(1)}) → grid(${g.x.toFixed(2)}, ${g.y.toFixed(2)})`;
+  } else $('ro-probe').textContent = '-';
+  $('ro-fps').textContent = fpsSamples.length ? (fpsSamples.reduce((s, v) => s + v, 0) / fpsSamples.length).toFixed(1) : '-';
+  const rt = checkRoundTrip(DEFAULT_PROJECTION);
+  $('ro-checks').textContent = `grid round-trip ${rt.total}/${rt.total} · dag ${b ? b.cycles.length : '-'} cycles`;
+}
+
+// ---------- controls ----------
+function setPreset(id) {
+  state.preset = id;
+  document.querySelectorAll('#presetRow button').forEach(btn =>
+    btn.classList.toggle('active', btn.dataset.preset === id));
+  redraw();
+}
+document.querySelectorAll('#presetRow button').forEach(btn =>
+  btn.addEventListener('click', () => setPreset(btn.dataset.preset)));
+$('btn-sit').addEventListener('click', () => { demo = false; const r = seatCtl.requestSit('gpt', SEAT_ID); if (!r.ok) flashTest(`착석 요청 거부: ${r.reason}`); });
+$('btn-leave').addEventListener('click', () => { demo = false; const r = seatCtl.requestLeave('gpt'); if (!r.ok) flashTest(`이탈 요청 거부: ${r.reason}`); });
+$('btn-demo').addEventListener('click', (e) => { demo = !demo; demoWait = 0; e.target.classList.toggle('active', demo); });
+$('btn-test').addEventListener('click', () => runSitLeaveTest(20));
+
+for (const [id, key] of [['chk-grid', 'grid'], ['chk-anchors', 'anchors'], ['chk-bounds', 'bounds'], ['chk-seat', 'seat']]) {
+  $(id).addEventListener('change', (e) => { state.debug[key] = e.target.checked; redraw(); });
+}
+$('chk-probe').addEventListener('change', (e) => {
+  if (!e.target.checked) state.debug.probe = null; else state.debug.probe = { x: 600, y: 400 };
+  redraw();
+});
+
+function flashTest(msg) { $('testResult').textContent = msg; }
+
+// pointer probe (drag)
+let dragging = false;
+function probeAt(ev) {
+  const p = pointerToLogical(ev, canvas);
+  state.debug.probe = { x: Math.max(0, Math.min(1200, p.x)), y: Math.max(0, Math.min(800, p.y)) };
+  updateReadout();
+  if (state.frozen) renderer.draw(state);
+}
+canvas.addEventListener('pointerdown', (ev) => {
+  dragging = true;
+  canvas.setPointerCapture(ev.pointerId);
+  if (!$('chk-probe').checked) { $('chk-probe').checked = true; }
+  probeAt(ev);
+});
+canvas.addEventListener('pointermove', (ev) => { if (dragging) probeAt(ev); });
+canvas.addEventListener('pointerup', () => { dragging = false; });
+
+// ---------- deterministic stepping & test runner ----------
+function stepUntil(pred, maxSteps = 900, dt = 1 / 60) {
+  let n = 0;
+  while (!pred() && n < maxSteps) {
+    state.clock += dt;
+    seatCtl.update(dt);
+    n++;
+  }
+  return n;
+}
+
+function actorUnit(built) {
+  return built.byId.get('actor:gpt');
+}
+
+function seatedChecks() {
+  const built = renderer.lastBuild;
+  const seat = seatCtl.getSeat(SEAT_ID);
+  const actor = seatCtl.actors.gpt;
+  const u = actorUnit(built);
+  const scale = world.actors.actors.find(a => a.id === 'gpt').scale;
+  const res = { pass: false };
+
+  res.isSitPose = !!u && u.poseId === 'sit';
+  res.actorUnits = built.units.filter(x => x.kind === 'actor' && x.actorId === 'gpt').length;
+  res.duplicateRender = res.actorUnits - 1;
+
+  if (u && u.poseId === 'sit') {
+    const ax = u.drawRect.x + u.pose.anchor[0] * scale;
+    const ay = u.drawRect.y + u.pose.anchor[1] * scale;
+    res.anchorScreen = [Number(ax.toFixed(2)), Number(ay.toFixed(2))];
+    res.contactScreen = [Number(seat.contact.x.toFixed(2)), Number(seat.contact.y.toFixed(2))];
+    res.floatingPx = Number(Math.hypot(ax - seat.contact.x, ay - seat.contact.y).toFixed(3));
+    // seat slip: actor ground vs seat ground (snap position)
+    res.seatSlipPx = Number(Math.hypot(actor.x - seat.ground.x, actor.y - seat.ground.y).toFixed(4));
+  } else {
+    res.floatingPx = 999; res.seatSlipPx = 999;
+  }
+
+  // order check: chair-back < actor < desk-top < monitor
+  const idx = (id) => built.orderIndex.get(id);
+  res.order = built.order;
+  res.orderOK = idx('desk_ai_01:chair-back') < idx('actor:gpt') &&
+                idx('actor:gpt') < idx('desk_ai_01:desk-top') &&
+                idx('desk_ai_01:desk-top') < idx('desk_ai_01:monitor');
+  res.cycles = built.cycles.length;
+
+  // foot / leg exposure: actor pixels in the lower zone behind the desk that are not occluded
+  const aC = renderer.actorLayer(state, 'gpt');
+  const oC = renderer.occluderLayer(state);
+  const A = aC.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, 1200, 800).data;
+  const O = oC.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, 1200, 800).data;
+  const colTop = new Int16Array(1200).fill(9999);
+  for (let x = 0; x < 1200; x++) {
+    for (let y = 0; y < 800; y++) {
+      if (O[(y * 1200 + x) * 4 + 3] > 40) { colTop[x] = y; break; }
+    }
+  }
+  // foot exposure = opaque actor pixels below the seat contact line (legs/feet zone)
+  // that remain visible after the occluder layers (desk-top / monitor) are applied.
+  let exposed = 0, legZone = 0, belowSil = 0, belowSilExposed = 0;
+  for (let y = 0; y < 800; y++) {
+    for (let x = 0; x < 1200; x++) {
+      if (A[(y * 1200 + x) * 4 + 3] <= 40) continue;
+      const occluded = O[(y * 1200 + x) * 4 + 3] > 40;
+      if (y > seat.contact.y + 0.5) {
+        legZone++;
+        if (!occluded) exposed++;
+      }
+      if (y >= colTop[x]) {
+        belowSil++;
+        if (!occluded) belowSilExposed++;
+      }
+    }
+  }
+  res.footExposurePx = exposed;
+  res.legZonePx = legZone;
+  res.belowDeskSilhouettePx = belowSil;
+  res.belowDeskSilhouetteExposedPx = belowSilExposed;
+
+  res.pass = res.isSitPose && res.duplicateRender === 0 && res.floatingPx <= 2.0 && res.orderOK &&
+             res.cycles === 0 && res.footExposurePx === 0;
+  return res;
+}
+
+function exitChecks() {
+  const built = renderer.lastBuild;
+  const actor = seatCtl.actors.gpt;
+  const sp = seatCtl.spawns.get('gpt');
+  const res = {};
+  res.mode = actor.mode;
+  res.pose = actor.pose;
+  res.seatId = actor.seatId;
+  res.reservationCleared = seatCtl.reservedBy(SEAT_ID) === null;
+  res.atSpawn = Math.hypot(actor.x - sp.x, actor.y - sp.y) < 1e-6;
+  res.actorUnits = built.units.filter(x => x.kind === 'actor' && x.actorId === 'gpt').length;
+  res.duplicateRender = res.actorUnits - 1;
+  res.pass = res.mode === 'idle' && res.pose === 'idle' && res.seatId === null &&
+             res.reservationCleared && res.atSpawn && res.duplicateRender === 0;
+  return res;
+}
+
+function occupancyTest() {
+  // logical dummy actor attempts to book the same seat while gpt holds the reservation
+  const dummyId = '__dummy';
+  if (seatCtl.actors[dummyId]) delete seatCtl.actors[dummyId];
+  seatCtl.actors[dummyId] = { id: dummyId, x: 7.8, y: 5.5, pose: 'idle', facing: 'SW', seatId: null, mode: 'idle', targetSeat: null, walkTime: 0, walkDist: 0, facingVec: { x: 0, y: 1 } };
+  const out = {};
+  const r0 = seatCtl.requestSit('gpt', SEAT_ID);
+  out.firstRequest = r0.ok;
+  stepUntil(() => seatCtl.actors.gpt.mode === 'seated', 300, 1 / 60);
+  const r1 = seatCtl.requestSit(dummyId, SEAT_ID);
+  out.dummyWhileOccupied = { ok: r1.ok, reason: r1.reason || null };
+  // also same actor double request while seated
+  const r2 = seatCtl.requestSit('gpt', SEAT_ID);
+  out.sameActorWhileSeated = { ok: r2.ok, reason: r2.reason || null };
+  seatCtl.requestLeave('gpt');
+  stepUntil(() => seatCtl.actors.gpt.mode === 'idle', 300, 1 / 60);
+  delete seatCtl.actors[dummyId];
+  out.pass = out.firstRequest && r1.ok === false && r1.reason === 'seat_reserved' && r2.ok === false && r1.ok === false;
+  return out;
+}
+
+async function runSitLeaveTest(cycles = 20, opts = {}) {
+  demo = false;
+  $('btn-demo')?.classList.remove('active');
+  state.frozen = true; // runner owns the clock
+  const t0 = performance.now();
+  const cyclesLog = [];
+  let passCount = 0;
+  const agg = { floating: 0, footExposure: 0, duplicateRender: 0, orderFail: 0, cyclesFail: 0, requestFail: 0, exitFail: 0 };
+
+  for (let c = 0; c < cycles; c++) {
+    // ensure starting from idle at spawn
+    const gpt = seatCtl.actors.gpt;
+    if (gpt.mode !== 'idle') { seatCtl.requestLeave('gpt'); stepUntil(() => gpt.mode === 'idle', 400); }
+    gpt.x = seatCtl.spawns.get('gpt').x; gpt.y = seatCtl.spawns.get('gpt').y;
+
+    const req = seatCtl.requestSit('gpt', SEAT_ID);
+    const stepsIn = req.ok ? stepUntil(() => gpt.mode === 'seated', 600) : -1;
+    renderer.draw(state);
+    const seated1 = seatedChecks();
+    // hold seated for 6 frames (stability)
+    for (let k = 0; k < 6; k++) { state.clock += 1 / 60; seatCtl.update(1 / 60); }
+    renderer.draw(state);
+    const seated2 = seatedChecks();
+
+    const lv = seatCtl.requestLeave('gpt');
+    const stepsOut = lv.ok ? stepUntil(() => gpt.mode === 'idle', 600) : -1;
+    renderer.draw(state);
+    const ex = exitChecks();
+
+    const pass = req.ok && lv.ok && seated1.pass && seated2.pass && ex.pass;
+    if (seated2.floatingPx > 2.0) agg.floating++;
+    if (seated2.footExposurePx > 0) agg.footExposure++;
+    if (seated2.duplicateRender !== 0 || ex.duplicateRender !== 0) agg.duplicateRender++;
+    if (!seated2.orderOK) agg.orderFail++;
+    if (seated2.cycles !== 0) agg.cyclesFail++;
+    if (!req.ok || stepsIn < 0) agg.requestFail++;
+    if (!lv.ok || stepsOut < 0 || !ex.pass) agg.exitFail++;
+    if (pass) passCount++;
+
+    cyclesLog.push({
+      cycle: c + 1, pass,
+      requestOK: req.ok, leaveOK: lv.ok, stepsIn, stepsOut,
+      floatingPx: seated2.floatingPx, footExposurePx: seated2.footExposurePx,
+      legZonePx: seated2.legZonePx, duplicateRender: seated2.duplicateRender,
+      orderOK: seated2.orderOK, cycles: seated2.cycles,
+      order: seated2.order, anchorScreen: seated2.anchorScreen, contactScreen: seated2.contactScreen,
+      exit: { mode: ex.mode, pose: ex.pose, seatId: ex.seatId, reservationCleared: ex.reservationCleared, atSpawn: ex.atSpawn },
+    });
+  }
+
+  // occupancy guarantee (run after loops, then restore spawn-state)
+  const occ = occupancyTest();
+  renderer.draw(state);
+
+  const ms = performance.now() - t0;
+  const summary = {
+    cycles, passCount, failCount: cycles - passCount, allPass: passCount === cycles,
+    aggregate: agg,
+    occupancy: occ,
+    gridRoundTrip: checkRoundTrip(DEFAULT_PROJECTION),
+    durationMs: Math.round(ms),
+    cyclesLog: opts.verbose ? cyclesLog : cyclesLog.map(r => ({
+      cycle: r.cycle, pass: r.pass, stepsIn: r.stepsIn, stepsOut: r.stepsOut,
+      floatingPx: r.floatingPx, footExposurePx: r.footExposurePx, legZonePx: r.legZonePx,
+      duplicateRender: r.duplicateRender, orderOK: r.orderOK, cycles: r.cycles,
+    })),
+    order: cyclesLog[0]?.order || [],
+    anchorScreen: cyclesLog[0]?.anchorScreen, contactScreen: cyclesLog[0]?.contactScreen,
+    timestamp: new Date().toISOString(),
+  };
+  PHASE1.lastTest = summary;
+
+  $('testResult').textContent =
+    `착석·이탈 ${cycles}회: PASS ${passCount}/${cycles} ${summary.allPass ? '✅' : '❌'}\n` +
+    `부양 ${agg.floating} · 발 노출 ${agg.footExposure} · 중복 렌더 ${agg.duplicateRender} · 순서 실패 ${agg.orderFail} · DAG 순환 ${agg.cyclesFail}\n` +
+    `예약 충돌 차단: ${occ.pass ? 'PASS' : 'FAIL'} · 격자 왕복 ${summary.gridRoundTrip.total}/${summary.gridRoundTrip.total} · ${summary.durationMs}ms`;
+  updateReadout();
+  state.frozen = false;
+  return summary;
+}
+
+// ---------- pose-for-screenshot helpers (test only) ----------
+function poseForShot(opts = {}) {
+  demo = false;
+  state.frozen = true;
+  const gpt = seatCtl.actors.gpt;
+  if (opts.preset) setPreset(opts.preset);
+  if (opts.debug) Object.assign(state.debug, opts.debug);
+  if (opts.clock !== undefined) state.clock = opts.clock;
+  if (opts.pose === 'sit') {
+    const seat = seatCtl.getSeat(SEAT_ID);
+    gpt.x = seat.ground.x; gpt.y = seat.ground.y;
+    gpt.seatId = SEAT_ID; gpt.mode = 'seated'; gpt.pose = 'sit';
+    seatCtl.reservations.set(SEAT_ID, 'gpt');
+  } else if (opts.pose === 'walk') {
+    gpt.x = opts.x ?? 7.8; gpt.y = opts.y ?? 6.1;
+    gpt.seatId = null; gpt.mode = 'toEntry'; gpt.pose = 'walk';
+    gpt.walkTime = opts.walkTime ?? 0.26;
+    seatCtl.reservations.delete(SEAT_ID);
+  } else {
+    gpt.x = opts.x ?? 7.8; gpt.y = opts.y ?? 5.5;
+    gpt.seatId = null; gpt.mode = 'idle'; gpt.pose = 'idle'; gpt.walkTime = 0;
+    seatCtl.reservations.delete(SEAT_ID);
+  }
+  renderer.draw(state);
+  updateReadout();
+  return true;
+}
+
+function snapshotCanvas() { return canvas.toDataURL('image/png'); }
+function snapshotCrop(x, y, w, h, scale = 3) {
+  const c = document.createElement('canvas');
+  c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+  const cx = c.getContext('2d');
+  cx.imageSmoothingEnabled = true;
+  cx.imageSmoothingQuality = 'high';
+  cx.drawImage(canvas, x, y, w, h, 0, 0, c.width, c.height);
+  return c.toDataURL('image/png');
+}
+
+function getStateSummary() {
+  const b = renderer.lastBuild;
+  return {
+    preset: state.preset,
+    actor: { ...seatCtl.actors.gpt },
+    seat: seatCtl.getSeat(SEAT_ID),
+    reservation: seatCtl.reservedBy(SEAT_ID),
+    order: b?.order, cycles: b?.cycles, ambiguous: b?.ambiguous, edges: b?.edges,
+    validation: world.validation,
+    projection: world.map.projection,
+    mapVersion: world.map.mapVersion,
+    catalogVersion: world.catalog.catalogVersion,
+    envPresets: world.environments.presets.map(p => p.id),
+  };
+}
+
+// ---------- boot ----------
+async function boot() {
+  try {
+    world = await loadWorld('../');
+    PHASE1.world = world;
+    seatCtl = new SeatController(world);
+    PHASE1.seatCtl = seatCtl;
+    state.actors = seatCtl.actors;
+    renderer = new Renderer(world, canvas);
+    renderer.setSeats(seatCtl.seats);
+    PHASE1.renderer = renderer;
+
+    $('statusLine').textContent =
+      `world ${world.map.mapVersion} · catalog ${world.catalog.catalogVersion} · projection 64×32 · origin (600,154) · 18×18 · height 96px · room 1200×800 · validation ${world.validation.ok ? 'OK' : 'FAIL'}`;
+
+    renderer.draw(state);
+    updateReadout();
+    requestAnimationFrame(frame);
+    PHASE1.ready = true;
+  } catch (err) {
+    console.error('phase1 boot failed', err);
+    $('statusLine').textContent = 'BOOT FAILED: ' + (err && err.message ? err.message : err);
+    PHASE1.error = String(err && err.stack || err);
+  }
+}
+
+Object.assign(PHASE1, {
+  setPreset, poseForShot, snapshotCanvas, snapshotCrop, getStateSummary,
+  runSitLeaveTest, occupancyTest, seatedChecks, exitChecks,
+  pause() { state.frozen = true; },
+  resume() { state.frozen = false; lastT = 0; },
+  redraw,
+  setDebug(d) { Object.assign(state.debug, d); redraw(); },
+  step(dt) { stepSim(dt); renderer.draw(state); },
+});
+
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "v9-d3-001",
+  "generatedAt": "2026-12-17",
+  "files": [
+    {
+      "path": "assets/v9/room-base.png",
+      "width": 1200,
+      "height": 800,
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 838991,
+      "sha256": "aef286befe146d3e0589e674e86282854b48025d86004d59bfb9072a8f4704a5",
+      "kind": "room-base",
+      "source": "ChatGPT generated empty room (browser session) -> homography lock to 2:1 guide",
+      "geometry": {
+        "maxErrorPx": 0.65,
+        "pass": true
+      },
+      "qaStatus": "pass"
+    },
+    {
+      "path": "assets/v9/furniture/desk-a/chair-back.png",
+      "width": 320,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 6300,
+      "sha256": "151e45930db0dcbe7a71ffebeea26061c93508c741e4b62d1f4fa02aa8dc1bd2",
+      "kind": "furniture-part",
+      "partId": "chair-back",
+      "pose": "SW",
+      "anchorPx": {
+        "x": 160,
+        "y": 214
+      },
+      "bounds": {
+        "minX": 0.45,
+        "maxX": 1.15,
+        "minY": -0.95,
+        "maxY": -0.1,
+        "minZ": 0,
+        "maxZ": 0.97
+      },
+      "zOrder": 10,
+      "source": "procedural synthesis on locked 2:1 projection",
+      "qaStatus": "pass"
+    },
+    {
+      "path": "assets/v9/furniture/desk-a/desk-top.png",
+      "width": 320,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 7380,
+      "sha256": "d248d74b1d247fd6a851de2a771163e656616ee72c663fc30704b11dc0c54343",
+      "kind": "furniture-part",
+      "partId": "desk-top",
+      "pose": "SW",
+      "anchorPx": {
+        "x": 160,
+        "y": 214
+      },
+      "bounds": {
+        "minX": 0,
+        "maxX": 2,
+        "minY": 0,
+        "maxY": 1,
+        "minZ": 0,
+        "maxZ": 0.59
+      },
+      "zOrder": 30,
+      "source": "procedural synthesis on locked 2:1 projection",
+      "qaStatus": "pass",
+      "geometry": {
+        "slopes": {
+          "TR": 0.4979,
+          "BR": -0.499,
+          "BL": 0.5003,
+          "TL": -0.4979
+        },
+        "maxCornerErrorPx": 2.07,
+        "pass": true
+      }
+    },
+    {
+      "path": "assets/v9/furniture/desk-a/monitor.png",
+      "width": 320,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 4519,
+      "sha256": "e3cc17b2a7d48a7770aa15d120db4c0ddb7ed88feeaacc3b2a762013aebbcf92",
+      "kind": "furniture-part",
+      "partId": "monitor",
+      "pose": "SW",
+      "anchorPx": {
+        "x": 160,
+        "y": 214
+      },
+      "bounds": {
+        "minX": 0.15,
+        "maxX": 0.45,
+        "minY": 0.55,
+        "maxY": 0.85,
+        "minZ": 0.5,
+        "maxZ": 1.06
+      },
+      "zOrder": 40,
+      "source": "procedural synthesis on locked 2:1 projection",
+      "qaStatus": "pass"
+    },
+    {
+      "path": "assets/v9/actors/gpt/idle.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 43664,
+      "sha256": "df3aa29de48983a1f3b1a6c44e5a0e250d27811a4c7a2392fed547612c543255",
+      "kind": "actor-pose",
+      "actorId": "gpt",
+      "pose": "idle",
+      "facing": "SW",
+      "frames": 1,
+      "anchorPx": [
+        128,
+        243
+      ],
+      "headAnchor": [
+        128,
+        39
+      ],
+      "scale": 0.55,
+      "source": "procedural clay synthesis on locked 2:1 guide (new asset, no legacy reuse)",
+      "qaStatus": "pass"
+    },
+    {
+      "path": "assets/v9/actors/gpt/walk.png",
+      "width": 1024,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 101718,
+      "sha256": "c70bce2dfac9dc23450a6ae76e5c5bc64e0544f48746d5e3ed5adc5a23eb6172",
+      "kind": "actor-pose",
+      "actorId": "gpt",
+      "pose": "walk",
+      "facing": "SW",
+      "frames": 4,
+      "anchorPx": [
+        128,
+        243
+      ],
+      "headAnchor": [
+        128,
+        39
+      ],
+      "scale": 0.55,
+      "source": "procedural clay synthesis on locked 2:1 guide (new asset, no legacy reuse)",
+      "qaStatus": "pass"
+    },
+    {
+      "path": "assets/v9/actors/gpt/sit.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 31793,
+      "sha256": "7f44b69f659db7f3b0239e3adebf97eac0e3aa11944807b20de8f6095321f8a4",
+      "kind": "actor-pose",
+      "actorId": "gpt",
+      "pose": "sit",
+      "facing": "SW",
+      "frames": 1,
+      "anchorPx": [
+        128,
+        190
+      ],
+      "headAnchor": [
+        128,
+        30
+      ],
+      "scale": 0.55,
+      "source": "procedural clay synthesis on locked 2:1 guide (new asset, no legacy reuse)",
+      "qaStatus": "pass"
+    }
+  ],
+  "notes": [
+    "room-base.png: ChatGPT 생성 빈 방 이미지를 4변 실측 → 호모그래피로 락인 격자에 정렬 (최대 오차 0.65px)",
+    "furniture/actor: 락인 2:1 투영 위 정밀 합성 (앵커·알파·프레임 정렬 보장). 레거시 모션/감정/마스크 미사용",
+    "guide: assets/v9/guide/2to1-grid-guide.png, docs/projection-lock.json"
+  ]
+}

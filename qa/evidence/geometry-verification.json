@@ -1,0 +1,271 @@
+{
+  "guide": {
+    "slopePlusX": 0.4985,
+    "slopeMinusY": -0.4996,
+    "fittedSlopes": {
+      "TR": 0.4976,
+      "BL": 0.4995,
+      "TL": -0.4993,
+      "BR": -0.4999
+    },
+    "slopeTolerance": 0.03,
+    "slopePass": true,
+    "corners": {
+      "L": {
+        "measured": [
+          23.96,
+          441.48
+        ],
+        "locked": [
+          24,
+          442
+        ],
+        "errorPx": 0.52
+      },
+      "T": {
+        "measured": [
+          598.98,
+          154.36
+        ],
+        "locked": [
+          600,
+          154
+        ],
+        "errorPx": 1.08
+      },
+      "R": {
+        "measured": [
+          1176.08,
+          441.5
+        ],
+        "locked": [
+          1176,
+          442
+        ],
+        "errorPx": 0.51
+      },
+      "B": {
+        "measured": [
+          600.26,
+          729.34
+        ],
+        "locked": [
+          600,
+          730
+        ],
+        "errorPx": 0.71
+      }
+    },
+    "maxCornerErrorPx": 1.08,
+    "cornerPass": true,
+    "nSegments": {
+      "pos": 4,
+      "neg": 6,
+      "TR": 2,
+      "BL": 2,
+      "TL": 2,
+      "BR": 4
+    },
+    "pass": true
+  },
+  "roomBase": {
+    "lines": {
+      "bottom_left": {
+        "slope": 0.4999,
+        "maxResidualPx": 0.06,
+        "meanResidualPx": 0.05
+      },
+      "bottom_right": {
+        "slope": -0.5004,
+        "maxResidualPx": 0.13,
+        "meanResidualPx": 0.08
+      },
+      "top_left": {
+        "slope": -0.5002,
+        "maxResidualPx": 0.19,
+        "meanResidualPx": 0.16
+      },
+      "top_right": {
+        "slope": 0.499,
+        "maxResidualPx": 0.34,
+        "meanResidualPx": 0.21
+      }
+    },
+    "corners": {
+      "L": {
+        "measured": [
+          24.25,
+          442.09
+        ],
+        "guide": [
+          24.0,
+          442.0
+        ],
+        "errorPx": 0.27
+      },
+      "T": {
+        "measured": [
+          599.47,
+          154.38
+        ],
+        "guide": [
+          600.0,
+          154.0
+        ],
+        "errorPx": 0.65
+      },
+      "R": {
+        "measured": [
+          1175.8,
+          441.94
+        ],
+        "guide": [
+          1176.0,
+          442.0
+        ],
+        "errorPx": 0.21
+      },
+      "B": {
+        "measured": [
+          600.15,
+          729.99
+        ],
+        "guide": [
+          600.0,
+          730.0
+        ],
+        "errorPx": 0.15
+      }
+    },
+    "maxErrorPx": 0.65,
+    "pass": true,
+    "tolerancePx": 3.0,
+    "method": "homography (4 measured floor corners -> locked guide corners)"
+  },
+  "deskTopPart": {
+    "measuredCorners": {
+      "L": [
+        112.45,
+        156.5
+      ],
+      "T": [
+        143.97,
+        140.81
+      ],
+      "R": [
+        207.08,
+        172.22
+      ],
+      "B": [
+        175.44,
+        188.01
+      ]
+    },
+    "expectedCorners": {
+      "T": [
+        144.0,
+        142.0
+      ],
+      "R": [
+        208.0,
+        174.0
+      ],
+      "B": [
+        176.0,
+        190.0
+      ],
+      "L": [
+        112.0,
+        158.0
+      ]
+    },
+    "cornerErrorPx": {
+      "T": 1.19,
+      "R": 2.0,
+      "B": 2.07,
+      "L": 1.57
+    },
+    "maxCornerErrorPx": 2.07,
+    "slopes": {
+      "TR": 0.4979,
+      "BR": -0.499,
+      "BL": 0.5003,
+      "TL": -0.4979
+    },
+    "edgeDeviation": {
+      "TR": {
+        "meanPx": 1.12,
+        "maxPx": 1.62,
+        "n": 37,
+        "slope": 0.4979
+      },
+      "BR": {
+        "meanPx": 2.02,
+        "maxPx": 2.38,
+        "n": 37,
+        "slope": -0.499
+      },
+      "BL": {
+        "meanPx": 1.54,
+        "maxPx": 1.88,
+        "n": 37,
+        "slope": 0.5003
+      },
+      "TL": {
+        "meanPx": 1.11,
+        "maxPx": 1.62,
+        "n": 37,
+        "slope": -0.4979
+      }
+    },
+    "maxEdgeDeviationPx": 2.38,
+    "slopePass": true,
+    "pass": true
+  },
+  "actor": {
+    "idle": {
+      "topRow": 39,
+      "lastOpaqueRow": 242,
+      "heightPx": 204,
+      "centerX": 127.5,
+      "footAnchor": [
+        128,
+        243
+      ],
+      "pass": true
+    },
+    "walk": {
+      "frames": 4,
+      "topRows": [
+        39,
+        40,
+        39,
+        40
+      ],
+      "topShakePx": 1,
+      "bottomRows": [
+        242,
+        242,
+        242,
+        242
+      ],
+      "anchorPx": [
+        128,
+        243
+      ],
+      "pass": true
+    },
+    "sit": {
+      "topRow": 30,
+      "lastOpaqueRow": 189,
+      "anchorPx": [
+        128,
+        190
+      ],
+      "measured": true,
+      "pass": true
+    },
+    "pass": true
+  },
+  "allPass": true
+}

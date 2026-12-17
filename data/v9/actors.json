@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "actorsVersion": "v9-actors-001",
+  "actors": [
+    {
+      "id": "gpt",
+      "displayName": "GPT",
+      "portrait": null,
+      "scale": 0.55,
+      "mirrorPolicy": "explicit",
+      "poses": {
+        "idle": {
+          "SW": {
+            "src": "assets/v9/actors/gpt/idle.png",
+            "frames": 1,
+            "fps": 0,
+            "cell": [256, 256],
+            "anchor": [128, 243],
+            "headAnchor": [128, 39]
+          }
+        },
+        "walk": {
+          "SW": {
+            "src": "assets/v9/actors/gpt/walk.png",
+            "frames": 4,
+            "fps": 8,
+            "cell": [256, 256],
+            "anchor": [128, 243],
+            "headAnchor": [128, 39],
+            "topShakePx": 1
+          }
+        },
+        "sit": {
+          "SW": {
+            "src": "assets/v9/actors/gpt/sit.png",
+            "frames": 1,
+            "fps": 0,
+            "cell": [256, 256],
+            "anchor": [128, 190],
+            "headAnchor": [128, 30],
+            "anchorMeasured": true
+          }
+        }
+      }
+    }
+  ]
+}

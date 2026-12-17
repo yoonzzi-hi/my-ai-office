@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "mapVersion": "v9-lab-001",
+  "projection": {
+    "tileW": 64,
+    "tileH": 32,
+    "originX": 600,
+    "originY": 154,
+    "heightPxPerUnit": 96,
+    "cols": 18,
+    "rows": 18,
+    "measured": true
+  },
+  "room": {
+    "src": "assets/v9/room-base.png",
+    "width": 1200,
+    "height": 800,
+    "floorCorners": [[24, 442], [600, 154], [1176, 442], [600, 730]]
+  },
+  "fixedStructures": [],
+  "walkable": {
+    "polygon": [[0, 0], [18, 0], [18, 18], [0, 18]],
+    "corridorY": [10, 12]
+  },
+  "furniture": [
+    { "id": "desk_ai_01", "defId": "desk-a", "x": 7, "y": 8, "facing": "SW", "rotation": 0 }
+  ],
+  "assignments": { "gpt": "desk_ai_01:seat_1" },
+  "spawns": [
+    { "actorId": "gpt", "x": 7.8, "y": 5.5 }
+  ],
+  "weatherAreas": [
+    { "id": "window_right", "polygon": [[806, 132], [934, 196], [934, 258], [806, 194]] }
+  ]
+}

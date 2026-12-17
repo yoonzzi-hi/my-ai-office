@@ -1,0 +1,144 @@
+{
+  "source": "파스텔 아치 창문이 있는 아늑한 방 디오라마.png",
+  "sourceSize": [
+    1536,
+    1024
+  ],
+  "method": "homography (4 measured floor corners -> locked guide corners)",
+  "homography": [
+    [
+      0.8561831221417068,
+      0.03225031250312243,
+      -55.49397091635276
+    ],
+    [
+      -0.001953425368601896,
+      0.8864359329674669,
+      -91.1498754545854
+    ],
+    [
+      -2.3275581330079477e-06,
+      5.931447994529274e-05,
+      1.0
+    ]
+  ],
+  "sourceCorners": {
+    "L": [
+      70.52,
+      619.86
+    ],
+    "T": [
+      765.45,
+      280.83
+    ],
+    "R": [
+      1460.9,
+      621.35
+    ],
+    "B": [
+      768.15,
+      974.15
+    ]
+  },
+  "sourceMeasurement": {
+    "lines": {
+      "bottom_left": {
+        "slope": 0.5079,
+        "maxResidualPx": 141.41,
+        "meanResidualPx": 139.94
+      },
+      "bottom_right": {
+        "slope": -0.5093,
+        "maxResidualPx": 291.51,
+        "meanResidualPx": 289.79
+      },
+      "top_left": {
+        "slope": -0.4879,
+        "maxResidualPx": 184.72,
+        "meanResidualPx": 182.46
+      },
+      "top_right": {
+        "slope": 0.4896,
+        "maxResidualPx": 37.12,
+        "meanResidualPx": 35.19
+      }
+    },
+    "maxErrorPx": 336.65
+  },
+  "output": "assets/v9/room-base.png",
+  "outputSize": [
+    1200,
+    800
+  ],
+  "lines": {
+    "bottom_left": {
+      "slope": 0.4999,
+      "maxResidualPx": 0.06,
+      "meanResidualPx": 0.05
+    },
+    "bottom_right": {
+      "slope": -0.5004,
+      "maxResidualPx": 0.13,
+      "meanResidualPx": 0.08
+    },
+    "top_left": {
+      "slope": -0.5002,
+      "maxResidualPx": 0.19,
+      "meanResidualPx": 0.16
+    },
+    "top_right": {
+      "slope": 0.499,
+      "maxResidualPx": 0.34,
+      "meanResidualPx": 0.21
+    }
+  },
+  "corners": {
+    "L": {
+      "measured": [
+        24.25,
+        442.09
+      ],
+      "guide": [
+        24.0,
+        442.0
+      ],
+      "errorPx": 0.27
+    },
+    "T": {
+      "measured": [
+        599.47,
+        154.38
+      ],
+      "guide": [
+        600.0,
+        154.0
+      ],
+      "errorPx": 0.65
+    },
+    "R": {
+      "measured": [
+        1175.8,
+        441.94
+      ],
+      "guide": [
+        1176.0,
+        442.0
+      ],
+      "errorPx": 0.21
+    },
+    "B": {
+      "measured": [
+        600.15,
+        729.99
+      ],
+      "guide": [
+        600.0,
+        730.0
+      ],
+      "errorPx": 0.15
+    }
+  },
+  "maxErrorPx": 0.65,
+  "pass": true,
+  "tolerancePx": 3.0
+}

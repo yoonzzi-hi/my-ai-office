@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "mapVersion": "v9-lab-001",
+  "guideImage": "assets/v9/guide/2to1-grid-guide.png",
+  "canvas": {
+    "w": 1200,
+    "h": 800
+  },
+  "projection": {
+    "tileW": 64,
+    "tileH": 32,
+    "originX": 600,
+    "originY": 154,
+    "cols": 18,
+    "rows": 18,
+    "heightPxPerUnit": 96.0,
+    "camera": {
+      "elevationDeg": 30,
+      "azimuthDeg": 45,
+      "type": "orthographic 2:1 dimetric"
+    },
+    "slopeTarget": 0.5,
+    "slopeTol": 0.03,
+    "pixelTol": 3
+  },
+  "keyPoints": {
+    "origin": [
+      600.0,
+      154.0
+    ],
+    "corner_18_0": [
+      1176.0,
+      442.0
+    ],
+    "corner_18_18": [
+      600.0,
+      730.0
+    ],
+    "corner_0_18": [
+      24.0,
+      442.0
+    ],
+    "deskFootprintCenter": [
+      584.0,
+      418.0
+    ],
+    "seat_1_ground": [
+      625.6,
+      406.8
+    ],
+    "seat_1_contact": [
+      625.6,
+      378.0
+    ],
+    "seat_1_entry": [
+      657.6,
+      390.8
+    ],
+    "spawn": [
+      689.6,
+      374.8
+    ]
+  },
+  "station": {
+    "desk": {
+      "x": 7,
+      "y": 8,
+      "w": 2,
+      "d": 1
+    },
+    "seatGround": {
+      "x": 8.3,
+      "y": 7.5
+    },
+    "seatHeightTiles": 0.3,
+    "entry": {
+      "x": 8.3,
+      "y": 6.5
+    },
+    "spawn": {
+      "x": 8.3,
+      "y": 5.5
+    },
+    "corridorY": [
+      10,
+      12
+    ]
+  }
+}

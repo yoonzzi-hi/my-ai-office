@@ -1,0 +1,1724 @@
+{
+  "url": "http://127.0.0.1:8137/lab/phase1.html",
+  "screenshots": {
+    "01-idle.png": {
+      "path": "qa/evidence/01-idle.png",
+      "bytes": 1445392
+    },
+    "02-walk.png": {
+      "path": "qa/evidence/02-walk.png",
+      "bytes": 1444640
+    },
+    "03-sit.png": {
+      "path": "qa/evidence/03-sit.png",
+      "bytes": 1450113
+    },
+    "04-night.png": {
+      "path": "qa/evidence/04-night.png",
+      "bytes": 1263812
+    },
+    "05-rain.png": {
+      "path": "qa/evidence/05-rain.png",
+      "bytes": 1434532
+    },
+    "05b-snow.png": {
+      "path": "qa/evidence/05b-snow.png",
+      "bytes": 1427291
+    },
+    "05c-pm.png": {
+      "path": "qa/evidence/05c-pm.png",
+      "bytes": 1430322
+    },
+    "06-sit-zoom.png": {
+      "path": "qa/evidence/06-sit-zoom.png",
+      "bytes": 769732
+    },
+    "07-debug-overlay.png": {
+      "path": "qa/evidence/07-debug-overlay.png",
+      "bytes": 1538418
+    }
+  },
+  "desktop": {
+    "test": {
+      "cycles": 20,
+      "passCount": 20,
+      "failCount": 0,
+      "allPass": true,
+      "aggregate": {
+        "floating": 0,
+        "footExposure": 0,
+        "duplicateRender": 0,
+        "orderFail": 0,
+        "cyclesFail": 0,
+        "requestFail": 0,
+        "exitFail": 0
+      },
+      "occupancy": {
+        "firstRequest": true,
+        "dummyWhileOccupied": {
+          "ok": false,
+          "reason": "seat_reserved"
+        },
+        "sameActorWhileSeated": {
+          "ok": false,
+          "reason": "actor_busy"
+        },
+        "pass": true
+      },
+      "gridRoundTrip": {
+        "pass": true,
+        "total": 324,
+        "maxErrorPx": 0
+      },
+      "durationMs": 1243,
+      "cyclesLog": [
+        {
+          "cycle": 1,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 2,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 3,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 4,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 5,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 6,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 7,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 8,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 9,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 10,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 11,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 12,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 13,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 14,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 15,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 16,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 17,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 18,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 19,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 20,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        }
+      ],
+      "order": [
+        "desk_ai_01:chair-back",
+        "actor:gpt",
+        "desk_ai_01:desk-top",
+        "desk_ai_01:monitor"
+      ],
+      "anchorScreen": [
+        609.6,
+        370
+      ],
+      "contactScreen": [
+        609.6,
+        370
+      ],
+      "timestamp": "2026-12-17T06:11:33.810Z"
+    },
+    "presetCoordInvariance": {
+      "allIdentical": true,
+      "perPreset": {
+        "am": true,
+        "pm": true,
+        "night": true,
+        "rain": true,
+        "snow": true
+      },
+      "base": "[[\"desk_ai_01:chair-back\",449.6,184.8,320,256],[\"actor:gpt\",539.2,265.5,140.8,140.8],[\"desk_ai_01:desk-top\",424,204,320,256],[\"desk_ai_01:monitor\",395.20000000000005,148,320,256]]"
+    },
+    "stateSummary": {
+      "preset": "am",
+      "actor": {
+        "id": "gpt",
+        "x": 7.8,
+        "y": 5.5,
+        "pose": "idle",
+        "facing": "SW",
+        "seatId": null,
+        "mode": "idle",
+        "targetSeat": null,
+        "walkTime": 0,
+        "walkDist": 0,
+        "facingVec": {
+          "x": 0,
+          "y": 1
+        }
+      },
+      "seat": {
+        "id": "desk_ai_01:seat_1",
+        "furnitureId": "desk_ai_01",
+        "slotId": "seat_1",
+        "ground": {
+          "x": 7.8,
+          "y": 7.5,
+          "z": 0
+        },
+        "screenGround": {
+          "x": 609.6,
+          "y": 398.8
+        },
+        "contact": {
+          "x": 609.6,
+          "y": 370
+        },
+        "seatHeightPx": 28.8,
+        "pxOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "entry": {
+          "x": 7.8,
+          "y": 6.5,
+          "z": 0
+        },
+        "entryScreen": {
+          "x": 641.6,
+          "y": 382.8
+        },
+        "facing": "SW",
+        "capacity": 1
+      },
+      "reservation": null,
+      "order": [
+        "actor:gpt",
+        "desk_ai_01:chair-back",
+        "desk_ai_01:desk-top",
+        "desk_ai_01:monitor"
+      ],
+      "cycles": [],
+      "ambiguous": [],
+      "edges": 4,
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "projection": {
+        "tileW": 64,
+        "tileH": 32,
+        "originX": 600,
+        "originY": 154,
+        "heightPxPerUnit": 96,
+        "cols": 18,
+        "rows": 18,
+        "measured": true
+      },
+      "mapVersion": "v9-lab-001",
+      "catalogVersion": "v9-catalog-001",
+      "envPresets": [
+        "am",
+        "pm",
+        "night",
+        "rain",
+        "snow"
+      ]
+    },
+    "console": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "requestCount": 17,
+    "uniqueRequests": [
+      "http://127.0.0.1:8137/assets/v9/actors/gpt/idle.png",
+      "http://127.0.0.1:8137/assets/v9/actors/gpt/sit.png",
+      "http://127.0.0.1:8137/assets/v9/actors/gpt/walk.png",
+      "http://127.0.0.1:8137/assets/v9/furniture/desk-a/chair-back.png",
+      "http://127.0.0.1:8137/assets/v9/furniture/desk-a/desk-top.png",
+      "http://127.0.0.1:8137/assets/v9/furniture/desk-a/monitor.png",
+      "http://127.0.0.1:8137/assets/v9/room-base.png",
+      "http://127.0.0.1:8137/data/v9/actors.json",
+      "http://127.0.0.1:8137/data/v9/environments.json",
+      "http://127.0.0.1:8137/data/v9/furniture-catalog.json",
+      "http://127.0.0.1:8137/data/v9/map.json",
+      "http://127.0.0.1:8137/engine/depth-dag.js",
+      "http://127.0.0.1:8137/engine/loader.js",
+      "http://127.0.0.1:8137/engine/projection.js",
+      "http://127.0.0.1:8137/engine/renderer.js",
+      "http://127.0.0.1:8137/engine/seat.js",
+      "http://127.0.0.1:8137/lab/phase1.html"
+    ],
+    "externalRequests": [],
+    "legacyRequests": [],
+    "faviconOnly": []
+  },
+  "mobile": {
+    "test": {
+      "cycles": 20,
+      "passCount": 20,
+      "failCount": 0,
+      "allPass": true,
+      "aggregate": {
+        "floating": 0,
+        "footExposure": 0,
+        "duplicateRender": 0,
+        "orderFail": 0,
+        "cyclesFail": 0,
+        "requestFail": 0,
+        "exitFail": 0
+      },
+      "occupancy": {
+        "firstRequest": true,
+        "dummyWhileOccupied": {
+          "ok": false,
+          "reason": "seat_reserved"
+        },
+        "sameActorWhileSeated": {
+          "ok": false,
+          "reason": "actor_busy"
+        },
+        "pass": true
+      },
+      "gridRoundTrip": {
+        "pass": true,
+        "total": 324,
+        "maxErrorPx": 0
+      },
+      "durationMs": 507,
+      "cyclesLog": [
+        {
+          "cycle": 1,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 2,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 3,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 4,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 5,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 6,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 7,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 8,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 9,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 10,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 11,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 12,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 13,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 14,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 15,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 16,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 17,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 18,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 19,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        },
+        {
+          "cycle": 20,
+          "pass": true,
+          "requestOK": true,
+          "leaveOK": true,
+          "stepsIn": 24,
+          "stepsOut": 47,
+          "floatingPx": 0,
+          "footExposurePx": 0,
+          "legZonePx": 0,
+          "duplicateRender": 0,
+          "orderOK": true,
+          "cycles": 0,
+          "order": [
+            "desk_ai_01:chair-back",
+            "actor:gpt",
+            "desk_ai_01:desk-top",
+            "desk_ai_01:monitor"
+          ],
+          "anchorScreen": [
+            609.6,
+            370
+          ],
+          "contactScreen": [
+            609.6,
+            370
+          ],
+          "exit": {
+            "mode": "idle",
+            "pose": "idle",
+            "seatId": null,
+            "reservationCleared": true,
+            "atSpawn": true
+          }
+        }
+      ],
+      "order": [
+        "desk_ai_01:chair-back",
+        "actor:gpt",
+        "desk_ai_01:desk-top",
+        "desk_ai_01:monitor"
+      ],
+      "anchorScreen": [
+        609.6,
+        370
+      ],
+      "contactScreen": [
+        609.6,
+        370
+      ],
+      "timestamp": "2026-12-17T06:11:35.732Z"
+    },
+    "layout": {
+      "vw": 390,
+      "vh": 844,
+      "canvas": {
+        "x": 8,
+        "y": 70,
+        "w": 374,
+        "h": 249.328125
+      },
+      "panel": {
+        "x": 8,
+        "y": 375.328125,
+        "w": 374,
+        "h": 605
+      },
+      "scrollW": 390,
+      "panelBelowCanvas": true,
+      "canvasFits": true
+    },
+    "console": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "uniqueRequests": [
+      "http://127.0.0.1:8137/assets/v9/actors/gpt/idle.png",
+      "http://127.0.0.1:8137/assets/v9/actors/gpt/sit.png",
+      "http://127.0.0.1:8137/assets/v9/actors/gpt/walk.png",
+      "http://127.0.0.1:8137/assets/v9/furniture/desk-a/chair-back.png",
+      "http://127.0.0.1:8137/assets/v9/furniture/desk-a/desk-top.png",
+      "http://127.0.0.1:8137/assets/v9/furniture/desk-a/monitor.png",
+      "http://127.0.0.1:8137/assets/v9/room-base.png",
+      "http://127.0.0.1:8137/data/v9/actors.json",
+      "http://127.0.0.1:8137/data/v9/environments.json",
+      "http://127.0.0.1:8137/data/v9/furniture-catalog.json",
+      "http://127.0.0.1:8137/data/v9/map.json",
+      "http://127.0.0.1:8137/engine/depth-dag.js",
+      "http://127.0.0.1:8137/engine/loader.js",
+      "http://127.0.0.1:8137/engine/projection.js",
+      "http://127.0.0.1:8137/engine/renderer.js",
+      "http://127.0.0.1:8137/engine/seat.js",
+      "http://127.0.0.1:8137/lab/phase1.html"
+    ]
+  },
+  "summary": {
+    "desktopPass": true,
+    "mobilePass": true,
+    "desktopConsoleErrors": 0,
+    "mobileConsoleErrors": 0,
+    "desktopPageErrors": 0,
+    "mobilePageErrors": 0,
+    "externalRequests": [],
+    "legacyRequests": [],
+    "failedRequests": 0,
+    "allOk": true
+  }
+}

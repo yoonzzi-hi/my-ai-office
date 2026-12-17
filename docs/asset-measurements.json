@@ -1,0 +1,280 @@
+{
+  "files": {
+    "assets/v9/room-base.png": {
+      "width": 1200,
+      "height": 800,
+      "mode": "RGB",
+      "bytes": 838991,
+      "sha256": "aef286befe146d3e0589e674e86282854b48025d86004d59bfb9072a8f4704a5",
+      "hasAlpha": false
+    },
+    "assets/v9/furniture/desk-a/chair-back.png": {
+      "width": 320,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 6300,
+      "sha256": "151e45930db0dcbe7a71ffebeea26061c93508c741e4b62d1f4fa02aa8dc1bd2",
+      "hasAlpha": true
+    },
+    "assets/v9/furniture/desk-a/desk-top.png": {
+      "width": 320,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 7380,
+      "sha256": "d248d74b1d247fd6a851de2a771163e656616ee72c663fc30704b11dc0c54343",
+      "hasAlpha": true
+    },
+    "assets/v9/furniture/desk-a/monitor.png": {
+      "width": 320,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 4519,
+      "sha256": "e3cc17b2a7d48a7770aa15d120db4c0ddb7ed88feeaacc3b2a762013aebbcf92",
+      "hasAlpha": true
+    },
+    "assets/v9/actors/gpt/idle.png": {
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 43664,
+      "sha256": "df3aa29de48983a1f3b1a6c44e5a0e250d27811a4c7a2392fed547612c543255",
+      "hasAlpha": true
+    },
+    "assets/v9/actors/gpt/walk.png": {
+      "width": 1024,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 101718,
+      "sha256": "c70bce2dfac9dc23450a6ae76e5c5bc64e0544f48746d5e3ed5adc5a23eb6172",
+      "hasAlpha": true
+    },
+    "assets/v9/actors/gpt/sit.png": {
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 31793,
+      "sha256": "7f44b69f659db7f3b0239e3adebf97eac0e3aa11944807b20de8f6095321f8a4",
+      "hasAlpha": true
+    }
+  },
+  "actorMeasurements": {
+    "idle": {
+      "bbox": [
+        50,
+        39,
+        205,
+        242
+      ],
+      "topRow": 39,
+      "lastOpaqueRow": 242,
+      "heightPx": 204,
+      "centerX": 127.5,
+      "contactSpanX": [
+        92,
+        165
+      ],
+      "contactAnchor": [
+        128,
+        243
+      ],
+      "frame": {
+        "anchorPx": [
+          128,
+          243
+        ],
+        "scale": 0.55
+      }
+    },
+    "walkFrames": [
+      {
+        "bbox": [
+          50,
+          39,
+          205,
+          242
+        ],
+        "topRow": 39,
+        "lastOpaqueRow": 242,
+        "heightPx": 204,
+        "centerX": 127.5,
+        "contactSpanX": [
+          92,
+          165
+        ],
+        "contactAnchor": [
+          128,
+          243
+        ],
+        "anchorPx": [
+          128,
+          243
+        ]
+      },
+      {
+        "bbox": [
+          50,
+          40,
+          205,
+          242
+        ],
+        "topRow": 40,
+        "lastOpaqueRow": 242,
+        "heightPx": 203,
+        "centerX": 127.5,
+        "contactSpanX": [
+          96,
+          159
+        ],
+        "contactAnchor": [
+          128,
+          243
+        ],
+        "anchorPx": [
+          128,
+          243
+        ]
+      },
+      {
+        "bbox": [
+          50,
+          39,
+          205,
+          242
+        ],
+        "topRow": 39,
+        "lastOpaqueRow": 242,
+        "heightPx": 204,
+        "centerX": 127.5,
+        "contactSpanX": [
+          90,
+          163
+        ],
+        "contactAnchor": [
+          128,
+          243
+        ],
+        "anchorPx": [
+          128,
+          243
+        ]
+      },
+      {
+        "bbox": [
+          50,
+          40,
+          205,
+          242
+        ],
+        "topRow": 40,
+        "lastOpaqueRow": 242,
+        "heightPx": 203,
+        "centerX": 127.5,
+        "contactSpanX": [
+          103,
+          152
+        ],
+        "contactAnchor": [
+          128,
+          243
+        ],
+        "anchorPx": [
+          128,
+          243
+        ]
+      }
+    ],
+    "walk": {
+      "frameCount": 4,
+      "fps": 8,
+      "cell": [
+        256,
+        256
+      ],
+      "anchorPx": [
+        128,
+        243
+      ],
+      "scale": 0.55,
+      "topRows": [
+        39,
+        40,
+        39,
+        40
+      ],
+      "topShakePx": 1,
+      "bottomRows": [
+        242,
+        242,
+        242,
+        242
+      ]
+    },
+    "sit": {
+      "bbox": [
+        52,
+        30,
+        203,
+        189
+      ],
+      "topRow": 30,
+      "lastOpaqueRow": 189,
+      "heightPx": 160,
+      "centerX": 127.5,
+      "contactSpanX": [
+        124,
+        131
+      ],
+      "contactAnchor": [
+        128,
+        190
+      ],
+      "anchorPx": [
+        128,
+        190
+      ],
+      "measured": true,
+      "scale": 0.55
+    },
+    "headAnchor": {
+      "idle": [
+        128,
+        39
+      ],
+      "sit": [
+        128,
+        30
+      ],
+      "walk": [
+        128,
+        39
+      ]
+    }
+  },
+  "station": {
+    "desk": {
+      "x": 7,
+      "y": 8,
+      "w": 2,
+      "d": 1
+    },
+    "seat": {
+      "x": 7.8,
+      "y": 7.5
+    },
+    "entry": {
+      "x": 7.8,
+      "y": 6.5
+    },
+    "spawn": {
+      "x": 7.8,
+      "y": 5.5
+    },
+    "seatHeightTiles": 0.3,
+    "deskTopZ": 0.5,
+    "monitorPos": {
+      "x": 7.3,
+      "y": 8.7
+    },
+    "scale": 0.55
+  }
+}
