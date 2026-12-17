@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "build": "41581823b1",
+ "build": "b12d9f56e5",
  "generatedFrom": "tools/build_cache_manifest.py",
  "files": [
   "index.html",
@@ -44,6 +44,7 @@
   "assets/v9/actors/gpt/idle.png",
   "assets/v9/actors/gpt/sit.png",
   "assets/v9/actors/gpt/walk.png",
+  "assets/v9/fonts/PretendardVariable.woff2",
   "assets/v9/furniture/desk-b/chair-back.png",
   "assets/v9/furniture/desk-b/chair-seat.png",
   "assets/v9/furniture/desk-b/desk-top.png",

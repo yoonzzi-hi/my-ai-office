@@ -119,9 +119,35 @@ export class OfficeView {
     if (loading) loading.hidden = true;
     this.renderRoster();
     this._bindUI();
+    this.layout();
     this._autoSeat();
     requestAnimationFrame((t) => this._frame(t));
     window.__V9__.ready = true;
+  }
+
+  // Stage fitting (B안): the canvas keeps its 3:2 drawing surface; the stage box
+  // decides how much of it is visible. Tall boxes (phone) are covered so the eight
+  // characters stay large, wide boxes (desktop) are contained so nothing is cut.
+  layout() {
+    const stage = $('office-stage');
+    const inner = $('office-inner');
+    if (!stage || !inner) return;
+    const r = stage.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return;
+    const W = 1536, H = 1024;
+    const ar = r.width / r.height;
+    let w, h, dy = 0;
+    if (ar < 1.35) {                    // tall: fill the height, crop the sides
+      h = r.height; w = h * (W / H);
+      if (w < r.width) { w = r.width; h = w * (H / W); }
+      dy = 8;                           // 말풍선이 상단 유리 바에 덜 가리게 살짝 내린다
+    } else {                            // wide: fill the width, letterbox the sides
+      w = r.width; h = w * (H / W);
+      if (h > r.height) { h = r.height; w = h * (W / H); }
+    }
+    inner.style.width = Math.round(w) + 'px';
+    inner.style.height = Math.round(h) + 'px';
+    inner.style.top = dy + 'px';
   }
 
   _autoSeat() {
@@ -299,14 +325,15 @@ export class OfficeView {
     this.selected = this.selected === actorId ? null : actorId;
     this.state.ui.selected = this.selected;
     this.renderRoster();
+    // 피클은 총괄 카드가 상세를 대신한다 — 카드를 먼저 띄운 뒤 상세를 그려야 겹치지 않는다
+    if (this.selected === 'pickle' && window.MYAIOFFICE_V9 && window.MYAIOFFICE_V9.picklePop) {
+      try { window.MYAIOFFICE_V9.picklePop(); } catch (e) {}
+    }
     this.drawDetail();
     for (const cb of this.selectHandlers) { try { cb(this.selected); } catch (e) {} }
     if (this.selected) {
       const def = this.world.actors.actors.find(a => a.id === this.selected);
       const st = this.state.ui.statuses[this.selected];
-      if (this.selected === 'pickle' && window.MYAIOFFICE_V9 && window.MYAIOFFICE_V9.picklePop) {
-        try { window.MYAIOFFICE_V9.picklePop(); } catch (e) {}
-      }
       this.say(this.selected, st && st.key !== 'idle' ? st.label + ' 상태예요' : '부르셨어요?', 2200);
       const def2 = this._detailText(def);
       return def2;
@@ -434,6 +461,15 @@ export class OfficeView {
     const exit = $('imm-exit-btn');
     if (exit) exit.addEventListener('click', () => this.toggleImmersive(false));
 
+    let layoutTimer = null;
+    const relayout = () => {
+      clearTimeout(layoutTimer);
+      layoutTimer = setTimeout(() => this.layout(), 90);
+    };
+    window.addEventListener('resize', relayout);
+    window.addEventListener('orientationchange', relayout);
+    document.addEventListener('fullscreenchange', relayout);
+
     document.addEventListener('visibilitychange', () => {
       this.paused = document.hidden;
       this.lastT = 0;
@@ -465,6 +501,7 @@ export class OfficeView {
     } else if (document.fullscreenElement && !active) {
       document.exitFullscreen().catch(() => {});
     }
+    setTimeout(() => this.layout(), 80);
   }
 
   autoApply() {
@@ -515,6 +552,9 @@ export class OfficeView {
     const box = $('office-detail');
     if (!box) return;
     if (!this.selected) { box.hidden = true; return; }
+    // 피클은 총괄 카드(pkpop)가 상세를 대신한다 — 두 시트가 겹치지 않게
+    const pop = $('pickle-pop');
+    if (this.selected === 'pickle' && pop && !pop.hidden) { box.hidden = true; return; }
     const def = this.world.actors.actors.find(a => a.id === this.selected);
     const st = this.state.ui.statuses[this.selected];
     const tasks = (this._tasks || []).filter(t => AI_NAME_TO_ID[t.ai] === def.id);

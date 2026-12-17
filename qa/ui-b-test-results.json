@@ -1,0 +1,656 @@
+{
+ "url": "http://127.0.0.1:8161/index.html",
+ "checkedAt": "2026-12-17 18:57:40",
+ "mobile": {
+  "label": "mobile",
+  "ready": true,
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "dpr": 2,
+  "mobile": true,
+  "boot": {
+   "error": null,
+   "actors": 8,
+   "seated": 8,
+   "fps": 60,
+   "preset": "night",
+   "compactHud": true,
+   "hudBoxes": 8,
+   "canvas": [
+    538,
+    359
+   ]
+  },
+  "simulate": {
+   "tasks": 8,
+   "source": "live"
+  },
+  "typo": {
+   "sizes": {
+    "11": 72,
+    "13": 29,
+    "14": 13,
+    "18": 3
+   },
+   "fams": [
+    "Pretendard"
+   ],
+   "small": [],
+   "offTier": []
+  },
+  "layout": {
+   "docW": 390,
+   "vw": 390,
+   "hOverflowPx": 0,
+   "docH": 844,
+   "vh": 844,
+   "over": [],
+   "clip": [],
+   "resChips": [
+    {
+     "id": "res-seat",
+     "x": 10,
+     "y": 56,
+     "w": 88,
+     "h": 34,
+     "text": "착석8"
+    },
+    {
+     "id": "res-run",
+     "x": 104,
+     "y": 56,
+     "w": 88,
+     "h": 34,
+     "text": "진행4"
+    },
+    {
+     "id": "res-done",
+     "x": 198,
+     "y": 56,
+     "w": 88,
+     "h": 34,
+     "text": "완료2"
+    },
+    {
+     "id": "res-weather",
+     "x": 292,
+     "y": 56,
+     "w": 88,
+     "h": 34,
+     "text": "자동 밤"
+    }
+   ],
+   "stage": {
+    "w": 390,
+    "h": 358.8,
+    "top": 0
+   },
+   "inner": {
+    "w": 538,
+    "h": 359
+   },
+   "dock": {
+    "top": 780,
+    "h": 64
+   },
+   "drawer": {
+    "top": 340.8,
+    "bottom": 780
+   },
+   "fontLoaded": [
+    "Pretendard:loaded"
+   ]
+  },
+  "func": {
+   "tabs": [
+    {
+     "panel": "order",
+     "visible": true,
+     "selected": "true",
+     "scrollY": 0
+    },
+    {
+     "panel": "staff",
+     "visible": true,
+     "selected": "true",
+     "scrollY": 0
+    },
+    {
+     "panel": "road",
+     "visible": true,
+     "selected": "true",
+     "scrollY": 0
+    },
+    {
+     "panel": "dash",
+     "visible": true,
+     "selected": "true",
+     "scrollY": 0
+    }
+   ],
+   "sheet": {
+    "open": {
+     "open": true,
+     "top": 150.6,
+     "bottom": 844,
+     "ariaHidden": "false",
+     "expanded": "true"
+    },
+    "closed": {
+     "open": false,
+     "ariaHidden": "true"
+    },
+    "motion": {
+     "motion": false,
+     "label": "⏸ 모션 OFF",
+     "pressed": "false"
+    },
+    "speed": {
+     "speed": 1.5,
+     "checked": "true"
+    },
+    "chat": {
+     "on": true,
+     "label": "ON",
+     "pressed": "true"
+    },
+    "tod": {
+     "preset": "night",
+     "auto": false,
+     "checked": "true"
+    },
+    "report": {
+     "toast": "완료 업무 2건 — 업무 목록에서 확인하세요",
+     "sheetOpen": false,
+     "panel": "dash"
+    },
+    "weather": {
+     "before": {
+      "preset": "night",
+      "auto": false,
+      "chip": "밤"
+     },
+     "after": {
+      "preset": "rain",
+      "auto": false,
+      "chip": "비",
+      "toast": "배경 · 비"
+     }
+    },
+    "copy": {
+     "toast": "현재 상태 복사 완료! 뮤즈에 붙여넣어 지시를 이어가세요.",
+     "shown": true
+    }
+   },
+   "filters": {
+    "perFilter": {
+     "진행": {
+      "rows": 4,
+      "count": "진행 4건 · 전체 8건",
+      "pressed": [
+       "진행"
+      ]
+     },
+     "대기": {
+      "rows": 2,
+      "count": "대기 2건 · 전체 8건",
+      "pressed": [
+       "대기"
+      ]
+     },
+     "완료": {
+      "rows": 2,
+      "count": "완료 2건 · 전체 8건",
+      "pressed": [
+       "완료"
+      ]
+     },
+     "전체": {
+      "rows": 8,
+      "count": "오늘 8건",
+      "pressed": [
+       "전체"
+      ]
+     }
+    },
+    "assignPop": {
+     "open": true,
+     "ai": 6,
+     "status": 7,
+     "field": 4,
+     "expanded": "true"
+    },
+    "aiFilter": {
+     "rows": 2,
+     "toast": "배경 · 비"
+    }
+   },
+   "task": {
+    "opened": {
+     "open": true,
+     "detail": true,
+     "acts": 3,
+     "overflowY": {
+      "scrollH": 823,
+      "clientH": 320
+     }
+    },
+    "pending": {
+     "bar": true,
+     "text": "UP-2612174 · 업무 수정금리 동향 자료 조사 · 18:57에 담음카드에 수정사항·추가내용을 적어 주"
+    }
+   },
+   "characterSheet": {
+    "hidden": false,
+    "name": "GPT",
+    "status": "작업중",
+    "bottom": 772,
+    "top": 682.1,
+    "selected": "gpt",
+    "bubble": [
+     "gpt"
+    ]
+   },
+   "pickleCard": {
+    "hidden": false,
+    "nums": "2진행4대기2완료",
+    "bottom": 772,
+    "top": 475.1,
+    "detailHidden": true
+   },
+   "view": {
+    "zoom": {
+     "t": "scale(1.18)"
+    },
+    "imm": {
+     "imm": true,
+     "exitHidden": false,
+     "stage": [
+      390,
+      844
+     ],
+     "inner": [
+      1494,
+      996
+     ]
+    },
+    "immOff": {
+     "imm": false,
+     "exitHidden": true
+    }
+   },
+   "seats": {
+    "sitLeave": {
+     "allPass": true,
+     "passCount": 16,
+     "total": 16,
+     "aggregate": {
+      "floating": 0,
+      "footExposure": 0,
+      "duplicateRender": 0,
+      "orderFail": 0,
+      "cyclesFail": 0,
+      "requestFail": 0,
+      "exitFail": 0,
+      "slip": 0
+     },
+     "gridRoundTrip": {
+      "pass": true,
+      "total": 324,
+      "maxErrorPx": 0
+     },
+     "occupancy": {
+      "firstRequest": true,
+      "dummyWhileOccupied": {
+       "ok": false,
+       "reason": "seat_reserved"
+      },
+      "sameActorWhileSeated": {
+       "ok": false,
+       "reason": "actor_busy"
+      },
+      "pass": true
+     }
+    },
+    "after": {
+     "seated": 0
+    }
+   }
+  },
+  "shotFull": "/workspace/work/v90/repo/qa/evidence/ui-b-mobile.png",
+  "shotCard": "/workspace/work/v90/repo/qa/evidence/ui-b-mobile-card.png",
+  "shotStage": "/workspace/work/v90/repo/qa/evidence/ui-b-mobile-stage.png",
+  "shotSheet": "/workspace/work/v90/repo/qa/evidence/ui-b-mobile-sheet.png",
+  "shotOrder": "/workspace/work/v90/repo/qa/evidence/ui-b-mobile-order.png",
+  "console": [],
+  "consoleErrors": 0
+ },
+ "desktop": {
+  "label": "desktop",
+  "ready": true,
+  "viewport": {
+   "width": 1280,
+   "height": 1000
+  },
+  "dpr": 1,
+  "mobile": false,
+  "boot": {
+   "error": null,
+   "actors": 8,
+   "seated": 8,
+   "fps": 60,
+   "preset": "night",
+   "compactHud": false,
+   "hudBoxes": 8,
+   "canvas": [
+    730,
+    487
+   ]
+  },
+  "simulate": {
+   "tasks": 8,
+   "source": "live"
+  },
+  "typo": {
+   "sizes": {
+    "11": 72,
+    "13": 29,
+    "14": 13,
+    "18": 3
+   },
+   "fams": [
+    "Pretendard"
+   ],
+   "small": [],
+   "offTier": []
+  },
+  "layout": {
+   "docW": 1280,
+   "vw": 1280,
+   "hOverflowPx": 0,
+   "docH": 1000,
+   "vh": 1000,
+   "over": [],
+   "clip": [],
+   "resChips": [
+    {
+     "id": "res-seat",
+     "x": 106,
+     "y": 56,
+     "w": 262.5,
+     "h": 34,
+     "text": "착석8"
+    },
+    {
+     "id": "res-run",
+     "x": 374.5,
+     "y": 56,
+     "w": 262.5,
+     "h": 34,
+     "text": "진행4"
+    },
+    {
+     "id": "res-done",
+     "x": 643,
+     "y": 56,
+     "w": 262.5,
+     "h": 34,
+     "text": "완료2"
+    },
+    {
+     "id": "res-weather",
+     "x": 911.5,
+     "y": 56,
+     "w": 262.5,
+     "h": 34,
+     "text": "자동 밤"
+    }
+   ],
+   "stage": {
+    "w": 1100,
+    "h": 486.7,
+    "top": 0
+   },
+   "inner": {
+    "w": 730,
+    "h": 487
+   },
+   "dock": {
+    "top": 936,
+    "h": 64
+   },
+   "drawer": {
+    "top": 468.7,
+    "bottom": 936
+   },
+   "fontLoaded": [
+    "Pretendard:loaded"
+   ]
+  },
+  "func": {
+   "tabs": [
+    {
+     "panel": "order",
+     "visible": true,
+     "selected": "true",
+     "scrollY": 0
+    },
+    {
+     "panel": "staff",
+     "visible": true,
+     "selected": "true",
+     "scrollY": 0
+    },
+    {
+     "panel": "road",
+     "visible": true,
+     "selected": "true",
+     "scrollY": 0
+    },
+    {
+     "panel": "dash",
+     "visible": true,
+     "selected": "true",
+     "scrollY": 0
+    }
+   ],
+   "sheet": {
+    "open": {
+     "open": true,
+     "top": 348.6,
+     "bottom": 1000,
+     "ariaHidden": "false",
+     "expanded": "true"
+    },
+    "closed": {
+     "open": false,
+     "ariaHidden": "true"
+    },
+    "motion": {
+     "motion": false,
+     "label": "⏸ 모션 OFF",
+     "pressed": "false"
+    },
+    "speed": {
+     "speed": 1.5,
+     "checked": "true"
+    },
+    "chat": {
+     "on": true,
+     "label": "ON",
+     "pressed": "true"
+    },
+    "tod": {
+     "preset": "night",
+     "auto": false,
+     "checked": "true"
+    },
+    "report": {
+     "toast": "완료 업무 2건 — 업무 목록에서 확인하세요",
+     "sheetOpen": false,
+     "panel": "dash"
+    },
+    "weather": {
+     "before": {
+      "preset": "night",
+      "auto": false,
+      "chip": "밤"
+     },
+     "after": {
+      "preset": "rain",
+      "auto": false,
+      "chip": "비",
+      "toast": "배경 · 비"
+     }
+    },
+    "copy": {
+     "toast": "현재 상태 복사 완료! 뮤즈에 붙여넣어 지시를 이어가세요.",
+     "shown": true
+    }
+   },
+   "filters": {
+    "perFilter": {
+     "진행": {
+      "rows": 4,
+      "count": "진행 4건 · 전체 8건",
+      "pressed": [
+       "진행"
+      ]
+     },
+     "대기": {
+      "rows": 2,
+      "count": "대기 2건 · 전체 8건",
+      "pressed": [
+       "대기"
+      ]
+     },
+     "완료": {
+      "rows": 2,
+      "count": "완료 2건 · 전체 8건",
+      "pressed": [
+       "완료"
+      ]
+     },
+     "전체": {
+      "rows": 8,
+      "count": "오늘 8건",
+      "pressed": [
+       "전체"
+      ]
+     }
+    },
+    "assignPop": {
+     "open": true,
+     "ai": 6,
+     "status": 7,
+     "field": 4,
+     "expanded": "true"
+    },
+    "aiFilter": {
+     "rows": 2,
+     "toast": "배경 · 비"
+    }
+   },
+   "task": {
+    "opened": {
+     "open": true,
+     "detail": true,
+     "acts": 3,
+     "overflowY": {
+      "scrollH": 635,
+      "clientH": 348
+     }
+    },
+    "pending": {
+     "bar": true,
+     "text": "UP-2612174 · 업무 수정금리 동향 자료 조사 · 18:58에 담음카드에 수정사항·추가내용을 적어 주"
+    }
+   },
+   "characterSheet": {
+    "hidden": false,
+    "name": "GPT",
+    "status": "작업중",
+    "bottom": 928,
+    "top": 838.1,
+    "selected": "gpt",
+    "bubble": [
+     "gpt"
+    ]
+   },
+   "pickleCard": {
+    "hidden": false,
+    "nums": "2진행4대기2완료",
+    "bottom": 928,
+    "top": 631.1,
+    "detailHidden": true
+   },
+   "view": {
+    "zoom": {
+     "t": "scale(1.18)"
+    },
+    "imm": {
+     "imm": true,
+     "exitHidden": false,
+     "stage": [
+      1280,
+      1000
+     ],
+     "inner": [
+      1770,
+      1180
+     ]
+    },
+    "immOff": {
+     "imm": false,
+     "exitHidden": true
+    }
+   },
+   "seats": {
+    "sitLeave": {
+     "allPass": true,
+     "passCount": 16,
+     "total": 16,
+     "aggregate": {
+      "floating": 0,
+      "footExposure": 0,
+      "duplicateRender": 0,
+      "orderFail": 0,
+      "cyclesFail": 0,
+      "requestFail": 0,
+      "exitFail": 0,
+      "slip": 0
+     },
+     "gridRoundTrip": {
+      "pass": true,
+      "total": 324,
+      "maxErrorPx": 0
+     },
+     "occupancy": {
+      "firstRequest": true,
+      "dummyWhileOccupied": {
+       "ok": false,
+       "reason": "seat_reserved"
+      },
+      "sameActorWhileSeated": {
+       "ok": false,
+       "reason": "actor_busy"
+      },
+      "pass": true
+     }
+    },
+    "after": {
+     "seated": 0
+    }
+   }
+  },
+  "shotFull": "/workspace/work/v90/repo/qa/evidence/ui-b-desktop.png",
+  "shotCard": "/workspace/work/v90/repo/qa/evidence/ui-b-desktop-card.png",
+  "shotStage": "/workspace/work/v90/repo/qa/evidence/ui-b-desktop-stage.png",
+  "shotSheet": "/workspace/work/v90/repo/qa/evidence/ui-b-desktop-sheet.png",
+  "shotOrder": "/workspace/work/v90/repo/qa/evidence/ui-b-desktop-order.png",
+  "console": [],
+  "consoleErrors": 0
+ }
+}
