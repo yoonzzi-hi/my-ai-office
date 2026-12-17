@@ -8,7 +8,7 @@
 - 기준: `mapVersion v9-alpha-002` · `catalogVersion v9-catalog-002` · projection-lock(64×32, 원점 600,154, 18×18, 96px/unit)
 - 검증 환경: headless Chromium(Playwright, Linux, software GL) · desktop 1280×1000 DPR1 · mobile 390×844 DPR2(`is_mobile`, 터치)
 - 실행 스크립트: `tools/run_d5_test.py` (신규) · 원본: `qa/evidence/d5-test-results.json`, `qa/evidence/d5-part-{desktop,mobile}.json`
-- 교차 검수: `qa/d5-cross-review.md` (제미나이·그록 원문 링크 포함)
+- 교차 검수: `qa/d5-cross-review.md` (원문: `qa/evidence/d5-review-gemini.pdf`, `qa/evidence/d5-review-grok.pdf`)
 - 실기기: **검증 대기** (Android 터치·PWA 설치·실측 FPS/발열 — D6)
 
 ---
@@ -227,7 +227,7 @@
 | `main` / `origin/main` | `420b263` | **0 (푸시 없음)** |
 | `archive/v8.4` / `origin/archive/v8.4` | `420b263` | 0 |
 | 태그 `v8.4` | `420b263` | 0 |
-| 작업 브랜치 | `rebuild/v9.0` (D4 `ea16272` 위 D5 커밋) | 로컬 전용 |
+| 작업 브랜치 | `rebuild/v9.0` — D5 `fae6657`(문서·증거) + D7 커밋(PDF 증거) | 로컬 전용, `origin` 푸시 없음 |
 
 ## 11. D6로 넘기는 것 (main 병합·Pages 배포 판단용)
 
