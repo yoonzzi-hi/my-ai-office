@@ -1,0 +1,338 @@
+{
+ "url": "https://yoonzzi-hi.github.io/my-ai-office/",
+ "expectBuild": "61ce81ded2",
+ "checkedAt": "2026-12-17 23:04:50",
+ "desktop": {
+  "build": "61ce81ded2",
+  "errors": {
+   "console": [],
+   "page": [],
+   "failed": []
+  },
+  "boot": {
+   "actors": 8,
+   "fps": 60
+  },
+  "initial": {
+   "zoom": 1,
+   "pan": {
+    "x": 0,
+    "y": 0
+   },
+   "min": 1,
+   "max": 2.4,
+   "moved": false,
+   "covers": true,
+   "stage": {
+    "w": 1100,
+    "h": 486.7,
+    "innerW": 730,
+    "innerH": 487
+   },
+   "limits": {
+    "xMin": 185,
+    "xMax": -185,
+    "yMin": -0.14,
+    "yMax": 0.14
+   },
+   "selected": null,
+   "transform": "translate3d(0px, 0px, 0px) scale(1)"
+  },
+  "zoom": {
+   "zoom": 1.6,
+   "pan": {
+    "x": 0,
+    "y": 0
+   },
+   "min": 1,
+   "max": 2.4,
+   "moved": true,
+   "covers": true,
+   "stage": {
+    "w": 1100,
+    "h": 486.7,
+    "innerW": 730,
+    "innerH": 487
+   },
+   "limits": {
+    "xMin": -34,
+    "xMax": 34,
+    "yMin": -146.24,
+    "yMax": 146.24
+   },
+   "selected": null,
+   "transform": "translate3d(0px, 0px, 0px) scale(1.6)"
+  },
+  "pan": {
+   "zoom": 1.6,
+   "pan": {
+    "x": -34,
+    "y": -42
+   },
+   "min": 1,
+   "max": 2.4,
+   "moved": true,
+   "covers": true,
+   "stage": {
+    "w": 1100,
+    "h": 486.7,
+    "innerW": 730,
+    "innerH": 487
+   },
+   "limits": {
+    "xMin": -34,
+    "xMax": 34,
+    "yMin": -146.24,
+    "yMax": 146.24
+   },
+   "selected": null,
+   "transform": "translate3d(-34px, -42px, 0px) scale(1.6)"
+  },
+  "reset": {
+   "zoom": 1,
+   "pan": {
+    "x": 0,
+    "y": 0
+   },
+   "min": 1,
+   "max": 2.4,
+   "moved": false,
+   "covers": true,
+   "stage": {
+    "w": 1100,
+    "h": 486.7,
+    "innerW": 730,
+    "innerH": 487
+   },
+   "limits": {
+    "xMin": 185,
+    "xMax": -185,
+    "yMin": -0.14,
+    "yMax": 0.14
+   },
+   "selected": null,
+   "transform": "translate3d(0px, 0px, 0px) scale(1)"
+  },
+  "requests": [
+   "",
+   "app/office.js",
+   "assets/v9/actors/boss/idle.png",
+   "assets/v9/actors/boss/sit.png",
+   "assets/v9/actors/boss/walk.png",
+   "assets/v9/actors/claude/idle.png",
+   "assets/v9/actors/claude/sit.png",
+   "assets/v9/actors/claude/walk.png",
+   "assets/v9/actors/gemini/idle.png",
+   "assets/v9/actors/gemini/sit.png",
+   "assets/v9/actors/gemini/walk.png",
+   "assets/v9/actors/gpt/idle.png",
+   "assets/v9/actors/gpt/sit.png",
+   "assets/v9/actors/gpt/walk.png",
+   "assets/v9/actors/grok/idle.png",
+   "assets/v9/actors/grok/sit.png",
+   "assets/v9/actors/grok/walk.png",
+   "assets/v9/actors/muse/idle.png",
+   "assets/v9/actors/muse/sit.png",
+   "assets/v9/actors/muse/walk.png",
+   "assets/v9/actors/pickle/idle.png",
+   "assets/v9/actors/pickle/sit.png",
+   "assets/v9/actors/pickle/walk.png",
+   "assets/v9/actors/wife/idle.png",
+   "assets/v9/actors/wife/sit.png",
+   "assets/v9/actors/wife/walk.png",
+   "assets/v9/fonts/PretendardVariable.woff2",
+   "assets/v9/furniture/desk-a/chair-back.png",
+   "assets/v9/furniture/desk-a/chair-seat.png",
+   "assets/v9/furniture/desk-a/desk-top.png",
+   "assets/v9/furniture/desk-a/monitor.png",
+   "assets/v9/furniture/desk-b/chair-back.png",
+   "assets/v9/furniture/desk-b/chair-seat.png",
+   "assets/v9/furniture/desk-b/desk-top.png",
+   "assets/v9/furniture/desk-b/monitor.png",
+   "assets/v9/room-base.png",
+   "data/v9/actors.json",
+   "data/v9/cache-manifest.json",
+   "data/v9/environments.json",
+   "data/v9/furniture-catalog.json"
+  ]
+ },
+ "mobile": {
+  "build": "61ce81ded2",
+  "errors": {
+   "console": [],
+   "page": [],
+   "failed": []
+  },
+  "boot": {
+   "actors": 8,
+   "fps": 60
+  },
+  "initial": {
+   "zoom": 1,
+   "pan": {
+    "x": 0,
+    "y": -7.9
+   },
+   "min": 1,
+   "max": 2.4,
+   "moved": false,
+   "covers": true,
+   "stage": {
+    "w": 390,
+    "h": 358.8,
+    "innerW": 538,
+    "innerH": 359
+   },
+   "limits": {
+    "xMin": -74,
+    "xMax": 74,
+    "yMin": -8.1,
+    "yMax": -7.9
+   },
+   "selected": null,
+   "transform": "translate3d(0px, -7.9px, 0px) scale(1)"
+  },
+  "zoom": {
+   "zoom": 1.6,
+   "pan": {
+    "x": 0,
+    "y": -12.64
+   },
+   "min": 1,
+   "max": 2.4,
+   "moved": true,
+   "covers": true,
+   "stage": {
+    "w": 390,
+    "h": 358.8,
+    "innerW": 538,
+    "innerH": 359
+   },
+   "limits": {
+    "xMin": -235.4,
+    "xMax": 235.4,
+    "yMin": -115.8,
+    "yMax": 99.8
+   },
+   "selected": null,
+   "transform": "translate3d(0px, -12.64px, 0px) scale(1.6)"
+  },
+  "pinch": {
+   "zoom": 2.4,
+   "pan": {
+    "x": 0,
+    "y": -20.26
+   },
+   "min": 1,
+   "max": 2.4,
+   "moved": true,
+   "covers": true,
+   "stage": {
+    "w": 390,
+    "h": 358.8,
+    "innerW": 538,
+    "innerH": 359
+   },
+   "limits": {
+    "xMin": -450.6,
+    "xMax": 450.6,
+    "yMin": -259.4,
+    "yMax": 243.4
+   },
+   "selected": null,
+   "transform": "translate3d(0px, -20.26px, 0px) scale(2.4)"
+  },
+  "pan": {
+   "zoom": 2.4,
+   "pan": {
+    "x": -84,
+    "y": -62.26
+   },
+   "min": 1,
+   "max": 2.4,
+   "moved": true,
+   "covers": true,
+   "stage": {
+    "w": 390,
+    "h": 358.8,
+    "innerW": 538,
+    "innerH": 359
+   },
+   "limits": {
+    "xMin": -450.6,
+    "xMax": 450.6,
+    "yMin": -259.4,
+    "yMax": 243.4
+   },
+   "selected": null,
+   "transform": "translate3d(-84px, -62.26px, 0px) scale(2.4)"
+  },
+  "reset": {
+   "zoom": 1,
+   "pan": {
+    "x": 0,
+    "y": -7.9
+   },
+   "min": 1,
+   "max": 2.4,
+   "moved": false,
+   "covers": true,
+   "stage": {
+    "w": 390,
+    "h": 358.8,
+    "innerW": 538,
+    "innerH": 359
+   },
+   "limits": {
+    "xMin": -74,
+    "xMax": 74,
+    "yMin": -8.1,
+    "yMax": -7.9
+   },
+   "selected": null,
+   "transform": "translate3d(0px, -7.9px, 0px) scale(1)"
+  },
+  "requests": [
+   "",
+   "app/office.js",
+   "assets/v9/actors/boss/idle.png",
+   "assets/v9/actors/boss/sit.png",
+   "assets/v9/actors/boss/walk.png",
+   "assets/v9/actors/claude/idle.png",
+   "assets/v9/actors/claude/sit.png",
+   "assets/v9/actors/claude/walk.png",
+   "assets/v9/actors/gemini/idle.png",
+   "assets/v9/actors/gemini/sit.png",
+   "assets/v9/actors/gemini/walk.png",
+   "assets/v9/actors/gpt/idle.png",
+   "assets/v9/actors/gpt/sit.png",
+   "assets/v9/actors/gpt/walk.png",
+   "assets/v9/actors/grok/idle.png",
+   "assets/v9/actors/grok/sit.png",
+   "assets/v9/actors/grok/walk.png",
+   "assets/v9/actors/muse/idle.png",
+   "assets/v9/actors/muse/sit.png",
+   "assets/v9/actors/muse/walk.png",
+   "assets/v9/actors/pickle/idle.png",
+   "assets/v9/actors/pickle/sit.png",
+   "assets/v9/actors/pickle/walk.png",
+   "assets/v9/actors/wife/idle.png",
+   "assets/v9/actors/wife/sit.png",
+   "assets/v9/actors/wife/walk.png",
+   "assets/v9/fonts/PretendardVariable.woff2",
+   "assets/v9/furniture/desk-a/chair-back.png",
+   "assets/v9/furniture/desk-a/chair-seat.png",
+   "assets/v9/furniture/desk-a/desk-top.png",
+   "assets/v9/furniture/desk-a/monitor.png",
+   "assets/v9/furniture/desk-b/chair-back.png",
+   "assets/v9/furniture/desk-b/chair-seat.png",
+   "assets/v9/furniture/desk-b/desk-top.png",
+   "assets/v9/furniture/desk-b/monitor.png",
+   "assets/v9/room-base.png",
+   "data/v9/actors.json",
+   "data/v9/cache-manifest.json",
+   "data/v9/environments.json",
+   "data/v9/furniture-catalog.json"
+  ]
+ }
+}
