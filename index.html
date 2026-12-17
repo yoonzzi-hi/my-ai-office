@@ -82,6 +82,8 @@
   [hidden]{display:none!important}
   a{color:inherit}
   #panel-order,#panel-staff,#panel-road{display:block}
+  /* 안드로이드 Chrome·PWA 세로 스와이프가 당겨서 새로고침으로 새지 않게 */
+  html,body{overscroll-behavior-y:none}
 
   /* ---------- 상단 HUD (유리 바 + 리소스 칩) ---------- */
   .topbar{
@@ -179,10 +181,20 @@
     content:"";position:absolute;inset:0;pointer-events:none;z-index:6;
     transition:background 1.2s ease;background:var(--tod-tint,transparent);
   }
-  .office-inner[data-tod="pm"]{--tod-tint:linear-gradient(180deg,rgba(255,166,80,.10),rgba(120,60,10,.06))}
-  .office-inner[data-tod="night"]{--tod-tint:linear-gradient(180deg,rgba(24,34,88,.22),rgba(8,12,40,.28))}
-  .office-inner[data-tod="rain"]{--tod-tint:linear-gradient(180deg,rgba(80,100,130,.10),rgba(40,60,90,.08))}
-  .office-inner[data-tod="snow"]{--tod-tint:linear-gradient(180deg,rgba(190,215,240,.10),rgba(120,150,190,.08))}
+  .office-inner[data-tod="pm"],.office-bleed[data-tod="pm"]{--tod-tint:linear-gradient(180deg,rgba(255,166,80,.10),rgba(120,60,10,.06))}
+  .office-inner[data-tod="night"],.office-bleed[data-tod="night"]{--tod-tint:linear-gradient(180deg,rgba(24,34,88,.22),rgba(8,12,40,.28))}
+  .office-inner[data-tod="rain"],.office-bleed[data-tod="rain"]{--tod-tint:linear-gradient(180deg,rgba(80,100,130,.10),rgba(40,60,90,.08))}
+  .office-inner[data-tod="snow"],.office-bleed[data-tod="snow"]{--tod-tint:linear-gradient(180deg,rgba(190,215,240,.10),rgba(120,150,190,.08))}
+  /* 그림이 HUD·드로어 뒤로 비켜난 띠 — 그림 가장자리 색으로 이어 붙인다 */
+  .office-bleed{
+    position:absolute;left:0;right:0;top:0;height:0;z-index:0;pointer-events:none;
+    background-color:var(--stage-fill-top,#EEF0F4);transition:background-color 1.2s ease;
+  }
+  .office-bleed.bot{top:auto;bottom:0;background-color:var(--stage-fill-bot,#E9D7B9)}
+  .office-bleed::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:var(--tod-tint,transparent);transition:background 1.2s ease;
+  }
   #office-canvas{
     display:block;width:100%;height:100%;position:relative;z-index:1;
     pointer-events:auto;touch-action:none;image-rendering:auto;
@@ -879,6 +891,8 @@
 
     <section class="office" id="office" aria-label="AI 사무실 오피스 뷰">
       <div class="office-stage" id="office-stage">
+        <div class="office-bleed top" id="office-bleed-top" aria-hidden="true" hidden></div>
+        <div class="office-bleed bot" id="office-bleed-bot" aria-hidden="true" hidden></div>
         <div class="office-inner" id="office-inner">
           <canvas id="office-canvas" width="1200" height="800" role="img"
                   aria-label="MY AI OFFICE — 대표실 2석과 AI 사무실 6석, 여덟 명이 근무하는 2:1 클레이 오피스"></canvas>

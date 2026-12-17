@@ -106,6 +106,7 @@ export class OfficeView {
     this._tapTimer = null;
     this._lastTap = null;
     this._userMoved = false;     // 사용자가 직접 확대·이동했는지(탭 지연 판단)
+    this._fillTicks = 0;         // 부팅 직후 몇 프레임은 여백 색을 다시 잡는다(그림이 늦게 완성되는 경우)
   }
 
   // ------------------------------------------------------------------ boot
@@ -124,6 +125,7 @@ export class OfficeView {
     }
     this.applyPreset(localStorage.getItem('office_tod') || 'am', true);
     this.renderer.draw(this.state);
+    this._sampleStageFill();      // 무대 여백을 메울 그림 가장자리 색
     this.ready = true;
     const loading = $('office-loading');
     if (loading) loading.hidden = true;
@@ -158,7 +160,10 @@ export class OfficeView {
     inner.style.width = Math.round(w) + 'px';
     inner.style.height = Math.round(h) + 'px';
     inner.style.top = dy + 'px';
-    this.applyStage();     // 크기가 바뀌면 팬 한계도 바뀐다 — 경계 밖으로 나가지 않게 다시 맞춘다
+    // 크기가 바뀌면 팬 한계도 바뀐다 — 처음 자리라면 빈틈 없는 자리로 다시 앉히고,
+    // 사용자가 옮겨 둔 상태라면 그 자리를 유지한 채 한계 안으로만 당긴다.
+    if (!this._userMoved && this.zoom <= this.ZOOM_MIN + 1e-6) this.homeView();
+    else this.applyStage();
   }
 
   // ------------------------------------------------ 무대 보기: 줌 · 팬 (D6)
@@ -179,22 +184,51 @@ export class OfficeView {
     return { r, w, h, left0, top0, cx: left0 + w / 2, cy: top0 + h / 2 };
   }
 
-  /** 팬 허용 범위 — 어떤 값이든 빈 여백(검은/베이지 띠)이 보이지 않는 구간
-   *  transform-origin 이 캔버스 중앙이므로, 확대된 그림은 `c ± w·z/2` 를 차지한다. */
-  _panLimits(z) {
+  /** 사용자가 실제로 볼 수 있는 무대 영역 — 위는 유리 HUD, 아래는 업무 보드 드로어가
+   *  덮고 있는 띠를 뺀다. 모바일(390×844)에서는 0~98px 가 HUD, 340.8~358.8px 가 드로어라
+   *  무대 358.8px 중 보이는 창은 98~340.8px(약 243px)뿐이다. */
+  _visibleRect() {
+    const g = this._stageGeom();
+    if (!g) return null;
+    const r = g.r;
+    let top = r.top, bottom = r.bottom;
+    const tb = $('topbar');
+    if (tb) {
+      const t = tb.getBoundingClientRect();
+      if (t.height > 1) top = Math.min(bottom, Math.max(top, t.bottom));
+    }
+    const dr = document.querySelector('.drawer');
+    if (dr) {
+      const d = dr.getBoundingClientRect();
+      if (d.height > 1) bottom = Math.max(top, Math.min(bottom, d.top));
+    }
+    // 몰입모드 등으로 가시 창이 거의 남지 않으면 무대 전체를 기준으로 돌아간다
+    if (!(bottom - top > 40)) { top = r.top; bottom = r.bottom; }
+    return { left: r.left, right: r.right, top, bottom, w: r.width, h: bottom - top };
+  }
+
+  /** 팬 허용 범위 — 어떤 값이든 빈 여백이 보이지 않는 구간.
+   *  transform-origin 이 캔버스 중앙이므로, 확대된 그림은 `c ± w·z/2` 를 차지한다.
+   *  base=true 는 무대 사각형 전체를 덮는 한계(처음 자리) — 그 밖에는 HUD·드로어가
+   *  덮은 띠까지 쓸 수 있어, zoom=1 에서도 위쪽(대표실·천장)과 아래쪽을 훑어볼 수 있다. */
+  _panLimits(z, base) {
     const g = this._stageGeom();
     if (!g) return null;
     const hw = g.w * z / 2, hh = g.h * z / 2;
+    let v = null;
+    if (!base) v = this._visibleRect();
+    if (!v) v = { left: g.r.left, right: g.r.right, top: g.r.top, bottom: g.r.bottom };
     return {
-      xMin: g.r.right - g.cx - hw,   // 오른쪽 끝이 무대 오른쪽에 닿는 위치
-      xMax: g.r.left - g.cx + hw,    // 왼쪽 끝이 무대 왼쪽에 닿는 위치
-      yMin: g.r.bottom - g.cy - hh,
-      yMax: g.r.top - g.cy + hh,
+      xMin: v.right - g.cx - hw,   // 오른쪽 끝이 보이는 오른쪽에 닿는 위치
+      xMax: v.left - g.cx + hw,    // 왼쪽 끝이 보이는 왼쪽에 닿는 위치
+      yMin: v.bottom - g.cy - hh,  // 아래 끝이 보이는 아래(드로어 경계)에 닿는 위치
+      yMax: v.top - g.cy + hh,     // 위 끝이 보이는 위(HUD 아래)에 닿는 위치
+      base: !!base,
     };
   }
 
-  clampPan() {
-    const lim = this._panLimits(this.zoom);
+  clampPan(base) {
+    const lim = this._panLimits(this.zoom, base);
     if (!lim) return;
     // 그림이 무대보다 작으면(데스크톱 레터박스) 이동할 곳이 없다 → 중앙
     this.pan.x = lim.xMin > lim.xMax ? 0 : Math.min(lim.xMax, Math.max(lim.xMin, this.pan.x));
@@ -208,6 +242,52 @@ export class OfficeView {
     if (!inner) return;
     this.clampPan();
     inner.style.transform = 'translate3d(' + this.pan.x.toFixed(2) + 'px, ' + this.pan.y.toFixed(2) + 'px, 0) scale(' + this.zoom + ')';
+    this._syncBleed();
+  }
+
+  /** 그림이 무대 위/아래로 비켜난 만큼 그 자리를 그림 가장자리 색으로 메운다.
+   *  HUD·드로어 뒤로 숨는 띠라 눈에 띄지 않고, 보이는 창은 언제나 그림이 덮는다.
+   *  띠의 좌우 폭은 그림과 같게 맞춘다(데스크톱 레터박스에서도 이음매가 생기지 않게). */
+  _syncBleed() {
+    const g = this._stageGeom();
+    if (!g) return;
+    const inner = $('office-inner');
+    const hh = g.h * this.zoom / 2;
+    const top = g.cy - hh + this.pan.y;      // 그림 위쪽 끝(화면 좌표)
+    const bot = g.cy + hh + this.pan.y;      // 그림 아래쪽 끝
+    const gapTop = Math.max(0, Math.min(g.r.height, top - g.r.top));
+    const gapBot = Math.max(0, Math.min(g.r.height, g.r.bottom - bot));
+    const ir = inner ? inner.getBoundingClientRect() : null;
+    const left = ir ? Math.max(0, ir.left - g.r.left) : 0;
+    const right = ir ? Math.max(0, g.r.right - ir.right) : 0;
+    const et = $('office-bleed-top'), eb = $('office-bleed-bot');
+    for (const el of [et, eb]) {
+      if (!el) continue;
+      el.style.left = left.toFixed(1) + 'px';
+      el.style.right = right.toFixed(1) + 'px';
+    }
+    if (et) { et.style.height = gapTop.toFixed(1) + 'px'; et.hidden = gapTop < 0.5; }
+    if (eb) { eb.style.height = gapBot.toFixed(1) + 'px'; eb.hidden = gapBot < 0.5; }
+    this._gap = { top: +gapTop.toFixed(2), bottom: +gapBot.toFixed(2), left: +left.toFixed(1), right: +right.toFixed(1) };
+  }
+
+  /** 무대 여백을 메울 색 — 캔버스 가장자리 줄의 평균색(밤·비 틴트는 CSS 가 같은 방식으로 덮는다) */
+  _sampleStageFill() {
+    const c = this.canvas;
+    if (!c || !c.width) return;
+    try {
+      const ctx = c.getContext('2d');
+      const avg = (d) => {
+        let r = 0, g2 = 0, b = 0, n = 0;
+        for (let i = 0; i < d.length; i += 4) { r += d[i]; g2 += d[i + 1]; b += d[i + 2]; n++; }
+        return n ? 'rgb(' + Math.round(r / n) + ',' + Math.round(g2 / n) + ',' + Math.round(b / n) + ')' : null;
+      };
+      const top = avg(ctx.getImageData(0, 0, c.width, 2).data);
+      const bot = avg(ctx.getImageData(0, Math.max(0, c.height - 2), c.width, 2).data);
+      const rs = document.documentElement.style;
+      if (top) rs.setProperty('--stage-fill-top', top);
+      if (bot) rs.setProperty('--stage-fill-bot', bot);
+    } catch (e) { /* 캔버스를 읽을 수 없으면 CSS 기본색을 쓴다 */ }
   }
 
   /** 핀치 중심점(anchor, 화면 좌표) 아래의 그림이 제자리에 남도록 확대·축소 */
@@ -237,9 +317,16 @@ export class OfficeView {
   /** 두 번 탭 / 축소 버튼의 종착점 — 확대·이동을 처음 상태로 되돌린다 */
   resetView() {
     this.zoom = this.ZOOM_MIN;
+    this._userMoved = false;
+    return this.homeView();
+  }
+
+  /** 처음 자리 — 그림이 무대를 빈틈없이 덮는 가장 가까운 위치(모바일 크롭은 중앙).
+   *  팬 한계는 HUD·드로어가 덮은 띠까지 허용하므로, 처음에는 스스로 그 자리에 앉힌다. */
+  homeView() {
     this.pan.x = 0;
     this.pan.y = 0;
-    this._userMoved = false;
+    this.clampPan(true);     // base=true → 무대 전체를 덮는 한계
     this.applyStage();
     return this.zoomState();
   }
@@ -247,7 +334,8 @@ export class OfficeView {
   zoomState() {
     const g = this._stageGeom();
     const lim = this._panLimits(this.zoom);
-    let covers = null;
+    const v = this._visibleRect();
+    let covers = null, visibleCovered = null;
     if (g) {
       const ir = $('office-inner').getBoundingClientRect();
       const e = 0.6;   // 서브픽셀 반올림 여유
@@ -258,6 +346,8 @@ export class OfficeView {
         return Math.abs((a0 + a1) / 2 - (s0 + s1) / 2) <= 1.2;
       };
       covers = axisOk(ir.left, ir.right, g.r.left, g.r.right) && axisOk(ir.top, ir.bottom, g.r.top, g.r.bottom);
+      // '눈에 보이는 창' 기준 — 상하 드래그로 HUD·드로어 띠까지 쓰더라도 여기는 항상 덮인다
+      if (v) visibleCovered = axisOk(ir.left, ir.right, g.r.left, g.r.right) && axisOk(ir.top, ir.bottom, v.top, v.bottom);
     }
     return {
       zoom: +this.zoom.toFixed(3),
@@ -265,9 +355,14 @@ export class OfficeView {
       min: this.ZOOM_MIN, max: this.ZOOM_MAX,
       moved: this._userMoved,
       covers,
+      visibleCovered,
+      visible: v ? { top: +v.top.toFixed(1), bottom: +v.bottom.toFixed(1), h: +v.h.toFixed(1) } : null,
+      gap: this._gap || null,
       stage: g ? { w: +g.r.width.toFixed(1), h: +g.r.height.toFixed(1), innerW: g.w, innerH: g.h } : null,
       limits: lim ? { xMin: +lim.xMin.toFixed(2), xMax: +lim.xMax.toFixed(2),
                       yMin: +lim.yMin.toFixed(2), yMax: +lim.yMax.toFixed(2) } : null,
+      baseLimits: (() => { const b = this._panLimits(this.zoom, true);
+        return b ? { yMin: +b.yMin.toFixed(2), yMax: +b.yMax.toFixed(2) } : null; })(),
     };
   }
 
@@ -291,6 +386,11 @@ export class OfficeView {
       }
       this._expireBubbles();
       this.renderer.draw(this.state);
+      // 그림이 늦게 완성되는 경우가 있어 부팅 직후 몇 번 여백 샘을 다시 뜬다
+      if (this._fillTicks < 96) {
+        this._fillTicks++;
+        if (this._fillTicks % 16 === 1) this._sampleStageFill();
+      }
       if (raw > 0) {
         this.fpsSamples.push(1 / raw);
         if (this.fpsSamples.length > 90) this.fpsSamples.shift();
@@ -491,7 +591,9 @@ export class OfficeView {
     });
     const inner = $('office-inner');
     if (inner) inner.setAttribute('data-tod', this.state.preset);
-    if (!silent && this.renderer) this.renderer.draw(this.state);
+    // 여백 메움 띠도 같은 틴트를 받아야 밤·비에서도 그림과 이어져 보인다
+    document.querySelectorAll('.office-bleed').forEach(el => el.setAttribute('data-tod', this.state.preset));
+    if (!silent && this.renderer) { this.renderer.draw(this.state); this._sampleStageFill(); }
   }
 
   getPreset() { return this.state.preset; }

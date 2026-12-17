@@ -1,6 +1,6 @@
 {
  "url": "http://127.0.0.1:8163/index.html",
- "checkedAt": "2026-12-17 23:05:42",
+ "checkedAt": "2026-12-17 23:52:34",
  "desktop": {
   "viewport": {
    "width": 1280,
@@ -23,6 +23,18 @@
    "max": 2.4,
    "moved": false,
    "covers": true,
+   "visibleCovered": true,
+   "visible": {
+    "top": 98,
+    "bottom": 468.7,
+    "h": 370.7
+   },
+   "gap": {
+    "top": 0,
+    "bottom": 0,
+    "left": 185,
+    "right": 185
+   },
    "stage": [
     90,
     0,
@@ -32,6 +44,10 @@
    "limits": {
     "xMin": 185,
     "xMax": -185,
+    "yMin": -18.14,
+    "yMax": 98.14
+   },
+   "baseLimits": {
     "yMin": -0.14,
     "yMax": 0.14
    },
@@ -61,6 +77,18 @@
    "max": 2.4,
    "moved": true,
    "covers": true,
+   "visibleCovered": true,
+   "visible": {
+    "top": 98,
+    "bottom": 468.7,
+    "h": 370.7
+   },
+   "gap": {
+    "top": 0,
+    "bottom": 0,
+    "left": 45.4,
+    "right": 45.4
+   },
    "stage": [
     90,
     0,
@@ -70,6 +98,10 @@
    "limits": {
     "xMin": -34,
     "xMax": 34,
+    "yMin": -164.24,
+    "yMax": 244.24
+   },
+   "baseLimits": {
     "yMin": -146.24,
     "yMax": 146.24
    },
@@ -121,18 +153,25 @@
   "clamp": {
    "pan": {
     "x": -34,
-    "y": -146.24
+    "y": -164.24
    },
    "limits": {
     "xMin": -34,
     "xMax": 34,
-    "yMin": -146.24,
-    "yMax": 146.24
+    "yMin": -164.24,
+    "yMax": 244.24
    },
-   "covers": true,
+   "covers": false,
+   "visibleCovered": true,
+   "gap": {
+    "top": 0,
+    "bottom": 18,
+    "left": 0,
+    "right": 0
+   },
    "inner": [
     22,
-    -292.5,
+    -310.5,
     1168,
     779.2
    ],
@@ -154,6 +193,203 @@
    "covers": true,
    "transform": "translate3d(0px, 0px, 0px) scale(1)",
    "pass": true
+  },
+  "verticalPan": {
+   "geometry": {
+    "stage": [
+     90,
+     0,
+     1100,
+     486.7
+    ],
+    "visible": {
+     "top": 98,
+     "bottom": 468.7,
+     "h": 370.7
+    },
+    "limitsVisible": {
+     "xMin": 185,
+     "xMax": -185,
+     "yMin": -18.14,
+     "yMax": 98.14
+    },
+    "limitsStage": {
+     "yMin": -0.14,
+     "yMax": 0.14
+    }
+   },
+   "home": {
+    "zoom": 1,
+    "pan": {
+     "x": 0,
+     "y": 0
+    },
+    "gap": {
+     "top": 0,
+     "bottom": 0,
+     "left": 185,
+     "right": 185
+    },
+    "covers": true,
+    "visibleCovered": true
+   },
+   "homeFlush": {
+    "gapZero": true,
+    "covers": true
+   },
+   "z1Down": {
+    "pan": {
+     "x": 0,
+     "y": 98.14
+    },
+    "limitYMax": 98.14,
+    "travel": 98.14,
+    "innerTop": 98,
+    "visibleTop": 98,
+    "gap": {
+     "top": 98,
+     "bottom": 0,
+     "left": 185,
+     "right": 185
+    },
+    "visibleCovered": true,
+    "blankPx": {
+     "points": [
+      [
+       333,
+       4
+      ],
+      [
+       640,
+       4
+      ],
+      [
+       947,
+       4
+      ]
+     ],
+     "px": [
+      [
+       79,
+       81,
+       90
+      ],
+      [
+       78,
+       79,
+       88
+      ],
+      [
+       79,
+       79,
+       89
+      ]
+     ],
+     "beige": [
+      false,
+      false,
+      false
+     ]
+    },
+    "visiblePtsCanvas": true,
+    "pass": true
+   },
+   "tapAfterVerticalPan": {
+    "actor": "pickle",
+    "point": [
+     669.2,
+     278.1
+    ],
+    "selected": "pickle",
+    "pan": {
+     "x": 0,
+     "y": 98.14
+    },
+    "pass": true
+   },
+   "z1Up": {
+    "pan": {
+     "x": 0,
+     "y": -18.14
+    },
+    "limitYMin": -18.14,
+    "travelFromHome": -18.14,
+    "innerBottom": 585,
+    "gap": {
+     "top": 0,
+     "bottom": 18,
+     "left": 185,
+     "right": 185
+    },
+    "visibleCovered": true,
+    "blankPx": {
+     "points": [],
+     "px": [],
+     "beige": []
+    },
+    "visiblePtsCanvas": true,
+    "pass": true
+   },
+   "doubleTapHome": {
+    "zoom": 1,
+    "pan": {
+     "x": 0,
+     "y": 0
+    },
+    "gap": {
+     "top": 0,
+     "bottom": 0,
+     "left": 185,
+     "right": 185
+    },
+    "covers": true,
+    "pass": true
+   },
+   "z2Drag": {
+    "panAfterDown": {
+     "x": 0,
+     "y": 117
+    },
+    "panAfterUp": {
+     "x": 0,
+     "y": 0
+    },
+    "downTravel": 117,
+    "upTravel": -117,
+    "visibleCovered": [
+     true,
+     true
+    ],
+    "gap": [
+     {
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0
+     },
+     {
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0
+     }
+    ],
+    "pass": true
+   },
+   "verticalDragNoTap": {
+    "actor": "pickle",
+    "selected": null,
+    "sheet": false,
+    "pass": true
+   },
+   "scrollCss": {
+    "html": "none",
+    "body": "none",
+    "stageTouch": "none",
+    "canvasTouch": "none",
+    "scrollH": 1000,
+    "vh": 1000
+   }
   },
   "seatRegression": {
    "allPass": true,
@@ -221,6 +457,18 @@
    "max": 2.4,
    "moved": false,
    "covers": true,
+   "visibleCovered": true,
+   "visible": {
+    "top": 98,
+    "bottom": 340.8,
+    "h": 242.8
+   },
+   "gap": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
    "stage": [
     0,
     0,
@@ -230,6 +478,10 @@
    "limits": {
     "xMin": -74,
     "xMax": 74,
+    "yMin": -26.1,
+    "yMax": 90.1
+   },
+   "baseLimits": {
     "yMin": -8.1,
     "yMax": -7.9
    },
@@ -259,6 +511,18 @@
    "max": 2.4,
    "moved": true,
    "covers": true,
+   "visibleCovered": true,
+   "visible": {
+    "top": 98,
+    "bottom": 340.8,
+    "h": 242.8
+   },
+   "gap": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
    "stage": [
     0,
     0,
@@ -268,6 +532,10 @@
    "limits": {
     "xMin": -235.4,
     "xMax": 235.4,
+    "yMin": -133.8,
+    "yMax": 197.8
+   },
+   "baseLimits": {
     "yMin": -115.8,
     "yMax": 99.8
    },
@@ -319,18 +587,25 @@
   "clamp": {
    "pan": {
     "x": -235.4,
-    "y": -115.8
+    "y": -133.8
    },
    "limits": {
     "xMin": -235.4,
     "xMax": 235.4,
-    "yMin": -115.8,
-    "yMax": 99.8
+    "yMin": -133.8,
+    "yMax": 197.8
    },
-   "covers": true,
+   "covers": false,
+   "visibleCovered": true,
+   "gap": {
+    "top": 0,
+    "bottom": 18,
+    "left": 0,
+    "right": 0
+   },
    "inner": [
     -470.8,
-    -215.6,
+    -233.6,
     860.8,
     574.4
    ],
@@ -367,6 +642,203 @@
    "pass": true
   },
   "resetAfterPinch": 1,
+  "verticalPan": {
+   "geometry": {
+    "stage": [
+     0,
+     0,
+     390,
+     358.8
+    ],
+    "visible": {
+     "top": 98,
+     "bottom": 340.8,
+     "h": 242.8
+    },
+    "limitsVisible": {
+     "xMin": -74,
+     "xMax": 74,
+     "yMin": -26.1,
+     "yMax": 90.1
+    },
+    "limitsStage": {
+     "yMin": -8.1,
+     "yMax": -7.9
+    }
+   },
+   "home": {
+    "zoom": 1,
+    "pan": {
+     "x": 0,
+     "y": -7.9
+    },
+    "gap": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0
+    },
+    "covers": true,
+    "visibleCovered": true
+   },
+   "homeFlush": {
+    "gapZero": true,
+    "covers": true
+   },
+   "z1Down": {
+    "pan": {
+     "x": 0,
+     "y": 90.1
+    },
+    "limitYMax": 90.1,
+    "travel": 98.0,
+    "innerTop": 98,
+    "visibleTop": 98,
+    "gap": {
+     "top": 98,
+     "bottom": 0,
+     "left": 0,
+     "right": 0
+    },
+    "visibleCovered": true,
+    "blankPx": {
+     "points": [
+      [
+       31,
+       4
+      ],
+      [
+       195,
+       4
+      ],
+      [
+       359,
+       4
+      ]
+     ],
+     "px": [
+      [
+       78,
+       79,
+       89
+      ],
+      [
+       77,
+       79,
+       88
+      ],
+      [
+       77,
+       79,
+       88
+      ]
+     ],
+     "beige": [
+      false,
+      false,
+      false
+     ]
+    },
+    "visiblePtsCanvas": true,
+    "pass": true
+   },
+   "tapAfterVerticalPan": {
+    "actor": "pickle",
+    "point": [
+     216.5,
+     230.8
+    ],
+    "selected": "pickle",
+    "pan": {
+     "x": 0,
+     "y": 90.1
+    },
+    "pass": true
+   },
+   "z1Up": {
+    "pan": {
+     "x": 0,
+     "y": -26.1
+    },
+    "limitYMin": -26.1,
+    "travelFromHome": -18.2,
+    "innerBottom": 457,
+    "gap": {
+     "top": 0,
+     "bottom": 18,
+     "left": 0,
+     "right": 0
+    },
+    "visibleCovered": true,
+    "blankPx": {
+     "points": [],
+     "px": [],
+     "beige": []
+    },
+    "visiblePtsCanvas": true,
+    "pass": true
+   },
+   "doubleTapHome": {
+    "zoom": 1,
+    "pan": {
+     "x": 0,
+     "y": -7.9
+    },
+    "gap": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0
+    },
+    "covers": true,
+    "pass": true
+   },
+   "z2Drag": {
+    "panAfterDown": {
+     "x": 0,
+     "y": 101.2
+    },
+    "panAfterUp": {
+     "x": 0,
+     "y": -15.8
+    },
+    "downTravel": 117.0,
+    "upTravel": -117.0,
+    "visibleCovered": [
+     true,
+     true
+    ],
+    "gap": [
+     {
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0
+     },
+     {
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0
+     }
+    ],
+    "pass": true
+   },
+   "verticalDragNoTap": {
+    "actor": "pickle",
+    "selected": null,
+    "sheet": false,
+    "pass": true
+   },
+   "scrollCss": {
+    "html": "none",
+    "body": "none",
+    "stageTouch": "none",
+    "canvasTouch": "none",
+    "scrollH": 844,
+    "vh": 844
+   }
+  },
   "seatRegression": {
    "allPass": true,
    "passCount": 16,
