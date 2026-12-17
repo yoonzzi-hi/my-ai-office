@@ -1,0 +1,524 @@
+{
+ "url": "http://127.0.0.1:8152/index.html",
+ "startedAt": "2026-12-17 17:52:25",
+ "desktop": {
+  "label": "desktop",
+  "viewport": {
+   "width": 1280,
+   "height": 1000
+  },
+  "badges": {
+   "tasks": {
+    "진행중": {
+     "got": "작업중",
+     "expect": "작업중",
+     "ok": true
+    },
+    "검토필요": {
+     "got": "검토",
+     "expect": "검토",
+     "ok": true
+    },
+    "승인대기": {
+     "got": "승인대기",
+     "expect": "승인대기",
+     "ok": true
+    },
+    "완료": {
+     "got": "완료",
+     "expect": "완료",
+     "ok": true
+    },
+    "대기": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "미지정": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "취소": {
+     "got": "취소",
+     "expect": "취소",
+     "ok": true
+    },
+    "??": {
+     "got": "확인 대기",
+     "expect": "확인 대기",
+     "ok": true
+    },
+    "": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "   ": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "null": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "undefined": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "오타상태": {
+     "got": "확인 대기",
+     "expect": "확인 대기",
+     "ok": true
+    }
+   },
+   "status": {
+    "진행중": {
+     "got": "작업중",
+     "expect": "작업중",
+     "ok": true
+    },
+    "검토필요": {
+     "got": "검토",
+     "expect": "검토",
+     "ok": true
+    },
+    "승인대기": {
+     "got": "승인대기",
+     "expect": "승인대기",
+     "ok": true
+    },
+    "완료": {
+     "got": "완료",
+     "expect": "완료",
+     "ok": true
+    },
+    "대기": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "미지정": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "취소": {
+     "got": "취소",
+     "expect": "취소",
+     "ok": true
+    },
+    "??": {
+     "got": "확인 대기",
+     "expect": "확인 대기",
+     "ok": true
+    },
+    "": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "   ": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "null": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "undefined": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "오타상태": {
+     "got": "확인 대기",
+     "expect": "확인 대기",
+     "ok": true
+    }
+   },
+   "objectPass": {
+    "got": "완료",
+    "key": "done",
+    "ok": true
+   },
+   "allOk": true
+  },
+  "hud": {
+   "compact": false,
+   "boxes": 8,
+   "maxW": 90,
+   "maxH": 16,
+   "outside": 0,
+   "overlap": 0
+  },
+  "canvas": {
+   "w": 700,
+   "h": 466.7
+  },
+  "selection": {
+   "gpt": {
+    "actorId": "gpt",
+    "parts": 21,
+    "opaqueFront": 37425,
+    "changedOpaque": 0,
+    "changedFront": 4,
+    "markPixels": 3339,
+    "seated": true,
+    "ring": false,
+    "box": [
+     686,
+     264,
+     180,
+     186
+    ],
+    "pass": true
+   },
+   "boss": {
+    "actorId": "boss",
+    "parts": 31,
+    "opaqueFront": 55264,
+    "changedOpaque": 0,
+    "changedFront": 18,
+    "markPixels": 7395,
+    "seated": true,
+    "ring": false,
+    "box": [
+     271,
+     185,
+     178,
+     185
+    ],
+    "pass": true
+   },
+   "muse": {
+    "actorId": "muse",
+    "parts": 3,
+    "opaqueFront": 4899,
+    "changedOpaque": 0,
+    "changedFront": 3,
+    "markPixels": 3686,
+    "seated": true,
+    "ring": false,
+    "box": [
+     650,
+     401,
+     188,
+     193
+    ],
+    "pass": true
+   }
+  },
+  "standing": {
+   "info": {
+    "actorId": "gpt",
+    "seated": false,
+    "ring": true,
+    "box": [
+     779,
+     230,
+     186,
+     185
+    ],
+    "haloR": 90
+   },
+   "shot": {
+    "path": "qa/evidence/polish-desktop-standing.png",
+    "bytes": 372843
+   },
+   "pass": true
+  },
+  "tap": {
+   "point": [
+    743,
+    476,
+    700
+   ],
+   "detail": {
+    "hidden": false,
+    "text": "GPT | 기획·글쓰기 | 작업중 | ✕ | 착석 · AI 사무실 | 배정된 업무가 없어요."
+   },
+   "pass": true
+  },
+  "shots": {
+   "seated": {
+    "path": "qa/evidence/polish-desktop-seated.png",
+    "bytes": 369184
+   },
+   "app": "qa/evidence/polish-desktop-app.png"
+  },
+  "console": [
+   {
+    "type": "warning",
+    "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read"
+   }
+  ],
+  "consoleErrors": []
+ },
+ "mobile": {
+  "label": "mobile",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "badges": {
+   "tasks": {
+    "진행중": {
+     "got": "작업중",
+     "expect": "작업중",
+     "ok": true
+    },
+    "검토필요": {
+     "got": "검토",
+     "expect": "검토",
+     "ok": true
+    },
+    "승인대기": {
+     "got": "승인대기",
+     "expect": "승인대기",
+     "ok": true
+    },
+    "완료": {
+     "got": "완료",
+     "expect": "완료",
+     "ok": true
+    },
+    "대기": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "미지정": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "취소": {
+     "got": "취소",
+     "expect": "취소",
+     "ok": true
+    },
+    "??": {
+     "got": "확인 대기",
+     "expect": "확인 대기",
+     "ok": true
+    },
+    "": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "   ": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "null": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "undefined": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "오타상태": {
+     "got": "확인 대기",
+     "expect": "확인 대기",
+     "ok": true
+    }
+   },
+   "status": {
+    "진행중": {
+     "got": "작업중",
+     "expect": "작업중",
+     "ok": true
+    },
+    "검토필요": {
+     "got": "검토",
+     "expect": "검토",
+     "ok": true
+    },
+    "승인대기": {
+     "got": "승인대기",
+     "expect": "승인대기",
+     "ok": true
+    },
+    "완료": {
+     "got": "완료",
+     "expect": "완료",
+     "ok": true
+    },
+    "대기": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "미지정": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "취소": {
+     "got": "취소",
+     "expect": "취소",
+     "ok": true
+    },
+    "??": {
+     "got": "확인 대기",
+     "expect": "확인 대기",
+     "ok": true
+    },
+    "": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "   ": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "null": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "undefined": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "오타상태": {
+     "got": "확인 대기",
+     "expect": "확인 대기",
+     "ok": true
+    }
+   },
+   "objectPass": {
+    "got": "완료",
+    "key": "done",
+    "ok": true
+   },
+   "allOk": true
+  },
+  "hud": {
+   "compact": true,
+   "boxes": 8,
+   "maxW": 17,
+   "maxH": 17,
+   "outside": 0,
+   "overlap": 0
+  },
+  "canvas": {
+   "w": 364,
+   "h": 242.7
+  },
+  "selection": {
+   "gpt": {
+    "actorId": "gpt",
+    "parts": 21,
+    "opaqueFront": 37425,
+    "changedOpaque": 0,
+    "changedFront": 4,
+    "markPixels": 2507,
+    "seated": true,
+    "ring": false,
+    "box": [
+     686,
+     264,
+     180,
+     186
+    ],
+    "pass": true
+   },
+   "boss": {
+    "actorId": "boss",
+    "parts": 31,
+    "opaqueFront": 55264,
+    "changedOpaque": 0,
+    "changedFront": 18,
+    "markPixels": 7273,
+    "seated": true,
+    "ring": false,
+    "box": [
+     271,
+     185,
+     178,
+     185
+    ],
+    "pass": true
+   },
+   "muse": {
+    "actorId": "muse",
+    "parts": 3,
+    "opaqueFront": 4899,
+    "changedOpaque": 0,
+    "changedFront": 3,
+    "markPixels": 2995,
+    "seated": true,
+    "ring": false,
+    "box": [
+     650,
+     401,
+     188,
+     193
+    ],
+    "pass": true
+   }
+  },
+  "standing": {
+   "info": {
+    "actorId": "gpt",
+    "seated": false,
+    "ring": true,
+    "box": [
+     779,
+     230,
+     186,
+     185
+    ],
+    "haloR": 90
+   },
+   "shot": {
+    "path": "qa/evidence/polish-mobile-standing.png",
+    "bytes": 397749
+   },
+   "pass": true
+  },
+  "tap": {
+   "point": [
+    248,
+    372,
+    364
+   ],
+   "detail": {
+    "hidden": false,
+    "text": "GPT | 기획·글쓰기 | 작업중 | ✕ | 착석 · AI 사무실 | 배정된 업무가 없어요."
+   },
+   "pass": true
+  },
+  "shots": {
+   "seated": {
+    "path": "qa/evidence/polish-mobile-seated.png",
+    "bytes": 394051
+   },
+   "app": "qa/evidence/polish-mobile-app.png"
+  },
+  "console": [
+   {
+    "type": "warning",
+    "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read"
+   }
+  ],
+  "consoleErrors": []
+ },
+ "browserVersion": "159.0.8154.6",
+ "finishedAt": "2026-12-17 17:52:56"
+}

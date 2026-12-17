@@ -377,16 +377,185 @@ export class Renderer {
     ctx.restore();
   }
 
+  /** narrow canvases (mobile) cannot show a 10.5px pill: it lands under 5 CSS px */
+  isCompactHud() {
+    const w = this.canvas && this.canvas.clientWidth;
+    return !!w && w > 0 && w < 600;
+  }
+
+  /** scratch layer for the selection marks (see drawSelection) */
+  selectionLayer() {
+    if (!this.selLayer) {
+      this.selLayer = document.createElement('canvas');
+      this.selLayer.width = 512;
+      this.selLayer.height = 512;
+    }
+    return this.selLayer;
+  }
+
+  /** tinted copy of the selected character's silhouette, used for the rim glow */
+  tintedActor(u) {
+    const cell = u.pose.cell;
+    const def = this.world.actors.actors.find(a => a.id === u.actorId);
+    const s = def.scale;
+    const cw = Math.round(cell[0] * s), ch = Math.round(cell[1] * s);
+    if (!this.tintLayer) {
+      this.tintLayer = document.createElement('canvas');
+      this.tintLayer.width = 320;
+      this.tintLayer.height = 320;
+    }
+    const t = this.tintLayer;
+    const x = t.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.globalCompositeOperation = 'source-over';
+    x.clearRect(0, 0, t.width, t.height);
+    const img = this.world.images[u.src];
+    x.drawImage(img, u.frame * cell[0], 0, cell[0], cell[1], 0, 0, cw, ch);
+    x.globalCompositeOperation = 'source-in';
+    x.fillStyle = 'rgba(255, 196, 118, 1)';
+    x.fillRect(0, 0, cw, ch);
+    x.globalCompositeOperation = 'source-over';
+    return { canvas: t, w: cw, h: ch };
+  }
+
+  /** selection = soft halo + rim light behind the character (painted under the
+   *  depth units) and the name plate glow in the HUD. No furniture pixel ever
+   *  receives the mark: the furniture silhouettes are cut out of the mark layer. */
   drawSelection(ctx, state, built) {
     const sel = state.ui && state.ui.selected;
-    if (!sel) return;
+    if (!sel) { this.lastSelectionInfo = null; return; }
     const u = built.byId.get('actor:' + sel);
     if (!u) return;
+    let gx = u.screen.x + u.screen.w / 2;
+    let gy = u.screen.y + u.screen.h;
+    const seat = u.seatId && this.seats.get(u.seatId);
+    const actor = state.actors && state.actors[sel];
+    if (seat) { gx = seat.screenGround.x; gy = seat.screenGround.y; }
+    else if (actor) { const g = toScreen({ x: actor.x, y: actor.y }, this.proj); gx = g.x; gy = g.y; }
+    const rx = Math.max(20, u.screen.w * 0.42);
+    const ry = rx * 0.36;
+    const hx = u.screen.x + u.screen.w / 2;
+    const hyd = u.screen.y + u.screen.h * 0.42;
+    const R = Math.max(40, u.screen.w * 1.05);
+    // the floor under a seated character is covered by its own desk and chair:
+    // the floor ring only exists while the floor is actually visible (standing / walking)
+    const showRing = !seat;
+
+    // mark bounding box (ring + halo + sprite rim), clamped to the canvas
+    const bx0 = Math.max(0, Math.floor(Math.min(showRing ? gx - rx : hx - R, hx - R, u.drawRect.x - 6) - 2));
+    const by0 = Math.max(0, Math.floor(Math.min(showRing ? gy - ry : hyd - R, hyd - R, u.drawRect.y - 6) - 2));
+    const bx1 = Math.min(W, Math.ceil(Math.max(showRing ? gx + rx : hx + R, hx + R, u.drawRect.x + u.drawRect.w + 6) + 2));
+    const by1 = Math.min(H, Math.ceil(Math.max(showRing ? gy + ry : hyd + R, hyd + R, u.drawRect.y + u.drawRect.h + 6) + 2));
+    const bw = bx1 - bx0, bh = by1 - by0;
+    if (bw <= 0 || bh <= 0 || bw > 512 || bh > 512) return;
+
+    const L = this.selectionLayer();
+    const lctx = L.getContext('2d');
+    lctx.setTransform(1, 0, 0, 1, 0, 0);
+    lctx.globalCompositeOperation = 'source-over';
+    lctx.globalAlpha = 1;
+    lctx.clearRect(0, 0, L.width, L.height);
+    lctx.save();
+    lctx.translate(-bx0, -by0);
+    if (showRing) {
+      // warm floor pool under the character
+      const pool = lctx.createRadialGradient(gx, gy, 1, gx, gy, rx * 1.15);
+      pool.addColorStop(0, 'rgba(255, 196, 118, 0.34)');
+      pool.addColorStop(0.62, 'rgba(246, 168, 96, 0.16)');
+      pool.addColorStop(1, 'rgba(240, 150, 74, 0)');
+      lctx.save();
+      lctx.translate(gx, gy);
+      lctx.scale(1, ry / rx);
+      lctx.fillStyle = pool;
+      lctx.beginPath();
+      lctx.arc(0, 0, rx * 1.15, 0, Math.PI * 2);
+      lctx.fill();
+      lctx.restore();
+      // the ring itself: clay-coral outer, cream inner highlight
+      lctx.beginPath();
+      lctx.ellipse(gx, gy, rx, ry, 0, 0, Math.PI * 2);
+      lctx.strokeStyle = 'rgba(240, 150, 74, 0.95)';
+      lctx.lineWidth = 3;
+      lctx.stroke();
+      lctx.beginPath();
+      lctx.ellipse(gx, gy, Math.max(4, rx - 3.5), Math.max(2, ry - 2.2), 0, 0, Math.PI * 2);
+      lctx.strokeStyle = 'rgba(255, 243, 214, 0.78)';
+      lctx.lineWidth = 1.6;
+      lctx.stroke();
+    }
+    // soft halo behind the character (screen blend keeps it airy)
+    lctx.globalCompositeOperation = 'screen';
+    const halo = lctx.createRadialGradient(hx, hyd, R * 0.16, hx, hyd, R);
+    halo.addColorStop(0, 'rgba(255, 240, 205, 0.60)');
+    halo.addColorStop(0.38, 'rgba(255, 223, 170, 0.34)');
+    halo.addColorStop(0.7, 'rgba(255, 206, 140, 0.14)');
+    halo.addColorStop(1, 'rgba(255, 200, 130, 0)');
+    lctx.fillStyle = halo;
+    lctx.beginPath();
+    lctx.arc(hx, hyd, R, 0, Math.PI * 2);
+    lctx.fill();
+    // rim light: the character's own silhouette, grown by 3px and hollowed out
+    const tint = this.tintedActor(u);
+    const tx = Math.round(u.drawRect.x) - bx0, ty = Math.round(u.drawRect.y) - by0;
+    lctx.globalCompositeOperation = 'source-over';
+    lctx.globalAlpha = 0.5;
+    for (let a = 0; a < 8; a++) {
+      const th = (a / 8) * Math.PI * 2;
+      lctx.drawImage(tint.canvas, 0, 0, tint.w, tint.h,
+        tx + Math.cos(th) * 3.2, ty + Math.sin(th) * 3.2, tint.w, tint.h);
+    }
+    lctx.globalAlpha = 1;
+    lctx.globalCompositeOperation = 'destination-out';
+    const img = this.world.images[u.src];
+    lctx.drawImage(img, u.frame * u.pose.cell[0], 0, u.pose.cell[0], u.pose.cell[1], tx, ty, tint.w, tint.h);
+    lctx.globalCompositeOperation = 'source-over';
+    lctx.restore();
+
+    // cut the furniture silhouettes (occupancy, not their bounding boxes) out of
+    // the mark layer: the desk top / monitor / chair can never receive the mark
+    lctx.setTransform(1, 0, 0, 1, 0, 0);
+    lctx.globalCompositeOperation = 'destination-out';
+    for (const pu of built.units) {
+      if (pu.kind !== 'part') continue;
+      if (pu.screen.x + pu.screen.w <= bx0 || bx1 <= pu.screen.x) continue;
+      if (pu.screen.y + pu.screen.h <= by0 || by1 <= pu.screen.y) continue;
+      const img = this.world.images[pu.src];
+      if (!img) continue;
+      lctx.drawImage(img, Math.round(pu.drawRect.x) - bx0, Math.round(pu.drawRect.y) - by0);
+    }
+    // anything still marked inside a furniture silhouette edge is pushed out by 1px
+    lctx.globalCompositeOperation = 'destination-out';
+    lctx.lineWidth = 2;
+    lctx.strokeStyle = 'rgba(0,0,0,1)';
+    for (const pu of built.units) {
+      if (pu.kind !== 'part') continue;
+      if (pu.screen.x + pu.screen.w <= bx0 || bx1 <= pu.screen.x) continue;
+      if (pu.screen.y + pu.screen.h <= by0 || by1 <= pu.screen.y) continue;
+      lctx.strokeRect(pu.screen.x - bx0, pu.screen.y - by0, pu.screen.w, pu.screen.h);
+    }
+    lctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(L, 0, 0, bw, bh, bx0, by0, bw, bh);
+    // QA hook: what the mark covered this frame
+    this.lastSelectionInfo = { actorId: sel, seated: !!seat, ring: showRing, box: [bx0, by0, bw, bh], haloR: Math.round(R) };
+  }
+
+  /** status dot for narrow canvases: no pill text that renders below ~5 CSS px */
+  drawHudDot(ctx, it, cx, cy, selected) {
+    const col = (it.st && it.st.color) ? it.st.color : '#C9B49B';
     ctx.save();
-    ctx.strokeStyle = 'rgba(255, 176, 64, 0.95)';
-    ctx.lineWidth = 2;
+    if (selected) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, 13.5, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(240, 150, 74, 0.95)';
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+    }
     ctx.beginPath();
-    ctx.ellipse(u.screen.x + u.screen.w / 2, u.screen.y + u.screen.h - 2, u.screen.w * 0.32, 9, 0, 0, Math.PI * 2);
+    ctx.arc(cx, cy, selected ? 9.5 : 8, 0, Math.PI * 2);
+    ctx.fillStyle = col;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(255, 251, 238, 0.95)';
     ctx.stroke();
     ctx.restore();
   }
@@ -396,6 +565,7 @@ export class Renderer {
     const ui = state.ui || {};
     const statuses = ui.statuses || {};
     const bubbles = ui.bubbles || {};
+    const compact = this.isCompactHud();
     const items = [];
     for (const u of built.units) {
       if (u.kind !== 'actor') continue;
@@ -415,15 +585,20 @@ export class Renderer {
     const placed = [];
     for (const it of items) {
       ctx.save();
-      ctx.font = '700 10.5px system-ui, sans-serif';
-      const nameW = ctx.measureText(it.name).width;
-      ctx.font = '700 9px system-ui, sans-serif';
-      const badgeLabel = it.st ? (it.st.label || '') : '';
-      const badgeW = badgeLabel ? ctx.measureText(badgeLabel).width + 14 : 0;
-      const pillW = Math.round(nameW + 14 + badgeW);
-      const pillH = 16;
-      const px = Math.round(it.hx - pillW / 2);
-      let py = Math.round(it.hy - pillH - 8);
+      let markW, markH, badgeLabel = '', badgeW = 0, nameW = 0;
+      if (compact) {
+        markW = 17; markH = 17;
+      } else {
+        ctx.font = '700 10.5px system-ui, sans-serif';
+        nameW = ctx.measureText(it.name).width;
+        ctx.font = '700 9px system-ui, sans-serif';
+        badgeLabel = it.st ? (it.st.label || '') : '';
+        badgeW = badgeLabel ? ctx.measureText(badgeLabel).width + 14 : 0;
+        markW = Math.round(nameW + 14 + badgeW);
+        markH = 16;
+      }
+      const px = Math.round(it.hx - markW / 2);
+      let py = compact ? Math.round(it.hy - markH - 4) : Math.round(it.hy - markH - 8);
 
       let bubbleBox = null;
       if (it.bubble) {
@@ -436,7 +611,7 @@ export class Renderer {
       // one nudge loop: lift until the pill (and bubble) no longer overlap another HUD box
       let lift = 0;
       for (let guard = 0; guard < 5; guard++) {
-        const test = box(pillW, pillH, px, py - lift, bubbleBox, it.hx);
+        const test = box(markW, markH, px, py - lift, bubbleBox, it.hx);
         if (!placed.some(p => intersects(p, test))) break;
         lift += 9;
       }
@@ -444,25 +619,44 @@ export class Renderer {
       const bubbleY = bubbleBox ? py - bubbleBox.h - 5 : 0;
       ctx.restore();
 
+      const isSel = ui.selected === it.id;
       ctx.save();
       ctx.textBaseline = 'middle';
-      // pill
-      roundRectPath(ctx, px, py, pillW, pillH, 8);
-      ctx.fillStyle = (ui.selected === it.id) ? 'rgba(206, 124, 34, 0.94)' : 'rgba(38, 30, 22, 0.80)';
-      ctx.fill();
-      ctx.font = '700 10.5px system-ui, sans-serif';
-      ctx.fillStyle = '#FFF8EC';
-      ctx.textAlign = 'left';
-      ctx.fillText(it.name, px + 8, py + pillH / 2 + 0.5);
-      if (badgeLabel) {
-        const bx = px + 8 + nameW + 5;
-        roundRectPath(ctx, bx, py + 2.5, badgeW, pillH - 5, 5.5);
-        ctx.fillStyle = it.st.color || '#8B93A3';
+      if (compact) {
+        this.drawHudDot(ctx, it, px + markW / 2, py + markH / 2, isSel);
+      } else {
+        // pill — the selected name plate gets the clay-coral fill plus a cream rim
+        roundRectPath(ctx, px, py, markW, markH, 8);
+        if (isSel) {
+          ctx.save();
+          ctx.shadowColor = 'rgba(255, 214, 148, 0.85)';
+          ctx.shadowBlur = 9;
+          ctx.fillStyle = 'rgba(206, 124, 34, 0.96)';
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.fillStyle = isSel ? 'rgba(206, 124, 34, 0.96)' : 'rgba(38, 30, 22, 0.80)';
         ctx.fill();
-        ctx.font = '700 9px system-ui, sans-serif';
-        ctx.fillStyle = '#FFFDF6';
-        ctx.textAlign = 'center';
-        ctx.fillText(badgeLabel, bx + badgeW / 2, py + pillH / 2 + 0.5);
+        if (isSel) {
+          roundRectPath(ctx, px + 1.6, py + 1.6, markW - 3.2, markH - 3.2, 7);
+          ctx.strokeStyle = 'rgba(255, 246, 224, 0.72)';
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+        }
+        ctx.font = '700 10.5px system-ui, sans-serif';
+        ctx.fillStyle = '#FFF8EC';
+        ctx.textAlign = 'left';
+        ctx.fillText(it.name, px + 8, py + markH / 2 + 0.5);
+        if (badgeLabel) {
+          const bx = px + 8 + nameW + 5;
+          roundRectPath(ctx, bx, py + 2.5, badgeW, markH - 5, 5.5);
+          ctx.fillStyle = it.st.color || '#8B93A3';
+          ctx.fill();
+          ctx.font = '700 9px system-ui, sans-serif';
+          ctx.fillStyle = '#FFFDF6';
+          ctx.textAlign = 'center';
+          ctx.fillText(badgeLabel, bx + badgeW / 2, py + markH / 2 + 0.5);
+        }
       }
       // bubble
       if (bubbleBox) {
@@ -486,10 +680,11 @@ export class Renderer {
         });
       }
       ctx.restore();
-      placed.push(box(pillW, pillH, px, py, bubbleBox, it.hx));
+      placed.push(box(markW, markH, px, py, bubbleBox, it.hx));
     }
     // measurement hook for QA (D5): the boxes actually painted this frame
     this.lastHudBoxes = placed;
+    this.lastHudCompact = compact;
   }
 
   drawGrid(ctx, proj) {
@@ -609,6 +804,7 @@ export class Renderer {
     this.lastBuild = built;
 
     this.drawShadows(ctx, state, preset, built);
+    this.drawSelection(ctx, state, built);
     for (const id of built.order) this.drawUnit(ctx, built.byId.get(id), state);
 
     ctx.save();
@@ -626,7 +822,6 @@ export class Renderer {
       ctx.fillRect(0, 0, W, H);
       ctx.restore();
     }
-    this.drawSelection(ctx, state, built);
     if (preset.emissive) this.drawEmissives(ctx, state, preset, built);
     if (preset.weather) this.drawWeather(ctx, state, preset);
     this.drawHUD(ctx, state, built);

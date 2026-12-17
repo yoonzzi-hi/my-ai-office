@@ -395,8 +395,10 @@ window.__d5 = {
     return { preset: presetId, meanLuma: +(s / Math.max(1, n)).toFixed(1), pixels: n };
   },
 
-  /* the selection ring is a floor mark: it must not paint over front parts
-     (chair seat / desk top / monitor) of its own seat */
+  /* the selection mark is floor light painted under the depth units: it must not
+     touch a single opaque furniture pixel of its own seat (desk top / monitor /
+     chair). Translucent sprite pixels (baked soft shadows / AA edges) cannot be
+     excluded by any behind-drawn glow and are reported separately. */
   selectionUnderDepth(actorId) {
     const v = window.OfficeView, cv = document.getElementById('office-canvas');
     const ctx = cv.getContext('2d', { willReadFrequently: true });
@@ -408,26 +410,30 @@ window.__d5 = {
     const idx = built.orderIndex.get('actor:' + actorId);
     const rects = built.units.filter(u => u.kind === 'part' && built.orderIndex.get(u.id) > idx)
       .map(u => ({ id: u.id, x: u.screen.x, y: u.screen.y, w: u.screen.w, h: u.screen.h }));
+    const occ = v.renderer.renderLayerCanvas(v.state, u => u.kind === 'part' && built.orderIndex.get(u.id) > idx);
+    const O = occ.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, cv.width, cv.height).data;
     v.state.ui.selected = actorId; v.renderer.draw(v.state);
     const b = ctx.getImageData(0, 0, cv.width, cv.height).data;
     const E = 8;
-    let changedFront = 0, frontPixels = 0;
+    let changedFront = 0, changedOpaque = 0, opaqueFront = 0;
+    const d = (i) => Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]);
     for (const r of rects) {
       const x0 = Math.max(0, Math.floor(r.x + E)), x1 = Math.min(cv.width, Math.ceil(r.x + r.w - E));
       const y0 = Math.max(0, Math.floor(r.y + E)), y1 = Math.min(cv.height, Math.ceil(r.y + r.h - E));
       for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
         const i = (y * cv.width + x) * 4;
-        frontPixels++;
-        if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 6) changedFront++;
+        if (O[i + 3] >= 250) { opaqueFront++; if (d(i) > 6) changedOpaque++; }
+        if (d(i) > 6) changedFront++;
       }
     }
     let changedAny = 0;
-    for (let i = 0; i < a.length; i += 4) {
-      if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 6) changedAny++;
-    }
+    for (let i = 0; i < a.length; i += 4) if (d(i) > 6) changedAny++;
+    const info = v.renderer.lastSelectionInfo;
     v.state.ui.selected = prevSel; v.renderer.draw(v.state);
     v.frozen = prevFrozen;
-    return { actorId, frontParts: rects.map(r => r.id), frontPixels, changedFront, ringPixels: changedAny, ok: changedFront === 0 && rects.length > 0 && changedAny > 0 };
+    return { actorId, frontParts: rects.map(r => r.id), opaqueFront, changedOpaque, changedFront,
+      markPixels: changedAny, ring: info && info.ring, seated: info && info.seated,
+      ok: changedOpaque === 0 && rects.length > 0 && changedAny > 0 };
   },
 
   /* ---- memory / timers ---- */

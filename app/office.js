@@ -29,12 +29,28 @@ const BADGE = {
 };
 
 const STATUS_MAP = {
-  '진행중': BADGE.working, '진행': BADGE.working,
-  '대기': BADGE.waiting, '미지정': BADGE.waiting,
-  '검토필요': BADGE.review, '승인대기': BADGE.approve, '보안확인필요': BADGE.review,
+  '진행중': BADGE.working, '진행': BADGE.working, '작업중': BADGE.working,
+  '대기': BADGE.waiting, '미지정': BADGE.waiting, '대기중': BADGE.waiting,
+  '검토필요': BADGE.review, '검토': BADGE.review, '승인대기': BADGE.approve, '보안확인필요': BADGE.review,
   '완료': BADGE.done, 'done': BADGE.done, '완료됨': BADGE.done,
   '취소': BADGE.cancelled, '반려': BADGE.cancelled,
+  '오류': BADGE.error, '실패': BADGE.error,
+  'working': BADGE.working, 'in_progress': BADGE.working, 'review': BADGE.review,
+  'approve': BADGE.approve, 'waiting': BADGE.waiting, 'pending': BADGE.waiting,
+  'cancelled': BADGE.cancelled, 'canceled': BADGE.cancelled, 'error': BADGE.error, 'failed': BADGE.error,
+  '확인 대기': BADGE.unknown, '확인대기': BADGE.unknown, 'unknown': BADGE.unknown,
 };
+
+/** 하나의 폴백 규칙 (setTasks · setStatus 공통)
+ *  - 빈 값("" / null / undefined / 공백) → 회색 '대기'
+ *  - 아는 상태(한글·영문 별칭) → 그 배지
+ *  - 그 밖의 오타·미인식 문자열 → 주황 '확인 대기' */
+export function resolveBadge(raw) {
+  if (raw && typeof raw === 'object') return BADGE[raw.key] || raw;
+  const key = String(raw == null ? '' : raw).trim();
+  if (!key) return BADGE.waiting;
+  return STATUS_MAP[key] || STATUS_MAP[key.toLowerCase()] || BADGE.unknown;
+}
 
 const AI_NAME_TO_ID = { '피클': 'pickle', '제미나이': 'gemini', 'GPT': 'gpt', '클로드': 'claude', '그록': 'grok', '뮤즈': 'muse' };
 const ID_TO_AI_NAME = { pickle: '피클', gemini: '제미나이', gpt: 'GPT', claude: '클로드', grok: '그록', muse: '뮤즈' };
@@ -179,7 +195,7 @@ export class OfficeView {
     for (const t of list) {
       const id = AI_NAME_TO_ID[t.ai] || null;
       if (!id) continue;
-      const st = STATUS_MAP[String(t.status || '').trim()] || BADGE.waiting;
+      const st = resolveBadge(t.status);
       const rank = { working: 5, review: 4, approve: 4, error: 6, waiting: 2, done: 1, cancelled: 0 }[st.key] ?? 0;
       const cur = per[id];
       if (!cur || rank > cur.rank) per[id] = { st, rank, title: t.title };
@@ -195,7 +211,7 @@ export class OfficeView {
   }
 
   setStatus(actorId, status) {
-    const st = typeof status === 'string' ? (STATUS_MAP[status] || BADGE.unknown) : status;
+    const st = resolveBadge(status);
     this.state.ui.statuses[actorId] = st;
     this.renderRoster();
   }
