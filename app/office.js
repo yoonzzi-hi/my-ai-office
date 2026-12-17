@@ -96,6 +96,16 @@ export class OfficeView {
     this.frozen = false;
     this.paused = false;
     this._bindFns = [];
+    // 무대 보기 상태 — 한 손가락 팬 · 두 손가락 핀치 · 두 번 탭 리셋이 공유한다
+    this.ZOOM_MIN = 1;
+    this.ZOOM_MAX = 2.4;
+    this.zoom = 1;
+    this.pan = { x: 0, y: 0 };
+    this._ptrs = new Map();      // pointerId → {x, y}
+    this._gesture = null;        // {kind:'tap'|'pinch', ...}
+    this._tapTimer = null;
+    this._lastTap = null;
+    this._userMoved = false;     // 사용자가 직접 확대·이동했는지(탭 지연 판단)
   }
 
   // ------------------------------------------------------------------ boot
@@ -148,6 +158,117 @@ export class OfficeView {
     inner.style.width = Math.round(w) + 'px';
     inner.style.height = Math.round(h) + 'px';
     inner.style.top = dy + 'px';
+    this.applyStage();     // 크기가 바뀌면 팬 한계도 바뀐다 — 경계 밖으로 나가지 않게 다시 맞춘다
+  }
+
+  // ------------------------------------------------ 무대 보기: 줌 · 팬 (D6)
+  // #office-stage 는 창, #office-inner(1200×800 캔버스)는 그 안의 그림이다.
+  // transform = translate3d(pan) scale(zoom) — translate 는 스케일이 적용된 뒤의
+  // 화면 px 이므로, 팬은 무대 좌표에서 그대로 더하고 빼면 된다.
+  _stageGeom() {
+    const stage = $('office-stage');
+    const inner = $('office-inner');
+    if (!stage || !inner) return null;
+    const r = stage.getBoundingClientRect();
+    const w = inner.offsetWidth, h = inner.offsetHeight;
+    if (r.width < 2 || r.height < 2 || w < 2 || h < 2) return null;
+    const dy = parseFloat(inner.style.top || '0') || 0;
+    // 변환이 걸리기 전의 캔버스 위치(무대 flex 중앙 + layout()의 dy)
+    const left0 = r.left + (r.width - w) / 2;
+    const top0 = r.top + (r.height - h) / 2 + dy;
+    return { r, w, h, left0, top0, cx: left0 + w / 2, cy: top0 + h / 2 };
+  }
+
+  /** 팬 허용 범위 — 어떤 값이든 빈 여백(검은/베이지 띠)이 보이지 않는 구간
+   *  transform-origin 이 캔버스 중앙이므로, 확대된 그림은 `c ± w·z/2` 를 차지한다. */
+  _panLimits(z) {
+    const g = this._stageGeom();
+    if (!g) return null;
+    const hw = g.w * z / 2, hh = g.h * z / 2;
+    return {
+      xMin: g.r.right - g.cx - hw,   // 오른쪽 끝이 무대 오른쪽에 닿는 위치
+      xMax: g.r.left - g.cx + hw,    // 왼쪽 끝이 무대 왼쪽에 닿는 위치
+      yMin: g.r.bottom - g.cy - hh,
+      yMax: g.r.top - g.cy + hh,
+    };
+  }
+
+  clampPan() {
+    const lim = this._panLimits(this.zoom);
+    if (!lim) return;
+    // 그림이 무대보다 작으면(데스크톱 레터박스) 이동할 곳이 없다 → 중앙
+    this.pan.x = lim.xMin > lim.xMax ? 0 : Math.min(lim.xMax, Math.max(lim.xMin, this.pan.x));
+    this.pan.y = lim.yMin > lim.yMax ? 0 : Math.min(lim.yMax, Math.max(lim.yMin, this.pan.y));
+    if (!Number.isFinite(this.pan.x)) this.pan.x = 0;
+    if (!Number.isFinite(this.pan.y)) this.pan.y = 0;
+  }
+
+  applyStage() {
+    const inner = $('office-inner');
+    if (!inner) return;
+    this.clampPan();
+    inner.style.transform = 'translate3d(' + this.pan.x.toFixed(2) + 'px, ' + this.pan.y.toFixed(2) + 'px, 0) scale(' + this.zoom + ')';
+  }
+
+  /** 핀치 중심점(anchor, 화면 좌표) 아래의 그림이 제자리에 남도록 확대·축소 */
+  setZoom(z, anchor) {
+    const g = this._stageGeom();
+    const nz = Math.max(this.ZOOM_MIN, Math.min(this.ZOOM_MAX, Number(z) || this.ZOOM_MIN));
+    if (!g) { this.zoom = nz; this.applyStage(); return this.zoom; }
+    const a = anchor || { x: g.cx, y: g.cy };
+    const k = nz / this.zoom;
+    this.pan.x = a.x - g.cx - k * (a.x - g.cx - this.pan.x);
+    this.pan.y = a.y - g.cy - k * (a.y - g.cy - this.pan.y);
+    this.zoom = nz;
+    this._userMoved = this._userMoved || nz > this.ZOOM_MIN + 1e-6;
+    this.applyStage();
+    return this.zoom;
+  }
+
+  panBy(dx, dy) {
+    const before = { x: this.pan.x, y: this.pan.y };
+    this.pan.x += dx;
+    this.pan.y += dy;
+    this.applyStage();
+    if (Math.abs(this.pan.x - before.x) + Math.abs(this.pan.y - before.y) > 0.25) this._userMoved = true;
+    return { zoom: this.zoom, pan: { ...this.pan } };
+  }
+
+  /** 두 번 탭 / 축소 버튼의 종착점 — 확대·이동을 처음 상태로 되돌린다 */
+  resetView() {
+    this.zoom = this.ZOOM_MIN;
+    this.pan.x = 0;
+    this.pan.y = 0;
+    this._userMoved = false;
+    this.applyStage();
+    return this.zoomState();
+  }
+
+  zoomState() {
+    const g = this._stageGeom();
+    const lim = this._panLimits(this.zoom);
+    let covers = null;
+    if (g) {
+      const ir = $('office-inner').getBoundingClientRect();
+      const e = 0.6;   // 서브픽셀 반올림 여유
+      // 축마다: 그림이 무대보다 크면 빈틈없이 덮여야 하고,
+      //          작으면(데스크톱 레터박스) 디자인대로 중앙에 있어야 한다
+      const axisOk = (a0, a1, s0, s1) => {
+        if (a1 - a0 >= (s1 - s0) - e) return a0 <= s0 + e && a1 >= s1 - e;
+        return Math.abs((a0 + a1) / 2 - (s0 + s1) / 2) <= 1.2;
+      };
+      covers = axisOk(ir.left, ir.right, g.r.left, g.r.right) && axisOk(ir.top, ir.bottom, g.r.top, g.r.bottom);
+    }
+    return {
+      zoom: +this.zoom.toFixed(3),
+      pan: { x: +this.pan.x.toFixed(2), y: +this.pan.y.toFixed(2) },
+      min: this.ZOOM_MIN, max: this.ZOOM_MAX,
+      moved: this._userMoved,
+      covers,
+      stage: g ? { w: +g.r.width.toFixed(1), h: +g.r.height.toFixed(1), innerW: g.w, innerH: g.h } : null,
+      limits: lim ? { xMin: +lim.xMin.toFixed(2), xMax: +lim.xMax.toFixed(2),
+                      yMin: +lim.yMin.toFixed(2), yMax: +lim.yMax.toFixed(2) } : null,
+    };
   }
 
   _autoSeat() {
@@ -412,16 +533,14 @@ export class OfficeView {
   _bindUI() {
     const canvas = this.canvas;
     canvas.style.pointerEvents = 'auto';
-    canvas.addEventListener('click', (ev) => {
-      const p = pointerToLogical(ev, canvas);
-      const id = this.renderer.hitTest(this.state, p);
-      if (id) this.select(id);
-      else if (this.selected) this.select(this.selected);
-    });
+    // 캐릭터 탭은 click 이 아니라 포인터 제스처가 판정한다 — 드래그·핀치 뒤에
+    // click 이 따라오면 상세 시트가 잘못 열리기 때문이다(_onStageTap).
     canvas.addEventListener('pointermove', (ev) => {
+      if (ev.pointerType !== 'mouse' || this._gesture) return;
       const p = pointerToLogical(ev, canvas);
       canvas.style.cursor = this.renderer.hitTest(this.state, p) ? 'pointer' : 'default';
     });
+    this._bindStageGestures();
 
     const chat = $('chat-toggle');
     if (chat) chat.addEventListener('click', () => {
@@ -448,14 +567,17 @@ export class OfficeView {
       if (window.toast) window.toast('모션 속도 ' + b.dataset.speed + 'x');
     });
 
-    // zoom / immersive
+    // zoom / immersive — 버튼도 제스처와 같은 zoom·pan 상태를 쓴다
     document.querySelectorAll('.zoomctl button[data-z]').forEach(btn => {
       btn.addEventListener('click', () => {
         const z = btn.dataset.z;
         if (z === 'fs') { this.toggleImmersive(); return; }
-        this.zoom = Math.max(1, Math.min(2.2, (this.zoom || 1) + (z === 'in' ? 0.18 : -0.18)));
         const inner = $('office-inner');
-        if (inner) inner.style.transform = `scale(${this.zoom})`;
+        if (inner) inner.classList.remove('is-gesture');   // 버튼은 부드럽게
+        const next = z === 'in' ? Math.min(this.ZOOM_MAX, this.zoom + 0.2)
+                                : Math.max(this.ZOOM_MIN, this.zoom - 0.2);
+        if (next <= this.ZOOM_MIN + 1e-6) this.resetView();
+        else this.setZoom(next);
       });
     });
     const exit = $('imm-exit-btn');
@@ -488,6 +610,150 @@ export class OfficeView {
     } else {
       this.autoTod = true;
     }
+  }
+
+  // -------------------------------------------------- 무대 제스처 (D6)
+  //  한 손가락 드래그 → 팬 · 두 손가락 핀치(1.0~2.4배, 중심점 고정) → 줌
+  //  두 번 탭 → zoom 1·pan 0 리셋 · 임계값(6px) 이상 움직이면 탭이 아니라 팬
+  _bindStageGestures() {
+    const stage = $('office-stage');
+    const inner = $('office-inner');
+    if (!stage || !inner || stage.__gestureBound) return;
+    stage.__gestureBound = true;
+    const DRAG_PX = 6;          // 이보다 적게 움직이면 탭
+    const TAP_MS = 500;         // 이보다 오래 누르고 있으면 탭 아님
+    const DBL_MS = 340;         // 두 번 탭 간격
+    const DBL_PX = 32;          // 두 번 탭 위치 허용 오차
+
+    const freeze = (on) => inner.classList.toggle('is-gesture', !!on);
+    const two = () => { const it = [...this._ptrs.values()]; return it.length >= 2 ? [it[0], it[1]] : null; };
+
+    const beginPinch = () => {
+      const g = this._stageGeom();
+      const p = two();
+      if (!g || !p) return;
+      this._gesture = {
+        kind: 'pinch',
+        z0: this.zoom,
+        pan0: { x: this.pan.x, y: this.pan.y },
+        d0: Math.max(1, Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y)),
+        mid0: { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 },
+        c: { x: g.cx, y: g.cy },
+      };
+      freeze(true);
+    };
+
+    stage.addEventListener('pointerdown', (ev) => {
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      this._ptrs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      try { stage.setPointerCapture(ev.pointerId); } catch (e) {}
+      if (this._tapTimer) { clearTimeout(this._tapTimer); this._tapTimer = null; }
+      if (this._ptrs.size === 1) {
+        this._gesture = { kind: 'tap', id: ev.pointerId, x0: ev.clientX, y0: ev.clientY,
+                          lx: ev.clientX, ly: ev.clientY, moved: false, t0: performance.now() };
+      } else if (this._ptrs.size === 2) {
+        beginPinch();
+      }
+    });
+
+    stage.addEventListener('pointermove', (ev) => {
+      const p = this._ptrs.get(ev.pointerId);
+      if (!p) return;
+      p.x = ev.clientX;
+      p.y = ev.clientY;
+      const g = this._gesture;
+      if (!g) return;
+      if (g.kind === 'pinch') {
+        const pp = two();
+        if (!pp) return;
+        const d = Math.max(1, Math.hypot(pp[0].x - pp[1].x, pp[0].y - pp[1].y));
+        const mid = { x: (pp[0].x + pp[1].x) / 2, y: (pp[0].y + pp[1].y) / 2 };
+        const z = Math.max(this.ZOOM_MIN, Math.min(this.ZOOM_MAX, g.z0 * (d / g.d0)));
+        // 처음 핀치 중심점 아래에 있던 그림이 현재 중심점으로 따라오게 한다
+        const relX = (g.mid0.x - g.c.x - g.pan0.x) / g.z0;
+        const relY = (g.mid0.y - g.c.y - g.pan0.y) / g.z0;
+        this.zoom = z;
+        this.pan.x = mid.x - g.c.x - z * relX;
+        this.pan.y = mid.y - g.c.y - z * relY;
+        this._userMoved = true;
+        this.applyStage();
+        if (ev.cancelable) ev.preventDefault();
+        return;
+      }
+      if (g.kind === 'tap') {
+        if (!g.moved) {
+          if (Math.hypot(ev.clientX - g.x0, ev.clientY - g.y0) < DRAG_PX) return;
+          g.moved = true;
+          g.lx = ev.clientX;
+          g.ly = ev.clientY;
+          freeze(true);
+        }
+        const mx = ev.clientX - g.lx, my = ev.clientY - g.ly;
+        g.lx = ev.clientX;
+        g.ly = ev.clientY;
+        this.panBy(mx, my);
+        if (ev.cancelable) ev.preventDefault();
+      }
+    });
+
+    const endPointer = (ev) => {
+      this._ptrs.delete(ev.pointerId);
+      const g = this._gesture;
+      if (!g) return;
+      if (g.kind === 'pinch') {
+        if (this._ptrs.size === 1) {
+          // 한 손가락이 남으면 그 지점부터 팬을 이어간다(탭으로 오인하지 않는다)
+          const left = [...this._ptrs.values()][0];
+          this._gesture = { kind: 'tap', id: ev.pointerId, x0: left.x, y0: left.y,
+                            lx: left.x, ly: left.y, moved: true, t0: performance.now() };
+        } else {
+          this._gesture = null;
+          freeze(false);
+        }
+        return;
+      }
+      this._gesture = null;
+      freeze(false);
+      if (!g.moved && performance.now() - g.t0 < TAP_MS) this._onStageTap(ev, DBL_MS, DBL_PX);
+    };
+    stage.addEventListener('pointerup', endPointer);
+    stage.addEventListener('pointercancel', (ev) => {
+      this._ptrs.delete(ev.pointerId);
+      if (this._ptrs.size === 0) { this._gesture = null; freeze(false); }
+    });
+  }
+
+  /** 탭 판정: 두 번 탭이면 확대·이동 리셋, 한 번 탭이면 캐릭터 선택
+   *  확대·이동된 상태에서는 270ms 기다려 두 번째 탭을 확인한다(첫 탭이 곧바로
+   *  상세 시트를 열어버리면 두 번 탭이 그 위에 겹치기 때문). */
+  _onStageTap(ev, dblMs = 340, dblPx = 32) {
+    const now = performance.now();
+    const zoomed = this.zoom > this.ZOOM_MIN + 1e-6 || this._userMoved;
+    const last = this._lastTap;
+    const isDouble = !!(last && now - last.t < dblMs &&
+                        Math.hypot(ev.clientX - last.x, ev.clientY - last.y) < dblPx);
+    if (isDouble) {
+      this._lastTap = null;
+      if (this._tapTimer) { clearTimeout(this._tapTimer); this._tapTimer = null; }
+      if (zoomed) {
+        this.resetView();
+        if (window.toast) window.toast('화면을 원래대로 돌렸어요');
+        return;
+      }
+    } else {
+      this._lastTap = { t: now, x: ev.clientX, y: ev.clientY };
+    }
+    const fire = () => { this._tapTimer = null; this._tapSelect(ev); };
+    if (zoomed) this._tapTimer = setTimeout(fire, 270);
+    else fire();
+  }
+
+  _tapSelect(ev) {
+    if (!this.renderer) return;
+    const p = pointerToLogical(ev, this.canvas);
+    const id = this.renderer.hitTest(this.state, p);
+    if (id) this.select(id);
+    else if (this.selected) this.select(this.selected);
   }
 
   toggleImmersive(on) {

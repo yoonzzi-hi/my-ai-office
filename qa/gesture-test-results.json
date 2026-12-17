@@ -1,0 +1,414 @@
+{
+ "url": "http://127.0.0.1:8163/index.html",
+ "checkedAt": "2026-12-17 23:03:05",
+ "desktop": {
+  "viewport": {
+   "width": 1280,
+   "height": 1000
+  },
+  "dpr": 1,
+  "mobile": false,
+  "boot": {
+   "actors": 8,
+   "seated": 8,
+   "fps": 60
+  },
+  "initial": {
+   "zoom": 1,
+   "pan": {
+    "x": 0,
+    "y": 0
+   },
+   "min": 1,
+   "max": 2.4,
+   "moved": false,
+   "covers": true,
+   "stage": [
+    90,
+    0,
+    1100,
+    486.7
+   ],
+   "limits": {
+    "xMin": 185,
+    "xMax": -185,
+    "yMin": -0.14,
+    "yMax": 0.14
+   },
+   "selected": null,
+   "canvas": [
+    275,
+    -0.1,
+    730,
+    487
+   ],
+   "inner": [
+    275,
+    -0.1,
+    730,
+    487
+   ],
+   "sheet": false,
+   "transform": "translate3d(0px, 0px, 0px) scale(1)"
+  },
+  "btnZoomIn": {
+   "zoom": 1.6,
+   "pan": {
+    "x": 0,
+    "y": 0
+   },
+   "min": 1,
+   "max": 2.4,
+   "moved": true,
+   "covers": true,
+   "stage": [
+    90,
+    0,
+    1100,
+    486.7
+   ],
+   "limits": {
+    "xMin": -34,
+    "xMax": 34,
+    "yMin": -146.24,
+    "yMax": 146.24
+   },
+   "selected": null,
+   "canvas": [
+    74.5,
+    -133.9,
+    1131,
+    754.5
+   ],
+   "inner": [
+    74.5,
+    -133.9,
+    1131,
+    754.5
+   ],
+   "sheet": false,
+   "transform": "translate3d(0px, 0px, 0px) scale(1.6)"
+  },
+  "tapZoomed": {
+   "actor": "pickle",
+   "point": [
+    686.7,
+    142.0
+   ],
+   "selected": "pickle",
+   "sheet": false,
+   "pass": true
+  },
+  "dragNoSelect": {
+   "actor": "pickle",
+   "selected": null,
+   "sheet": false,
+   "pass": true
+  },
+  "drag": {
+   "beforePan": {
+    "x": 0,
+    "y": 0
+   },
+   "afterPan": {
+    "x": -34,
+    "y": -61.25
+   },
+   "moved": 95.25,
+   "covers": true,
+   "pass": true
+  },
+  "clamp": {
+   "pan": {
+    "x": -34,
+    "y": -146.24
+   },
+   "limits": {
+    "xMin": -34,
+    "xMax": 34,
+    "yMin": -146.24,
+    "yMax": 146.24
+   },
+   "covers": true,
+   "inner": [
+    22,
+    -292.5,
+    1168,
+    779.2
+   ],
+   "stageRect": [
+    90,
+    0,
+    1100,
+    486.7
+   ],
+   "atLimit": true,
+   "pass": true
+  },
+  "doubleTapReset": {
+   "zoom": 1,
+   "pan": {
+    "x": 0,
+    "y": 0
+   },
+   "covers": true,
+   "transform": "translate3d(0px, 0px, 0px) scale(1)",
+   "pass": true
+  },
+  "seatRegression": {
+   "allPass": true,
+   "passCount": 16,
+   "total": 16,
+   "aggregate": {
+    "floating": 0,
+    "footExposure": 0,
+    "duplicateRender": 0,
+    "orderFail": 0,
+    "cyclesFail": 0,
+    "requestFail": 0,
+    "exitFail": 0,
+    "slip": 0
+   },
+   "gridRoundTrip": {
+    "pass": true,
+    "total": 324,
+    "maxErrorPx": 0
+   },
+   "occupancy": {
+    "firstRequest": true,
+    "dummyWhileOccupied": {
+     "ok": false,
+     "reason": "seat_reserved"
+    },
+    "sameActorWhileSeated": {
+     "ok": false,
+     "reason": "actor_busy"
+    },
+    "pass": true
+   }
+  },
+  "errors": {
+   "console": [],
+   "page": [],
+   "failed": []
+  },
+  "scroll": {
+   "docH": 1000,
+   "vh": 1000,
+   "stageTouch": "none",
+   "canvasTouch": "none"
+  }
+ },
+ "mobile": {
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "dpr": 2,
+  "mobile": true,
+  "boot": {
+   "actors": 8,
+   "seated": 8,
+   "fps": 60
+  },
+  "initial": {
+   "zoom": 1,
+   "pan": {
+    "x": 0,
+    "y": -7.9
+   },
+   "min": 1,
+   "max": 2.4,
+   "moved": false,
+   "covers": true,
+   "stage": [
+    0,
+    0,
+    390,
+    358.8
+   ],
+   "limits": {
+    "xMin": -74,
+    "xMax": 74,
+    "yMin": -8.1,
+    "yMax": -7.9
+   },
+   "selected": null,
+   "canvas": [
+    -74,
+    0,
+    538,
+    359
+   ],
+   "inner": [
+    -74,
+    0,
+    538,
+    359
+   ],
+   "sheet": false,
+   "transform": "translate3d(0px, -7.9px, 0px) scale(1)"
+  },
+  "btnZoomIn": {
+   "zoom": 1.6,
+   "pan": {
+    "x": 0,
+    "y": -12.64
+   },
+   "min": 1,
+   "max": 2.4,
+   "moved": true,
+   "covers": true,
+   "stage": [
+    0,
+    0,
+    390,
+    358.8
+   ],
+   "limits": {
+    "xMin": -235.4,
+    "xMax": 235.4,
+    "yMin": -115.8,
+    "yMax": 99.8
+   },
+   "selected": null,
+   "canvas": [
+    -221.8,
+    -103,
+    833.7,
+    556.3
+   ],
+   "inner": [
+    -221.8,
+    -103,
+    833.7,
+    556.3
+   ],
+   "sheet": false,
+   "transform": "translate3d(0px, -12.64px, 0px) scale(1.6)"
+  },
+  "tapZoomed": {
+   "actor": "pickle",
+   "point": [
+    229.4,
+    100.0
+   ],
+   "selected": "pickle",
+   "sheet": false,
+   "pass": true
+  },
+  "dragNoSelect": {
+   "actor": "pickle",
+   "selected": null,
+   "sheet": false,
+   "pass": true
+  },
+  "drag": {
+   "beforePan": {
+    "x": 0,
+    "y": -12.64
+   },
+   "afterPan": {
+    "x": -126,
+    "y": -75.64
+   },
+   "moved": 189.0,
+   "covers": true,
+   "pass": true
+  },
+  "clamp": {
+   "pan": {
+    "x": -235.4,
+    "y": -115.8
+   },
+   "limits": {
+    "xMin": -235.4,
+    "xMax": 235.4,
+    "yMin": -115.8,
+    "yMax": 99.8
+   },
+   "covers": true,
+   "inner": [
+    -470.8,
+    -215.6,
+    860.8,
+    574.4
+   ],
+   "stageRect": [
+    0,
+    0,
+    390,
+    358.8
+   ],
+   "atLimit": true,
+   "pass": true
+  },
+  "doubleTapReset": {
+   "zoom": 1,
+   "pan": {
+    "x": 0,
+    "y": -7.9
+   },
+   "covers": true,
+   "transform": "translate3d(0px, -7.9px, 0px) scale(1)",
+   "pass": true
+  },
+  "pinch": {
+   "zoom0": 1,
+   "zoomOut": 2.4,
+   "coversOut": true,
+   "zoomIn": 1,
+   "coversIn": true,
+   "tapAfterPinch": {
+    "actor": "claude",
+    "selected": "claude",
+    "pass": true
+   },
+   "pass": true
+  },
+  "resetAfterPinch": 1,
+  "seatRegression": {
+   "allPass": true,
+   "passCount": 16,
+   "total": 16,
+   "aggregate": {
+    "floating": 0,
+    "footExposure": 0,
+    "duplicateRender": 0,
+    "orderFail": 0,
+    "cyclesFail": 0,
+    "requestFail": 0,
+    "exitFail": 0,
+    "slip": 0
+   },
+   "gridRoundTrip": {
+    "pass": true,
+    "total": 324,
+    "maxErrorPx": 0
+   },
+   "occupancy": {
+    "firstRequest": true,
+    "dummyWhileOccupied": {
+     "ok": false,
+     "reason": "seat_reserved"
+    },
+    "sameActorWhileSeated": {
+     "ok": false,
+     "reason": "actor_busy"
+    },
+    "pass": true
+   }
+  },
+  "errors": {
+   "console": [],
+   "page": [],
+   "failed": []
+  },
+  "scroll": {
+   "docH": 844,
+   "vh": 844,
+   "stageTouch": "none",
+   "canvasTouch": "none"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- MY AI OFFICE v9.0 — B안(타이쿤 HUD) UI · 4단계 타이포그래피 (2026-12-17, 임시완료) -->
+<!-- MY AI OFFICE v9.0 — B안(타이쿤 HUD) UI · 4단계 타이포그래피 (2026-12-17, 임시완료) · 무대 터치 핀치 줌·드래그 팬·두 번 탭 리셋 -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -166,12 +166,15 @@
   }
   .office-stage{
     position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    overflow:hidden;touch-action:pan-y;
+    overflow:hidden;touch-action:none;overscroll-behavior:contain;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
   }
   .office-inner{
     position:relative;flex:0 0 auto;transform-origin:50% 50%;
     transition:transform .25s ease;will-change:transform;
   }
+  /* 핀치·드래그 중에는 전환을 끈다 — 손가락을 따라 즉시 움직여야 한다 */
+  .office-inner.is-gesture{transition:none}
   .office-inner::after{
     content:"";position:absolute;inset:0;pointer-events:none;z-index:6;
     transition:background 1.2s ease;background:var(--tod-tint,transparent);
@@ -182,7 +185,7 @@
   .office-inner[data-tod="snow"]{--tod-tint:linear-gradient(180deg,rgba(190,215,240,.10),rgba(120,150,190,.08))}
   #office-canvas{
     display:block;width:100%;height:100%;position:relative;z-index:1;
-    pointer-events:auto;touch-action:manipulation;image-rendering:auto;
+    pointer-events:auto;touch-action:none;image-rendering:auto;
   }
   .stage-scrim{position:absolute;left:0;right:0;pointer-events:none;z-index:4}
   .stage-scrim.top{
