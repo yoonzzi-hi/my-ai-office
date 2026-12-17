@@ -143,6 +143,18 @@ export function validateWorld(map, catalog, actors, env, imgInfo) {
   const presetIds = new Set((env.presets || []).map(e => e.id));
   for (const id of ['am', 'pm', 'night', 'rain', 'snow']) need(presetIds.has(id), `missing environment preset ${id}`);
 
+  // window glass mask: the weather clip and the night tint both depend on it
+  for (const area of map.weatherAreas || []) {
+    if (!area.mask) continue;
+    const info = imgInfo[area.mask.src];
+    need(!!info, `missing window mask ${area.mask.src}`);
+    if (info) {
+      need(info.width === area.mask.w && info.height === area.mask.h,
+           `window mask ${area.mask.src} is ${info.width}x${info.height}, map says ${area.mask.w}x${area.mask.h}`);
+      need(info.hasAlpha, `window mask ${area.mask.src} has no transparency`);
+    }
+  }
+
   return { ok: errors.length === 0, errors, warnings };
 }
 
@@ -164,6 +176,8 @@ export async function loadWorld(base = '../') {
   for (const a of actors.actors || [])
     for (const dirs of Object.values(a.poses || {}))
       for (const pose of Object.values(dirs)) srcs.add(pose.src);
+  // window glass mask (weather clip + night tint); data/v9/map.json → weatherAreas[].mask.src
+  for (const area of map.weatherAreas || []) if (area.mask?.src) srcs.add(area.mask.src);
 
   const images = {};
   const alpha = {};

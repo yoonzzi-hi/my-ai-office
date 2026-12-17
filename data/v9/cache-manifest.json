@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "build": "087bbaf921",
+ "build": "0787421ee0",
  "generatedFrom": "tools/build_cache_manifest.py",
  "files": [
   "index.html",
@@ -20,6 +20,7 @@
   "icon-192.png",
   "icon-512.png",
   "assets/v9/room-base.png",
+  "assets/v9/window-glass-mask.png",
   "assets/v9/actors/muse/idle.png",
   "assets/v9/actors/muse/sit.png",
   "assets/v9/actors/muse/walk.png",

@@ -32,7 +32,7 @@ PORT = 8143
 BASE = f"http://127.0.0.1:{PORT}"
 URL = f"{BASE}/index.html"
 CHROMIUM_LIBS = "/workspace/.chromium-libs/usr/lib/x86_64-linux-gnu"
-ROUNDS = 20
+ROUNDS = int(os.environ.get("D5_ROUNDS", "20"))
 IMAGE_BUDGET = 64 * 1024 * 1024
 
 # seeded before any app script runs on every document of the context

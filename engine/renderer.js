@@ -244,17 +244,26 @@ export class Renderer {
     );
   }
 
+  /** contact shadow / ambient occlusion ellipse (L2 of the layer order).
+   *  `core` gives the tight, darker pool that makes a leg or a foot sit *on*
+   *  the floor instead of hovering above it. */
   drawShadows(ctx, state, preset, built) {
     const proj = this.proj;
     const sh = preset.shadow || { alpha: 0.16, offsetX: 0, offsetY: 3 };
-    const ellipse = (cx, cy, rx, ry, alpha) => {
+    const alpha0 = sh.alpha || 0.16;
+    const aoOn = this.aoEnabled !== false;
+    this.lastShadowInfo = { furniture: 0, legs: 0, seats: 0, actors: 0 };
+    const ellipse = (cx, cy, rx, ry, alpha, opts = {}) => {
+      const ox = opts.offsetX != null ? opts.offsetX : (sh.offsetX || 0);
+      const oy = opts.offsetY != null ? opts.offsetY : (sh.offsetY || 0);
       ctx.save();
-      ctx.translate(cx + (sh.offsetX || 0), cy + (sh.offsetY || 0));
+      ctx.translate(cx + ox, cy + oy);
       ctx.scale(rx, ry);
-      const g = ctx.createRadialGradient(0, 0, 0.15, 0, 0, 1);
-      g.addColorStop(0, `rgba(92, 70, 44, ${alpha})`);
-      g.addColorStop(0.7, `rgba(92, 70, 44, ${alpha * 0.55})`);
-      g.addColorStop(1, 'rgba(92, 70, 44, 0)');
+      const g = ctx.createRadialGradient(0, 0, opts.core ? 0.42 : 0.15, 0, 0, 1);
+      const col = opts.color || '92, 70, 44';
+      g.addColorStop(0, `rgba(${col}, ${alpha})`);
+      g.addColorStop(opts.core ? 0.62 : 0.7, `rgba(${col}, ${alpha * (opts.core ? 0.72 : 0.55)})`);
+      g.addColorStop(1, `rgba(${col}, 0)`);
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(0, 0, 1, 0, Math.PI * 2);
@@ -263,18 +272,86 @@ export class Renderer {
     };
     for (const inst of this.world.map.furniture || []) {
       const def = this.world.catalog.defs.find(d => d.id === inst.defId);
-      const fp = def?.variants?.[inst.facing]?.footprint || { w: 2, d: 1 };
+      const variant = def?.variants?.[inst.facing];
+      const fp = variant?.footprint || { w: 2, d: 1 };
       const c = toScreen({ x: inst.x + fp.w / 2, y: inst.y + fp.d / 2 }, proj);
-      ellipse(c.x, c.y + 6, 68 * (fp.w / 2) * 0.75, 20, (sh.alpha || 0.16) * 1.15);
+      ellipse(c.x, c.y + 6, 68 * (fp.w / 2) * 0.75, 20, alpha0 * 1.15);
+      // AO: one tight pool under every leg (data-driven, furniture-catalog `ao`)
+      const ao = variant?.ao;
+      if (aoOn) for (const [lx, ly] of (ao?.legs || [])) {
+        const p = toScreen({ x: inst.x + lx, y: inst.y + ly }, proj);
+        const r = ao.legRadiusPx || 11;
+        this.lastShadowInfo.legs++;
+        ellipse(p.x, p.y, r, r * 0.44, alpha0 * (ao.legAlphaScale || 1.9),
+          { core: true, offsetX: 0, offsetY: 1.2 });
+      }
+      // the whole slab also holds a soft body pool that hugs the footprint edge
+      if (aoOn && ao?.bodyPool !== false) {
+        ellipse(c.x, c.y + 5, 74 * (fp.w / 2) * 0.72, 15, alpha0 * 0.55,
+          { core: true, offsetX: 0, offsetY: 0 });
+      }
+      this.lastShadowInfo.furniture++;
     }
     for (const seat of this.seats.values()) {
-      ellipse(seat.screenGround.x, seat.screenGround.y, 34, 13, sh.alpha || 0.16);
+      ellipse(seat.screenGround.x, seat.screenGround.y, 34, 13, alpha0);
+      if (aoOn) {
+        this.lastShadowInfo.seats++;
+        ellipse(seat.screenGround.x, seat.screenGround.y, 20, 8, alpha0 * 0.85,
+          { core: true, offsetX: 0, offsetY: 1 });
+      }
     }
     for (const a of Object.values(state.actors)) {
       if (a.mode === 'seated' || a.pose === 'sit') continue;
       const g = toScreen({ x: a.x, y: a.y }, proj);
-      ellipse(g.x, g.y, 24, 9, (sh.alpha || 0.16) * 0.95);
+      ellipse(g.x, g.y, 24, 9, alpha0 * 0.95);
+      if (aoOn) {
+        this.lastShadowInfo.actors++;
+        // AO under both feet: the sprite's contact span is 36px wide at scale .55
+        ellipse(g.x, g.y, 13.5, 5.4, alpha0 * 1.5, { core: true, offsetX: 0, offsetY: 1 });
+      }
     }
+  }
+
+  /** the window glass mask (data/v9/map.json → weatherAreas[].mask),
+   *  cached as a scratch canvas the size of the mask crop */
+  glassLayer() {
+    const area = (this.world.map.weatherAreas || []).find(a => a.mask && this.world.images[a.mask.src]);
+    if (!area) return null;
+    const m = area.mask;
+    if (!this._glassLayer || this._glassMask !== m) {
+      const c = document.createElement('canvas');
+      c.width = m.w; c.height = m.h;
+      this._glassLayer = { canvas: c, ctx: c.getContext('2d'), mask: m, img: this.world.images[m.src] };
+      this._glassMask = m;
+    }
+    return this._glassLayer;
+  }
+
+  /** clear the glass scratch layer and make it ready to paint (layer origin = mask.x/y) */
+  beginGlass() {
+    const g = this.glassLayer();
+    if (!g) return null;
+    const L = g.ctx;
+    L.setTransform(1, 0, 0, 1, 0, 0);
+    L.globalCompositeOperation = 'source-over';
+    L.globalAlpha = 1;
+    L.clearRect(0, 0, g.canvas.width, g.canvas.height);
+    L.translate(-g.mask.x, -g.mask.y);
+    return g;
+  }
+
+  /** clip whatever was painted on the scratch layer to the glass panes and stamp it */
+  endGlass(ctx) {
+    const g = this.glassLayer();
+    if (!g) return;
+    const L = g.ctx;
+    L.setTransform(1, 0, 0, 1, 0, 0);
+    L.globalAlpha = 1;
+    L.globalCompositeOperation = 'destination-in';
+    L.drawImage(g.img, 0, 0);
+    L.globalCompositeOperation = 'source-over';
+    ctx.drawImage(g.canvas, 0, 0, g.canvas.width, g.canvas.height,
+      g.mask.x, g.mask.y, g.canvas.width, g.canvas.height);
   }
 
   drawEmissives(ctx, state, preset, built) {
@@ -309,54 +386,77 @@ export class Renderer {
   }
 
   drawWeather(ctx, state, preset) {
-    const areas = this.world.map.weatherAreas || [];
-    if (!areas.length) return;
     const kind = preset.weather;
+    if (!kind) return;
+    const g = this.beginGlass();
+    if (!g) return;
+    // particles live on the scratch layer, in logical canvas coordinates, and are
+    // cut to the real glass panes at the end: the cream mullions and the frame
+    // therefore stay *in front* of the rain/snow (P2-3 창살 깊이)
+    const L = g.ctx;
+    const bx0 = g.mask.x, by0 = g.mask.y;
+    const bw = g.mask.w, bh = g.mask.h;
     const t = state.clock || 0;
-    ctx.save();
-    for (const area of areas) {
-      ctx.save();
-      ctx.beginPath();
-      area.polygon.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-      ctx.closePath();
-      ctx.clip();
-      const xs = area.polygon.map(p => p[0]), ys = area.polygon.map(p => p[1]);
-      const bx0 = Math.min(...xs), bx1 = Math.max(...xs), by0 = Math.min(...ys), by1 = Math.max(...ys);
-      const bw = bx1 - bx0, bh = by1 - by0;
-      if (kind === 'rain') {
-        const n = preset.weatherCount || 70;
-        ctx.strokeStyle = 'rgba(214, 232, 250, 0.72)';
-        ctx.lineWidth = 1.3;
-        ctx.beginPath();
-        for (let i = 0; i < n; i++) {
-          const seed = (i * 9301 + 49297) % 233280 / 233280;
-          const seed2 = (i * 4177 + 12345) % 18731 / 18731;
-          const sp = 190 + seed * 120;
-          const yy = by0 + ((seed2 * bh + t * sp) % bh);
-          const xx = bx0 + ((seed * bw + t * 26 + yy * 0.10) % bw);
-          const len = 9 + seed2 * 8;
-          ctx.moveTo(xx, yy);
-          ctx.lineTo(xx - len * 0.28, yy + len);
-        }
-        ctx.stroke();
-      } else if (kind === 'snow') {
-        const n = preset.weatherCount || 60;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-        for (let i = 0; i < n; i++) {
-          const seed = (i * 7919 + 104729) % 233280 / 233280;
-          const seed2 = (i * 3571 + 7919) % 18731 / 18731;
-          const sp = 22 + seed * 22;
-          const yy = by0 + ((seed2 * bh + t * sp) % bh);
-          const xx = bx0 + ((seed * bw + Math.sin(t * 1.4 + i) * 6 + bw) % bw);
-          const r = 1.1 + seed2 * 1.7;
-          ctx.beginPath();
-          ctx.arc(xx, yy, r, 0, Math.PI * 2);
-          ctx.fill();
-        }
+    if (kind === 'rain') {
+      const n = preset.weatherCount || 70;
+      L.strokeStyle = 'rgba(214, 232, 250, 0.72)';
+      L.lineWidth = 1.3;
+      L.beginPath();
+      for (let i = 0; i < n; i++) {
+        const seed = (i * 9301 + 49297) % 233280 / 233280;
+        const seed2 = (i * 4177 + 12345) % 18731 / 18731;
+        const sp = 190 + seed * 120;
+        const yy = by0 + ((seed2 * bh + t * sp) % bh);
+        const xx = bx0 + ((seed * bw + t * 26 + yy * 0.10) % bw);
+        const len = 9 + seed2 * 8;
+        L.moveTo(xx, yy);
+        L.lineTo(xx - len * 0.28, yy + len);
       }
-      ctx.restore();
+      L.stroke();
+    } else if (kind === 'snow') {
+      const n = preset.weatherCount || 60;
+      L.fillStyle = 'rgba(255, 255, 255, 0.9)';
+      for (let i = 0; i < n; i++) {
+        const seed = (i * 7919 + 104729) % 233280 / 233280;
+        const seed2 = (i * 3571 + 7919) % 18731 / 18731;
+        const sp = 22 + seed * 22;
+        const yy = by0 + ((seed2 * bh + t * sp) % bh);
+        const xx = bx0 + ((seed * bw + Math.sin(t * 1.4 + i) * 6 + bw) % bw);
+        const r = 1.1 + seed2 * 1.7;
+        L.beginPath();
+        L.arc(xx, yy, r, 0, Math.PI * 2);
+        L.fill();
+      }
     }
-    ctx.restore();
+    L.setTransform(1, 0, 0, 1, 0, 0);
+    this.endGlass(ctx);
+  }
+
+  /** night glass: only what is *outside* the window goes dark — the interior
+   *  keeps its warm light. The pane mask (six panes, mullions excluded) makes
+   *  the tint follow the real window instead of a diagonal band (P2-4). */
+  drawGlassTint(ctx, preset) {
+    if (!preset.weatherTint) return;
+    const g = this.beginGlass();
+    if (!g) return;
+    const L = g.ctx;
+    const { x, y, w, h } = g.mask;
+    const grad = L.createLinearGradient(x, y, x + w * 0.35, y + h);
+    const top = preset.weatherTintTop || '#141C33';
+    const bot = preset.weatherTint || '#1E2742';
+    grad.addColorStop(0, top);
+    grad.addColorStop(0.55, preset.weatherTint || '#1E2742');
+    grad.addColorStop(1, preset.weatherTintBottom || '#2A3550');
+    L.fillStyle = grad;
+    L.fillRect(x, y, w, h);
+    L.setTransform(1, 0, 0, 1, 0, 0);
+    L.globalCompositeOperation = 'destination-in';
+    L.drawImage(g.img, 0, 0);
+    L.globalCompositeOperation = 'source-over';
+    const prev = ctx.globalAlpha;
+    ctx.globalAlpha = prev * (preset.weatherTintAlpha != null ? preset.weatherTintAlpha : 0.74);
+    ctx.drawImage(g.canvas, 0, 0, g.canvas.width, g.canvas.height, x, y, w, h);
+    ctx.globalAlpha = prev;
   }
 
   drawZoneLabels(ctx) {
@@ -813,6 +913,9 @@ export class Renderer {
     ctx.fillStyle = preset.color;
     ctx.fillRect(0, 0, W, H);
     ctx.restore();
+
+    // 밤에만: 창유리 바깥을 차분한 밤 톤으로 (실내 벽·바닥은 건드리지 않는다)
+    this.drawGlassTint(ctx, preset);
 
     if (preset.weatherAdd) {
       ctx.save();

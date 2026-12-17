@@ -1,0 +1,89 @@
+{
+  "generatedFrom": "tools/make_desk_tops_v2.py",
+  "topFaceCornersPx": {
+    "T": [
+      144.0,
+      142.0
+    ],
+    "R": [
+      208.0,
+      174.0
+    ],
+    "B": [
+      176.0,
+      190.0
+    ],
+    "L": [
+      112.0,
+      158.0
+    ]
+  },
+  "desks": {
+    "a": {
+      "path": "assets/v9/furniture/desk-a/desk-top.png",
+      "size": [
+        320,
+        256
+      ],
+      "alphaBboxBefore": [
+        111,
+        141,
+        208,
+        232
+      ],
+      "alphaBboxAfter": [
+        111,
+        141,
+        208,
+        232
+      ],
+      "silhouetteChanges": 24,
+      "alphaHolesBefore": 1348,
+      "alphaHolesAfter": 1115,
+      "scrollBefore": {
+        "strongEdgePx": 283,
+        "meanEdge": 17.44,
+        "pixels": 1123
+      },
+      "scrollAfter": {
+        "strongEdgePx": 0,
+        "meanEdge": 1.89,
+        "pixels": 1305
+      },
+      "sha256": "4fd8fb81331b91f237ff092522b5184286a1ae0ad8da6338bb1ee4df7612f422"
+    },
+    "b": {
+      "path": "assets/v9/furniture/desk-b/desk-top.png",
+      "size": [
+        320,
+        256
+      ],
+      "alphaBboxBefore": [
+        111,
+        141,
+        208,
+        232
+      ],
+      "alphaBboxAfter": [
+        111,
+        141,
+        208,
+        232
+      ],
+      "silhouetteChanges": 24,
+      "alphaHolesBefore": 1348,
+      "alphaHolesAfter": 1115,
+      "scrollBefore": {
+        "strongEdgePx": 221,
+        "meanEdge": 12.39,
+        "pixels": 1123
+      },
+      "scrollAfter": {
+        "strongEdgePx": 0,
+        "meanEdge": 1.44,
+        "pixels": 1305
+      },
+      "sha256": "327f2f6d6eb1effaebd55426f103f8616f60a3f16a1c6306f32ebc0555f86ee9"
+    }
+  }
+}

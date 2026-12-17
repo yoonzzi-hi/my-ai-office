@@ -1,6 +1,6 @@
 {
  "url": "http://127.0.0.1:8161/index.html",
- "checkedAt": "2026-12-17 23:49:22",
+ "checkedAt": "2026-12-18 08:53:06",
  "mobile": {
   "label": "mobile",
   "ready": true,
@@ -15,7 +15,7 @@
    "actors": 8,
    "seated": 8,
    "fps": 60,
-   "preset": "night",
+   "preset": "am",
    "compactHud": true,
    "hudBoxes": 8,
    "canvas": [
@@ -79,7 +79,7 @@
      "y": 56,
      "w": 88,
      "h": 34,
-     "text": "자동 밤"
+     "text": "자동 오전"
     }
    ],
    "stage": {
@@ -239,7 +239,7 @@
     },
     "pending": {
      "bar": true,
-     "text": "UP-2612174 · 업무 수정금리 동향 자료 조사 · 23:49에 담음카드에 수정사항·추가내용을 적어 주"
+     "text": "UP-2612174 · 업무 수정금리 동향 자료 조사 · 08:53에 담음카드에 수정사항·추가내용을 적어 주"
     }
    },
    "characterSheet": {
@@ -341,7 +341,7 @@
    "actors": 8,
    "seated": 8,
    "fps": 60,
-   "preset": "night",
+   "preset": "am",
    "compactHud": false,
    "hudBoxes": 8,
    "canvas": [
@@ -405,7 +405,7 @@
      "y": 56,
      "w": 262.5,
      "h": 34,
-     "text": "자동 밤"
+     "text": "자동 오전"
     }
    ],
    "stage": {
@@ -565,7 +565,7 @@
     },
     "pending": {
      "bar": true,
-     "text": "UP-2612174 · 업무 수정금리 동향 자료 조사 · 23:50에 담음카드에 수정사항·추가내용을 적어 주"
+     "text": "UP-2612174 · 업무 수정금리 동향 자료 조사 · 08:53에 담음카드에 수정사항·추가내용을 적어 주"
     }
    },
    "characterSheet": {

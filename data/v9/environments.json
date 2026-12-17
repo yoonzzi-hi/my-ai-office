@@ -45,7 +45,11 @@
       "weather": null,
       "emissive": true,
       "emissiveColor": "#FFD86B",
-      "weatherTint": "#1E2742"
+      "weatherTint": "#1E2742",
+      "weatherTintAlpha": 0.74,
+      "weatherTintTop": "#141C33",
+      "weatherTintBottom": "#2A3550",
+      "weatherTintNote": "창유리 마스크(assets/v9/window-glass-mask.png) 안쪽에만 적용. 실내 벽·바닥은 환경 multiply만 받는다."
     },
     {
       "id": "rain",
@@ -59,7 +63,7 @@
         "offsetY": 3
       },
       "weather": "rain",
-      "weatherCount": 70,
+      "weatherCount": 110,
       "emissive": false
     },
     {
@@ -74,7 +78,7 @@
         "offsetY": 3
       },
       "weather": "snow",
-      "weatherCount": 60,
+      "weatherCount": 95,
       "weatherAdd": {
         "color": "#FFFFFF",
         "opacity": 0.1

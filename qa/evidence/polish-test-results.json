@@ -1,6 +1,6 @@
 {
  "url": "http://127.0.0.1:8152/index.html",
- "startedAt": "2026-12-17 17:52:25",
+ "startedAt": "2026-12-18 08:52:33",
  "desktop": {
   "label": "desktop",
   "viewport": {
@@ -152,23 +152,23 @@
   "hud": {
    "compact": false,
    "boxes": 8,
-   "maxW": 90,
+   "maxW": 89,
    "maxH": 16,
    "outside": 0,
    "overlap": 0
   },
   "canvas": {
-   "w": 700,
-   "h": 466.7
+   "w": 730,
+   "h": 487
   },
   "selection": {
    "gpt": {
     "actorId": "gpt",
     "parts": 21,
-    "opaqueFront": 37425,
+    "opaqueFront": 38072,
     "changedOpaque": 0,
     "changedFront": 4,
-    "markPixels": 3339,
+    "markPixels": 3238,
     "seated": true,
     "ring": false,
     "box": [
@@ -182,10 +182,10 @@
    "boss": {
     "actorId": "boss",
     "parts": 31,
-    "opaqueFront": 55264,
+    "opaqueFront": 55798,
     "changedOpaque": 0,
-    "changedFront": 18,
-    "markPixels": 7395,
+    "changedFront": 23,
+    "markPixels": 7924,
     "seated": true,
     "ring": false,
     "box": [
@@ -199,10 +199,10 @@
    "muse": {
     "actorId": "muse",
     "parts": 3,
-    "opaqueFront": 4899,
+    "opaqueFront": 5048,
     "changedOpaque": 0,
-    "changedFront": 3,
-    "markPixels": 3686,
+    "changedFront": 11,
+    "markPixels": 3728,
     "seated": true,
     "ring": false,
     "box": [
@@ -229,15 +229,15 @@
    },
    "shot": {
     "path": "qa/evidence/polish-desktop-standing.png",
-    "bytes": 372843
+    "bytes": 358050
    },
    "pass": true
   },
   "tap": {
    "point": [
-    743,
-    476,
-    700
+    747,
+    223,
+    730
    ],
    "detail": {
     "hidden": false,
@@ -248,7 +248,7 @@
   "shots": {
    "seated": {
     "path": "qa/evidence/polish-desktop-seated.png",
-    "bytes": 369184
+    "bytes": 354985
    },
    "app": "qa/evidence/polish-desktop-app.png"
   },
@@ -417,17 +417,17 @@
    "overlap": 0
   },
   "canvas": {
-   "w": 364,
-   "h": 242.7
+   "w": 538,
+   "h": 359
   },
   "selection": {
    "gpt": {
     "actorId": "gpt",
     "parts": 21,
-    "opaqueFront": 37425,
+    "opaqueFront": 38072,
     "changedOpaque": 0,
-    "changedFront": 4,
-    "markPixels": 2507,
+    "changedFront": 11,
+    "markPixels": 2664,
     "seated": true,
     "ring": false,
     "box": [
@@ -441,10 +441,10 @@
    "boss": {
     "actorId": "boss",
     "parts": 31,
-    "opaqueFront": 55264,
+    "opaqueFront": 55798,
     "changedOpaque": 0,
-    "changedFront": 18,
-    "markPixels": 7273,
+    "changedFront": 23,
+    "markPixels": 7808,
     "seated": true,
     "ring": false,
     "box": [
@@ -458,10 +458,10 @@
    "muse": {
     "actorId": "muse",
     "parts": 3,
-    "opaqueFront": 4899,
+    "opaqueFront": 5048,
     "changedOpaque": 0,
-    "changedFront": 3,
-    "markPixels": 2995,
+    "changedFront": 11,
+    "markPixels": 3276,
     "seated": true,
     "ring": false,
     "box": [
@@ -488,15 +488,15 @@
    },
    "shot": {
     "path": "qa/evidence/polish-mobile-standing.png",
-    "bytes": 397749
+    "bytes": 200349
    },
    "pass": true
   },
   "tap": {
    "point": [
-    248,
-    372,
-    364
+    274,
+    164,
+    538
    ],
    "detail": {
     "hidden": false,
@@ -507,7 +507,7 @@
   "shots": {
    "seated": {
     "path": "qa/evidence/polish-mobile-seated.png",
-    "bytes": 394051
+    "bytes": 202507
    },
    "app": "qa/evidence/polish-mobile-app.png"
   },
@@ -520,5 +520,5 @@
   "consoleErrors": []
  },
  "browserVersion": "159.0.8154.6",
- "finishedAt": "2026-12-17 17:52:56"
+ "finishedAt": "2026-12-18 08:53:03"
 }
