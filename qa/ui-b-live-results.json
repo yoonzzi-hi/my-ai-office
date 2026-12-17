@@ -1,0 +1,184 @@
+{
+ "url": "https://yoonzzi-hi.github.io/my-ai-office/",
+ "checkedAt": "2026-12-17 18:59:41",
+ "mobile": {
+  "ready": true,
+  "error": null,
+  "actors": 8,
+  "seated": 8,
+  "fps": 60,
+  "sizes": {
+   "11": 46,
+   "13": 29,
+   "14": 1,
+   "18": 3
+  },
+  "famCount": [
+   "Pretendard"
+  ],
+  "counted": 79,
+  "off": 0,
+  "small": 0,
+  "hOverflow": 0,
+  "docH": 844,
+  "vh": 844,
+  "fontPreload": "assets/v9/fonts/PretendardVariable.woff2",
+  "fontLoaded": [
+   "Pretendard:loaded"
+  ],
+  "swController": true,
+  "dockTabs": [
+   "오피스",
+   "지시",
+   "직원",
+   "구축"
+  ],
+  "hud": "MY AI OFFICE",
+  "lv": "LV.–",
+  "conn": "연결 지연",
+  "resChips": [
+   "착석7",
+   "진행0",
+   "완료0",
+   "자동 밤"
+  ],
+  "tasks": 0,
+  "boardCount": "오늘 0건",
+  "prog": "0 / 0",
+  "roadmap": "확인 중 · 데이터 없음",
+  "indexHasB": true,
+  "cacheKeys": [
+   "my-ai-office-pwa-v9-b12d9f56e5"
+  ],
+  "shot": "/workspace/work/v90/repo/qa/evidence/live-ui-b-mobile.png",
+  "sheetShot": "/workspace/work/v90/repo/qa/evidence/live-ui-b-mobile-sheet.png",
+  "func": {
+   "tabs": [
+    {
+     "panel": "order",
+     "visible": true,
+     "selected": "true"
+    },
+    {
+     "panel": "staff",
+     "visible": true,
+     "selected": "true"
+    },
+    {
+     "panel": "road",
+     "visible": true,
+     "selected": "true"
+    },
+    {
+     "panel": "dash",
+     "visible": true,
+     "selected": "true"
+    }
+   ],
+   "sheet": {
+    "open": true
+   },
+   "tod": {
+    "preset": "pm",
+    "chip": "오후"
+   },
+   "copy": "현재 상태 복사 완료! 뮤즈에 붙여넣어 지시를 이어가세요.",
+   "character": {
+    "hidden": false,
+    "name": "클로드",
+    "selected": "claude"
+   }
+  },
+  "consoleErrors": []
+ },
+ "desktop": {
+  "ready": true,
+  "error": null,
+  "actors": 8,
+  "seated": 8,
+  "fps": 60,
+  "sizes": {
+   "11": 46,
+   "13": 29,
+   "14": 1,
+   "18": 3
+  },
+  "famCount": [
+   "Pretendard"
+  ],
+  "counted": 79,
+  "off": 0,
+  "small": 0,
+  "hOverflow": 0,
+  "docH": 1000,
+  "vh": 1000,
+  "fontPreload": "assets/v9/fonts/PretendardVariable.woff2",
+  "fontLoaded": [
+   "Pretendard:loaded"
+  ],
+  "swController": true,
+  "dockTabs": [
+   "오피스",
+   "지시",
+   "직원",
+   "구축"
+  ],
+  "hud": "MY AI OFFICE",
+  "lv": "LV.–",
+  "conn": "연결 지연",
+  "resChips": [
+   "착석8",
+   "진행0",
+   "완료0",
+   "자동 밤"
+  ],
+  "tasks": 0,
+  "boardCount": "오늘 0건",
+  "prog": "0 / 0",
+  "roadmap": "확인 중 · 데이터 없음",
+  "indexHasB": true,
+  "cacheKeys": [
+   "my-ai-office-pwa-v9-b12d9f56e5"
+  ],
+  "shot": "/workspace/work/v90/repo/qa/evidence/live-ui-b-desktop.png",
+  "sheetShot": "/workspace/work/v90/repo/qa/evidence/live-ui-b-desktop-sheet.png",
+  "func": {
+   "tabs": [
+    {
+     "panel": "order",
+     "visible": true,
+     "selected": "true"
+    },
+    {
+     "panel": "staff",
+     "visible": true,
+     "selected": "true"
+    },
+    {
+     "panel": "road",
+     "visible": true,
+     "selected": "true"
+    },
+    {
+     "panel": "dash",
+     "visible": true,
+     "selected": "true"
+    }
+   ],
+   "sheet": {
+    "open": true
+   },
+   "tod": {
+    "preset": "pm",
+    "chip": "오후"
+   },
+   "copy": "현재 상태 복사 완료! 뮤즈에 붙여넣어 지시를 이어가세요.",
+   "character": {
+    "hidden": false,
+    "name": "클로드",
+    "selected": "claude"
+   }
+  },
+  "consoleErrors": []
+ }
+}
