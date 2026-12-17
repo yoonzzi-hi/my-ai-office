@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "mapVersion": "v9-lab-001",
+  "mapVersion": "v9-alpha-002",
   "projection": {
     "tileW": 64,
     "tileH": 32,
@@ -15,21 +15,225 @@
     "src": "assets/v9/room-base.png",
     "width": 1200,
     "height": 800,
-    "floorCorners": [[24, 442], [600, 154], [1176, 442], [600, 730]]
+    "floorCorners": [
+      [
+        24,
+        442
+      ],
+      [
+        600,
+        154
+      ],
+      [
+        1176,
+        442
+      ],
+      [
+        600,
+        730
+      ]
+    ]
   },
+  "zones": [
+    {
+      "id": "boss",
+      "label": "대표실",
+      "color": "#B98A4E",
+      "labelAt": {
+        "x": 1.2,
+        "y": 16.4
+      },
+      "seats": [
+        "boss_desk:seat_1",
+        "wife_desk:seat_1"
+      ]
+    },
+    {
+      "id": "ai",
+      "label": "AI 사무실",
+      "color": "#5B8AA6",
+      "labelAt": {
+        "x": 9.5,
+        "y": 15.0
+      },
+      "seats": [
+        "ai_desk_1:seat_1",
+        "ai_desk_2:seat_1",
+        "ai_desk_3:seat_1",
+        "ai_desk_4:seat_1",
+        "ai_desk_5:seat_1",
+        "ai_desk_6:seat_1"
+      ]
+    }
+  ],
   "fixedStructures": [],
   "walkable": {
-    "polygon": [[0, 0], [18, 0], [18, 18], [0, 18]],
-    "corridorY": [10, 12]
+    "polygon": [
+      [
+        0.4,
+        0.4
+      ],
+      [
+        17.6,
+        0.4
+      ],
+      [
+        17.6,
+        17.6
+      ],
+      [
+        0.4,
+        17.6
+      ]
+    ]
   },
   "furniture": [
-    { "id": "desk_ai_01", "defId": "desk-a", "x": 7, "y": 8, "facing": "SW", "rotation": 0 }
+    {
+      "id": "boss_desk",
+      "defId": "desk-b",
+      "x": 2,
+      "y": 10,
+      "facing": "SW",
+      "rotation": 0,
+      "zone": "boss"
+    },
+    {
+      "id": "wife_desk",
+      "defId": "desk-b",
+      "x": 2,
+      "y": 14,
+      "facing": "SW",
+      "rotation": 0,
+      "zone": "boss"
+    },
+    {
+      "id": "ai_desk_1",
+      "defId": "desk-a",
+      "x": 7,
+      "y": 6,
+      "facing": "SW",
+      "rotation": 0,
+      "zone": "ai"
+    },
+    {
+      "id": "ai_desk_2",
+      "defId": "desk-a",
+      "x": 11,
+      "y": 6,
+      "facing": "SW",
+      "rotation": 0,
+      "zone": "ai"
+    },
+    {
+      "id": "ai_desk_3",
+      "defId": "desk-a",
+      "x": 15,
+      "y": 6,
+      "facing": "SW",
+      "rotation": 0,
+      "zone": "ai"
+    },
+    {
+      "id": "ai_desk_4",
+      "defId": "desk-a",
+      "x": 7,
+      "y": 11,
+      "facing": "SW",
+      "rotation": 0,
+      "zone": "ai"
+    },
+    {
+      "id": "ai_desk_5",
+      "defId": "desk-a",
+      "x": 11,
+      "y": 11,
+      "facing": "SW",
+      "rotation": 0,
+      "zone": "ai"
+    },
+    {
+      "id": "ai_desk_6",
+      "defId": "desk-a",
+      "x": 15,
+      "y": 11,
+      "facing": "SW",
+      "rotation": 0,
+      "zone": "ai"
+    }
   ],
-  "assignments": { "gpt": "desk_ai_01:seat_1" },
+  "assignments": {
+    "boss": "boss_desk:seat_1",
+    "wife": "wife_desk:seat_1",
+    "pickle": "ai_desk_1:seat_1",
+    "gpt": "ai_desk_2:seat_1",
+    "gemini": "ai_desk_3:seat_1",
+    "claude": "ai_desk_4:seat_1",
+    "grok": "ai_desk_5:seat_1",
+    "muse": "ai_desk_6:seat_1"
+  },
   "spawns": [
-    { "actorId": "gpt", "x": 7.8, "y": 5.5 }
+    {
+      "actorId": "boss",
+      "x": 1.0,
+      "y": 9.0
+    },
+    {
+      "actorId": "wife",
+      "x": 1.0,
+      "y": 13.0
+    },
+    {
+      "actorId": "pickle",
+      "x": 7.5,
+      "y": 3.0
+    },
+    {
+      "actorId": "gpt",
+      "x": 11.5,
+      "y": 3.0
+    },
+    {
+      "actorId": "gemini",
+      "x": 15.5,
+      "y": 3.0
+    },
+    {
+      "actorId": "claude",
+      "x": 7.5,
+      "y": 8.0
+    },
+    {
+      "actorId": "grok",
+      "x": 11.5,
+      "y": 8.0
+    },
+    {
+      "actorId": "muse",
+      "x": 15.5,
+      "y": 8.0
+    }
   ],
   "weatherAreas": [
-    { "id": "window_right", "polygon": [[806, 132], [934, 196], [934, 258], [806, 194]] }
+    {
+      "id": "window_right",
+      "polygon": [
+        [
+          806,
+          132
+        ],
+        [
+          934,
+          196
+        ],
+        [
+          934,
+          258
+        ],
+        [
+          806,
+          194
+        ]
+      ]
+    }
   ]
 }

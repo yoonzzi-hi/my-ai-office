@@ -1,36 +1,112 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "v9-catalog-001",
+  "catalogVersion": "v9-catalog-002",
   "defs": [
     {
       "id": "desk-a",
-      "name": "업무 데스크 A",
+      "name": "업무 데스크 A (허니 오크)",
       "variants": {
         "SW": {
-          "footprint": { "w": 2, "d": 1 },
+          "footprint": {
+            "w": 2,
+            "d": 1
+          },
           "colliders": [
-            { "x": 0, "y": 0, "w": 2, "d": 1 }
+            {
+              "x": 0,
+              "y": 0,
+              "w": 2,
+              "d": 1
+            },
+            {
+              "x": 0.2,
+              "y": -0.45,
+              "w": 0.6,
+              "d": 0.5
+            }
           ],
           "parts": [
             {
               "id": "chair-back",
               "role": "chair",
               "src": "assets/v9/furniture/desk-a/chair-back.png",
-              "size": { "w": 320, "h": 256 },
-              "anchorPx": { "x": 160, "y": 214 },
-              "local": { "x": 0.8, "y": -0.5, "z": 0 },
-              "bounds": { "minX": 0.45, "maxX": 1.15, "minY": -0.95, "maxY": -0.1, "minZ": 0, "maxZ": 0.97 },
+              "size": {
+                "w": 320,
+                "h": 256
+              },
+              "anchorPx": {
+                "x": 160,
+                "y": 214
+              },
+              "local": {
+                "x": 0.5,
+                "y": 0.0,
+                "z": 0
+              },
+              "bounds": {
+                "minX": 0.15,
+                "maxX": 0.85,
+                "minY": -0.45,
+                "maxY": 0.35,
+                "minZ": 0.3,
+                "maxZ": 0.97
+              },
               "localOrder": 10,
-              "note": "의자 등받이·좌판·다리. anchor = 좌석 ground point"
+              "note": "의자 등받이(뒤). anchor = 좌석 ground point"
+            },
+            {
+              "id": "chair-seat",
+              "role": "chair",
+              "src": "assets/v9/furniture/desk-a/chair-seat.png",
+              "size": {
+                "w": 320,
+                "h": 256
+              },
+              "anchorPx": {
+                "x": 160,
+                "y": 214
+              },
+              "local": {
+                "x": 0.5,
+                "y": 0.0,
+                "z": 0
+              },
+              "bounds": {
+                "minX": 0.15,
+                "maxX": 0.85,
+                "minY": -0.45,
+                "maxY": 0.3,
+                "minZ": 0,
+                "maxZ": 0.32
+              },
+              "localOrder": 22,
+              "note": "의자 좌판 앞면·다리. 착석 캐릭터 뒤(=화면 앞)에 그려 엉덩이 접점을 가린다"
             },
             {
               "id": "desk-top",
               "role": "desk",
               "src": "assets/v9/furniture/desk-a/desk-top.png",
-              "size": { "w": 320, "h": 256 },
-              "anchorPx": { "x": 160, "y": 214 },
-              "local": { "x": 1.0, "y": 0.5, "z": 0 },
-              "bounds": { "minX": 0, "maxX": 2, "minY": 0, "maxY": 1, "minZ": 0, "maxZ": 0.59 },
+              "size": {
+                "w": 320,
+                "h": 256
+              },
+              "anchorPx": {
+                "x": 160,
+                "y": 214
+              },
+              "local": {
+                "x": 1.0,
+                "y": 0.5,
+                "z": 0
+              },
+              "bounds": {
+                "minX": 0,
+                "maxX": 2,
+                "minY": 0,
+                "maxY": 1,
+                "minZ": 0,
+                "maxZ": 0.59
+              },
               "localOrder": 30,
               "note": "책상 상판 + 앞면 두께 + 다리. anchor = footprint ground center, top surface z=0.50"
             },
@@ -38,27 +114,231 @@
               "id": "monitor",
               "role": "monitor",
               "src": "assets/v9/furniture/desk-a/monitor.png",
-              "size": { "w": 320, "h": 256 },
-              "anchorPx": { "x": 160, "y": 214 },
-              "local": { "x": 0.3, "y": 0.7, "z": 0.5 },
-              "bounds": { "minX": 0.15, "maxX": 0.45, "minY": 0.55, "maxY": 0.85, "minZ": 0.5, "maxZ": 1.06 },
+              "size": {
+                "w": 320,
+                "h": 256
+              },
+              "anchorPx": {
+                "x": 160,
+                "y": 214
+              },
+              "local": {
+                "x": 0.35,
+                "y": 0.65,
+                "z": 0.5
+              },
+              "bounds": {
+                "minX": 0.2,
+                "maxX": 0.5,
+                "minY": 0.5,
+                "maxY": 0.8,
+                "minZ": 0.5,
+                "maxZ": 1.06
+              },
               "localOrder": 40,
-              "emissive": { "color": "#FFE27A", "radiusPx": 46 },
+              "emissive": {
+                "color": "#FFE27A",
+                "radiusPx": 46
+              },
               "note": "모니터 받침+본체(뒷면). anchor = 책상 상면(z=0.5) 위 받침 하단"
             }
           ],
           "slots": [
             {
               "id": "seat_1",
-              "groundLocal": { "x": 0.8, "y": -0.5 },
+              "groundLocal": {
+                "x": 0.5,
+                "y": 0.0
+              },
               "seatHeightPx": 28.8,
-              "pxOffset": { "x": 0, "y": 0 },
-              "entryLocal": { "x": 0.8, "y": -1.5 },
+              "pxOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "entryLocal": {
+                "x": 0.5,
+                "y": -1.4
+              },
               "facing": "SW",
               "capacity": 1
             }
           ],
-          "order": ["chair-back", "actor:seat_1", "desk-top", "monitor"]
+          "order": [
+            "chair-back",
+            "actor:seat_1",
+            "chair-seat",
+            "desk-top",
+            "monitor"
+          ]
+        }
+      }
+    },
+    {
+      "id": "desk-b",
+      "name": "대표실 데스크 B (월넛)",
+      "variants": {
+        "SW": {
+          "footprint": {
+            "w": 2,
+            "d": 1
+          },
+          "colliders": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 2,
+              "d": 1
+            },
+            {
+              "x": 0.2,
+              "y": -0.45,
+              "w": 0.6,
+              "d": 0.5
+            }
+          ],
+          "parts": [
+            {
+              "id": "chair-back",
+              "role": "chair",
+              "src": "assets/v9/furniture/desk-b/chair-back.png",
+              "size": {
+                "w": 320,
+                "h": 256
+              },
+              "anchorPx": {
+                "x": 160,
+                "y": 214
+              },
+              "local": {
+                "x": 0.5,
+                "y": 0.0,
+                "z": 0
+              },
+              "bounds": {
+                "minX": 0.15,
+                "maxX": 0.85,
+                "minY": -0.45,
+                "maxY": 0.35,
+                "minZ": 0.3,
+                "maxZ": 0.97
+              },
+              "localOrder": 10,
+              "note": "의자 등받이(뒤). anchor = 좌석 ground point"
+            },
+            {
+              "id": "chair-seat",
+              "role": "chair",
+              "src": "assets/v9/furniture/desk-b/chair-seat.png",
+              "size": {
+                "w": 320,
+                "h": 256
+              },
+              "anchorPx": {
+                "x": 160,
+                "y": 214
+              },
+              "local": {
+                "x": 0.5,
+                "y": 0.0,
+                "z": 0
+              },
+              "bounds": {
+                "minX": 0.15,
+                "maxX": 0.85,
+                "minY": -0.45,
+                "maxY": 0.3,
+                "minZ": 0,
+                "maxZ": 0.32
+              },
+              "localOrder": 22,
+              "note": "의자 좌판 앞면·다리. 착석 캐릭터 뒤(=화면 앞)에 그려 엉덩이 접점을 가린다"
+            },
+            {
+              "id": "desk-top",
+              "role": "desk",
+              "src": "assets/v9/furniture/desk-b/desk-top.png",
+              "size": {
+                "w": 320,
+                "h": 256
+              },
+              "anchorPx": {
+                "x": 160,
+                "y": 214
+              },
+              "local": {
+                "x": 1.0,
+                "y": 0.5,
+                "z": 0
+              },
+              "bounds": {
+                "minX": 0,
+                "maxX": 2,
+                "minY": 0,
+                "maxY": 1,
+                "minZ": 0,
+                "maxZ": 0.59
+              },
+              "localOrder": 30
+            },
+            {
+              "id": "monitor",
+              "role": "monitor",
+              "src": "assets/v9/furniture/desk-b/monitor.png",
+              "size": {
+                "w": 320,
+                "h": 256
+              },
+              "anchorPx": {
+                "x": 160,
+                "y": 214
+              },
+              "local": {
+                "x": 0.35,
+                "y": 0.65,
+                "z": 0.5
+              },
+              "bounds": {
+                "minX": 0.2,
+                "maxX": 0.5,
+                "minY": 0.5,
+                "maxY": 0.8,
+                "minZ": 0.5,
+                "maxZ": 1.06
+              },
+              "localOrder": 40,
+              "emissive": {
+                "color": "#FFE27A",
+                "radiusPx": 46
+              }
+            }
+          ],
+          "slots": [
+            {
+              "id": "seat_1",
+              "groundLocal": {
+                "x": 0.5,
+                "y": 0.0
+              },
+              "seatHeightPx": 28.8,
+              "pxOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "entryLocal": {
+                "x": 0.5,
+                "y": -1.4
+              },
+              "facing": "SW",
+              "capacity": 1
+            }
+          ],
+          "order": [
+            "chair-back",
+            "actor:seat_1",
+            "chair-seat",
+            "desk-top",
+            "monitor"
+          ]
         }
       }
     }

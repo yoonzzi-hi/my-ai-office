@@ -1,7 +1,31 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "v9-d3-001",
+  "assetVersion": "v9-d4-002",
   "generatedAt": "2026-12-17",
+  "generator": "tools/build_asset_manifest.py",
+  "spec": {
+    "projection": "2:1 dimetric, 64x32 tiles, origin (600,154), 18x18, height 96px/unit",
+    "actorCell": [
+      256,
+      256
+    ],
+    "footAnchor": [
+      128,
+      243
+    ],
+    "sitAnchor": [
+      128,
+      190
+    ],
+    "furnitureArtboard": [
+      320,
+      256
+    ],
+    "furnitureAnchorPx": [
+      160,
+      214
+    ]
+  },
   "files": [
     {
       "path": "assets/v9/room-base.png",
@@ -9,106 +33,781 @@
       "height": 800,
       "mode": "RGB",
       "alpha": false,
+      "hasAlpha": false,
       "bytes": 838991,
       "sha256": "aef286befe146d3e0589e674e86282854b48025d86004d59bfb9072a8f4704a5",
       "kind": "room-base",
-      "source": "ChatGPT generated empty room (browser session) -> homography lock to 2:1 guide",
-      "geometry": {
-        "maxErrorPx": 0.65,
-        "pass": true
-      },
       "qaStatus": "pass"
     },
     {
-      "path": "assets/v9/furniture/desk-a/chair-back.png",
-      "width": 320,
+      "path": "assets/v9/actors/muse/idle.png",
+      "width": 256,
       "height": 256,
       "mode": "RGBA",
       "alpha": true,
-      "bytes": 6300,
-      "sha256": "151e45930db0dcbe7a71ffebeea26061c93508c741e4b62d1f4fa02aa8dc1bd2",
-      "kind": "furniture-part",
-      "partId": "chair-back",
-      "pose": "SW",
-      "anchorPx": {
-        "x": 160,
-        "y": 214
-      },
-      "bounds": {
-        "minX": 0.45,
-        "maxX": 1.15,
-        "minY": -0.95,
-        "maxY": -0.1,
-        "minZ": 0,
-        "maxZ": 0.97
-      },
-      "zOrder": 10,
-      "source": "procedural synthesis on locked 2:1 projection",
-      "qaStatus": "pass"
-    },
-    {
-      "path": "assets/v9/furniture/desk-a/desk-top.png",
-      "width": 320,
-      "height": 256,
-      "mode": "RGBA",
-      "alpha": true,
-      "bytes": 7380,
-      "sha256": "d248d74b1d247fd6a851de2a771163e656616ee72c663fc30704b11dc0c54343",
-      "kind": "furniture-part",
-      "partId": "desk-top",
-      "pose": "SW",
-      "anchorPx": {
-        "x": 160,
-        "y": 214
-      },
-      "bounds": {
-        "minX": 0,
-        "maxX": 2,
-        "minY": 0,
-        "maxY": 1,
-        "minZ": 0,
-        "maxZ": 0.59
-      },
-      "zOrder": 30,
-      "source": "procedural synthesis on locked 2:1 projection",
+      "hasAlpha": true,
+      "bytes": 41974,
+      "sha256": "e72fe3afe882a894a6792c3e910c9e5b2956e927b7258e4a752aafada9163530",
+      "kind": "actor-sheet",
       "qaStatus": "pass",
-      "geometry": {
-        "slopes": {
-          "TR": 0.4979,
-          "BR": -0.499,
-          "BL": 0.5003,
-          "TL": -0.4979
-        },
-        "maxCornerErrorPx": 2.07,
-        "pass": true
+      "actorId": "muse",
+      "pose": "idle",
+      "facing": "SW",
+      "frames": 1,
+      "anchorPx": [
+        128,
+        243
+      ],
+      "headAnchorPx": [
+        128,
+        33
+      ],
+      "bbox": {
+        "minX": 49,
+        "minY": 33,
+        "maxX": 206,
+        "maxY": 243
       }
     },
     {
-      "path": "assets/v9/furniture/desk-a/monitor.png",
-      "width": 320,
+      "path": "assets/v9/actors/muse/sit.png",
+      "width": 256,
       "height": 256,
       "mode": "RGBA",
       "alpha": true,
-      "bytes": 4519,
-      "sha256": "e3cc17b2a7d48a7770aa15d120db4c0ddb7ed88feeaacc3b2a762013aebbcf92",
-      "kind": "furniture-part",
-      "partId": "monitor",
-      "pose": "SW",
-      "anchorPx": {
-        "x": 160,
-        "y": 214
-      },
-      "bounds": {
-        "minX": 0.15,
-        "maxX": 0.45,
-        "minY": 0.55,
-        "maxY": 0.85,
-        "minZ": 0.5,
-        "maxZ": 1.06
-      },
-      "zOrder": 40,
-      "source": "procedural synthesis on locked 2:1 projection",
-      "qaStatus": "pass"
+      "hasAlpha": true,
+      "bytes": 35344,
+      "sha256": "387c8ec5835d7d67c899f5001728800babc2b5a172d0669fcc96f694ba97121f",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "muse",
+      "pose": "sit",
+      "facing": "SW",
+      "frames": 1,
+      "anchorPx": [
+        128,
+        190
+      ],
+      "headAnchorPx": [
+        128,
+        19
+      ],
+      "bbox": {
+        "minX": 49,
+        "minY": 19,
+        "maxX": 206,
+        "maxY": 189
+      }
+    },
+    {
+      "path": "assets/v9/actors/muse/walk.png",
+      "width": 1024,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 57523,
+      "sha256": "a6467fce91433c571b001c718aa9375b7df32a53a28afdcce1ef5ab39b04f969",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "muse",
+      "pose": "walk",
+      "facing": "SW",
+      "frames": 4,
+      "anchorPx": [
+        128,
+        243
+      ],
+      "headAnchorPx": [
+        128,
+        33
+      ],
+      "bbox": [
+        {
+          "minX": 49,
+          "minY": 33,
+          "maxX": 206,
+          "maxY": 243
+        },
+        {
+          "minX": 49,
+          "minY": 33,
+          "maxX": 206,
+          "maxY": 243
+        },
+        {
+          "minX": 49,
+          "minY": 33,
+          "maxX": 206,
+          "maxY": 243
+        },
+        {
+          "minX": 49,
+          "minY": 33,
+          "maxX": 206,
+          "maxY": 243
+        }
+      ]
+    },
+    {
+      "path": "assets/v9/actors/gemini/idle.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 42455,
+      "sha256": "dee5d73fa3f3a532676283c5c6ee5669b1406453667b237928aef00604ea7338",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "gemini",
+      "pose": "idle",
+      "facing": "SW",
+      "frames": 1,
+      "anchorPx": [
+        128,
+        243
+      ],
+      "headAnchorPx": [
+        128,
+        29
+      ],
+      "bbox": {
+        "minX": 45,
+        "minY": 29,
+        "maxX": 210,
+        "maxY": 243
+      }
+    },
+    {
+      "path": "assets/v9/actors/gemini/sit.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 35613,
+      "sha256": "e707de35581bfef36592968a28a32bcddc8aeabc59103e71a67b37dbdd8ab932",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "gemini",
+      "pose": "sit",
+      "facing": "SW",
+      "frames": 1,
+      "anchorPx": [
+        128,
+        190
+      ],
+      "headAnchorPx": [
+        128,
+        15
+      ],
+      "bbox": {
+        "minX": 45,
+        "minY": 15,
+        "maxX": 210,
+        "maxY": 189
+      }
+    },
+    {
+      "path": "assets/v9/actors/gemini/walk.png",
+      "width": 1024,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 58448,
+      "sha256": "bd059925916855d3a0ca97b185bd0b812d8c2cd746d2b06e4b6411daf437fe5e",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "gemini",
+      "pose": "walk",
+      "facing": "SW",
+      "frames": 4,
+      "anchorPx": [
+        128,
+        243
+      ],
+      "headAnchorPx": [
+        128,
+        29
+      ],
+      "bbox": [
+        {
+          "minX": 45,
+          "minY": 29,
+          "maxX": 210,
+          "maxY": 243
+        },
+        {
+          "minX": 45,
+          "minY": 29,
+          "maxX": 210,
+          "maxY": 243
+        },
+        {
+          "minX": 45,
+          "minY": 29,
+          "maxX": 210,
+          "maxY": 243
+        },
+        {
+          "minX": 45,
+          "minY": 29,
+          "maxX": 210,
+          "maxY": 243
+        }
+      ]
+    },
+    {
+      "path": "assets/v9/actors/pickle/idle.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 39426,
+      "sha256": "1f912f85eace8a0f1b7a17eee71565d2d511b513fc457e760675033ffc654f82",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "pickle",
+      "pose": "idle",
+      "facing": "SW",
+      "frames": 1,
+      "anchorPx": [
+        128,
+        243
+      ],
+      "headAnchorPx": [
+        128,
+        21
+      ],
+      "bbox": {
+        "minX": 50,
+        "minY": 21,
+        "maxX": 205,
+        "maxY": 243
+      }
+    },
+    {
+      "path": "assets/v9/actors/pickle/sit.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 33001,
+      "sha256": "79a40a2f0e556202b60d73235368cb27257ed3915bcec3ffecd7f9a458027d59",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "pickle",
+      "pose": "sit",
+      "facing": "SW",
+      "frames": 1,
+      "anchorPx": [
+        128,
+        190
+      ],
+      "headAnchorPx": [
+        128,
+        7
+      ],
+      "bbox": {
+        "minX": 53,
+        "minY": 7,
+        "maxX": 202,
+        "maxY": 189
+      }
+    },
+    {
+      "path": "assets/v9/actors/pickle/walk.png",
+      "width": 1024,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 55165,
+      "sha256": "1c3e3d5b9e671290c7b5e4d14099415ac2d23031b7a3f46605d1340b80be2a29",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "pickle",
+      "pose": "walk",
+      "facing": "SW",
+      "frames": 4,
+      "anchorPx": [
+        128,
+        243
+      ],
+      "headAnchorPx": [
+        128,
+        21
+      ],
+      "bbox": [
+        {
+          "minX": 50,
+          "minY": 21,
+          "maxX": 205,
+          "maxY": 243
+        },
+        {
+          "minX": 50,
+          "minY": 21,
+          "maxX": 205,
+          "maxY": 243
+        },
+        {
+          "minX": 50,
+          "minY": 21,
+          "maxX": 205,
+          "maxY": 243
+        },
+        {
+          "minX": 50,
+          "minY": 21,
+          "maxX": 205,
+          "maxY": 243
+        }
+      ]
+    },
+    {
+      "path": "assets/v9/actors/claude/idle.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 43631,
+      "sha256": "896977130364e3b64981a2f6fd489084af265ad9391b31f32fd8a459754efe9e",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "claude",
+      "pose": "idle",
+      "facing": "SW",
+      "frames": 1,
+      "anchorPx": [
+        128,
+        243
+      ],
+      "headAnchorPx": [
+        128,
+        41
+      ],
+      "bbox": {
+        "minX": 50,
+        "minY": 41,
+        "maxX": 205,
+        "maxY": 243
+      }
+    },
+    {
+      "path": "assets/v9/actors/claude/sit.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 36692,
+      "sha256": "01be2721d083284daa5595451eca08dd823106635b44cb91fcd30f42fd2c27b5",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "claude",
+      "pose": "sit",
+      "facing": "SW",
+      "frames": 1,
+      "anchorPx": [
+        128,
+        190
+      ],
+      "headAnchorPx": [
+        128,
+        27
+      ],
+      "bbox": {
+        "minX": 53,
+        "minY": 27,
+        "maxX": 202,
+        "maxY": 189
+      }
+    },
+    {
+      "path": "assets/v9/actors/claude/walk.png",
+      "width": 1024,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 59554,
+      "sha256": "822fc03a88003427b3d12eec4573c23bbf837a1c45a879b61c9b7be0af85a593",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "claude",
+      "pose": "walk",
+      "facing": "SW",
+      "frames": 4,
+      "anchorPx": [
+        128,
+        243
+      ],
+      "headAnchorPx": [
+        128,
+        41
+      ],
+      "bbox": [
+        {
+          "minX": 50,
+          "minY": 41,
+          "maxX": 205,
+          "maxY": 243
+        },
+        {
+          "minX": 50,
+          "minY": 41,
+          "maxX": 205,
+          "maxY": 243
+        },
+        {
+          "minX": 50,
+          "minY": 41,
+          "maxX": 205,
+          "maxY": 243
+        },
+        {
+          "minX": 50,
+          "minY": 41,
+          "maxX": 205,
+          "maxY": 243
+        }
+      ]
+    },
+    {
+      "path": "assets/v9/actors/grok/idle.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 38293,
+      "sha256": "0ffd7f8ba9671c7885c27eea464d62c4f76a2392d4951359d4e52b469ff82f9d",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "grok",
+      "pose": "idle",
+      "facing": "SW",
+      "frames": 1,
+      "anchorPx": [
+        128,
+        243
+      ],
+      "headAnchorPx": [
+        128,
+        41
+      ],
+      "bbox": {
+        "minX": 50,
+        "minY": 41,
+        "maxX": 205,
+        "maxY": 243
+      }
+    },
+    {
+      "path": "assets/v9/actors/grok/sit.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 31471,
+      "sha256": "1babbfa3cf4359f225e329c8f0366488b046cf0a58d5389d7dca23b567c248d0",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "grok",
+      "pose": "sit",
+      "facing": "SW",
+      "frames": 1,
+      "anchorPx": [
+        128,
+        190
+      ],
+      "headAnchorPx": [
+        128,
+        27
+      ],
+      "bbox": {
+        "minX": 53,
+        "minY": 27,
+        "maxX": 202,
+        "maxY": 189
+      }
+    },
+    {
+      "path": "assets/v9/actors/grok/walk.png",
+      "width": 1024,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 53842,
+      "sha256": "4d7ffb034b44430f3b4c97d73aa7c108bb23070e2c0dfab400b1996b44f7790f",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "grok",
+      "pose": "walk",
+      "facing": "SW",
+      "frames": 4,
+      "anchorPx": [
+        128,
+        243
+      ],
+      "headAnchorPx": [
+        128,
+        41
+      ],
+      "bbox": [
+        {
+          "minX": 50,
+          "minY": 41,
+          "maxX": 205,
+          "maxY": 243
+        },
+        {
+          "minX": 50,
+          "minY": 41,
+          "maxX": 205,
+          "maxY": 243
+        },
+        {
+          "minX": 50,
+          "minY": 41,
+          "maxX": 205,
+          "maxY": 243
+        },
+        {
+          "minX": 50,
+          "minY": 41,
+          "maxX": 205,
+          "maxY": 243
+        }
+      ]
+    },
+    {
+      "path": "assets/v9/actors/wife/idle.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 39324,
+      "sha256": "11772ad16def7365190ddf0702ed6414ff18e3b563330b39f0e54085bf2682d4",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "wife",
+      "pose": "idle",
+      "facing": "SW",
+      "frames": 1,
+      "anchorPx": [
+        128,
+        243
+      ],
+      "headAnchorPx": [
+        128,
+        41
+      ],
+      "bbox": {
+        "minX": 49,
+        "minY": 41,
+        "maxX": 206,
+        "maxY": 243
+      }
+    },
+    {
+      "path": "assets/v9/actors/wife/sit.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 32016,
+      "sha256": "611974243583d5786afa813adac55f25af08f56b91548ba453bf6d3f80af480c",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "wife",
+      "pose": "sit",
+      "facing": "SW",
+      "frames": 1,
+      "anchorPx": [
+        128,
+        190
+      ],
+      "headAnchorPx": [
+        128,
+        27
+      ],
+      "bbox": {
+        "minX": 49,
+        "minY": 27,
+        "maxX": 206,
+        "maxY": 189
+      }
+    },
+    {
+      "path": "assets/v9/actors/wife/walk.png",
+      "width": 1024,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 54603,
+      "sha256": "a502cb063462d11c639ac9201bea07493589ed1c692ee059a3265ea1d288888a",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "wife",
+      "pose": "walk",
+      "facing": "SW",
+      "frames": 4,
+      "anchorPx": [
+        128,
+        243
+      ],
+      "headAnchorPx": [
+        128,
+        41
+      ],
+      "bbox": [
+        {
+          "minX": 49,
+          "minY": 41,
+          "maxX": 206,
+          "maxY": 243
+        },
+        {
+          "minX": 49,
+          "minY": 41,
+          "maxX": 206,
+          "maxY": 243
+        },
+        {
+          "minX": 49,
+          "minY": 41,
+          "maxX": 206,
+          "maxY": 243
+        },
+        {
+          "minX": 49,
+          "minY": 41,
+          "maxX": 206,
+          "maxY": 243
+        }
+      ]
+    },
+    {
+      "path": "assets/v9/actors/boss/idle.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 38072,
+      "sha256": "cf71994e7ac10b5dea2bdb3c18212413673f184c8927b413cc041b3a4b2dfce2",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "boss",
+      "pose": "idle",
+      "facing": "SW",
+      "frames": 1,
+      "anchorPx": [
+        128,
+        243
+      ],
+      "headAnchorPx": [
+        128,
+        43
+      ],
+      "bbox": {
+        "minX": 50,
+        "minY": 43,
+        "maxX": 205,
+        "maxY": 243
+      }
+    },
+    {
+      "path": "assets/v9/actors/boss/sit.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 31340,
+      "sha256": "088a538961c0a82c68820759b91bf89f4446d7b3ed6f345d1dd35e1c49344fe3",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "boss",
+      "pose": "sit",
+      "facing": "SW",
+      "frames": 1,
+      "anchorPx": [
+        128,
+        190
+      ],
+      "headAnchorPx": [
+        128,
+        29
+      ],
+      "bbox": {
+        "minX": 53,
+        "minY": 29,
+        "maxX": 202,
+        "maxY": 189
+      }
+    },
+    {
+      "path": "assets/v9/actors/boss/walk.png",
+      "width": 1024,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 55572,
+      "sha256": "35c26243c1f27c1f4f484d820d899a86d823379a3be671836f6d541f91374581",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "boss",
+      "pose": "walk",
+      "facing": "SW",
+      "frames": 4,
+      "anchorPx": [
+        128,
+        243
+      ],
+      "headAnchorPx": [
+        128,
+        43
+      ],
+      "bbox": [
+        {
+          "minX": 50,
+          "minY": 43,
+          "maxX": 205,
+          "maxY": 243
+        },
+        {
+          "minX": 50,
+          "minY": 43,
+          "maxX": 205,
+          "maxY": 243
+        },
+        {
+          "minX": 50,
+          "minY": 43,
+          "maxX": 205,
+          "maxY": 243
+        },
+        {
+          "minX": 50,
+          "minY": 43,
+          "maxX": 205,
+          "maxY": 243
+        }
+      ]
     },
     {
       "path": "assets/v9/actors/gpt/idle.png",
@@ -116,9 +815,11 @@
       "height": 256,
       "mode": "RGBA",
       "alpha": true,
-      "bytes": 43664,
-      "sha256": "df3aa29de48983a1f3b1a6c44e5a0e250d27811a4c7a2392fed547612c543255",
-      "kind": "actor-pose",
+      "hasAlpha": true,
+      "bytes": 39454,
+      "sha256": "8ccb67cda759d249b886c1c254e416d064f7a22e3080ae1817c158da9d12c711",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
       "actorId": "gpt",
       "pose": "idle",
       "facing": "SW",
@@ -127,38 +828,16 @@
         128,
         243
       ],
-      "headAnchor": [
+      "headAnchorPx": [
         128,
-        39
+        42
       ],
-      "scale": 0.55,
-      "source": "procedural clay synthesis on locked 2:1 guide (new asset, no legacy reuse)",
-      "qaStatus": "pass"
-    },
-    {
-      "path": "assets/v9/actors/gpt/walk.png",
-      "width": 1024,
-      "height": 256,
-      "mode": "RGBA",
-      "alpha": true,
-      "bytes": 101718,
-      "sha256": "c70bce2dfac9dc23450a6ae76e5c5bc64e0544f48746d5e3ed5adc5a23eb6172",
-      "kind": "actor-pose",
-      "actorId": "gpt",
-      "pose": "walk",
-      "facing": "SW",
-      "frames": 4,
-      "anchorPx": [
-        128,
-        243
-      ],
-      "headAnchor": [
-        128,
-        39
-      ],
-      "scale": 0.55,
-      "source": "procedural clay synthesis on locked 2:1 guide (new asset, no legacy reuse)",
-      "qaStatus": "pass"
+      "bbox": {
+        "minX": 50,
+        "minY": 42,
+        "maxX": 205,
+        "maxY": 243
+      }
     },
     {
       "path": "assets/v9/actors/gpt/sit.png",
@@ -166,9 +845,11 @@
       "height": 256,
       "mode": "RGBA",
       "alpha": true,
-      "bytes": 31793,
-      "sha256": "7f44b69f659db7f3b0239e3adebf97eac0e3aa11944807b20de8f6095321f8a4",
-      "kind": "actor-pose",
+      "hasAlpha": true,
+      "bytes": 32448,
+      "sha256": "dce28447f95bae63184a235878e61a6d1f2d3cebfeca5e2238a8b1526e7bd762",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
       "actorId": "gpt",
       "pose": "sit",
       "facing": "SW",
@@ -177,18 +858,174 @@
         128,
         190
       ],
-      "headAnchor": [
+      "headAnchorPx": [
         128,
-        30
+        31
       ],
-      "scale": 0.55,
-      "source": "procedural clay synthesis on locked 2:1 guide (new asset, no legacy reuse)",
+      "bbox": {
+        "minX": 52,
+        "minY": 31,
+        "maxX": 203,
+        "maxY": 189
+      }
+    },
+    {
+      "path": "assets/v9/actors/gpt/walk.png",
+      "width": 1024,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 55211,
+      "sha256": "be4cfd81c3df7c2bfdfa5c54007cea5dbca12db64fa73d77ba9586b07213667d",
+      "kind": "actor-sheet",
+      "qaStatus": "pass",
+      "actorId": "gpt",
+      "pose": "walk",
+      "facing": "SW",
+      "frames": 4,
+      "anchorPx": [
+        128,
+        243
+      ],
+      "headAnchorPx": [
+        128,
+        42
+      ],
+      "bbox": [
+        {
+          "minX": 50,
+          "minY": 42,
+          "maxX": 205,
+          "maxY": 243
+        },
+        {
+          "minX": 50,
+          "minY": 42,
+          "maxX": 205,
+          "maxY": 243
+        },
+        {
+          "minX": 50,
+          "minY": 42,
+          "maxX": 205,
+          "maxY": 243
+        },
+        {
+          "minX": 50,
+          "minY": 42,
+          "maxX": 205,
+          "maxY": 243
+        }
+      ]
+    },
+    {
+      "path": "assets/v9/furniture/desk-b/chair-back.png",
+      "width": 320,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 3494,
+      "sha256": "95a9f5a30fcb19e6843833d0496381eb69f50138f462b93c7ad58c069ffdb4dd",
+      "kind": "furniture-part",
+      "qaStatus": "pass"
+    },
+    {
+      "path": "assets/v9/furniture/desk-b/chair-seat.png",
+      "width": 320,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 3235,
+      "sha256": "bfee4c5ce4a99880caa1e661b148248bb86cf38040051c2dfa3c3175b13231df",
+      "kind": "furniture-part",
+      "qaStatus": "pass"
+    },
+    {
+      "path": "assets/v9/furniture/desk-b/desk-top.png",
+      "width": 320,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 7007,
+      "sha256": "4f11980df574101db57baec0d31d30f20fef76bf617adbc263207e82ffac68d1",
+      "kind": "furniture-part",
+      "qaStatus": "pass"
+    },
+    {
+      "path": "assets/v9/furniture/desk-b/monitor.png",
+      "width": 320,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 4429,
+      "sha256": "8b6a21c771313c8421db1e71157f607417d82877d7c5fd80638d02a0228a8621",
+      "kind": "furniture-part",
+      "qaStatus": "pass"
+    },
+    {
+      "path": "assets/v9/furniture/desk-a/chair-back.png",
+      "width": 320,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 3522,
+      "sha256": "d0565951ab0a210dc0d75df4a6f114040802fff6abfd2bbd5d732d4acf7bedc0",
+      "kind": "furniture-part",
+      "qaStatus": "pass"
+    },
+    {
+      "path": "assets/v9/furniture/desk-a/chair-seat.png",
+      "width": 320,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 3296,
+      "sha256": "133b6d035574cea5746eb8141e391c18d9f3c25c1e73c045e57fbad4125b255d",
+      "kind": "furniture-part",
+      "qaStatus": "pass"
+    },
+    {
+      "path": "assets/v9/furniture/desk-a/desk-top.png",
+      "width": 320,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 7380,
+      "sha256": "d248d74b1d247fd6a851de2a771163e656616ee72c663fc30704b11dc0c54343",
+      "kind": "furniture-part",
+      "qaStatus": "pass"
+    },
+    {
+      "path": "assets/v9/furniture/desk-a/monitor.png",
+      "width": 320,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha": true,
+      "hasAlpha": true,
+      "bytes": 4519,
+      "sha256": "e3cc17b2a7d48a7770aa15d120db4c0ddb7ed88feeaacc3b2a762013aebbcf92",
+      "kind": "furniture-part",
+      "qaStatus": "pass"
+    },
+    {
+      "path": "assets/v9/guide/2to1-grid-guide.png",
+      "width": 1200,
+      "height": 800,
+      "mode": "RGB",
+      "alpha": false,
+      "hasAlpha": false,
+      "bytes": 186761,
+      "sha256": "3cc008d65e8fc1c742eed5ce8d4eea6c40f1a3fad630592f3f639014ae0cceca",
+      "kind": "guide",
       "qaStatus": "pass"
     }
-  ],
-  "notes": [
-    "room-base.png: ChatGPT 생성 빈 방 이미지를 4변 실측 → 호모그래피로 락인 격자에 정렬 (최대 오차 0.65px)",
-    "furniture/actor: 락인 2:1 투영 위 정밀 합성 (앵커·알파·프레임 정렬 보장). 레거시 모션/감정/마스크 미사용",
-    "guide: assets/v9/guide/2to1-grid-guide.png, docs/projection-lock.json"
   ]
 }

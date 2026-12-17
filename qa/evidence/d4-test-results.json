@@ -1,0 +1,361 @@
+{
+ "url": "http://127.0.0.1:8142/index.html",
+ "screenshots": {
+  "d4-01-desktop-seated.png": {
+   "path": "qa/evidence/d4-01-desktop-seated.png",
+   "bytes": 1460304
+  },
+  "d4-02-desktop-night.png": {
+   "path": "qa/evidence/d4-02-desktop-night.png",
+   "bytes": 1274125
+  },
+  "d4-03-desktop-rain.png": {
+   "path": "qa/evidence/d4-03-desktop-rain.png",
+   "bytes": 1441588
+  },
+  "d4-04-desktop-snow.png": {
+   "path": "qa/evidence/d4-04-desktop-snow.png",
+   "bytes": 1438401
+  },
+  "d4-05-desktop-pm.png": {
+   "path": "qa/evidence/d4-05-desktop-pm.png",
+   "bytes": 1441643
+  },
+  "d4-06-desktop-zoom.png": {
+   "path": "qa/evidence/d4-06-desktop-zoom.png",
+   "bytes": 735109
+  },
+  "d4-07-desktop-bubbles.png": {
+   "path": "qa/evidence/d4-07-desktop-bubbles.png",
+   "bytes": 1454830
+  },
+  "d4-08-desktop-walk.png": {
+   "path": "qa/evidence/d4-08-desktop-walk.png",
+   "bytes": 1456925
+  },
+  "d4-09-desktop-order-tab.png": {
+   "path": "qa/evidence/d4-09-desktop-order-tab.png",
+   "bytes": 144162
+  },
+  "d4-10-desktop-full.png": {
+   "path": "qa/evidence/d4-10-desktop-full.png",
+   "bytes": 494633
+  },
+  "d4-11-mobile-full.png": {
+   "path": "qa/evidence/d4-11-mobile-full.png",
+   "bytes": 580641
+  },
+  "d4-12-mobile-night.png": {
+   "path": "qa/evidence/d4-12-mobile-night.png",
+   "bytes": 550146
+  },
+  "d4-13-mobile-detail.png": {
+   "path": "qa/evidence/d4-13-mobile-detail.png",
+   "bytes": 574352
+  }
+ },
+ "desktop": {
+  "summary": {
+   "preset": "pm",
+   "mapVersion": "v9-alpha-002",
+   "catalogVersion": "v9-catalog-002",
+   "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+   },
+   "actors": [
+    {
+     "id": "boss",
+     "mode": "seated",
+     "pose": "sit",
+     "seat": "boss_desk:seat_1",
+     "x": 2.5,
+     "y": 10
+    },
+    {
+     "id": "wife",
+     "mode": "seated",
+     "pose": "sit",
+     "seat": "wife_desk:seat_1",
+     "x": 2.5,
+     "y": 14
+    },
+    {
+     "id": "pickle",
+     "mode": "seated",
+     "pose": "sit",
+     "seat": "ai_desk_1:seat_1",
+     "x": 7.5,
+     "y": 6
+    },
+    {
+     "id": "gpt",
+     "mode": "seated",
+     "pose": "sit",
+     "seat": "ai_desk_2:seat_1",
+     "x": 11.5,
+     "y": 6
+    },
+    {
+     "id": "gemini",
+     "mode": "seated",
+     "pose": "sit",
+     "seat": "ai_desk_3:seat_1",
+     "x": 15.5,
+     "y": 6
+    },
+    {
+     "id": "claude",
+     "mode": "seated",
+     "pose": "sit",
+     "seat": "ai_desk_4:seat_1",
+     "x": 7.5,
+     "y": 11
+    },
+    {
+     "id": "grok",
+     "mode": "seated",
+     "pose": "sit",
+     "seat": "ai_desk_5:seat_1",
+     "x": 11.5,
+     "y": 11
+    },
+    {
+     "id": "muse",
+     "mode": "seated",
+     "pose": "sit",
+     "seat": "ai_desk_6:seat_1",
+     "x": 15.5,
+     "y": 11
+    }
+   ],
+   "seats": [
+    "boss_desk:seat_1",
+    "wife_desk:seat_1",
+    "ai_desk_1:seat_1",
+    "ai_desk_2:seat_1",
+    "ai_desk_3:seat_1",
+    "ai_desk_4:seat_1",
+    "ai_desk_5:seat_1",
+    "ai_desk_6:seat_1"
+   ],
+   "reservations": {
+    "boss_desk:seat_1": "boss",
+    "wife_desk:seat_1": "wife",
+    "ai_desk_1:seat_1": "pickle",
+    "ai_desk_2:seat_1": "gpt",
+    "ai_desk_3:seat_1": "gemini",
+    "ai_desk_4:seat_1": "claude",
+    "ai_desk_5:seat_1": "grok",
+    "ai_desk_6:seat_1": "muse"
+   },
+   "order": [
+    "boss_desk:chair-back",
+    "actor:boss",
+    "boss_desk:chair-seat",
+    "ai_desk_1:chair-back",
+    "actor:pickle",
+    "ai_desk_1:chair-seat",
+    "boss_desk:desk-top",
+    "boss_desk:monitor",
+    "ai_desk_1:desk-top",
+    "ai_desk_1:monitor",
+    "wife_desk:chair-back",
+    "actor:wife",
+    "wife_desk:chair-seat",
+    "ai_desk_2:chair-back",
+    "actor:gpt",
+    "ai_desk_2:chair-seat",
+    "wife_desk:desk-top",
+    "wife_desk:monitor",
+    "ai_desk_4:chair-back",
+    "actor:claude",
+    "ai_desk_4:chair-seat",
+    "ai_desk_2:desk-top",
+    "ai_desk_2:monitor",
+    "ai_desk_4:desk-top",
+    "ai_desk_4:monitor",
+    "ai_desk_3:chair-back",
+    "actor:gemini",
+    "ai_desk_3:chair-seat",
+    "ai_desk_5:chair-back",
+    "actor:grok",
+    "ai_desk_5:chair-seat",
+    "ai_desk_3:desk-top",
+    "ai_desk_3:monitor",
+    "ai_desk_5:desk-top",
+    "ai_desk_5:monitor",
+    "ai_desk_6:chair-back",
+    "actor:muse",
+    "ai_desk_6:chair-seat",
+    "ai_desk_6:desk-top",
+    "ai_desk_6:monitor"
+   ],
+   "cycles": [],
+   "ambiguous": [],
+   "edges": 34,
+   "fps": 60,
+   "nav": {
+    "blockedCells": 348,
+    "cells": 1296
+   }
+  },
+  "seatTest": {
+   "cycles": 20,
+   "actorCount": 8,
+   "total": 160,
+   "passCount": 160,
+   "allPass": true,
+   "aggregate": {
+    "floating": 0,
+    "footExposure": 0,
+    "duplicateRender": 0,
+    "orderFail": 0,
+    "cyclesFail": 0,
+    "requestFail": 0,
+    "exitFail": 0,
+    "slip": 0
+   },
+   "occupancy": {
+    "firstRequest": true,
+    "dummyWhileOccupied": {
+     "ok": false,
+     "reason": "seat_reserved"
+    },
+    "sameActorWhileSeated": {
+     "ok": false,
+     "reason": "actor_busy"
+    },
+    "pass": true
+   },
+   "durationMs": 2535,
+   "gridRoundTrip": {
+    "pass": true,
+    "total": 324,
+    "maxErrorPx": 0
+   }
+  },
+  "seatTestMs": 2574,
+  "seatLogFailures": [],
+  "invariance": {
+   "allIdentical": true,
+   "perPreset": {
+    "am": true,
+    "pm": true,
+    "night": true,
+    "rain": true,
+    "snow": true
+   },
+   "units": 40
+  },
+  "ui": {
+   "tabOrderOpens": true,
+   "tabDashBack": true,
+   "draftSaved": true,
+   "kpiCount": 4,
+   "statusChips": 7,
+   "fieldChips": 4,
+   "chatOn": true,
+   "chatBubbles": 1,
+   "chatOff": true,
+   "presets": {
+    "am": true,
+    "pm": true,
+    "night": true,
+    "rain": true,
+    "snow": true
+   },
+   "copyTextLen": 600,
+   "copyHasRoles": true,
+   "selected": "gpt",
+   "detailVisible": true,
+   "detailText": "GPT\n기획·글쓰기\n대기\n✕\n자리 비움\n배정된 업무가 없어요.",
+   "simTasks": 6,
+   "taskCards": 6,
+   "kpiAll": "6건",
+   "kpiDone": "1건",
+   "badges": {
+    "pickle": "대기",
+    "gpt": "작업중",
+    "gemini": "작업중",
+    "claude": "검토",
+    "grok": "검토",
+    "muse": "업무 없음"
+   },
+   "gptDetail": "GPT | 기획·글쓰기 | 작업중 | ✕ | 착석 · AI 사무실 | 진행중 | 12월 조합원 안내문 초안 | 완료 | 11월 결산 보고",
+   "copyHasTask": true
+  },
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "requestCount": 46,
+  "legacyRequests": [],
+  "externalRequests": [],
+  "serviceWorker": {
+   "scope": "http://127.0.0.1:8142/",
+   "active": true,
+   "cacheKeys": [
+    "my-ai-office-pwa-v9-d65a698289"
+   ]
+  },
+  "offline": {
+   "reloadOk": true,
+   "actorsDrawn": 8,
+   "error": null
+  }
+ },
+ "mobile": {
+  "seatTest": {
+   "cycles": 20,
+   "actorCount": 8,
+   "total": 160,
+   "passCount": 160,
+   "allPass": true,
+   "aggregate": {
+    "floating": 0,
+    "footExposure": 0,
+    "duplicateRender": 0,
+    "orderFail": 0,
+    "cyclesFail": 0,
+    "requestFail": 0,
+    "exitFail": 0,
+    "slip": 0
+   },
+   "occupancy": {
+    "firstRequest": true,
+    "dummyWhileOccupied": {
+     "ok": false,
+     "reason": "seat_reserved"
+    },
+    "sameActorWhileSeated": {
+     "ok": false,
+     "reason": "actor_busy"
+    },
+    "pass": true
+   },
+   "durationMs": 2538
+  },
+  "invariance": {
+   "allIdentical": true,
+   "perPreset": {
+    "am": true,
+    "pm": true,
+    "night": true,
+    "rain": true,
+    "snow": true
+   },
+   "units": 40
+  },
+  "tapSelect": {
+   "selected": "gemini",
+   "detail": "제미나이\n조사·요약\n대기\n✕\n착석 · AI 사무실\n배정된 업무가 없어요."
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "legacyRequests": [],
+  "requestCount": 46
+ },
+ "ui": {}
+}

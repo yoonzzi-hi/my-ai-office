@@ -121,7 +121,8 @@ import { orderRenderUnits } from '../engine/depth-dag.js';
 
 const canvas = document.getElementById('stage');
 const $ = (id) => document.getElementById(id);
-const SEAT_ID = 'desk_ai_01:seat_1';
+const SEAT_ID = 'ai_desk_2:seat_1';   // gpt's desk in the 8-seat map
+const INST = SEAT_ID.split(':')[0];
 
 let world, seatCtl, renderer;
 const state = {
@@ -282,9 +283,9 @@ function seatedChecks() {
   // order check: chair-back < actor < desk-top < monitor
   const idx = (id) => built.orderIndex.get(id);
   res.order = built.order;
-  res.orderOK = idx('desk_ai_01:chair-back') < idx('actor:gpt') &&
-                idx('actor:gpt') < idx('desk_ai_01:desk-top') &&
-                idx('desk_ai_01:desk-top') < idx('desk_ai_01:monitor');
+  res.orderOK = idx(INST + ':chair-back') < idx('actor:gpt') &&
+                idx('actor:gpt') < idx(INST + ':chair-seat') &&
+                idx(INST + ':desk-top') < idx(INST + ':monitor');
   res.cycles = built.cycles.length;
 
   // foot / leg exposure: actor pixels in the lower zone behind the desk that are not occluded
@@ -458,12 +459,12 @@ function poseForShot(opts = {}) {
     gpt.seatId = SEAT_ID; gpt.mode = 'seated'; gpt.pose = 'sit';
     seatCtl.reservations.set(SEAT_ID, 'gpt');
   } else if (opts.pose === 'walk') {
-    gpt.x = opts.x ?? 7.8; gpt.y = opts.y ?? 6.1;
+    gpt.x = opts.x ?? 11.5; gpt.y = opts.y ?? 3.6;
     gpt.seatId = null; gpt.mode = 'toEntry'; gpt.pose = 'walk';
     gpt.walkTime = opts.walkTime ?? 0.26;
     seatCtl.reservations.delete(SEAT_ID);
   } else {
-    gpt.x = opts.x ?? 7.8; gpt.y = opts.y ?? 5.5;
+    gpt.x = opts.x ?? 11.5; gpt.y = opts.y ?? 3.0;
     gpt.seatId = null; gpt.mode = 'idle'; gpt.pose = 'idle'; gpt.walkTime = 0;
     seatCtl.reservations.delete(SEAT_ID);
   }

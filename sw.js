@@ -1,58 +1,60 @@
-const CACHE_NAME = "my-ai-office-pwa-v6";   /* v8.4 — 모니터 가림 마스크·대표실 의자 정렬·그록/뮤즈 착석·테이블 앞자리 깊이 */
-const STATIC_ASSETS = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "./gas-adapter.js",
-  "./bg-am.jpg",
-  "./bg-pm.jpg",
-  "./bg-night.jpg",
-  "./bg-rain.jpg",
-  "./bg-snow.jpg",
-  "./chars/grok.webp",
-  "./chars/muse.webp",
-  "./chars/boss-work45.webp",
-  "./chars/wife-work45.webp",
-  "./chars/pickle-work45.webp",
-  "./chars/gpt-work45.webp",
-  "./chars/gemini-work45.webp",
-  "./chars/claude-work45.webp",
-  "./chars/grok-work45.webp",
-  "./chars/muse-work45.webp",
-  "./v4/grok-idle.webp",
-  "./v4/muse-idle.webp",
-  "./icon-192.png",
-  "./icon-512.png"
-];
+/* MY AI OFFICE v9.0 — service worker
+ *
+ * Cache policy (reconstruction-plan §5.5 + claude-design §0-4):
+ *   - every cache this worker creates is named  my-ai-office-pwa-v9-<build>
+ *   - activate only deletes caches that start with that same prefix
+ *     (CacheStorage is shared per origin — v8.4's my-ai-office-pwa-v6 cache and
+ *     any other repository on the same github.io account are left untouched)
+ *   - install is all-or-nothing: the whole v9 manifest must succeed or the old
+ *     version keeps running
+ *   - GAS (script.google.com / googleusercontent.com) and /api/(refresh|pipe)
+ *     requests are never intercepted or cached
+ */
+const PREFIX = 'my-ai-office-pwa-v9-';
+const MANIFEST_URL = 'data/v9/cache-manifest.json';
+let CACHE_NAME = PREFIX + 'boot';
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      /* 한 파일이 실패해도 나머지는 캐시한다 · HTTP 캐시를 건너뛰고 새 파일을 받는다 */
-      Promise.all(STATIC_ASSETS.map((u) => cache.add(new Request(new URL(u, self.registration.scope).href, { cache: "reload" })).catch(() => {})))
-    ).catch(() => {})
-  );
-  self.skipWaiting();
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const res = await fetch(MANIFEST_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error('v9 manifest ' + res.status);
+    const manifest = await res.json();
+    CACHE_NAME = PREFIX + manifest.build;
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(manifest.files);
+    await self.skipWaiting();
+  })());
 });
 
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    const mine = keys.filter((k) => k.startsWith(PREFIX));
+    await Promise.all(mine.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
 
-self.addEventListener("fetch", (event) => {
-  const url = event.request.url;
-  /* 실시간 데이터·날씨 API 는 캐시하지 않는다 */
-  if (url.includes("script.google.com") || url.includes("script.googleusercontent.com")
-    || url.includes("api.open-meteo.com")
-    || /\/api\/(refresh|pipe)$/.test(url)) {
-    return;
-  }
-  event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
-  );
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.hostname === 'script.google.com' || url.hostname.indexOf('googleusercontent.com') !== -1) return;
+  if (/\/api\/(refresh|pipe)$/.test(url.pathname)) return;
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const hit = await cache.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+    try {
+      const res = await fetch(req);
+      if (res && res.ok) cache.put(req, res.clone());
+      return res;
+    } catch (err) {
+      const fallback = await cache.match('index.html');
+      if (fallback) return fallback;
+      throw err;
+    }
+  })());
 });

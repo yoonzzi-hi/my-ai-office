@@ -1,11 +1,19 @@
 // MY AI OFFICE v9.0 — seat.js
-// Seat resolution + simple seat state machine:
-//   idle -> (walk) -> toEntry -> seated -> toSpawn -> idle
-// Reservation: a seat is reserved for exactly one actor from requestSit until
-// the actor completes the exit walk (single occupancy, no double booking).
-// Phase 1: single desk/seat, walking is straight-line to the entry point.
+// Seat resolution + seat state machine on top of the grid navigator.
+//
+//   idle --requestSit--> toEntry --(walk path)--> seated
+//   seated --requestLeave--> toSpawn --(step out + walk path)--> idle
+//
+// Reservation rules:
+//   - a seat is reserved for exactly one actor from requestSit until the exit
+//     walk ends (single occupancy, no double booking)
+//   - the entry point of a seat is reserved as well, so two actors never try
+//     to snap into adjacent seats through the same tile
+//   - a rejected request never changes state; the caller decides what to do
+//   - seatChanged is a SCREEN event: it never triggers any work/GAS write.
 
 import { toScreen } from './projection.js';
+import { NavigationGrid } from './navigation.js';
 
 export function resolveSeat(instance, catalog, slotId, projection) {
   const def = catalog.defs.find(d => d.id === instance.defId);
@@ -33,6 +41,7 @@ export function resolveSeat(instance, catalog, slotId, projection) {
     id: `${instance.id}:${slot.id}`,
     furnitureId: instance.id,
     slotId: slot.id,
+    zone: instance.zone || null,
     ground,
     screenGround: g,
     contact,
@@ -46,15 +55,18 @@ export function resolveSeat(instance, catalog, slotId, projection) {
 }
 
 export class SeatController {
-  constructor(world) {
+  constructor(world, opts = {}) {
     this.world = world;
     this.proj = world.map.projection;
+    this.nav = opts.nav || new NavigationGrid(world.map, world.catalog, opts.navOptions || {});
     this.seats = new Map();
-    this.reservations = new Map(); // seatId -> actorId
+    this.reservations = new Map();   // seatId -> actorId
+    this.entryReservations = new Map(); // "x,y" -> actorId
     this.spawns = new Map();
     this.actors = {};
     this.events = [];
-    this.speed = 2.6; // tiles / second
+    this.speed = opts.speed ?? 2.4;  // tiles / second
+    this.turnSpeed = opts.turnSpeed ?? 0.22;
     this._seq = 0;
     this._buildSeats();
     this._initActors();
@@ -76,6 +88,10 @@ export class SeatController {
     for (const sp of this.world.map.spawns || []) {
       this.spawns.set(sp.actorId, { x: sp.x, y: sp.y });
     }
+    const assigned = new Map(); // actorId -> seatId
+    for (const [actorId, seatId] of Object.entries(this.world.map.assignments || {})) {
+      assigned.set(actorId, seatId);
+    }
     for (const a of this.world.actors.actors) {
       const sp = this.spawns.get(a.id) || { x: 1, y: 1 };
       this.actors[a.id] = {
@@ -84,24 +100,32 @@ export class SeatController {
         pose: 'idle',
         facing: 'SW',
         seatId: null,
-        mode: 'idle',        // idle | toEntry | seated | toSpawn
+        homeSeatId: assigned.get(a.id) || null,
+        mode: 'idle',          // idle | toEntry | seated | toSpawn
         targetSeat: null,
+        path: [],
+        pathIndex: 0,
         walkTime: 0,
         walkDist: 0,
         facingVec: { x: 0, y: 1 },
+        waited: 0,
+        blocked: 0,
       };
     }
   }
 
   _emit(ev) {
     ev.seq = ++this._seq;
+    ev.t = Date.now();
     this.events.push(ev);
-    if (this.events.length > 500) this.events.shift();
+    if (this.events.length > 800) this.events.shift();
     return ev;
   }
 
   getSeat(seatId) { return this.seats.get(seatId) || null; }
   reservedBy(seatId) { return this.reservations.get(seatId) || null; }
+  entryKey(seat) { return seat.entry.x.toFixed(2) + ',' + seat.entry.y.toFixed(2); }
+  entryReservedBy(seat) { return this.entryReservations.get(this.entryKey(seat)) || null; }
   occupantOf(seatId) {
     const id = this.reservations.get(seatId);
     if (!id) return null;
@@ -114,6 +138,21 @@ export class SeatController {
     const a = this.actors[actorId];
     return a && a.seatId ? this.getSeat(a.seatId) : null;
   }
+  actorAtSeat(slotId) {
+    return Object.values(this.actors).find(a => a.seatId === slotId && a.mode === 'seated') || null;
+  }
+
+  _release(actor) {
+    const seatId = actor.seatId;
+    if (seatId) {
+      if (this.reservations.get(seatId) === actor.id) this.reservations.delete(seatId);
+      const seat = this.getSeat(seatId);
+      if (seat && this.entryReservations.get(this.entryKey(seat)) === actor.id) {
+        this.entryReservations.delete(this.entryKey(seat));
+      }
+    }
+    actor.seatId = null;
+  }
 
   requestSit(actorId, seatId) {
     const actor = this.actors[actorId];
@@ -124,43 +163,73 @@ export class SeatController {
     const holder = this.reservations.get(seatId);
     if (holder && holder !== actorId) return { ok: false, reason: 'seat_reserved', by: holder };
     if (holder === actorId) return { ok: false, reason: 'already_reserved' };
+    const entryHolder = this.entryReservedBy(seat);
+    if (entryHolder && entryHolder !== actorId) return { ok: false, reason: 'entry_reserved', by: entryHolder };
+    const path = this.nav.findPath({ x: actor.x, y: actor.y }, seat.entry);
+    if (!path) return { ok: false, reason: 'no_path' };
     this.reservations.set(seatId, actorId);
+    this.entryReservations.set(this.entryKey(seat), actorId);
     actor.mode = 'toEntry';
     actor.targetSeat = seatId;
     actor.pose = 'walk';
+    actor.path = path;
+    actor.pathIndex = 0;
     actor.walkTime = 0;
-    this._emit({ type: 'seatRequested', actorId, seatId });
-    return { ok: true, seatId };
+    actor.waited = 0;
+    this._emit({ type: 'seatRequested', actorId, seatId, pathLen: path.length });
+    return { ok: true, seatId, pathLen: path.length };
   }
 
   requestLeave(actorId) {
     const actor = this.actors[actorId];
     if (!actor) return { ok: false, reason: 'unknown_actor' };
     if (actor.mode !== 'seated') return { ok: false, reason: 'not_seated', mode: actor.mode };
+    const sp = this.spawns.get(actorId) || { x: 1, y: 1 };
+    const seat = this.getSeat(actor.seatId);
+    const path = this.nav.findPath(seat ? seat.entry : { x: actor.x, y: actor.y }, sp);
+    if (!path) return { ok: false, reason: 'no_path' };
     actor.mode = 'toSpawn';
     actor.pose = 'walk';
+    actor.steppedOut = false;
+    actor.path = path;
+    actor.pathIndex = 0;
     actor.walkTime = 0;
-    this._emit({ type: 'leaveRequested', actorId, seatId: actor.seatId });
+    this._emit({ type: 'leaveRequested', actorId, seatId: actor.seatId, pathLen: path.length });
     return { ok: true };
   }
 
-  _moveToward(actor, tx, ty, dt) {
-    const dx = tx - actor.x, dy = ty - actor.y;
+  /** step from the chair back onto the entry tile before following the path */
+  _stepOut(actor, dt) {
+    const seat = this.getSeat(actor.seatId);
+    if (!seat) return true;
+    const dx = seat.entry.x - actor.x, dy = seat.entry.y - actor.y;
+    const dist = Math.hypot(dx, dy);
+    const step = this.speed * 0.65 * dt;
+    if (dist <= Math.max(step, 1e-4)) {
+      actor.x = seat.entry.x; actor.y = seat.entry.y;
+      return true;
+    }
+    actor.x += dx / dist * step;
+    actor.y += dy / dist * step;
+    actor.facing = facingOf(dx, dy);
+    return false;
+  }
+
+  _follow(actor, dt) {
+    if (actor.pathIndex >= actor.path.length) return true;
+    const target = actor.path[actor.pathIndex];
+    const dx = target.x - actor.x, dy = target.y - actor.y;
     const dist = Math.hypot(dx, dy);
     const step = this.speed * dt;
     if (dist <= Math.max(step, 1e-4)) {
-      actor.x = tx; actor.y = ty;
-      actor.walkDist += dist;
-      return true; // arrived
+      actor.x = target.x; actor.y = target.y;
+      actor.pathIndex++;
+      return actor.pathIndex >= actor.path.length;
     }
     actor.x += dx / dist * step;
     actor.y += dy / dist * step;
     actor.walkDist += step;
-    actor.facingVec = { x: dx / dist, y: dy / dist };
-    // facing label (+x=SE, -x=NW, +y=SW, -y=NE); Phase1 renders SW sprite only
-    actor.facing = Math.abs(dx) >= Math.abs(dy)
-      ? (dx >= 0 ? 'SE' : 'NW')
-      : (dy >= 0 ? 'SW' : 'NE');
+    actor.facing = facingOf(dx, dy);
     return false;
   }
 
@@ -169,37 +238,60 @@ export class SeatController {
     for (const actor of Object.values(this.actors)) {
       if (actor.mode === 'toEntry') {
         const seat = this.getSeat(actor.targetSeat);
-        if (!seat) { actor.mode = 'idle'; actor.pose = 'idle'; continue; }
-        if (actor.walkTime >= 0 && actor.walkDist === 0 && (actor.x !== seat.entry.x || actor.y !== seat.entry.y)) {
-          // walking starts from current position
-        }
-        const arrived = this._moveToward(actor, seat.entry.x, seat.entry.y, dt);
+        if (!seat) { actor.mode = 'idle'; actor.pose = 'idle'; actor.path = []; continue; }
         actor.walkTime += dt;
-        if (arrived) {
+        if (this._follow(actor, dt)) {
+          // short settle from the entry tile onto the chair (no visible pop)
+          actor.settleFrom = { x: actor.x, y: actor.y };
+          actor.settleT = 0;
+          actor.mode = 'settling';
+        }
+      } else if (actor.mode === 'settling') {
+        const seat = this.getSeat(actor.targetSeat);
+        actor.settleT = (actor.settleT || 0) + dt;
+        const k = Math.min(1, actor.settleT / 0.18);
+        const e = k * k * (3 - 2 * k);
+        actor.x = actor.settleFrom.x + (seat.ground.x - actor.settleFrom.x) * e;
+        actor.y = actor.settleFrom.y + (seat.ground.y - actor.settleFrom.y) * e;
+        actor.facing = 'SW';
+        if (k >= 1) {
           actor.x = seat.ground.x;
           actor.y = seat.ground.y;
           actor.seatId = seat.id;
           actor.mode = 'seated';
           actor.pose = 'sit';
+          actor.path = [];
+          actor.walkDist = 0;
           out.push(this._emit({ type: 'seatChanged', actorId: actor.id, seatId: seat.id, seated: true }));
         }
       } else if (actor.mode === 'seated') {
         actor.pose = 'sit';
       } else if (actor.mode === 'toSpawn') {
-        const sp = this.spawns.get(actor.id) || { x: 1, y: 1 };
-        const arrived = this._moveToward(actor, sp.x, sp.y, dt);
         actor.walkTime += dt;
-        if (arrived) {
-          const seatId = actor.seatId;
-          actor.seatId = null;
-          actor.mode = 'idle';
-          actor.pose = 'idle';
-          actor.walkDist = 0;
-          if (seatId) this.reservations.delete(seatId);
-          out.push(this._emit({ type: 'seatChanged', actorId: actor.id, seatId, seated: false }));
+        if (!actor.steppedOut) {
+          // leave the chair onto the entry tile exactly once, then walk the path
+          if (this._stepOut(actor, dt)) actor.steppedOut = true;
+        } else {
+          if (this._follow(actor, dt)) {
+            const seatId = actor.seatId;
+            this._release(actor);
+            actor.mode = 'idle';
+            actor.pose = 'idle';
+            actor.walkDist = 0;
+            actor.path = [];
+            out.push(this._emit({ type: 'seatChanged', actorId: actor.id, seatId, seated: false }));
+          }
         }
+      } else {
+        actor.pose = 'idle';
       }
     }
     return out;
   }
+}
+
+function facingOf(dx, dy) {
+  // +x = SE, -x = NW, +y = SW, -y = NE (reconstruction-plan §3.1)
+  if (Math.abs(dx) >= Math.abs(dy)) return dx >= 0 ? 'SE' : 'NW';
+  return dy >= 0 ? 'SW' : 'NE';
 }

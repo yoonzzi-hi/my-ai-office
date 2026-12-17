@@ -23,6 +23,40 @@ function roundRectPath(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+function box(w, h, x, y, bubbleBox, hx) {
+  const r = { x, y, w, h };
+  if (!bubbleBox) return r;
+  const b = { x: bubbleBox.x, y: y - bubbleBox.h - 5, w: bubbleBox.w, h: bubbleBox.h };
+  const x0 = Math.min(r.x, b.x), x1 = Math.max(r.x + r.w, b.x + b.w);
+  const y0 = Math.min(r.y, b.y), y1 = Math.max(r.y + r.h, b.y + b.h);
+  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+}
+
+function intersects(a, b) {
+  return !(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y);
+}
+
+function wrapText(ctx, text, maxWidth, maxLines = 2) {
+  const words = String(text).split(/\s+/);
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const t = cur ? cur + ' ' + w : w;
+    if (ctx.measureText(t).width > maxWidth && cur) {
+      lines.push(cur);
+      cur = w;
+      if (lines.length === maxLines) break;
+    } else cur = t;
+  }
+  if (lines.length < maxLines && cur) lines.push(cur);
+  if (lines.length === maxLines) {
+    let last = lines[maxLines - 1];
+    while (ctx.measureText(last + '…').width > maxWidth && last.length > 1) last = last.slice(0, -1);
+    if (last !== lines[maxLines - 1]) lines[maxLines - 1] = last + '…';
+  }
+  return lines.length ? lines : [''];
+}
+
 export class Renderer {
   constructor(world, canvas) {
     this.world = world;
@@ -111,9 +145,10 @@ export class Renderer {
       const actor = state.actors[actorDef.id];
       if (!actor) continue;
       const scale = actorDef.scale;
-      const isSeated = (actor.mode === 'seated' || actor.pose === 'sit') && actor.seatId;
-      if (isSeated && this.seats.has(actor.seatId)) {
-        const seat = this.seats.get(actor.seatId);
+      const seatKey = actor.seatId || (actor.mode === 'settling' ? actor.targetSeat : null);
+      const isSeated = (actor.mode === 'seated' || actor.mode === 'settling' || actor.pose === 'sit') && seatKey;
+      if (isSeated && this.seats.has(seatKey)) {
+        const seat = this.seats.get(seatKey);
         const pose = this.actorPose(actorDef, 'sit', seat.facing);
         const drawRect = {
           x: seat.contact.x - pose.anchor[0] * scale,
@@ -243,29 +278,32 @@ export class Renderer {
   }
 
   drawEmissives(ctx, state, preset, built) {
-    const tc = this.tctx;
+    // soft light pool in front of every monitor; drawn in screen blend so it
+    // spills past the monitor silhouette instead of filling it
     for (const u of built.units) {
       if (u.kind !== 'part' || !u.part.emissive) continue;
-      tc.setTransform(1, 0, 0, 1, 0, 0);
-      tc.globalCompositeOperation = 'source-over';
-      tc.clearRect(0, 0, W, H);
-      tc.drawImage(this.world.images[u.src], Math.round(u.drawRect.x), Math.round(u.drawRect.y));
-      tc.globalCompositeOperation = 'source-atop';
-      // glow centred on monitor body area (art anchorPx 160,214; body around y 170)
       const cx = u.drawRect.x + 160;
-      const cy = u.drawRect.y + 176;
-      const R = u.part.emissive.radiusPx || 46;
-      const g = tc.createRadialGradient(cx, cy, 2, cx, cy, R);
-      g.addColorStop(0, 'rgba(255, 232, 140, 1)');
-      g.addColorStop(0.55, 'rgba(255, 214, 110, 0.75)');
-      g.addColorStop(1, 'rgba(255, 200, 90, 0)');
-      tc.fillStyle = g;
-      tc.fillRect(u.drawRect.x, u.drawRect.y, u.drawRect.w, u.drawRect.h);
-      tc.globalCompositeOperation = 'source-over';
+      const cy = u.drawRect.y + 182;
+      const R = (u.part.emissive.radiusPx || 46) * 1.55;
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
-      ctx.globalAlpha = 0.92;
-      ctx.drawImage(this.temp, 0, 0);
+      const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, R);
+      g.addColorStop(0, 'rgba(255, 236, 176, 0.55)');
+      g.addColorStop(0.32, 'rgba(255, 216, 122, 0.30)');
+      g.addColorStop(0.68, 'rgba(255, 200, 100, 0.10)');
+      g.addColorStop(1, 'rgba(255, 190, 90, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fill();
+      // small hot core on the monitor face
+      const g2 = ctx.createRadialGradient(cx, cy - 18, 1, cx, cy - 18, 16);
+      g2.addColorStop(0, 'rgba(255, 248, 214, 0.55)');
+      g2.addColorStop(1, 'rgba(255, 232, 160, 0)');
+      ctx.fillStyle = g2;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 18, 16, 0, Math.PI * 2);
+      ctx.fill();
       ctx.restore();
     }
   }
@@ -321,26 +359,134 @@ export class Renderer {
     ctx.restore();
   }
 
+  drawZoneLabels(ctx) {
+    const zones = this.world.map.zones || [];
+    if (!zones.length) return;
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const z of zones) {
+      if (!z.labelAt) continue;
+      const p = toScreen({ x: z.labelAt.x, y: z.labelAt.y }, this.proj);
+      ctx.font = '700 16px system-ui, sans-serif';
+      ctx.fillStyle = 'rgba(120, 88, 52, 0.30)';
+      ctx.fillText(z.label, p.x, p.y + 1.5);
+      ctx.fillStyle = 'rgba(255, 252, 244, 0.82)';
+      ctx.fillText(z.label, p.x, p.y);
+    }
+    ctx.restore();
+  }
+
+  drawSelection(ctx, state, built) {
+    const sel = state.ui && state.ui.selected;
+    if (!sel) return;
+    const u = built.byId.get('actor:' + sel);
+    if (!u) return;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255, 176, 64, 0.95)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(u.screen.x + u.screen.w / 2, u.screen.y + u.screen.h - 2, u.screen.w * 0.32, 9, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /** compact name+badge pill and speech bubble, with overlap handling (§3.4) */
   drawHUD(ctx, state, built) {
+    const ui = state.ui || {};
+    const statuses = ui.statuses || {};
+    const bubbles = ui.bubbles || {};
+    const items = [];
     for (const u of built.units) {
       if (u.kind !== 'actor') continue;
-      const s = this.world.actors.actors.find(a => a.id === u.actorId).scale;
+      const def = this.world.actors.actors.find(a => a.id === u.actorId);
+      const sc = def.scale;
       const ha = u.pose.headAnchor || [128, 40];
-      const hx = u.drawRect.x + ha[0] * s;
-      const hy = u.drawRect.y + ha[1] * s;
-      const label = 'GPT';
+      items.push({
+        id: u.actorId, def, name: def.displayName,
+        hx: u.drawRect.x + ha[0] * sc,
+        hy: u.drawRect.y + ha[1] * sc,
+        st: statuses[u.actorId] || null,
+        bubble: bubbles[u.actorId] || null,
+      });
+    }
+    items.sort((a, b) => a.hy - b.hy);
+
+    const placed = [];
+    for (const it of items) {
       ctx.save();
-      ctx.font = '600 10px system-ui, sans-serif';
-      const w = 34, h = 15;
-      const x = hx - w / 2, y = hy - h - 6;
-      roundRectPath(ctx, x, y, w, h, 5);
-      ctx.fillStyle = 'rgba(28, 34, 46, 0.82)';
-      ctx.fill();
-      ctx.fillStyle = '#fff';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(label, hx, y + h / 2 + 0.5);
+      ctx.font = '700 10.5px system-ui, sans-serif';
+      const nameW = ctx.measureText(it.name).width;
+      ctx.font = '700 9px system-ui, sans-serif';
+      const badgeLabel = it.st ? (it.st.label || '') : '';
+      const badgeW = badgeLabel ? ctx.measureText(badgeLabel).width + 14 : 0;
+      const pillW = Math.round(nameW + 14 + badgeW);
+      const pillH = 16;
+      const px = Math.round(it.hx - pillW / 2);
+      let py = Math.round(it.hy - pillH - 8);
+
+      let bubbleBox = null;
+      if (it.bubble) {
+        ctx.font = '500 10.5px system-ui, sans-serif';
+        const lines = wrapText(ctx, it.bubble.text || it.bubble, 176, 2);
+        const bw = Math.round(Math.max(...lines.map(l => ctx.measureText(l).width)) + 18);
+        const bh = lines.length * 13 + 12;
+        bubbleBox = { x: Math.round(it.hx - bw / 2), y: py - bh - 5, w: bw, h: bh, lines };
+      }
+      // one nudge loop: lift until the pill (and bubble) no longer overlap another HUD box
+      let lift = 0;
+      for (let guard = 0; guard < 5; guard++) {
+        const test = box(pillW, pillH, px, py - lift, bubbleBox, it.hx);
+        if (!placed.some(p => intersects(p, test))) break;
+        lift += 9;
+      }
+      py -= lift;
+      const bubbleY = bubbleBox ? py - bubbleBox.h - 5 : 0;
       ctx.restore();
+
+      ctx.save();
+      ctx.textBaseline = 'middle';
+      // pill
+      roundRectPath(ctx, px, py, pillW, pillH, 8);
+      ctx.fillStyle = (ui.selected === it.id) ? 'rgba(206, 124, 34, 0.94)' : 'rgba(38, 30, 22, 0.80)';
+      ctx.fill();
+      ctx.font = '700 10.5px system-ui, sans-serif';
+      ctx.fillStyle = '#FFF8EC';
+      ctx.textAlign = 'left';
+      ctx.fillText(it.name, px + 8, py + pillH / 2 + 0.5);
+      if (badgeLabel) {
+        const bx = px + 8 + nameW + 5;
+        roundRectPath(ctx, bx, py + 2.5, badgeW, pillH - 5, 5.5);
+        ctx.fillStyle = it.st.color || '#8B93A3';
+        ctx.fill();
+        ctx.font = '700 9px system-ui, sans-serif';
+        ctx.fillStyle = '#FFFDF6';
+        ctx.textAlign = 'center';
+        ctx.fillText(badgeLabel, bx + badgeW / 2, py + pillH / 2 + 0.5);
+      }
+      // bubble
+      if (bubbleBox) {
+        roundRectPath(ctx, bubbleBox.x, bubbleY, bubbleBox.w, bubbleBox.h, 8);
+        ctx.fillStyle = 'rgba(255, 253, 246, 0.97)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(150, 120, 84, 0.5)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(it.hx - 4.5, bubbleY + bubbleBox.h - 0.5);
+        ctx.lineTo(it.hx, bubbleY + bubbleBox.h + 4.5);
+        ctx.lineTo(it.hx + 4.5, bubbleY + bubbleBox.h - 0.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#4A3A28';
+        ctx.font = '500 10.5px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        bubbleBox.lines.forEach((line, i) => {
+          ctx.fillText(line, bubbleBox.x + bubbleBox.w / 2, bubbleY + 11 + i * 13);
+        });
+      }
+      ctx.restore();
+      placed.push(box(pillW, pillH, px, py, bubbleBox, it.hx));
     }
   }
 
@@ -456,6 +602,7 @@ export class Renderer {
     const preset = (this.world.environments.presets || []).find(e => e.id === state.preset) || this.world.environments.presets[0];
 
     ctx.drawImage(this.world.images[this.world.map.room.src], 0, 0, W, H);
+    this.drawZoneLabels(ctx);
     const built = this.buildUnits(state);
     this.lastBuild = built;
 
@@ -477,6 +624,7 @@ export class Renderer {
       ctx.fillRect(0, 0, W, H);
       ctx.restore();
     }
+    this.drawSelection(ctx, state, built);
     if (preset.emissive) this.drawEmissives(ctx, state, preset, built);
     if (preset.weather) this.drawWeather(ctx, state, preset);
     this.drawHUD(ctx, state, built);
@@ -504,14 +652,29 @@ export class Renderer {
     return c;
   }
 
-  actorLayer(state, actorId = 'gpt') {
+  actorLayer(state, actorId) {
     return this.renderLayerCanvas(state, u => u.kind === 'actor' && u.actorId === actorId);
   }
 
-  occluderLayer(state) {
-    // parts in front of the seated actor: desk-top / monitor (and anything after actor in order)
+  occluderLayer(state, actorId) {
+    // parts drawn in front of this seated actor (desk-top / monitor / anything later in order)
     const built = this.lastBuild || this.buildUnits(state);
-    const actorIdx = built.orderIndex.get('actor:' + 'gpt');
+    const id = actorId || (built.units.find(u => u.kind === 'actor') || {}).actorId;
+    const actorIdx = built.orderIndex.get('actor:' + id);
     return this.renderLayerCanvas(state, u => u.kind === 'part' && built.orderIndex.get(u.id) > actorIdx);
+  }
+
+  /** actor under a logical canvas point (largest opaque-ish sprite hit box) */
+  hitTest(state, pt) {
+    const built = this.lastBuild || this.buildUnits(state);
+    let best = null;
+    for (const u of built.units) {
+      if (u.kind !== 'actor') continue;
+      if (pt.x >= u.screen.x && pt.x <= u.screen.x + u.screen.w &&
+          pt.y >= u.screen.y && pt.y <= u.screen.y + u.screen.h) {
+        if (!best || u.screen.y > best.screen.y) best = u;
+      }
+    }
+    return best ? best.actorId : null;
   }
 }

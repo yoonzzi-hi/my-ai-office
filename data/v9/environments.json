@@ -9,7 +9,11 @@
       "color": "#FFF5D9",
       "opacity": 0.12,
       "blend": "multiply",
-      "shadow": { "alpha": 0.16, "offsetX": 0, "offsetY": 3 },
+      "shadow": {
+        "alpha": 0.16,
+        "offsetX": 0,
+        "offsetY": 3
+      },
       "weather": null,
       "emissive": false
     },
@@ -17,31 +21,43 @@
       "id": "pm",
       "label": "오후",
       "color": "#F6AA5B",
-      "opacity": 0.22,
+      "opacity": 0.2,
       "blend": "multiply",
-      "shadow": { "alpha": 0.2, "offsetX": 8, "offsetY": 4 },
+      "shadow": {
+        "alpha": 0.2,
+        "offsetX": 8,
+        "offsetY": 4
+      },
       "weather": null,
       "emissive": false
     },
     {
       "id": "night",
       "label": "밤",
-      "color": "#44588C",
-      "opacity": 0.40,
+      "color": "#2F3F6B",
+      "opacity": 0.52,
       "blend": "multiply",
-      "shadow": { "alpha": 0.3, "offsetX": 0, "offsetY": 3 },
+      "shadow": {
+        "alpha": 0.3,
+        "offsetX": 0,
+        "offsetY": 3
+      },
       "weather": null,
       "emissive": true,
       "emissiveColor": "#FFD86B",
-      "weatherTint": "#26324F"
+      "weatherTint": "#1E2742"
     },
     {
       "id": "rain",
       "label": "비",
       "color": "#879BAE",
-      "opacity": 0.20,
+      "opacity": 0.24,
       "blend": "multiply",
-      "shadow": { "alpha": 0.2, "offsetX": 0, "offsetY": 3 },
+      "shadow": {
+        "alpha": 0.2,
+        "offsetX": 0,
+        "offsetY": 3
+      },
       "weather": "rain",
       "weatherCount": 70,
       "emissive": false
@@ -52,10 +68,17 @@
       "color": "#D7E8F7",
       "opacity": 0.18,
       "blend": "multiply",
-      "shadow": { "alpha": 0.14, "offsetX": 0, "offsetY": 3 },
+      "shadow": {
+        "alpha": 0.14,
+        "offsetX": 0,
+        "offsetY": 3
+      },
       "weather": "snow",
       "weatherCount": 60,
-      "weatherAdd": { "color": "#FFFFFF", "opacity": 0.10 },
+      "weatherAdd": {
+        "color": "#FFFFFF",
+        "opacity": 0.1
+      },
       "emissive": false
     }
   ]
