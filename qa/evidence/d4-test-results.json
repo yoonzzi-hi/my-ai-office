@@ -3,55 +3,55 @@
  "screenshots": {
   "d4-01-desktop-seated.png": {
    "path": "qa/evidence/d4-01-desktop-seated.png",
-   "bytes": 1460304
+   "bytes": 1467608
   },
   "d4-02-desktop-night.png": {
    "path": "qa/evidence/d4-02-desktop-night.png",
-   "bytes": 1274125
+   "bytes": 1274449
   },
   "d4-03-desktop-rain.png": {
    "path": "qa/evidence/d4-03-desktop-rain.png",
-   "bytes": 1441588
+   "bytes": 1448913
   },
   "d4-04-desktop-snow.png": {
    "path": "qa/evidence/d4-04-desktop-snow.png",
-   "bytes": 1438401
+   "bytes": 1445719
   },
   "d4-05-desktop-pm.png": {
    "path": "qa/evidence/d4-05-desktop-pm.png",
-   "bytes": 1441643
+   "bytes": 1448487
   },
   "d4-06-desktop-zoom.png": {
    "path": "qa/evidence/d4-06-desktop-zoom.png",
-   "bytes": 735109
+   "bytes": 745387
   },
   "d4-07-desktop-bubbles.png": {
    "path": "qa/evidence/d4-07-desktop-bubbles.png",
-   "bytes": 1454830
+   "bytes": 1462268
   },
   "d4-08-desktop-walk.png": {
    "path": "qa/evidence/d4-08-desktop-walk.png",
-   "bytes": 1456925
+   "bytes": 1463895
   },
   "d4-09-desktop-order-tab.png": {
    "path": "qa/evidence/d4-09-desktop-order-tab.png",
-   "bytes": 144162
+   "bytes": 144286
   },
   "d4-10-desktop-full.png": {
    "path": "qa/evidence/d4-10-desktop-full.png",
-   "bytes": 494633
+   "bytes": 495743
   },
   "d4-11-mobile-full.png": {
    "path": "qa/evidence/d4-11-mobile-full.png",
-   "bytes": 580641
+   "bytes": 581927
   },
   "d4-12-mobile-night.png": {
    "path": "qa/evidence/d4-12-mobile-night.png",
-   "bytes": 550146
+   "bytes": 550126
   },
   "d4-13-mobile-detail.png": {
    "path": "qa/evidence/d4-13-mobile-detail.png",
-   "bytes": 574352
+   "bytes": 575668
   }
  },
  "desktop": {
@@ -229,14 +229,14 @@
     },
     "pass": true
    },
-   "durationMs": 2535,
+   "durationMs": 2526,
    "gridRoundTrip": {
     "pass": true,
     "total": 324,
     "maxErrorPx": 0
    }
   },
-  "seatTestMs": 2574,
+  "seatTestMs": 2567,
   "seatLogFailures": [],
   "invariance": {
    "allIdentical": true,
@@ -297,7 +297,7 @@
    "scope": "http://127.0.0.1:8142/",
    "active": true,
    "cacheKeys": [
-    "my-ai-office-pwa-v9-d65a698289"
+    "my-ai-office-pwa-v9-0722b470a5"
    ]
   },
   "offline": {
@@ -335,7 +335,7 @@
     },
     "pass": true
    },
-   "durationMs": 2538
+   "durationMs": 2465
   },
   "invariance": {
    "allIdentical": true,

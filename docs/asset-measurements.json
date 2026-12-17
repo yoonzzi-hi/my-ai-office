@@ -214,8 +214,8 @@
       "width": 320,
       "height": 256,
       "mode": "RGBA",
-      "bytes": 3235,
-      "sha256": "bfee4c5ce4a99880caa1e661b148248bb86cf38040051c2dfa3c3175b13231df",
+      "bytes": 2833,
+      "sha256": "775dc69f31f5e2c159cd88a2a60479cd49f19897c44e00c3405e2b5abb87a02c",
       "alpha": true
     },
     "assets/v9/furniture/desk-b/desk-top.png": {
@@ -230,8 +230,8 @@
       "width": 320,
       "height": 256,
       "mode": "RGBA",
-      "bytes": 4429,
-      "sha256": "8b6a21c771313c8421db1e71157f607417d82877d7c5fd80638d02a0228a8621",
+      "bytes": 3338,
+      "sha256": "47cbe3a113bb937ba2be4790c88baeddbb3bdd2df0cac29ad88bc5d50f6c3002",
       "alpha": true
     },
     "assets/v9/furniture/desk-a/chair-back.png": {
@@ -246,8 +246,8 @@
       "width": 320,
       "height": 256,
       "mode": "RGBA",
-      "bytes": 3296,
-      "sha256": "133b6d035574cea5746eb8141e391c18d9f3c25c1e73c045e57fbad4125b255d",
+      "bytes": 2937,
+      "sha256": "0ad2bb1c803998fb2ee67e31f3f4dc8ecc7b553acc365955618b37002369cbcc",
       "alpha": true
     },
     "assets/v9/furniture/desk-a/desk-top.png": {
@@ -262,8 +262,8 @@
       "width": 320,
       "height": 256,
       "mode": "RGBA",
-      "bytes": 4519,
-      "sha256": "e3cc17b2a7d48a7770aa15d120db4c0ddb7ed88feeaacc3b2a762013aebbcf92",
+      "bytes": 3471,
+      "sha256": "7ce0e9cc181a40deb3f601fc72da6af10aca14a221a472ebba386c4fc8fb65b8",
       "alpha": true
     },
     "assets/v9/guide/2to1-grid-guide.png": {

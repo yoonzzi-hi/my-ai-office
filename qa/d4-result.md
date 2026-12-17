@@ -4,7 +4,7 @@
 - 검증자/담당: 피클 (D4: 레거시 제거 · 8인 최소 시트 · 8석 배치 · 앱 통합 · 자동 검증)
 - 브랜치/커밋: `rebuild/v9.0` (D3 `7139530` 위)
 - 배포 경로: 없음 — 로컬 정적 서버(`python3 -m http.server`)의 `index.html`. `main` 미변경.
-- 캐시명: `my-ai-office-pwa-v9-<build>` (실측 `my-ai-office-pwa-v9-d65a698289`)
+- 캐시명: `my-ai-office-pwa-v9-<build>` (실측 `my-ai-office-pwa-v9-0722b470a5`)
 - 기준: `mapVersion v9-alpha-002` · `catalogVersion v9-catalog-002` · `v9-actors-002` · projection-lock (64×32, 원점 600,154, 18×18, height 96px/unit)
 - 검증 환경: headless Chromium 159 (Playwright, Linux, software GL) · desktop 1280×1000 · mobile 390×844 (DPR 2, `is_mobile`, 터치)
 - 실기기: **검증 대기** (Android 실기기·PWA 설치는 D6)
@@ -17,7 +17,7 @@
 |---|---|---|
 | 레거시 감정·모션·마스크·좌석 보정 제거 | **완료** | `docs/d4-legacy-removal.md` 53행 대조표. 정적 참조 0건 |
 | 레거시 에셋 파일 삭제 (chars 58 · v4 8 · bg 5 · masks.png) | **완료** | `git rm` 반영. 런타임 레거시 요청 **0건** |
-| `sw.js` v9 네임스페이스 한정 캐시 + 빌드 프리캐시 | **완료** | 캐시 키 `my-ai-office-pwa-v9-d65a698289` 1개만 존재. 오프라인 재기동 8인 렌더 성공 |
+| `sw.js` v9 네임스페이스 한정 캐시 + 빌드 프리캐시 | **완료** | 캐시 키 `my-ai-office-pwa-v9-0722b470a5` 1개만 존재. 오프라인 재기동 8인 렌더 성공 |
 | 8인 최소 시트(idle 1 / walk 4 / sit 1) · v9 규격 앵커 | **완료** | `assets/v9/actors/<id>/` 24파일. 발 앵커 (128,243)·착석 (128,190) 전원 일치 (`docs/actor-measurements.json`) |
 | 8석 배치 데이터 (대표실 2 + AI사무실 6) | **완료** | `data/v9/map.json` furniture 8 · assignments 8 · spawns 8 · zones 2 |
 | 그리드 이동 A* + 예약 충돌 방지 + DAG 깊이 정렬 | **완료** | `engine/navigation.js`(0.5타일 A*, 348/1296 차단, 문자열 당기기) · `engine/seat.js`(좌석·진입점 예약) · `engine/depth-dag.js`(edges 34, cycles 0, ambiguous 0) |
@@ -46,7 +46,7 @@
 | DAG 순환 | 0 | 0 |
 | 좌석 미끄러짐(`seatSlipPx`) | 0 | 0 |
 | 예약 충돌 차단 | 타인 요청 `seat_reserved`, 본인 재요청 `actor_busy` | 동일 |
-| 소요 | 2,535ms | 2,538ms |
+| 소요 | 2,526ms | 2,465ms |
 | 격자 왕복(324칸) | 324/324, 오차 0 | 동일 |
 
 - 착석 접촉점 계산: `contact = toScreen(seat.ground) − seatHeightPx(28.8)`; sit 앵커 (128,190)을 같은 좌표에 그리므로 부양 0.
@@ -111,7 +111,7 @@ GAS 계약: `gas-adapter.js` **변경 0**. 미설정 상태에서 `api/refresh`�
 | 확인 | 결과 |
 |---|---|
 | 등록된 SW scope | `http://127.0.0.1:8142/` |
-| CacheStorage 키 | **`my-ai-office-pwa-v9-d65a698289` 1개** (v6·타 저장소 캐시 건드리지 않음) |
+| CacheStorage 키 | **`my-ai-office-pwa-v9-0722b470a5` 1개** (v6·타 저장소 캐시 건드리지 않음) |
 | 프리캐시 | `data/v9/cache-manifest.json` 50파일, all-or-nothing(`addAll`) |
 | 오프라인 재기동 | `set_offline(true)` 후 reload → 부팅 성공, **8인 전부 렌더** |
 | GAS 요청 | 가로채기·캐시 없음(`script.google.com`·`/api/(refresh|pipe)` 통과) |
