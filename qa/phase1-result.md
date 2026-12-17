@@ -2,7 +2,7 @@
 
 - 작성일(KST): 2026-12-17
 - 검증자/담당: 피클 (D3: 에셋 제작·엔진·`lab/phase1.html` 구축 및 실행 검증)
-- 브랜치/커밋: `rebuild/v9.0` / `__COMMIT_HASH__` (부모 `cc4f7cb` D2 문서 위)
+- 브랜치/커밋: `rebuild/v9.0` / 구현 커밋 `ef9540c` (부모 `cc4f7cb` D2 문서 위), 본 보고서는 후속 문서 커밋
 - 배포 경로: 없음 — 로컬 정적 서버(`python3 -m http.server`, `lab/phase1.html`) 전용. `main` 미변경.
 - 기준 배경·카탈로그·mapVersion·projection-lock:
   - `assets/v9/room-base.png` (1200×800)
@@ -138,7 +138,7 @@ python3 tools/run_phase1_test.py     # 내부에서 python3 -m http.server + Pla
 | `origin/main` | `420b263…` |
 | `archive/v8.4` / `origin/archive/v8.4` | `420b263…` |
 | 태그 `v8.4` → | `420b263…` |
-| 작업 브랜치 `rebuild/v9.0` | D2 `cc4f7cb` → 본 커밋 `__COMMIT_HASH__` |
+| 작업 브랜치 `rebuild/v9.0` | D2 `cc4f7cb` → D3 구현 `ef9540c` → 본 보고서 문서 커밋 |
 
 - 기존 파일 수정 0건(추가 파일만 존재): `assets/v9/`, `data/v9/`, `engine/`, `lab/`, `tools/`, `docs/*.json`, `qa/`.
 
