@@ -4801,6 +4801,14 @@
     return true;
   }
 
+  /* v8.3 — 소파·벤치 전용 착석 시트가 없는 캐릭터(그록·뮤즈)는 휴게 가구에 앉지 않는다.
+     시트가 없으면 걷기 자세로 앉은 것처럼 보여 '잘못된 대체 모션'이 된다(3사 합의). */
+  function offCanSitRest(p) {
+    if (offWalkOnly(p)) return false;
+    if (offBareSheet(p)) return false;
+    return true;
+  }
+
   function offWander(p) {
     if (p.kind === "boss") return;            /* 책임자는 책상 자리를 지킨다 */
     if (p.duty && p.duty.kind !== "free") return;  /* 업무 중·대기 중인 직원은 자리를 지킨다 */
@@ -4811,12 +4819,12 @@
       return;
     }
     if (kind === "sofa") {
-      var sofa = (offWalkOnly(p) ? [] : ["sofaSeat", "chairSeat"]).filter(function (id) { return offSeatFree(id, p); });
+      var sofa = (offCanSitRest(p) ? ["sofaSeat", "chairSeat"] : []).filter(function (id) { return offSeatFree(id, p); });
       if (sofa.length) { offGo(p, offPick(sofa), 20000 + Math.random() * 40000); return; }
       p.nextAt = Date.now() + 12000; return;
     }
     if (kind === "bench") {
-      var bench = (offWalkOnly(p) ? [] : ["benchSeat", "benchSeat2"]).filter(function (id) { return offSeatFree(id, p); });
+      var bench = (offCanSitRest(p) ? ["benchSeat", "benchSeat2"] : []).filter(function (id) { return offSeatFree(id, p); });
       if (bench.length) { offGo(p, offPick(bench), 20000 + Math.random() * 40000); return; }
       p.nextAt = Date.now() + 12000; return;
     }
@@ -6657,8 +6665,8 @@
        (지시서·3사 AI 공통 권고: '머리 폭 기준으로 상태별 크기를 통일할 것') */
     { id: "work", charId: "*", emotion: "work", posture: "sit", path: "chars/{char}-work45.webp",
       cells: [[0, 0], [1, 0], [2, 0], [3, 0]], frameCount: 4, frameSize: 256, fps: 3.6,
-      displaySize: 140, anchor: [128, 243], directions: ["front"],
-      enabled: true, returnState: "work", note: "45° 책상 착석·타이핑 4프레임(8인 전원) · 다른 상태와 같은 140px(머리 폭 일치) · 책상·모니터 마스크가 하체를 가린다" },
+      displaySize: 136, anchor: [128, 243], directions: ["front"],
+      enabled: true, returnState: "work", note: "45° 책상 착석·타이핑 4프레임(8인 전원) · v8.3: 136px(걷기 140px) · 좌석 dx/dy로 의자 좌판에 맞춤 · 책상·모니터 마스크가 하체를 가린다" },
     { id: "sofa", charId: "*", emotion: "rest", posture: "sit", path: "chars/{char}.webp",
       cells: [[4, 2], [5, 2], [6, 2], [7, 2]], frameCount: 4, frameSize: 256, fps: 2.4,
       displaySize: 140, anchor: [128, 243], directions: ["front"],
@@ -6785,15 +6793,18 @@
 
   /* 좌석별 보정 — 앉았을 때 발 위치(dx·dy 세계 px), 가림 깊이, 책상 윗면(타이핑 손) */
   var CV_SEATS = {
-    /* v8.1 — 45° work45 시트의 엉덩이/발 기준점([128,243])이 의자 방석 중앙에 닿도록 보정 */
-    yunjiDesk:   { dx: -12, dy: 20, depth: 227 },
-    wifeDesk:    { dx: -8,  dy: 20, depth: 182 },
-    gptDesk:     { dx: -6, dy: 18, depth: 259 },
-    geminiDesk:  { dx: -6, dy: 18, depth: 308 },
-    claudeDesk:  { dx: -6, dy: 18, depth: 354 },
-    pickleDesk:  { dx: -6, dy: 18, depth: 335 },
-    grokDesk:    { dx: 16, dy: 16, depth: 420 },   /* 얼굴이 모니터 마스크에 가리지 않게 오른쪽으로, 제미나이 책상(378) 앞으로 */
-    museDesk:    { dx: 10, dy: 12, depth: 470 },   /* 클로드 책상(436) 앞, 자기 책상 마스크(487.8) 뒤 */
+    /* v8.3 — 3사(지피티·그록·클로드) 합의안 반영.
+       ① 공통: 착석 시트의 엉덩이점이 의자 좌판에 닿도록 전 좌석 dy +12(아래로).
+       ② 책상별 dx: 캐릭터 몸통을 자기 의자 좌판 중심 위로 옮김(그록·뮤즈는 오른쪽으로 치우쳐 있던 것을 왼쪽으로).
+       ③ 윤찌·은진: 대표실 모니터가 캐릭터 오른쪽(↘)에 있어 work45(↙) 시트를 좌우 반전(flip)해 방향을 맞춤. */
+    yunjiDesk:   { dx: 2,  dy: 28, depth: 227, flip: true },
+    wifeDesk:    { dx: 0,  dy: 28, depth: 182, flip: true },
+    gptDesk:     { dx: -2, dy: 26, depth: 259 },
+    geminiDesk:  { dx: -2, dy: 26, depth: 308 },
+    claudeDesk:  { dx: -2, dy: 26, depth: 354 },
+    pickleDesk:  { dx: -2, dy: 26, depth: 335 },
+    grokDesk:    { dx: 8,  dy: 24, depth: 420 },   /* 의자 좌판 중심(x≈864) 위로 */
+    museDesk:    { dx: 4,  dy: 20, depth: 470 },   /* 의자 좌판 중심으로 */
     sofaSeat:    { dx: 0, dy: -14, depth: 204 },
     sofaSeatR:   { dx: 0, dy: -14, depth: 206 },
     pantryStool1:{ dx: 0, dy: -10, depth: 558 },
@@ -6802,8 +6813,10 @@
     tableSeat2:  { dx: 0, dy: -10, depth: 512 },
     tableSeat3:  { dx: 0, dy: -10, depth: 554 },
     chairSeat:   { dx: 0, dy: -10, depth: 554 },
-    benchSeat:   { dx: 0, dy: -8,  depth: 650 },
-    benchSeat2:  { dx: 0, dy: -8,  depth: 640 }
+    /* v8.3 — 벤치는 좌판 폭이 좁아 140px 두 명이 겹쳤다. 좌석 배율 0.82 + 좌우로 14px씩 벌려
+       좌판 위에 나란히 앉고 다리가 좌판 앞으로 떨어지게 했다(회전은 넣지 않는다 — 머리까지 기울어 넘어지는 것처럼 보임). */
+    benchSeat:   { dx: -14, dy: 4, depth: 650, scale: 0.82 },
+    benchSeat2:  { dx: 14,  dy: 0, depth: 640, scale: 0.82 }
   };
 
   /* 가구 마스크 메타(아틀라스 사각형 + 세계 좌표 + 깊이)
@@ -7465,12 +7478,14 @@
     var fs = (meta && meta.frameSize) || CV_CELL;
     var anc = (meta && meta.anchor) || [CV_CELL / 2, CV_FOOT];
     /* 표시 크기는 레지스트리의 displaySize 로 고정 — 프레임 원본 해상도·여백이 달라도
-       머리·신체 비율과 발 기준점이 변하지 않는다. */
-    var s = ((meta && meta.displaySize) || CV_BOX) / fs;
+       머리·신체 비율과 발 기준점이 변하지 않는다.
+       v8.3 — 좌석별 배율(seat.scale): 벤치처럼 가구 폭이 좁은 곳에서 두 명이 겹치지 않게 줄인다. */
+    var s = ((meta && meta.displaySize) || CV_BOX) / fs * ((st && st.scale) || 1);
     ctx.save();
     ctx.translate(at.x, at.feet + st.hop + st.bob);
     if (flip) ctx.scale(-1, 1);
     if (st.sy !== 1) ctx.scale(1, st.sy);
+    if (st.tilt) ctx.rotate(st.tilt * Math.PI / 180);
     if (st.lean) ctx.rotate(st.lean * Math.PI / 180);
     ctx.scale(s, s);
     ctx.translate(-anc[0], -anc[1]);
@@ -7622,6 +7637,9 @@
       if (p.el.getAttribute('data-sprite') !== st.key) p.el.setAttribute('data-sprite', st.key);
       var flip = p.el.classList.contains('flip') || !!(seat && seat.flip);
       var depth = seat ? seat.depth : at.feet;
+      /* v8.3 — 좌석별 배율·기울기(벤치 좌판 15°에 몸을 맞춘다) */
+      st.scale = (seat && seat.scale) || 1;
+      st.tilt = (seat && seat.tilt) || 0;
       items.push({ d: depth, s: 50, k: 'actor', p: p, st: st, at: at, flip: flip, seat: seat });
     }
     items.sort(function (a, b) { return (a.d - b.d) || (a.s - b.s); });
@@ -9392,6 +9410,7 @@
 
     /* 디버그·검증용 핸들 (읽기/수동 전환) */
     window.MYAIOFFICE = {
+      appVersion: "8.3",
       people: function () { return OFF_PEOPLE; },
       byId: function () { return offById; },
       nodes: function () { return OFF_NODES; },
@@ -9532,7 +9551,7 @@
           return { id: m.id, g: m.g, base: m.base, x0: m.x0, y0: m.y0, w: m.w, h: m.h };
         });
       },
-      version: "7.5",
+      version: "8.3",
       /* ---------- V7.5 검증용 ---------- */
       v75: function () {
         return {
@@ -9620,6 +9639,22 @@
       sm: function (id) { var p = offById[id]; return p ? offSmOf(p) : null; },
       anchor: function (id) { var p = offById[id]; if (!p) return null; var a = p._anchor || offWorldPt(p); return { x: Math.round(a.x * 10) / 10, y: Math.round(a.feet * 10) / 10, rx: p.rx, ry: p.ry, seat: p.seatId || null }; },
       seats: function () { return Object.keys(OFF_SEATS).map(function (k) { return { id: k, info: OFF_SEAT_INFO[k] || null, node: OFF_NODES[k] }; }); },
+      /* v8.3 개발용 — 좌석 보정값을 실행 중에 읽고 바꾼다(새 좌석 정렬 실측용) */
+      seatOff: function (id, o) {
+        if (!CV_SEATS[id]) return null;
+        if (o) Object.keys(o).forEach(function (k) { CV_SEATS[id][k] = o[k]; });
+        return CV_SEATS[id];
+      },
+      seatTable: function () { return CV_SEATS; },
+      /* v8.3 개발용 — 모션별 표시 크기를 실행 중에 바꿔 본다(축척 실측용) */
+      setDisplay: function (id, px) {
+        var e = EMO_REGISTRY.filter(function (x) { return x.id === id; })[0];
+        if (!e) return null;
+        e.displaySize = px;
+        if (CV_FRAME_META[id]) CV_FRAME_META[id].displaySize = px;
+        return e.displaySize;
+      },
+      maskPolys: function (g) { return CV_MASKS.filter(function (m) { return !g || m.g === g; }).map(function (m) { return { id: m.id, poly: m.poly, base: m.base, z: m.z }; }); },
       place: function (id, nodeId) {
         var p = offById[id];
         if (!p || !OFF_NODES[nodeId]) return null;
@@ -13331,7 +13366,7 @@
   function v791ExtendApi() {
     if (!window.MYAIOFFICE) { if (++v791Tries < 80) setTimeout(v791ExtendApi, 300); return; }
     var api = window.MYAIOFFICE;
-    api.version = "8.2";
+    api.version = "8.3";
     api.v791Say = function (id, text, ms, force) {
       var p = offById[id];
       if (!p) return null;
@@ -13398,8 +13433,11 @@
   v791ExtendApi();
   /* V7.9의 검증 API 가 나중에 version 을 7.9 로 되돌리므로 마지막에 다시 박는다 */
   setTimeout(function () {
-    if (window.MYAIOFFICE) window.MYAIOFFICE.version = "8.2";
+    if (window.MYAIOFFICE) window.MYAIOFFICE.version = "8.3";
   }, 1200);
+  setTimeout(function () {
+    if (window.MYAIOFFICE) window.MYAIOFFICE.version = "8.3";
+  }, 2600);
 
   /* =====================================================================
      V8.2 — 실기기 107초 영상(2026-12-16) 검수 반영

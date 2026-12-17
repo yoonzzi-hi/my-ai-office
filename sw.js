@@ -1,4 +1,4 @@
-const CACHE_NAME = "my-ai-office-pwa-v4";   /* v8.2 — 140px 통일·회의 슬롯·라벨/말풍선 클램프 */
+const CACHE_NAME = "my-ai-office-pwa-v5";   /* v8.3 — 8인 착석 정렬·뮤즈 3/4 걷기·벤치 2인 착석·휴게시트 제한 */
 const STATIC_ASSETS = [
   "./",
   "./index.html",
