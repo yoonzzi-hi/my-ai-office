@@ -621,7 +621,7 @@ export class OfficeView {
     if (!stage || !inner || stage.__gestureBound) return;
     stage.__gestureBound = true;
     const DRAG_PX = 6;          // 이보다 적게 움직이면 탭
-    const TAP_MS = 500;         // 이보다 오래 누르고 있으면 탭 아님
+    const TAP_MS = 1200;        // 이보다 오래 누르고 있으면 탭 아님(느린 탭은 살린다)
     const DBL_MS = 340;         // 두 번 탭 간격
     const DBL_PX = 32;          // 두 번 탭 위치 허용 오차
 

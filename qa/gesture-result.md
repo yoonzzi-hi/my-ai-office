@@ -4,7 +4,7 @@
 - 담당: 피클 (구현 + headless 검증 + 배포)
 - 브랜치/커밋: `rebuild/v9.0` → `main` (fast-forward)
 - 배포 경로: GitHub Pages `https://yoonzzi-hi.github.io/my-ai-office/`
-- 캐시명: `my-ai-office-pwa-v9-61ce81ded2` (`data/v9/cache-manifest.json` 51파일 · `sw.js` BUILD 동기화)
+- 캐시명: `my-ai-office-pwa-v9-0539a53039` (`data/v9/cache-manifest.json` 51파일 · `sw.js` BUILD 동기화)
 - 검증 환경: headless Chromium(Playwright, Linux, software GL) · desktop 1280×1000 DPR1 · mobile 390×844 DPR2(`is_mobile`, `has_touch`, CDP 실제 터치)
 - 실행 스크립트: `tools/run_gesture_test.py` (신규) · 원본 `qa/gesture-test-results.json`
 - 실기기: **검증 대기** (Android 실기기 핀치 감도·관성·발열은 D6에서 확인)
