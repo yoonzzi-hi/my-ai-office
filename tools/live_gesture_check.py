@@ -21,7 +21,10 @@ CHROMIUM_LIBS = "/workspace/.chromium-libs/usr/lib/x86_64-linux-gnu"
 STATE_JS = """() => {
   const v = window.OfficeView;
   const st = v.zoomState();
-  return { ...st, selected: v.selected, transform: document.getElementById('office-inner').style.transform };
+  const R = (id) => { const r = document.getElementById(id).getBoundingClientRect();
+    return [+r.left.toFixed(1), +r.top.toFixed(1), +r.width.toFixed(1), +r.height.toFixed(1)]; };
+  return { ...st, selected: v.selected, inner: R('office-inner'), stageRect: R('office-stage'),
+           transform: document.getElementById('office-inner').style.transform };
 }"""
 
 
@@ -107,6 +110,59 @@ def main():
             page.screenshot(path=os.path.join(EVID, f"gesture-live-{label}-05-reset.png"))
 
             r["requests"] = sorted({u.split("my-ai-office/")[-1].split("?")[0] for u in reqs if "my-ai-office" in u})[:40]
+
+            # 세로 드래그(상하 팬) — zoom=1 에서 HUD 가리던 위쪽·드로어 경계까지
+            page.evaluate("() => window.OfficeView.resetView()")
+            page.wait_for_timeout(260)
+            home = page.evaluate(STATE_JS)
+            vv = home["visible"]
+            cx = 390 / 2 if mob else 640
+            cy = (vv["top"] + vv["bottom"]) / 2
+            r["vpanHome"] = {k: home[k] for k in ("zoom", "pan", "limits", "visible", "gap", "covers")}
+            if mob:
+                def tdir(x0, y0, dy):
+                    cdp.send("Input.dispatchTouchEvent", {"type": "touchStart",
+                             "touchPoints": [{"x": x0, "y": y0, "id": 1, "radiusX": 2, "radiusY": 2, "force": 1}]})
+                    for i in range(1, 11):
+                        cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [
+                            {"x": x0, "y": y0 + dy * i / 10, "id": 1, "radiusX": 2, "radiusY": 2, "force": 1}]})
+                    cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+                tdir(cx, cy - 50, 120)
+                tdir(cx, cy - 30, 120)
+            else:
+                page.mouse.move(cx, cy - 50)
+                page.mouse.down()
+                for i in range(1, 11):
+                    page.mouse.move(cx, cy - 50 + 120 * i / 10)
+                page.mouse.up()
+                page.wait_for_timeout(120)
+                page.mouse.move(cx, cy - 30)
+                page.mouse.down()
+                for i in range(1, 11):
+                    page.mouse.move(cx, cy - 30 + 120 * i / 10)
+                page.mouse.up()
+            page.wait_for_timeout(320)
+            vd = page.evaluate(STATE_JS)
+            r["vpanDown"] = {k: vd[k] for k in ("zoom", "pan", "limits", "gap", "visibleCovered", "inner")}
+            page.screenshot(path=os.path.join(EVID, f"gesture-live-{label}-06-vdrag-down.png"))
+            if mob:
+                tdir(cx, cy - 30, -120)
+                tdir(cx, cy - 10, -120)
+                tdir(cx, cy - 10, -120)
+            else:
+                for k in range(3):
+                    page.mouse.move(cx, cy - 30)
+                    page.mouse.down()
+                    for i in range(1, 11):
+                        page.mouse.move(cx, cy - 30 - 120 * i / 10)
+                    page.mouse.up()
+                    page.wait_for_timeout(100)
+            page.wait_for_timeout(320)
+            vu = page.evaluate(STATE_JS)
+            r["vpanUp"] = {k: vu[k] for k in ("zoom", "pan", "limits", "gap", "visibleCovered", "inner")}
+            page.screenshot(path=os.path.join(EVID, f"gesture-live-{label}-07-vdrag-up.png"))
+            r["vpanPass"] = (vd["pan"]["y"] - home["pan"]["y"] > 60 and vu["visibleCovered"] is True
+                             and vd["visibleCovered"] is True)
             out[label] = r
             ctx.close()
         browser.close()
@@ -122,6 +178,10 @@ def main():
             print(" pinch:", {k: r["pinch"][k] for k in ("zoom", "pan", "covers")})
         print(" pan:", {k: r["pan"][k] for k in ("zoom", "pan", "covers")})
         print(" reset:", {k: r["reset"][k] for k in ("zoom", "pan", "covers")})
+        print(" vpan home:", r.get("vpanHome"))
+        print(" vpan down:", r.get("vpanDown"))
+        print(" vpan up:", r.get("vpanUp"))
+        print(" vpan pass:", r.get("vpanPass"))
         print(" errors:", {k: len(v) for k, v in r["errors"].items()}, r["errors"]["console"][:2], r["errors"]["page"][:2])
         print(" requests:", r["requests"][:12])
 

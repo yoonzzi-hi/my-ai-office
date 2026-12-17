@@ -1,9 +1,9 @@
 {
  "url": "https://yoonzzi-hi.github.io/my-ai-office/",
- "expectBuild": "0539a53039",
- "checkedAt": "2026-12-17 23:07:30",
+ "expectBuild": "087bbaf921",
+ "checkedAt": "2026-12-17 23:55:15",
  "desktop": {
-  "build": "0539a53039",
+  "build": "087bbaf921",
   "errors": {
    "console": [],
    "page": [],
@@ -23,6 +23,18 @@
    "max": 2.4,
    "moved": false,
    "covers": true,
+   "visibleCovered": true,
+   "visible": {
+    "top": 98,
+    "bottom": 468.7,
+    "h": 370.7
+   },
+   "gap": {
+    "top": 0,
+    "bottom": 0,
+    "left": 185,
+    "right": 185
+   },
    "stage": {
     "w": 1100,
     "h": 486.7,
@@ -32,10 +44,26 @@
    "limits": {
     "xMin": 185,
     "xMax": -185,
+    "yMin": -18.14,
+    "yMax": 98.14
+   },
+   "baseLimits": {
     "yMin": -0.14,
     "yMax": 0.14
    },
    "selected": null,
+   "inner": [
+    275,
+    -0.1,
+    730,
+    487
+   ],
+   "stageRect": [
+    90,
+    0,
+    1100,
+    486.7
+   ],
    "transform": "translate3d(0px, 0px, 0px) scale(1)"
   },
   "zoom": {
@@ -48,6 +76,18 @@
    "max": 2.4,
    "moved": true,
    "covers": true,
+   "visibleCovered": true,
+   "visible": {
+    "top": 98,
+    "bottom": 468.7,
+    "h": 370.7
+   },
+   "gap": {
+    "top": 0,
+    "bottom": 0,
+    "left": 45.4,
+    "right": 45.4
+   },
    "stage": {
     "w": 1100,
     "h": 486.7,
@@ -57,10 +97,26 @@
    "limits": {
     "xMin": -34,
     "xMax": 34,
+    "yMin": -164.24,
+    "yMax": 244.24
+   },
+   "baseLimits": {
     "yMin": -146.24,
     "yMax": 146.24
    },
    "selected": null,
+   "inner": [
+    69.2,
+    -137.4,
+    1141.6,
+    761.6
+   ],
+   "stageRect": [
+    90,
+    0,
+    1100,
+    486.7
+   ],
    "transform": "translate3d(0px, 0px, 0px) scale(1.6)"
   },
   "pan": {
@@ -73,6 +129,18 @@
    "max": 2.4,
    "moved": true,
    "covers": true,
+   "visibleCovered": true,
+   "visible": {
+    "top": 98,
+    "bottom": 468.7,
+    "h": 370.7
+   },
+   "gap": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
    "stage": {
     "w": 1100,
     "h": 486.7,
@@ -82,10 +150,26 @@
    "limits": {
     "xMin": -34,
     "xMax": 34,
+    "yMin": -164.24,
+    "yMax": 244.24
+   },
+   "baseLimits": {
     "yMin": -146.24,
     "yMax": 146.24
    },
    "selected": null,
+   "inner": [
+    22,
+    -188.2,
+    1168,
+    779.2
+   ],
+   "stageRect": [
+    90,
+    0,
+    1100,
+    486.7
+   ],
    "transform": "translate3d(-34px, -42px, 0px) scale(1.6)"
   },
   "reset": {
@@ -98,6 +182,18 @@
    "max": 2.4,
    "moved": false,
    "covers": true,
+   "visibleCovered": true,
+   "visible": {
+    "top": 98,
+    "bottom": 468.7,
+    "h": 370.7
+   },
+   "gap": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
    "stage": {
     "w": 1100,
     "h": 486.7,
@@ -107,10 +203,26 @@
    "limits": {
     "xMin": 185,
     "xMax": -185,
+    "yMin": -18.14,
+    "yMax": 98.14
+   },
+   "baseLimits": {
     "yMin": -0.14,
     "yMax": 0.14
    },
    "selected": null,
+   "inner": [
+    275,
+    -0.1,
+    730,
+    487
+   ],
+   "stageRect": [
+    90,
+    0,
+    1100,
+    486.7
+   ],
    "transform": "translate3d(0px, 0px, 0px) scale(1)"
   },
   "requests": [
@@ -154,10 +266,88 @@
    "data/v9/cache-manifest.json",
    "data/v9/environments.json",
    "data/v9/furniture-catalog.json"
-  ]
+  ],
+  "vpanHome": {
+   "zoom": 1,
+   "pan": {
+    "x": 0,
+    "y": 0
+   },
+   "limits": {
+    "xMin": 185,
+    "xMax": -185,
+    "yMin": -18.14,
+    "yMax": 98.14
+   },
+   "visible": {
+    "top": 98,
+    "bottom": 468.7,
+    "h": 370.7
+   },
+   "gap": {
+    "top": 0,
+    "bottom": 0,
+    "left": 185,
+    "right": 185
+   },
+   "covers": true
+  },
+  "vpanDown": {
+   "zoom": 1,
+   "pan": {
+    "x": 0,
+    "y": 98.14
+   },
+   "limits": {
+    "xMin": 185,
+    "xMax": -185,
+    "yMin": -18.14,
+    "yMax": 98.14
+   },
+   "gap": {
+    "top": 98,
+    "bottom": 0,
+    "left": 185,
+    "right": 185
+   },
+   "visibleCovered": true,
+   "inner": [
+    275,
+    98,
+    730,
+    487
+   ]
+  },
+  "vpanUp": {
+   "zoom": 1,
+   "pan": {
+    "x": 0,
+    "y": -18.14
+   },
+   "limits": {
+    "xMin": 185,
+    "xMax": -185,
+    "yMin": -18.14,
+    "yMax": 98.14
+   },
+   "gap": {
+    "top": 0,
+    "bottom": 18,
+    "left": 185,
+    "right": 185
+   },
+   "visibleCovered": true,
+   "inner": [
+    275,
+    -18.3,
+    730,
+    487
+   ]
+  },
+  "vpanPass": true
  },
  "mobile": {
-  "build": "0539a53039",
+  "build": "087bbaf921",
   "errors": {
    "console": [],
    "page": [],
@@ -177,6 +367,18 @@
    "max": 2.4,
    "moved": false,
    "covers": true,
+   "visibleCovered": true,
+   "visible": {
+    "top": 98,
+    "bottom": 340.8,
+    "h": 242.8
+   },
+   "gap": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
    "stage": {
     "w": 390,
     "h": 358.8,
@@ -186,10 +388,26 @@
    "limits": {
     "xMin": -74,
     "xMax": 74,
+    "yMin": -26.1,
+    "yMax": 90.1
+   },
+   "baseLimits": {
     "yMin": -8.1,
     "yMax": -7.9
    },
    "selected": null,
+   "inner": [
+    -74,
+    0,
+    538,
+    359
+   ],
+   "stageRect": [
+    0,
+    0,
+    390,
+    358.8
+   ],
    "transform": "translate3d(0px, -7.9px, 0px) scale(1)"
   },
   "zoom": {
@@ -202,6 +420,18 @@
    "max": 2.4,
    "moved": true,
    "covers": true,
+   "visibleCovered": true,
+   "visible": {
+    "top": 98,
+    "bottom": 340.8,
+    "h": 242.8
+   },
+   "gap": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
    "stage": {
     "w": 390,
     "h": 358.8,
@@ -211,10 +441,26 @@
    "limits": {
     "xMin": -235.4,
     "xMax": 235.4,
+    "yMin": -133.8,
+    "yMax": 197.8
+   },
+   "baseLimits": {
     "yMin": -115.8,
     "yMax": 99.8
    },
    "selected": null,
+   "inner": [
+    -221.8,
+    -103,
+    833.7,
+    556.3
+   ],
+   "stageRect": [
+    0,
+    0,
+    390,
+    358.8
+   ],
    "transform": "translate3d(0px, -12.64px, 0px) scale(1.6)"
   },
   "pinch": {
@@ -227,6 +473,18 @@
    "max": 2.4,
    "moved": true,
    "covers": true,
+   "visibleCovered": true,
+   "visible": {
+    "top": 98,
+    "bottom": 340.8,
+    "h": 242.8
+   },
+   "gap": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
    "stage": {
     "w": 390,
     "h": 358.8,
@@ -236,10 +494,26 @@
    "limits": {
     "xMin": -450.6,
     "xMax": 450.6,
+    "yMin": -277.4,
+    "yMax": 341.4
+   },
+   "baseLimits": {
     "yMin": -259.4,
     "yMax": 243.4
    },
    "selected": null,
+   "inner": [
+    -450.6,
+    -263.7,
+    1291.2,
+    861.6
+   ],
+   "stageRect": [
+    0,
+    0,
+    390,
+    358.8
+   ],
    "transform": "translate3d(0px, -20.26px, 0px) scale(2.4)"
   },
   "pan": {
@@ -252,6 +526,18 @@
    "max": 2.4,
    "moved": true,
    "covers": true,
+   "visibleCovered": true,
+   "visible": {
+    "top": 98,
+    "bottom": 340.8,
+    "h": 242.8
+   },
+   "gap": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
    "stage": {
     "w": 390,
     "h": 358.8,
@@ -261,10 +547,26 @@
    "limits": {
     "xMin": -450.6,
     "xMax": 450.6,
+    "yMin": -277.4,
+    "yMax": 341.4
+   },
+   "baseLimits": {
     "yMin": -259.4,
     "yMax": 243.4
    },
    "selected": null,
+   "inner": [
+    -534.6,
+    -305.7,
+    1291.2,
+    861.6
+   ],
+   "stageRect": [
+    0,
+    0,
+    390,
+    358.8
+   ],
    "transform": "translate3d(-84px, -62.26px, 0px) scale(2.4)"
   },
   "reset": {
@@ -277,6 +579,18 @@
    "max": 2.4,
    "moved": false,
    "covers": true,
+   "visibleCovered": true,
+   "visible": {
+    "top": 98,
+    "bottom": 340.8,
+    "h": 242.8
+   },
+   "gap": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
    "stage": {
     "w": 390,
     "h": 358.8,
@@ -286,10 +600,26 @@
    "limits": {
     "xMin": -74,
     "xMax": 74,
+    "yMin": -26.1,
+    "yMax": 90.1
+   },
+   "baseLimits": {
     "yMin": -8.1,
     "yMax": -7.9
    },
    "selected": null,
+   "inner": [
+    -74,
+    0,
+    538,
+    359
+   ],
+   "stageRect": [
+    0,
+    0,
+    390,
+    358.8
+   ],
    "transform": "translate3d(0px, -7.9px, 0px) scale(1)"
   },
   "requests": [
@@ -333,6 +663,84 @@
    "data/v9/cache-manifest.json",
    "data/v9/environments.json",
    "data/v9/furniture-catalog.json"
-  ]
+  ],
+  "vpanHome": {
+   "zoom": 1,
+   "pan": {
+    "x": 0,
+    "y": -7.9
+   },
+   "limits": {
+    "xMin": -74,
+    "xMax": 74,
+    "yMin": -26.1,
+    "yMax": 90.1
+   },
+   "visible": {
+    "top": 98,
+    "bottom": 340.8,
+    "h": 242.8
+   },
+   "gap": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "covers": true
+  },
+  "vpanDown": {
+   "zoom": 1,
+   "pan": {
+    "x": 0,
+    "y": 90.1
+   },
+   "limits": {
+    "xMin": -74,
+    "xMax": 74,
+    "yMin": -26.1,
+    "yMax": 90.1
+   },
+   "gap": {
+    "top": 98,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "visibleCovered": true,
+   "inner": [
+    -74,
+    98,
+    538,
+    359
+   ]
+  },
+  "vpanUp": {
+   "zoom": 1,
+   "pan": {
+    "x": 0,
+    "y": -26.1
+   },
+   "limits": {
+    "xMin": -74,
+    "xMax": 74,
+    "yMin": -26.1,
+    "yMax": 90.1
+   },
+   "gap": {
+    "top": 0,
+    "bottom": 18,
+    "left": 0,
+    "right": 0
+   },
+   "visibleCovered": true,
+   "inner": [
+    -74,
+    -18.2,
+    538,
+    359
+   ]
+  },
+  "vpanPass": true
  }
 }

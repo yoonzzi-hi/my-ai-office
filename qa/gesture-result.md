@@ -155,6 +155,25 @@ CSS·이벤트 쪽은 문제가 없었다 — `stage`/`canvas` 모두 `touch-act
 
 증거: `qa/evidence/gesture-{desktop,mobile}-10-vdrag-down.png` · `-11-vdrag-up.png` · `-12-zoom2-vdrag.png`.
 
+## 7-1. 라이브(GitHub Pages) 확인 — 빌드 `087bbaf921`
+
+`tools/live_gesture_check.py` 확장 실행 (`qa/gesture-live-results.json`). 새 빌드가 실제로 내려오고(`build match: True`), 라이브에서도 같은 수치가 나왔다.
+
+| | desktop 1280×1000 | mobile 390×844 DPR2 (CDP 실제 터치) |
+|---|---|---|
+| build | 087bbaf921 ✅ | 087bbaf921 ✅ |
+| 세로 한계 | −18.14 ~ +98.14 | −26.1 ~ +90.1 |
+| 아래로 드래그 | pan.y 0 → 98.14 (그림 위끝 98) | pan.y −7.9 → **90.1** (그림 위끝 98) |
+| 위로 드래그 | 98.14 → −18.14 | 90.1 → **−26.1** (총 116px) |
+| 보이는 창 덮임 | true | true |
+| 콘솔·페이지·요청 오류 | 0 / 0 / 0 | 0 / 0 / 0 |
+
+라이브 스크린샷: `qa/evidence/gesture-live-{desktop,mobile}-06-vdrag-down.png`, `-07-vdrag-up.png`.
+
+### 배포
+- 커밋 `9ca6c18` (`rebuild/v9.0` · `main` 동일) — `archive/v8.4`(`420b263`)·태그 `v8.4` 무변경
+- 캐시: `my-ai-office-pwa-v9-087bbaf921` (`data/v9/cache-manifest.json` 51파일 ↔ `sw.js` BUILD 동기화)
+
 ## 8. 남은 한계
 
 - 위로(↑) 이동 폭이 18px 로 짧다 — 그림 아래끝이 이미 드로어 경계에 붙어 있어 더 내려갈 곳이 없다. 아래로(↓)는 HUD 가 가리던 98px 를 그대로 쓴다. 한 번 내려간 뒤에는 위아래 116px 가 모두 움직인다.
