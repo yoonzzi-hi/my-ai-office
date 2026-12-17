@@ -1,9 +1,9 @@
 {
  "url": "https://yoonzzi-hi.github.io/my-ai-office/",
- "expectBuild": "61ce81ded2",
- "checkedAt": "2026-12-17 23:04:50",
+ "expectBuild": "0539a53039",
+ "checkedAt": "2026-12-17 23:07:30",
  "desktop": {
-  "build": "61ce81ded2",
+  "build": "0539a53039",
   "errors": {
    "console": [],
    "page": [],
@@ -157,7 +157,7 @@
   ]
  },
  "mobile": {
-  "build": "61ce81ded2",
+  "build": "0539a53039",
   "errors": {
    "console": [],
    "page": [],
