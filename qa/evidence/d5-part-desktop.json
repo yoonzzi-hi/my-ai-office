@@ -1,0 +1,1731 @@
+{
+ "url": "http://127.0.0.1:8143/index.html",
+ "rounds": 20,
+ "startedAt": "2026-12-17 17:26:35",
+ "desktop": {
+  "label": "desktop",
+  "viewport": {
+   "width": 1280,
+   "height": 1000
+  },
+  "deviceScaleFactor": 1,
+  "shots": {
+   "reach-grid": {
+    "path": "qa/evidence/d5-01-reachability-grid.png",
+    "bytes": 1527762
+   },
+   "d5-03-night-glow.png": {
+    "path": "qa/evidence/d5-03-night-glow.png",
+    "bytes": 1273467
+   },
+   "d5-04-rain-window.png": {
+    "path": "qa/evidence/d5-04-rain-window.png",
+    "bytes": 1447741
+   },
+   "d5-05-snow-window.png": {
+    "path": "qa/evidence/d5-05-snow-window.png",
+    "bytes": 1444480
+   },
+   "d5-06-pm.png": {
+    "path": "qa/evidence/d5-06-pm.png",
+    "bytes": 1447466
+   },
+   "d5-14-selection-ring.png": {
+    "path": "qa/evidence/d5-14-selection-ring.png",
+    "bytes": 743836
+   },
+   "bubbles8": {
+    "path": "qa/evidence/d5-02-bubbles-8.png",
+    "bytes": 1454459
+   },
+   "stress-end": {
+    "path": "qa/evidence/d5-07-stress-end.png",
+    "bytes": 1459507
+   },
+   "offline": {
+    "path": "qa/evidence/d5-08-offline-reload.png",
+    "bytes": 1442585
+   },
+   "online": {
+    "path": "qa/evidence/d5-09-online-return.png",
+    "bytes": 1441861
+   },
+   "app": {
+    "path": "qa/evidence/d5-10-desktop-app.png",
+    "bytes": 526420
+   }
+  },
+  "ui": {
+   "tabs": {
+    "dash": true,
+    "order": true,
+    "staff": true,
+    "road": true
+   },
+   "staffCards": 6,
+   "staffAvatarsLoaded": 6,
+   "staffLinks": 4,
+   "roadCount": "완료 3 / 10단계",
+   "roadPct": "30%",
+   "roadRows": 10,
+   "roadChips": 4,
+   "roadFillWidth": "30%",
+   "multiaiRows": 1,
+   "roadTitleText": "✅ | STEP 1 | 완료 | 공동 자료실(드라이브) 구축 |  | 00~99 트리 |  | ✅ | STEP 2 | 완료 | 업무관리 대장·지",
+   "badges": {
+    "진행중": {
+     "got": "작업중",
+     "expect": "작업중",
+     "ok": true
+    },
+    "검토필요": {
+     "got": "검토",
+     "expect": "검토",
+     "ok": true
+    },
+    "승인대기": {
+     "got": "승인대기",
+     "expect": "승인대기",
+     "ok": true
+    },
+    "보안확인필요": {
+     "got": "검토",
+     "expect": "검토",
+     "ok": true
+    },
+    "완료": {
+     "got": "완료",
+     "expect": "완료",
+     "ok": true
+    },
+    "대기": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "미지정": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "취소": {
+     "got": "취소",
+     "expect": "취소",
+     "ok": true
+    },
+    "???": {
+     "got": "대기",
+     "expect": "확인 대기",
+     "ok": false
+    }
+   },
+   "badgeAllOk": false,
+   "taskCards": 6,
+   "kpi": {
+    "all": "6건",
+    "done": "1건",
+    "run": "4건",
+    "wait": "1건"
+   },
+   "chips": {
+    "status": 7,
+    "field": 4,
+    "ai": 4
+   },
+   "roster": 8,
+   "copy": {
+    "len": 869,
+    "has1": true,
+    "has2": true,
+    "has3": true,
+    "has4": true,
+    "hasTask": true
+   },
+   "copyHead": "📋 MY AI OFFICE 현재 상태 |  | ① 현재 시각·날씨/모드 | - 날짜·시간: 2026-12-17 (목) 17:26 KST | - 화면 모드: 배경 오후 | - 업무",
+   "chat": {
+    "on": true,
+    "label": "ON",
+    "stored": "1",
+    "bubbles": 1,
+    "off": true,
+    "offBubbles": 0
+   },
+   "draft": {
+    "stored": {
+     "field": "숏츠",
+     "title": "D5 초안 복원 검증",
+     "detail": "새 업무 지시 초안이 새로고침 뒤에도 남는지 확인합니다.",
+     "priority": "높음(오늘)",
+     "ai": "자동 배정",
+     "mode": "정밀 검토",
+     "due": "",
+     "savedAt": "2026-12-17T08:26:45.524Z"
+    },
+    "ok": true
+   },
+   "detail": {
+    "visible": true,
+    "selected": "gemini",
+    "text": "제미나이 | 조사·요약 | 작업중 | ✕ | 착석 · AI 사무실 | 진행중 | 금리 동향 자료 조사"
+   },
+   "v9": {
+    "version": "9.0",
+    "ready": true,
+    "mapVersion": "v9-alpha-002"
+   }
+  },
+  "draftRestore": {
+   "title": "D5 초안 복원 검증",
+   "detail": "새 업무 지시 초안이 새로고침 뒤에도 남는지 확인합니다.",
+   "field": "true",
+   "priority": "true",
+   "mode": "true",
+   "ok": true
+  },
+  "reachability": {
+   "starts": 44,
+   "seats": 8,
+   "forward": {
+    "total": 352,
+    "broken": [],
+    "invalid": [],
+    "minLen": 1,
+    "maxLen": 6,
+    "sumLen": 789,
+    "terminalMax": 12.778,
+    "terminalMin": 0.292,
+    "startSnap": 32,
+    "avgLen": 2.24
+   },
+   "back": {
+    "total": 64,
+    "broken": []
+   },
+   "matrix": {
+    "total": 64,
+    "broken": []
+   },
+   "reachableFromAllStartsPerSeat": {
+    "boss_desk:seat_1": true,
+    "wife_desk:seat_1": true,
+    "ai_desk_1:seat_1": true,
+    "ai_desk_2:seat_1": true,
+    "ai_desk_3:seat_1": true,
+    "ai_desk_4:seat_1": true,
+    "ai_desk_5:seat_1": true,
+    "ai_desk_6:seat_1": true
+   },
+   "blockedCells": 348,
+   "cells": 1296
+  },
+  "lighting": {
+   "allIdentical": true,
+   "per": {
+    "am": true,
+    "pm": true,
+    "night": true,
+    "rain": true,
+    "snow": true
+   },
+   "units": 40
+  },
+  "auto": {
+   "kst08-clear": {
+    "kstHour": 8,
+    "wcode": null,
+    "preset": "am",
+    "label": "자동 · 오전"
+   },
+   "kst14-clear": {
+    "kstHour": 14,
+    "wcode": null,
+    "preset": "pm",
+    "label": "자동 · 오후"
+   },
+   "kst22-clear": {
+    "kstHour": 22,
+    "wcode": null,
+    "preset": "night",
+    "label": "자동 · 밤"
+   },
+   "kst10-rain(61)": {
+    "kstHour": 10,
+    "wcode": 61,
+    "preset": "rain",
+    "label": "자동 · 비"
+   },
+   "kst12-snow(71)": {
+    "kstHour": 12,
+    "wcode": 71,
+    "preset": "snow",
+    "label": "자동 · 눈"
+   }
+  },
+  "autoInvariance": {
+   "allIdentical": true,
+   "per": {
+    "am": true,
+    "pm": true,
+    "night": true,
+    "rain": true,
+    "snow": true
+   },
+   "units": 40
+  },
+  "clip": {
+   "rain": {
+    "preset": "rain",
+    "changed": 317,
+    "outsidePoly": 2,
+    "outsideBbox": 0,
+    "bboxLogical": [
+     806,
+     142,
+     932,
+     256
+    ],
+    "windowPolygon": [
+     [
+      806,
+      132
+     ],
+     [
+      934,
+      196
+     ],
+     [
+      934,
+      258
+     ],
+     [
+      806,
+      194
+     ]
+    ],
+    "windowBbox": [
+     806,
+     132,
+     934,
+     258
+    ]
+   },
+   "snow": {
+    "preset": "snow",
+    "changed": 209,
+    "outsidePoly": 2,
+    "outsideBbox": 0,
+    "bboxLogical": [
+     806,
+     140,
+     932,
+     252
+    ],
+    "windowPolygon": [
+     [
+      806,
+      132
+     ],
+     [
+      934,
+      196
+     ],
+     [
+      934,
+      258
+     ],
+     [
+      806,
+      194
+     ]
+    ],
+    "windowBbox": [
+     806,
+     132,
+     934,
+     258
+    ]
+   }
+  },
+  "glow": {
+   "am": {
+    "preset": "am",
+    "emissiveUnits": 8,
+    "glowPixels": 0,
+    "warmGlowPixels": 0,
+    "glowRatio": 0,
+    "meanLuma": 211.1,
+    "meanLumaNoGlow": 211.1,
+    "maxChannelAdd": 0
+   },
+   "night": {
+    "preset": "night",
+    "emissiveUnits": 8,
+    "glowPixels": 95962,
+    "warmGlowPixels": 84876,
+    "glowRatio": 0.09996,
+    "meanLuma": 134.8,
+    "meanLumaNoGlow": 132.4,
+    "maxChannelAdd": 427
+   },
+   "snow": {
+    "preset": "snow",
+    "emissiveUnits": 8,
+    "glowPixels": 0,
+    "warmGlowPixels": 0,
+    "glowRatio": 0,
+    "meanLuma": 213.7,
+    "meanLumaNoGlow": 213.7,
+    "maxChannelAdd": 0
+   }
+  },
+  "luma": {
+   "am": {
+    "preset": "am",
+    "meanLuma": 211
+   },
+   "pm": {
+    "preset": "pm",
+    "meanLuma": 199.3
+   },
+   "night": {
+    "preset": "night",
+    "meanLuma": 134.7
+   },
+   "rain": {
+    "preset": "rain",
+    "meanLuma": 192.3
+   },
+   "snow": {
+    "preset": "snow",
+    "meanLuma": 213.6
+   }
+  },
+  "windowLuma": {
+   "am": {
+    "preset": "am",
+    "meanLuma": 210,
+    "pixels": 13224
+   },
+   "night": {
+    "preset": "night",
+    "meanLuma": 131.7,
+    "pixels": 13224
+   }
+  },
+  "selection": {
+   "gpt": {
+    "actorId": "gpt",
+    "frontParts": [
+     "wife_desk:desk-top",
+     "wife_desk:monitor",
+     "ai_desk_2:chair-seat",
+     "ai_desk_2:desk-top",
+     "ai_desk_2:monitor",
+     "ai_desk_3:chair-back",
+     "ai_desk_3:chair-seat",
+     "ai_desk_3:desk-top",
+     "ai_desk_3:monitor",
+     "ai_desk_4:chair-back",
+     "ai_desk_4:chair-seat",
+     "ai_desk_4:desk-top",
+     "ai_desk_4:monitor",
+     "ai_desk_5:chair-back",
+     "ai_desk_5:chair-seat",
+     "ai_desk_5:desk-top",
+     "ai_desk_5:monitor",
+     "ai_desk_6:chair-back",
+     "ai_desk_6:chair-seat",
+     "ai_desk_6:desk-top",
+     "ai_desk_6:monitor"
+    ],
+    "frontPixels": 54498,
+    "changedFront": 454,
+    "ringPixels": 1104,
+    "ok": false
+   },
+   "boss": {
+    "actorId": "boss",
+    "frontParts": [
+     "boss_desk:chair-seat",
+     "boss_desk:desk-top",
+     "boss_desk:monitor",
+     "wife_desk:chair-back",
+     "wife_desk:chair-seat",
+     "wife_desk:desk-top",
+     "wife_desk:monitor",
+     "ai_desk_1:chair-back",
+     "ai_desk_1:chair-seat",
+     "ai_desk_1:desk-top",
+     "ai_desk_1:monitor",
+     "ai_desk_2:chair-back",
+     "ai_desk_2:chair-seat",
+     "ai_desk_2:desk-top",
+     "ai_desk_2:monitor",
+     "ai_desk_3:chair-back",
+     "ai_desk_3:chair-seat",
+     "ai_desk_3:desk-top",
+     "ai_desk_3:monitor",
+     "ai_desk_4:chair-back",
+     "ai_desk_4:chair-seat",
+     "ai_desk_4:desk-top",
+     "ai_desk_4:monitor",
+     "ai_desk_5:chair-back",
+     "ai_desk_5:chair-seat",
+     "ai_desk_5:desk-top",
+     "ai_desk_5:monitor",
+     "ai_desk_6:chair-back",
+     "ai_desk_6:chair-seat",
+     "ai_desk_6:desk-top",
+     "ai_desk_6:monitor"
+    ],
+    "frontPixels": 77336,
+    "changedFront": 446,
+    "ringPixels": 889,
+    "ok": false
+   },
+   "muse": {
+    "actorId": "muse",
+    "frontParts": [
+     "ai_desk_6:chair-seat",
+     "ai_desk_6:desk-top",
+     "ai_desk_6:monitor"
+    ],
+    "frontPixels": 7987,
+    "changedFront": 462,
+    "ringPixels": 1114,
+    "ok": false
+   }
+  },
+  "bubbles": {
+   "boxes": 8,
+   "overlap": 0,
+   "outside": 0,
+   "detail": []
+  },
+  "imageMemoryStart": {
+   "imageCount": 33,
+   "imageBytes": 19044352,
+   "canvasBytes": 7680000,
+   "totalBytes": 26724352,
+   "budgetBytes": 67108864,
+   "withinBudget": true,
+   "biggest": [
+    {
+     "k": "assets/v9/room-base.png",
+     "w": 1200,
+     "h": 800,
+     "bytes": 3840000
+    },
+    {
+     "k": "assets/v9/actors/boss/walk.png",
+     "w": 1024,
+     "h": 256,
+     "bytes": 1048576
+    },
+    {
+     "k": "assets/v9/actors/wife/walk.png",
+     "w": 1024,
+     "h": 256,
+     "bytes": 1048576
+    },
+    {
+     "k": "assets/v9/actors/pickle/walk.png",
+     "w": 1024,
+     "h": 256,
+     "bytes": 1048576
+    },
+    {
+     "k": "assets/v9/actors/gpt/walk.png",
+     "w": 1024,
+     "h": 256,
+     "bytes": 1048576
+    }
+   ],
+   "canvases": [
+    {
+     "k": "office-canvas",
+     "w": 1200,
+     "h": 800,
+     "bytes": 3840000
+    },
+    {
+     "k": "renderer.temp",
+     "w": 1200,
+     "h": 800,
+     "bytes": 3840000
+    }
+   ],
+   "domCanvases": 1
+  },
+  "heapStart": {
+   "jsHeapMB": 2.26,
+   "nodes": 1404,
+   "documents": 2,
+   "listeners": 140
+  },
+  "timersStart": {
+   "intervals": 3,
+   "timeouts": 0,
+   "intervalsCreated": 3,
+   "timeoutsCreated": 4,
+   "rafScheduled": 2
+  },
+  "rounds": [
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1677
+    },
+    "sit": {
+     "ok": true,
+     "ms": 893
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2572,
+    "round": 1,
+    "frames": {
+     "frames": 126,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1645
+    },
+    "sit": {
+     "ok": true,
+     "ms": 909
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2554,
+    "round": 2,
+    "frames": {
+     "frames": 280,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1654
+    },
+    "sit": {
+     "ok": true,
+     "ms": 909
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2564,
+    "round": 3,
+    "frames": {
+     "frames": 434,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1668
+    },
+    "sit": {
+     "ok": true,
+     "ms": 909
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2578,
+    "round": 4,
+    "frames": {
+     "frames": 589,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1682
+    },
+    "sit": {
+     "ok": true,
+     "ms": 896
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2578,
+    "round": 5,
+    "frames": {
+     "frames": 744,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1673
+    },
+    "sit": {
+     "ok": true,
+     "ms": 903
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2576,
+    "round": 6,
+    "frames": {
+     "frames": 899,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1671
+    },
+    "sit": {
+     "ok": true,
+     "ms": 906
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2577,
+    "round": 7,
+    "frames": {
+     "frames": 1054,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1671
+    },
+    "sit": {
+     "ok": true,
+     "ms": 901
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2573,
+    "round": 8,
+    "frames": {
+     "frames": 1208,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1639
+    },
+    "sit": {
+     "ok": true,
+     "ms": 903
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2542,
+    "round": 9,
+    "frames": {
+     "frames": 1361,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1648
+    },
+    "sit": {
+     "ok": true,
+     "ms": 893
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2541,
+    "round": 10,
+    "frames": {
+     "frames": 1514,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1646
+    },
+    "sit": {
+     "ok": true,
+     "ms": 913
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2559,
+    "round": 11,
+    "frames": {
+     "frames": 1669,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1647
+    },
+    "sit": {
+     "ok": true,
+     "ms": 894
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2541,
+    "round": 12,
+    "frames": {
+     "frames": 1822,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1669
+    },
+    "sit": {
+     "ok": true,
+     "ms": 904
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2573,
+    "round": 13,
+    "frames": {
+     "frames": 1977,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1650
+    },
+    "sit": {
+     "ok": true,
+     "ms": 913
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2563,
+    "round": 14,
+    "frames": {
+     "frames": 2131,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1677
+    },
+    "sit": {
+     "ok": true,
+     "ms": 900
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2577,
+    "round": 15,
+    "frames": {
+     "frames": 2286,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1678
+    },
+    "sit": {
+     "ok": true,
+     "ms": 900
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2579,
+    "round": 16,
+    "frames": {
+     "frames": 2441,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1677
+    },
+    "sit": {
+     "ok": true,
+     "ms": 903
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2581,
+    "round": 17,
+    "frames": {
+     "frames": 2596,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1641
+    },
+    "sit": {
+     "ok": true,
+     "ms": 894
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2536,
+    "round": 18,
+    "frames": {
+     "frames": 2748,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1673
+    },
+    "sit": {
+     "ok": true,
+     "ms": 910
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2583,
+    "round": 19,
+    "frames": {
+     "frames": 2904,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1644
+    },
+    "sit": {
+     "ok": true,
+     "ms": 906
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2550,
+    "round": 20,
+    "frames": {
+     "frames": 3057,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   }
+  ],
+  "frames": {
+   "frames": 3057,
+   "fps": 60,
+   "meanMs": 16.67,
+   "p50": 16.7,
+   "p95": 16.7,
+   "p99": 16.8,
+   "max": 16.8,
+   "longFrames33": 0,
+   "longFrames50": 0
+  },
+  "heapMid": {
+   "jsHeapMB": 2.58,
+   "nodes": 1404,
+   "documents": 2,
+   "listeners": 140
+  },
+  "heapEnd": {
+   "jsHeapMB": 2.65,
+   "nodes": 1404,
+   "documents": 2,
+   "listeners": 140
+  },
+  "timersEnd": {
+   "intervals": 3,
+   "timeouts": 0,
+   "intervalsCreated": 3,
+   "timeoutsCreated": 1255,
+   "rafScheduled": 3088
+  },
+  "imageMemoryEnd": {
+   "imageCount": 33,
+   "imageBytes": 19044352,
+   "canvasBytes": 7680000,
+   "totalBytes": 26724352,
+   "budgetBytes": 67108864,
+   "withinBudget": true,
+   "biggest": [
+    {
+     "k": "assets/v9/room-base.png",
+     "w": 1200,
+     "h": 800,
+     "bytes": 3840000
+    },
+    {
+     "k": "assets/v9/actors/boss/walk.png",
+     "w": 1024,
+     "h": 256,
+     "bytes": 1048576
+    },
+    {
+     "k": "assets/v9/actors/wife/walk.png",
+     "w": 1024,
+     "h": 256,
+     "bytes": 1048576
+    },
+    {
+     "k": "assets/v9/actors/pickle/walk.png",
+     "w": 1024,
+     "h": 256,
+     "bytes": 1048576
+    },
+    {
+     "k": "assets/v9/actors/gpt/walk.png",
+     "w": 1024,
+     "h": 256,
+     "bytes": 1048576
+    }
+   ],
+   "canvases": [
+    {
+     "k": "office-canvas",
+     "w": 1200,
+     "h": 800,
+     "bytes": 3840000
+    },
+    {
+     "k": "renderer.temp",
+     "w": 1200,
+     "h": 800,
+     "bytes": 3840000
+    }
+   ],
+   "domCanvases": 1
+  },
+  "roundSummary": {
+   "rounds": 20,
+   "allSeated": true,
+   "leaveTimeouts": 0,
+   "sitTimeouts": 0,
+   "badSitRequests": [],
+   "floatingMax": 0,
+   "duplicateRender": 0,
+   "orderFail": 0,
+   "dagCycles": 0,
+   "slipMax": 0,
+   "poseFail": [],
+   "hudOverlap": 0,
+   "hudOutside": 0,
+   "bubbleOverlapMidWalk": 0,
+   "bubbleChecks": 20,
+   "avgRoundMs": 2565
+  },
+  "seatChecksFinal": {
+   "boss": {
+    "pass": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "slip": 0
+   },
+   "wife": {
+    "pass": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "slip": 0
+   },
+   "pickle": {
+    "pass": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "slip": 0
+   },
+   "gpt": {
+    "pass": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "slip": 0
+   },
+   "gemini": {
+    "pass": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "slip": 0
+   },
+   "claude": {
+    "pass": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "slip": 0
+   },
+   "grok": {
+    "pass": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "slip": 0
+   },
+   "muse": {
+    "pass": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "slip": 0
+   }
+  },
+  "sw": {
+   "scope": "http://127.0.0.1:8143/",
+   "active": true,
+   "cacheKeys": [
+    "my-ai-office-pwa-v9-e12029187a"
+   ],
+   "v9Keys": [
+    "my-ai-office-pwa-v9-e12029187a"
+   ],
+   "cachedCount": 50,
+   "manifestCount": 50,
+   "missing": []
+  },
+  "foreignCacheBefore": {
+   "keys": [
+    "my-ai-office-pwa-v9-e12029187a",
+    "foreign-app-cache-v6"
+   ],
+   "marker": "keep-me"
+  },
+  "offline": {
+   "reload": true,
+   "actors": 8,
+   "error": null,
+   "cacheKeys": [
+    "my-ai-office-pwa-v9-e12029187a",
+    "foreign-app-cache-v6"
+   ],
+   "foreignMarker": "keep-me",
+   "seated": 4,
+   "sw": {
+    "controller": true,
+    "keys": [
+     "my-ai-office-pwa-v9-e12029187a",
+     "foreign-app-cache-v6"
+    ]
+   }
+  },
+  "online": {
+   "reload": true,
+   "actors": 8,
+   "error": null,
+   "cacheKeys": [
+    "my-ai-office-pwa-v9-e12029187a",
+    "foreign-app-cache-v6"
+   ],
+   "foreignMarker": "keep-me",
+   "seated": 3,
+   "swActive": true
+  },
+  "heapAfterReloads": {
+   "jsHeapMB": 2.23,
+   "nodes": 1419,
+   "documents": 2,
+   "listeners": 140
+  },
+  "console": {
+   "errors": [],
+   "warnings": [
+    "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+   ],
+   "all": 1
+  },
+  "failedRequests": []
+ },
+ "browserVersion": "159.0.8154.6",
+ "finishedAt": "2026-12-17 17:27:51"
+}

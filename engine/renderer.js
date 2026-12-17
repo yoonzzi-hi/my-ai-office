@@ -488,6 +488,8 @@ export class Renderer {
       ctx.restore();
       placed.push(box(pillW, pillH, px, py, bubbleBox, it.hx));
     }
+    // measurement hook for QA (D5): the boxes actually painted this frame
+    this.lastHudBoxes = placed;
   }
 
   drawGrid(ctx, proj) {
