@@ -1,0 +1,43 @@
+{
+ "desktop": {
+  "ready": true,
+  "err": null,
+  "map": "v9-p2c-001",
+  "catalog": "v9-catalog-003",
+  "validation": true,
+  "seats": 18,
+  "actors": 8,
+  "build": "7e27cc238e",
+  "manifestBuild": "7e27cc238e",
+  "manifestFiles": 96,
+  "glassPx": 5737,
+  "seated": 8,
+  "errors": {
+   "console": 0,
+   "pageerror": 0,
+   "requestfailed": 0
+  },
+  "errorSamples": {}
+ },
+ "mobile": {
+  "ready": true,
+  "err": null,
+  "map": "v9-p2c-001",
+  "catalog": "v9-catalog-003",
+  "validation": true,
+  "seats": 18,
+  "actors": 8,
+  "build": "7e27cc238e",
+  "manifestBuild": "7e27cc238e",
+  "manifestFiles": 96,
+  "glassPx": 5737,
+  "seated": 8,
+  "errors": {
+   "console": 0,
+   "pageerror": 0,
+   "requestfailed": 0
+  },
+  "errorSamples": {}
+ },
+ "ok": true
+}

@@ -254,9 +254,19 @@ def main():
     wm_rgba[..., :3] = 255
     wm_rgba[..., 3] = wm
     Image.fromarray(wm_rgba, "RGBA").save(os.path.join(OUT, "window-glass-mask.png"), optimize=True)
-    per = {}
+    # 창별 유리 bbox (최종 캔버스 px) — 비/눈 파티클 분포용
+    win_boxes = []
     for name, poly in WINDOWS.items():
-        per[name] = int(((wm_v1 > 16) & (poly_mask(poly) > 0)).sum())
+        m1 = cv2.bitwise_and(wm_v1, poly_mask(poly))
+        mf = cv2.warpAffine(m1, A_SCALE, (W, H), flags=cv2.INTER_NEAREST, borderValue=0)
+        yy2, xx2 = np.where(mf > 16)
+        if len(xx2):
+            win_boxes.append({"id": name, "bbox": [int(xx2.min()), int(yy2.min()),
+                                                   int(xx2.max() - xx2.min() + 1), int(yy2.max() - yy2.min() + 1)]})
+    per = {}
+    for wb in win_boxes:
+        bx, by, bw, bh = wb["bbox"]
+        per[wb["id"]] = int((wm[by:by + bh, bx:bx + bw] > 16).sum())
     ys, xs = np.where(wm > 16)
     with open(os.path.join(ROOT, "docs/window-mask-measurements.json"), "w", encoding="utf-8") as f:
         json.dump({
@@ -270,15 +280,6 @@ def main():
             "note": "아치 창 3개(대표실 1 + AI 사무실 위-오른쪽 2)의 유리판만 알파 255. 창살·창틀·벽은 0.",
         }, f, ensure_ascii=False, indent=2)
 
-    # 창별 유리 bbox (최종 캔버스 px) — 비/눈 파티클 분포용
-    win_boxes = []
-    for name, poly in WINDOWS.items():
-        m1 = cv2.bitwise_and(wm_v1, poly_mask(poly))
-        mf = cv2.warpAffine(m1, A_SCALE, (W, H), flags=cv2.INTER_NEAREST, borderValue=0)
-        yy2, xx2 = np.where(mf > 16)
-        if len(xx2):
-            win_boxes.append({"id": name, "bbox": [int(xx2.min()), int(yy2.min()),
-                                                   int(xx2.max() - xx2.min() + 1), int(yy2.max() - yy2.min() + 1)]})
     im, R, G, B, green = color_masks(v1)
     PB = PartBuilder(final)
 

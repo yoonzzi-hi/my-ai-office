@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18 16:30:57",
+ "generatedAt": "2026-12-18 16:34:53",
  "static": {
   "roomBase": {
    "size": [
@@ -22,9 +22,9 @@
    ],
    "ok": true,
    "perWindow": {
-    "ceo": 1715,
-    "ai1": 2027,
-    "ai2": 1995
+    "ceo": 1591,
+    "ai1": 1914,
+    "ai2": 1839
    },
    "windows": 3
   },
