@@ -135,6 +135,9 @@ export class OfficeView {
     this._autoSeat();
     requestAnimationFrame((t) => this._frame(t));
     window.__V9__.ready = true;
+    // 업무 UI는 이 이벤트를 받고 저장본 업무·수다모드를 한 번 더 밀어 넣는다
+    // (start()는 엔진보다 먼저 돌기 때문에 첫 setTasks/setChatMode는 버려진다)
+    try { window.dispatchEvent(new CustomEvent('v9:ready')); } catch (e) {}
   }
 
   // Stage fitting (B안): the canvas keeps its 3:2 drawing surface; the stage box
@@ -276,14 +279,22 @@ export class OfficeView {
     const c = this.canvas;
     if (!c || !c.width) return;
     try {
-      const ctx = c.getContext('2d');
+      // 화면 캔버스에서 바로 getImageData를 뜨면 캔버스가 소프트웨어 경로로 내려갈 수 있어
+      // 8×2 임시 캔버스로 축소해 읽는다(가장자리 평균색은 그대로)
+      const s = this._fillCanvas || (this._fillCanvas = document.createElement('canvas'));
+      s.width = 8; s.height = 4;
+      const sx = s.getContext('2d', { willReadFrequently: true });
       const avg = (d) => {
         let r = 0, g2 = 0, b = 0, n = 0;
         for (let i = 0; i < d.length; i += 4) { r += d[i]; g2 += d[i + 1]; b += d[i + 2]; n++; }
         return n ? 'rgb(' + Math.round(r / n) + ',' + Math.round(g2 / n) + ',' + Math.round(b / n) + ')' : null;
       };
-      const top = avg(ctx.getImageData(0, 0, c.width, 2).data);
-      const bot = avg(ctx.getImageData(0, Math.max(0, c.height - 2), c.width, 2).data);
+      sx.clearRect(0, 0, 8, 4);
+      sx.drawImage(c, 0, 0, c.width, 2, 0, 0, 8, 2);
+      const top = avg(sx.getImageData(0, 0, 8, 2).data);
+      sx.clearRect(0, 0, 8, 4);
+      sx.drawImage(c, 0, Math.max(0, c.height - 2), c.width, 2, 0, 2, 8, 2);
+      const bot = avg(sx.getImageData(0, 2, 8, 2).data);
       const rs = document.documentElement.style;
       if (top) rs.setProperty('--stage-fill-top', top);
       if (bot) rs.setProperty('--stage-fill-bot', bot);
@@ -312,6 +323,23 @@ export class OfficeView {
     this.applyStage();
     if (Math.abs(this.pan.x - before.x) + Math.abs(this.pan.y - before.y) > 0.25) this._userMoved = true;
     return { zoom: this.zoom, pan: { ...this.pan } };
+  }
+
+  /** 제스처 중에는 pointermove마다 레이아웃을 읽지 않도록 다음 프레임에 한 번만 반영한다 */
+  scheduleStage() {
+    if (this._stageRaf) return;
+    this._stageRaf = requestAnimationFrame(() => {
+      this._stageRaf = 0;
+      this.applyStage();
+    });
+  }
+
+  /** '자동' 배경을 고른 상태를 새로고침 뒤에도 유지한다(이전에는 이전 수동값이 남았다) */
+  setAutoTod() {
+    this.autoTod = true;
+    try { localStorage.setItem('office_tod', 'auto'); } catch (e) {}
+    this.autoApply();
+    return this.state.preset;
   }
 
   /** 두 번 탭 / 축소 버튼의 종착점 — 확대·이동을 처음 상태로 되돌린다 */
@@ -391,7 +419,8 @@ export class OfficeView {
         this._fillTicks++;
         if (this._fillTicks % 16 === 1) this._sampleStageFill();
       }
-      if (raw > 0) {
+      // 백그라운드 복귀·긴 정지 뒤의 첫 프레임은 fps 표본에서 뺀다(평균이 0에 붙는 것 방지)
+      if (raw > 0 && raw < 0.25) {
         this.fpsSamples.push(1 / raw);
         if (this.fpsSamples.length > 90) this.fpsSamples.shift();
         this.fps = this.fpsSamples.reduce((s, v) => s + v, 0) / this.fpsSamples.length;
@@ -443,7 +472,7 @@ export class OfficeView {
       const id = AI_NAME_TO_ID[t.ai] || null;
       if (!id) continue;
       const st = resolveBadge(t.status);
-      const rank = { working: 5, review: 4, approve: 4, error: 6, waiting: 2, done: 1, cancelled: 0 }[st.key] ?? 0;
+      const rank = { working: 5, review: 4, approve: 4, error: 6, unknown: 3, waiting: 2, done: 1, cancelled: 0 }[st.key] ?? 0;
       const cur = per[id];
       if (!cur || rank > cur.rank) per[id] = { st, rank, title: t.title };
     }
@@ -655,7 +684,7 @@ export class OfficeView {
       const b = ev.target.closest('button[data-tod]');
       if (!b) return;
       const v = b.dataset.tod;
-      if (v === 'auto') { this.autoTod = true; this.autoApply(); if (window.toast) window.toast('배경이 현재 날씨·시간대를 따라가요'); }
+      if (v === 'auto') { this.setAutoTod(); if (window.toast) window.toast('배경이 현재 날씨·시간대를 따라가요'); }
       else { this.autoTod = false; this.setPreset(v); if (window.toast) window.toast('배경을 ' + ({ am: '오전', pm: '오후', night: '밤', rain: '비', snow: '눈' }[v]) + '(으)로 고정했어요'); }
     });
 
@@ -747,6 +776,8 @@ export class OfficeView {
 
     stage.addEventListener('pointerdown', (ev) => {
       if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      // pointerup을 놓친 유령 포인터가 남아 있으면 다음 한 손가락 터치가 핀치로 읽힌다
+      if (ev.isPrimary) this._ptrs.clear();
       this._ptrs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
       try { stage.setPointerCapture(ev.pointerId); } catch (e) {}
       if (this._tapTimer) { clearTimeout(this._tapTimer); this._tapTimer = null; }
@@ -778,7 +809,7 @@ export class OfficeView {
         this.pan.x = mid.x - g.c.x - z * relX;
         this.pan.y = mid.y - g.c.y - z * relY;
         this._userMoved = true;
-        this.applyStage();
+        this.scheduleStage();
         if (ev.cancelable) ev.preventDefault();
         return;
       }
@@ -793,7 +824,10 @@ export class OfficeView {
         const mx = ev.clientX - g.lx, my = ev.clientY - g.ly;
         g.lx = ev.clientX;
         g.ly = ev.clientY;
-        this.panBy(mx, my);
+        this.pan.x += mx;
+        this.pan.y += my;
+        this._userMoved = true;
+        this.scheduleStage();
         if (ev.cancelable) ev.preventDefault();
       }
     });
@@ -816,12 +850,14 @@ export class OfficeView {
       }
       this._gesture = null;
       freeze(false);
+      this.applyStage();          // 제스처 중 미뤄 둔 변환을 확정한다
       if (!g.moved && performance.now() - g.t0 < TAP_MS) this._onStageTap(ev, DBL_MS, DBL_PX);
     };
     stage.addEventListener('pointerup', endPointer);
     stage.addEventListener('pointercancel', (ev) => {
-      this._ptrs.delete(ev.pointerId);
-      if (this._ptrs.size === 0) { this._gesture = null; freeze(false); }
+      // 취소된 포인터는 탭이 아니다 — 남은 손가락으로 팬을 이어가고 변환은 확정한다
+      if (this._gesture) this._gesture.moved = true;
+      endPointer(ev);
     });
   }
 
@@ -840,8 +876,9 @@ export class OfficeView {
       if (zoomed) {
         this.resetView();
         if (window.toast) window.toast('화면을 원래대로 돌렸어요');
-        return;
       }
+      // 확대 전 두 번 탭은 선택을 유지한다(두 번째 탭이 select를 다시 불러 해제되던 문제)
+      return;
     } else {
       this._lastTap = { t: now, x: ev.clientX, y: ev.clientY };
     }
@@ -893,6 +930,13 @@ export class OfficeView {
     const box = $('office-roster');
     if (!box || !this.world) return;
     const st = this.state.ui.statuses;
+    // 2초마다 버튼을 새로 만들면 누르는 도중 DOM이 교체돼 탭이 사라진다(A9).
+    // 선택·상태가 그대로면 다시 그리지 않는다.
+    const sig = JSON.stringify([this.selected, this.world.actors.actors.map(a => {
+      const s = st[a.id]; return s ? [s.key, s.label] : 0;
+    })]);
+    if (sig === this._rosterSig && box.childElementCount) return;
+    this._rosterSig = sig;
     box.innerHTML = '';
     for (const a of this.world.actors.actors) {
       const b = document.createElement('button');
@@ -990,7 +1034,10 @@ export class OfficeView {
     const sp = this.seatCtl.spawns.get(actorId);
     const built = this.renderer.lastBuild;
     const res = { actorId, mode: actor.mode, pose: actor.pose, seatId: actor.seatId };
-    res.reservationCleared = !Object.values(this.seatCtl.reservations).includes(actorId);
+    // reservations·entryReservations 는 Map 이다 — Object.values 로는 늘 [] 이 나와
+    // 이 검사가 아무것도 보지 못했다(A14)
+    res.reservationCleared = ![...this.seatCtl.reservations.values()].includes(actorId) &&
+                             ![...this.seatCtl.entryReservations.values()].includes(actorId);
     res.atSpawn = Math.hypot(actor.x - sp.x, actor.y - sp.y) < 1e-6;
     res.duplicateRender = built.units.filter(x => x.kind === 'actor' && x.actorId === actorId).length - 1;
     res.pass = actor.mode === 'idle' && actor.pose === 'idle' && actor.seatId === null &&

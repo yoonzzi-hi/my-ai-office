@@ -3,60 +3,60 @@
  "screenshots": {
   "d4-01-desktop-seated.png": {
    "path": "qa/evidence/d4-01-desktop-seated.png",
-   "bytes": 1467608
+   "bytes": 1469217
   },
   "d4-02-desktop-night.png": {
    "path": "qa/evidence/d4-02-desktop-night.png",
-   "bytes": 1274449
+   "bytes": 1272275
   },
   "d4-03-desktop-rain.png": {
    "path": "qa/evidence/d4-03-desktop-rain.png",
-   "bytes": 1448913
+   "bytes": 1450613
   },
   "d4-04-desktop-snow.png": {
    "path": "qa/evidence/d4-04-desktop-snow.png",
-   "bytes": 1445719
+   "bytes": 1446775
   },
   "d4-05-desktop-pm.png": {
    "path": "qa/evidence/d4-05-desktop-pm.png",
-   "bytes": 1448487
+   "bytes": 1451142
   },
   "d4-06-desktop-zoom.png": {
    "path": "qa/evidence/d4-06-desktop-zoom.png",
-   "bytes": 745387
+   "bytes": 739402
   },
   "d4-07-desktop-bubbles.png": {
    "path": "qa/evidence/d4-07-desktop-bubbles.png",
-   "bytes": 1462268
+   "bytes": 1463782
   },
   "d4-08-desktop-walk.png": {
    "path": "qa/evidence/d4-08-desktop-walk.png",
-   "bytes": 1463895
+   "bytes": 1465726
   },
   "d4-09-desktop-order-tab.png": {
    "path": "qa/evidence/d4-09-desktop-order-tab.png",
-   "bytes": 144286
+   "bytes": 96148
   },
   "d4-10-desktop-full.png": {
    "path": "qa/evidence/d4-10-desktop-full.png",
-   "bytes": 495743
+   "bytes": 432833
   },
   "d4-11-mobile-full.png": {
    "path": "qa/evidence/d4-11-mobile-full.png",
-   "bytes": 581927
+   "bytes": 578659
   },
   "d4-12-mobile-night.png": {
    "path": "qa/evidence/d4-12-mobile-night.png",
-   "bytes": 550126
+   "bytes": 500284
   },
   "d4-13-mobile-detail.png": {
    "path": "qa/evidence/d4-13-mobile-detail.png",
-   "bytes": 575668
+   "bytes": 592727
   }
  },
  "desktop": {
   "summary": {
-   "preset": "pm",
+   "preset": "am",
    "mapVersion": "v9-alpha-002",
    "catalogVersion": "v9-catalog-002",
    "validation": {
@@ -229,14 +229,14 @@
     },
     "pass": true
    },
-   "durationMs": 2526,
+   "durationMs": 4583,
    "gridRoundTrip": {
     "pass": true,
     "total": 324,
     "maxErrorPx": 0
    }
   },
-  "seatTestMs": 2567,
+  "seatTestMs": 4643,
   "seatLogFailures": [],
   "invariance": {
    "allIdentical": true,
@@ -273,8 +273,8 @@
    "detailText": "GPT\n기획·글쓰기\n대기\n✕\n자리 비움\n배정된 업무가 없어요.",
    "simTasks": 6,
    "taskCards": 6,
-   "kpiAll": "6건",
-   "kpiDone": "1건",
+   "kpiAll": "오늘 6건",
+   "kpiDone": "1",
    "badges": {
     "pickle": "대기",
     "gpt": "작업중",
@@ -290,14 +290,14 @@
   "consoleWarnings": [],
   "pageErrors": [],
   "failedRequests": [],
-  "requestCount": 46,
+  "requestCount": 48,
   "legacyRequests": [],
   "externalRequests": [],
   "serviceWorker": {
    "scope": "http://127.0.0.1:8142/",
    "active": true,
    "cacheKeys": [
-    "my-ai-office-pwa-v9-0722b470a5"
+    "my-ai-office-pwa-v9-0787421ee0"
    ]
   },
   "offline": {
@@ -335,7 +335,7 @@
     },
     "pass": true
    },
-   "durationMs": 2465
+   "durationMs": 4751
   },
   "invariance": {
    "allIdentical": true,
@@ -355,7 +355,7 @@
   "consoleErrors": [],
   "pageErrors": [],
   "legacyRequests": [],
-  "requestCount": 46
+  "requestCount": 48
  },
  "ui": {}
 }

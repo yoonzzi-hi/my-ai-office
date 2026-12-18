@@ -1,0 +1,11 @@
+{
+ "segments": 272,
+ "violations": 0,
+ "nearEnd": 0,
+ "samples": 21160,
+ "minClearance": 0.465,
+ "perSegment": [],
+ "poly": 4,
+ "blockedCells": 348,
+ "cells": 1296
+}

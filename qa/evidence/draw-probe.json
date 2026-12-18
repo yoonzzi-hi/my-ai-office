@@ -1,0 +1,62 @@
+{
+ "desktop": {
+  "label": "desktop",
+  "drawMs": {
+   "n": 300,
+   "p50": 0.6,
+   "p95": 0.8,
+   "max": 2.8,
+   "mean": 0.61
+  },
+  "frameGapMs": {
+   "n": 300,
+   "p50": 16.7,
+   "p95": 16.9,
+   "max": 20.3,
+   "mean": 16.67
+  },
+  "fps": 60,
+  "units": 40,
+  "shadows": {
+   "furniture": 8,
+   "legs": 32,
+   "seats": 8,
+   "actors": 0
+  },
+  "heapMB": 9.54,
+  "dom": 515,
+  "canvases": 1,
+  "errors": [
+   "Cannot read properties of undefined (reading 'view')"
+  ]
+ },
+ "mobile": {
+  "label": "mobile",
+  "drawMs": {
+   "n": 300,
+   "p50": 0.6,
+   "p95": 0.9,
+   "max": 1.7,
+   "mean": 0.59
+  },
+  "frameGapMs": {
+   "n": 300,
+   "p50": 16.7,
+   "p95": 16.9,
+   "max": 18.5,
+   "mean": 16.66
+  },
+  "fps": 60,
+  "units": 40,
+  "shadows": {
+   "furniture": 8,
+   "legs": 32,
+   "seats": 8,
+   "actors": 0
+  },
+  "heapMB": 9.54,
+  "dom": 515,
+  "canvases": 1,
+  "errors": []
+ }
+}

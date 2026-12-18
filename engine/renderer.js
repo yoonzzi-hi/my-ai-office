@@ -37,24 +37,37 @@ function intersects(a, b) {
 }
 
 function wrapText(ctx, text, maxWidth, maxLines = 2) {
-  const words = String(text).split(/\s+/);
+  const words = String(text).split(/\s+/).filter(Boolean);
   const lines = [];
   let cur = '';
-  for (const w of words) {
+  let cut = false;
+  for (let w of words) {
+    // 한 단어(한글 문장부호 없는 80자 등)가 폭을 넘으면 글자 단위로 쪼갠다
+    while (ctx.measureText(w).width > maxWidth && w.length > 1) {
+      let n = w.length;
+      while (n > 1 && ctx.measureText(w.slice(0, n)).width > maxWidth) n--;
+      if (cur) { lines.push(cur); cur = ''; }
+      lines.push(w.slice(0, n));
+      w = w.slice(n);
+      if (lines.length >= maxLines) { cut = true; break; }
+    }
+    if (cut) break;
     const t = cur ? cur + ' ' + w : w;
     if (ctx.measureText(t).width > maxWidth && cur) {
       lines.push(cur);
       cur = w;
-      if (lines.length === maxLines) break;
+      if (lines.length >= maxLines) { cut = true; break; }
     } else cur = t;
   }
-  if (lines.length < maxLines && cur) lines.push(cur);
-  if (lines.length === maxLines) {
-    let last = lines[maxLines - 1];
+  if (!cut && lines.length < maxLines && cur) lines.push(cur);
+  const kept = lines.slice(0, maxLines);
+  const li = kept.length - 1;
+  if (li >= 0 && (cut || ctx.measureText(kept[li]).width > maxWidth)) {
+    let last = kept[li];
     while (ctx.measureText(last + '…').width > maxWidth && last.length > 1) last = last.slice(0, -1);
-    if (last !== lines[maxLines - 1]) lines[maxLines - 1] = last + '…';
+    kept[li] = last + '…';
   }
-  return lines.length ? lines : [''];
+  return kept.length ? kept : [''];
 }
 
 export class Renderer {
@@ -64,9 +77,6 @@ export class Renderer {
     this.ctx = canvas.getContext('2d');
     this.seats = new Map();
     this.frameBoundsCache = new Map();
-    this.temp = document.createElement('canvas');
-    this.temp.width = W; this.temp.height = H;
-    this.tctx = this.temp.getContext('2d');
   }
 
   setSeats(seats) { this.seats = seats; }
@@ -212,7 +222,9 @@ export class Renderer {
         if (o.startsWith('actor:')) {
           const slotId = o.slice(6);
           const seatId = `${grp.instId}:${slotId}`;
-          const seatedActor = Object.values(state.actors).find(a => a.seatId === seatId && a.mode === 'seated');
+          const seatedActor = Object.values(state.actors).find(a =>
+            (a.seatId === seatId && a.mode === 'seated') ||
+            (a.mode === 'settling' && a.targetSeat === seatId));
           const actorUnitId = seatedActor ? 'actor:' + seatedActor.id : null;
           if (actorUnitId && present.has(actorUnitId)) orderIds.push(actorUnitId);
         } else {
@@ -623,16 +635,6 @@ export class Renderer {
       if (!img) continue;
       lctx.drawImage(img, Math.round(pu.drawRect.x) - bx0, Math.round(pu.drawRect.y) - by0);
     }
-    // anything still marked inside a furniture silhouette edge is pushed out by 1px
-    lctx.globalCompositeOperation = 'destination-out';
-    lctx.lineWidth = 2;
-    lctx.strokeStyle = 'rgba(0,0,0,1)';
-    for (const pu of built.units) {
-      if (pu.kind !== 'part') continue;
-      if (pu.screen.x + pu.screen.w <= bx0 || bx1 <= pu.screen.x) continue;
-      if (pu.screen.y + pu.screen.h <= by0 || by1 <= pu.screen.y) continue;
-      lctx.strokeRect(pu.screen.x - bx0, pu.screen.y - by0, pu.screen.w, pu.screen.h);
-    }
     lctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(L, 0, 0, bw, bh, bx0, by0, bw, bh);
     // QA hook: what the mark covered this frame
@@ -964,7 +966,7 @@ export class Renderer {
     return this.renderLayerCanvas(state, u => u.kind === 'part' && built.orderIndex.get(u.id) > actorIdx);
   }
 
-  /** actor under a logical canvas point (largest opaque-ish sprite hit box) */
+  /** actor under a logical canvas point (front-most by draw order) */
   hitTest(state, pt) {
     const built = this.lastBuild || this.buildUnits(state);
     let best = null;
@@ -972,7 +974,7 @@ export class Renderer {
       if (u.kind !== 'actor') continue;
       if (pt.x >= u.screen.x && pt.x <= u.screen.x + u.screen.w &&
           pt.y >= u.screen.y && pt.y <= u.screen.y + u.screen.h) {
-        if (!best || u.screen.y > best.screen.y) best = u;
+        if (!best || built.orderIndex.get(u.id) > built.orderIndex.get(best.id)) best = u;
       }
     }
     return best ? best.actorId : null;

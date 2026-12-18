@@ -1,7 +1,7 @@
 {
  "url": "http://127.0.0.1:8143/index.html",
  "rounds": 20,
- "startedAt": "2026-12-17 17:52:59",
+ "startedAt": "2026-12-18 09:39:14",
  "desktop": {
   "label": "desktop",
   "viewport": {
@@ -12,47 +12,47 @@
   "shots": {
    "reach-grid": {
     "path": "qa/evidence/d5-01-reachability-grid.png",
-    "bytes": 1527762
+    "bytes": 1548006
    },
    "d5-03-night-glow.png": {
     "path": "qa/evidence/d5-03-night-glow.png",
-    "bytes": 1273467
+    "bytes": 1272260
    },
    "d5-04-rain-window.png": {
     "path": "qa/evidence/d5-04-rain-window.png",
-    "bytes": 1447741
+    "bytes": 1450983
    },
    "d5-05-snow-window.png": {
     "path": "qa/evidence/d5-05-snow-window.png",
-    "bytes": 1444480
+    "bytes": 1447093
    },
    "d5-06-pm.png": {
     "path": "qa/evidence/d5-06-pm.png",
-    "bytes": 1447466
+    "bytes": 1451830
    },
    "d5-14-selection-ring.png": {
     "path": "qa/evidence/d5-14-selection-ring.png",
-    "bytes": 741342
+    "bytes": 739402
    },
    "bubbles8": {
     "path": "qa/evidence/d5-02-bubbles-8.png",
-    "bytes": 1453475
+    "bytes": 1456963
    },
    "stress-end": {
     "path": "qa/evidence/d5-07-stress-end.png",
-    "bytes": 1458789
+    "bytes": 1461763
    },
    "offline": {
     "path": "qa/evidence/d5-08-offline-reload.png",
-    "bytes": 1442775
+    "bytes": 1464552
    },
    "online": {
     "path": "qa/evidence/d5-09-online-return.png",
-    "bytes": 1441778
+    "bytes": 1463628
    },
    "app": {
     "path": "qa/evidence/d5-10-desktop-app.png",
-    "bytes": 526446
+    "bytes": 424674
    }
   },
   "ui": {
@@ -122,15 +122,15 @@
    "badgeAllOk": true,
    "taskCards": 6,
    "kpi": {
-    "all": "6건",
-    "done": "1건",
-    "run": "4건",
-    "wait": "1건"
+    "all": "오늘 6건",
+    "done": "1",
+    "run": "4",
+    "wait": "1"
    },
    "chips": {
     "status": 7,
     "field": 4,
-    "ai": 4
+    "ai": 6
    },
    "roster": 8,
    "copy": {
@@ -141,7 +141,7 @@
     "has4": true,
     "hasTask": true
    },
-   "copyHead": "📋 MY AI OFFICE 현재 상태 |  | ① 현재 시각·날씨/모드 | - 날짜·시간: 2026-12-17 (목) 17:53 KST | - 화면 모드: 배경 오후 | - 업무",
+   "copyHead": "📋 MY AI OFFICE 현재 상태 |  | ① 현재 시각·날씨/모드 | - 날짜·시간: 2026-12-18 (금) 09:39 KST | - 화면 모드: 배경 오전 | - 업무",
    "chat": {
     "on": true,
     "label": "ON",
@@ -159,7 +159,7 @@
      "ai": "자동 배정",
      "mode": "정밀 검토",
      "due": "",
-     "savedAt": "2026-12-17T08:53:09.831Z"
+     "savedAt": "2026-12-18T00:39:25.552Z"
     },
     "ok": true
    },
@@ -275,74 +275,74 @@
   "clip": {
    "rain": {
     "preset": "rain",
-    "changed": 317,
-    "outsidePoly": 2,
+    "changed": 378,
+    "outsidePoly": 1,
     "outsideBbox": 0,
     "bboxLogical": [
-     806,
-     142,
-     932,
-     256
+     794,
+     120,
+     952,
+     262
     ],
     "windowPolygon": [
      [
-      806,
-      132
+      794,
+      121
      ],
      [
-      934,
-      196
+      954,
+      121
      ],
      [
-      934,
-      258
+      954,
+      265
      ],
      [
-      806,
-      194
+      794,
+      265
      ]
     ],
     "windowBbox": [
-     806,
-     132,
-     934,
-     258
+     794,
+     121,
+     954,
+     265
     ]
    },
    "snow": {
     "preset": "snow",
     "changed": 209,
-    "outsidePoly": 2,
+    "outsidePoly": 0,
     "outsideBbox": 0,
     "bboxLogical": [
-     806,
-     140,
-     932,
-     252
+     796,
+     138,
+     952,
+     262
     ],
     "windowPolygon": [
      [
-      806,
-      132
+      794,
+      121
      ],
      [
-      934,
-      196
+      954,
+      121
      ],
      [
-      934,
-      258
+      954,
+      265
      ],
      [
-      806,
-      194
+      794,
+      265
      ]
     ],
     "windowBbox": [
-     806,
-     132,
-     934,
-     258
+     794,
+     121,
+     954,
+     265
     ]
    }
   },
@@ -353,18 +353,18 @@
     "glowPixels": 0,
     "warmGlowPixels": 0,
     "glowRatio": 0,
-    "meanLuma": 211.1,
-    "meanLumaNoGlow": 211.1,
+    "meanLuma": 211,
+    "meanLumaNoGlow": 211,
     "maxChannelAdd": 0
    },
    "night": {
     "preset": "night",
     "emissiveUnits": 8,
-    "glowPixels": 95962,
-    "warmGlowPixels": 84876,
-    "glowRatio": 0.09996,
-    "meanLuma": 134.8,
-    "meanLumaNoGlow": 132.4,
+    "glowPixels": 95901,
+    "warmGlowPixels": 84819,
+    "glowRatio": 0.0999,
+    "meanLuma": 134,
+    "meanLumaNoGlow": 131.6,
     "maxChannelAdd": 427
    },
    "snow": {
@@ -373,43 +373,43 @@
     "glowPixels": 0,
     "warmGlowPixels": 0,
     "glowRatio": 0,
-    "meanLuma": 213.7,
-    "meanLumaNoGlow": 213.7,
+    "meanLuma": 213.6,
+    "meanLumaNoGlow": 213.6,
     "maxChannelAdd": 0
    }
   },
   "luma": {
    "am": {
     "preset": "am",
-    "meanLuma": 211
+    "meanLuma": 210.8
    },
    "pm": {
     "preset": "pm",
-    "meanLuma": 199.3
+    "meanLuma": 199.1
    },
    "night": {
     "preset": "night",
-    "meanLuma": 134.7
+    "meanLuma": 133.9
    },
    "rain": {
     "preset": "rain",
-    "meanLuma": 192.3
+    "meanLuma": 192.1
    },
    "snow": {
     "preset": "snow",
-    "meanLuma": 213.6
+    "meanLuma": 213.5
    }
   },
   "windowLuma": {
    "am": {
     "preset": "am",
-    "meanLuma": 210,
-    "pixels": 13224
+    "meanLuma": 208.7,
+    "pixels": 19536
    },
    "night": {
     "preset": "night",
-    "meanLuma": 131.7,
-    "pixels": 13224
+    "meanLuma": 102.1,
+    "pixels": 19536
    }
   },
   "selection": {
@@ -438,10 +438,10 @@
      "ai_desk_6:desk-top",
      "ai_desk_6:monitor"
     ],
-    "opaqueFront": 37425,
+    "opaqueFront": 38072,
     "changedOpaque": 0,
-    "changedFront": 0,
-    "markPixels": 3031,
+    "changedFront": 8,
+    "markPixels": 3194,
     "ring": false,
     "seated": true,
     "ok": true
@@ -481,10 +481,10 @@
      "ai_desk_6:desk-top",
      "ai_desk_6:monitor"
     ],
-    "opaqueFront": 55264,
+    "opaqueFront": 55798,
     "changedOpaque": 0,
-    "changedFront": 11,
-    "markPixels": 5653,
+    "changedFront": 19,
+    "markPixels": 5800,
     "ring": false,
     "seated": true,
     "ok": true
@@ -496,10 +496,10 @@
      "ai_desk_6:desk-top",
      "ai_desk_6:monitor"
     ],
-    "opaqueFront": 4899,
+    "opaqueFront": 5048,
     "changedOpaque": 0,
-    "changedFront": 3,
-    "markPixels": 3480,
+    "changedFront": 32,
+    "markPixels": 4031,
     "ring": false,
     "seated": true,
     "ok": true
@@ -512,10 +512,10 @@
    "detail": []
   },
   "imageMemoryStart": {
-   "imageCount": 33,
-   "imageBytes": 19044352,
-   "canvasBytes": 7680000,
-   "totalBytes": 26724352,
+   "imageCount": 34,
+   "imageBytes": 19161216,
+   "canvasBytes": 5415168,
+   "totalBytes": 24576384,
    "budgetBytes": 67108864,
    "withinBudget": true,
    "biggest": [
@@ -558,36 +558,54 @@
      "bytes": 3840000
     },
     {
-     "k": "renderer.temp",
-     "w": 1200,
-     "h": 800,
-     "bytes": 3840000
+     "k": "renderer.glassLayer",
+     "w": 176,
+     "h": 166,
+     "bytes": 116864
+    },
+    {
+     "k": "renderer.selectionLayer",
+     "w": 512,
+     "h": 512,
+     "bytes": 1048576
+    },
+    {
+     "k": "renderer.tintLayer",
+     "w": 320,
+     "h": 320,
+     "bytes": 409600
+    },
+    {
+     "k": "office.fillCanvas",
+     "w": 8,
+     "h": 4,
+     "bytes": 128
     }
    ],
    "domCanvases": 1
   },
   "heapStart": {
-   "jsHeapMB": 2.41,
-   "nodes": 1406,
+   "jsHeapMB": 2.62,
+   "nodes": 1490,
    "documents": 2,
-   "listeners": 140
+   "listeners": 162
   },
   "timersStart": {
-   "intervals": 3,
+   "intervals": 4,
    "timeouts": 0,
-   "intervalsCreated": 3,
+   "intervalsCreated": 4,
    "timeoutsCreated": 4,
-   "rafScheduled": 1
+   "rafScheduled": 3
   },
   "rounds": [
    {
     "leave": {
      "ok": true,
-     "ms": 1663
+     "ms": 1669
     },
     "sit": {
      "ok": true,
-     "ms": 883
+     "ms": 879
     },
     "seated": 8,
     "fails": [],
@@ -612,14 +630,14 @@
       "detail": []
      }
     },
-    "ms": 2547,
+    "ms": 2548,
     "round": 1,
     "frames": {
-     "frames": 124,
+     "frames": 126,
      "fps": 60,
      "meanMs": 16.67,
      "p50": 16.7,
-     "p95": 16.7,
+     "p95": 16.8,
      "p99": 16.8,
      "max": 16.8,
      "longFrames33": 0,
@@ -629,11 +647,11 @@
    {
     "leave": {
      "ok": true,
-     "ms": 1661
+     "ms": 1665
     },
     "sit": {
      "ok": true,
-     "ms": 876
+     "ms": 916
     },
     "seated": 8,
     "fails": [],
@@ -658,14 +676,14 @@
       "detail": []
      }
     },
-    "ms": 2538,
+    "ms": 2581,
     "round": 2,
     "frames": {
-     "frames": 277,
+     "frames": 283,
      "fps": 60,
      "meanMs": 16.67,
      "p50": 16.7,
-     "p95": 16.7,
+     "p95": 16.8,
      "p99": 16.8,
      "max": 16.8,
      "longFrames33": 0,
@@ -675,11 +693,11 @@
    {
     "leave": {
      "ok": true,
-     "ms": 1661
+     "ms": 1668
     },
     "sit": {
      "ok": true,
-     "ms": 916
+     "ms": 874
     },
     "seated": 8,
     "fails": [],
@@ -704,14 +722,14 @@
       "detail": []
      }
     },
-    "ms": 2578,
+    "ms": 2543,
     "round": 3,
     "frames": {
-     "frames": 432,
+     "frames": 436,
      "fps": 60,
      "meanMs": 16.67,
      "p50": 16.7,
-     "p95": 16.7,
+     "p95": 16.8,
      "p99": 16.8,
      "max": 16.8,
      "longFrames33": 0,
@@ -721,467 +739,7 @@
    {
     "leave": {
      "ok": true,
-     "ms": 1662
-    },
-    "sit": {
-     "ok": true,
-     "ms": 917
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2579,
-    "round": 4,
-    "frames": {
-     "frames": 587,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1662
-    },
-    "sit": {
-     "ok": true,
-     "ms": 916
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2578,
-    "round": 5,
-    "frames": {
-     "frames": 742,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1662
-    },
-    "sit": {
-     "ok": true,
-     "ms": 916
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2578,
-    "round": 6,
-    "frames": {
-     "frames": 897,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1665
-    },
-    "sit": {
-     "ok": true,
-     "ms": 875
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2541,
-    "round": 7,
-    "frames": {
-     "frames": 1050,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1661
-    },
-    "sit": {
-     "ok": true,
-     "ms": 917
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2578,
-    "round": 8,
-    "frames": {
-     "frames": 1205,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1661
-    },
-    "sit": {
-     "ok": true,
-     "ms": 917
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2578,
-    "round": 9,
-    "frames": {
-     "frames": 1360,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1661
-    },
-    "sit": {
-     "ok": true,
-     "ms": 916
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2578,
-    "round": 10,
-    "frames": {
-     "frames": 1515,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1665
-    },
-    "sit": {
-     "ok": true,
-     "ms": 917
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2583,
-    "round": 11,
-    "frames": {
-     "frames": 1671,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1661
-    },
-    "sit": {
-     "ok": true,
-     "ms": 917
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2578,
-    "round": 12,
-    "frames": {
-     "frames": 1826,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1660
-    },
-    "sit": {
-     "ok": true,
-     "ms": 900
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2561,
-    "round": 13,
-    "frames": {
-     "frames": 1980,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1667
+     "ms": 1666
     },
     "sit": {
      "ok": true,
@@ -1210,106 +768,14 @@
       "detail": []
      }
     },
-    "ms": 2544,
-    "round": 14,
+    "ms": 2543,
+    "round": 4,
     "frames": {
-     "frames": 2133,
+     "frames": 589,
      "fps": 60,
      "meanMs": 16.67,
      "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1661
-    },
-    "sit": {
-     "ok": true,
-     "ms": 916
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2578,
-    "round": 15,
-    "frames": {
-     "frames": 2288,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1661
-    },
-    "sit": {
-     "ok": true,
-     "ms": 916
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2577,
-    "round": 16,
-    "frames": {
-     "frames": 2443,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
+     "p95": 16.8,
      "p99": 16.8,
      "max": 16.8,
      "longFrames33": 0,
@@ -1349,9 +815,1608 @@
      }
     },
     "ms": 2544,
+    "round": 5,
+    "frames": {
+     "frames": 742,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.8,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1662
+    },
+    "sit": {
+     "ok": true,
+     "ms": 917
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2579,
+    "round": 6,
+    "frames": {
+     "frames": 897,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.8,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1667
+    },
+    "sit": {
+     "ok": true,
+     "ms": 876
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2544,
+    "round": 7,
+    "frames": {
+     "frames": 1050,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.8,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1669
+    },
+    "sit": {
+     "ok": true,
+     "ms": 876
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2546,
+    "round": 8,
+    "frames": {
+     "frames": 1203,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1669
+    },
+    "sit": {
+     "ok": true,
+     "ms": 876
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2546,
+    "round": 9,
+    "frames": {
+     "frames": 1356,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1669
+    },
+    "sit": {
+     "ok": true,
+     "ms": 875
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2545,
+    "round": 10,
+    "frames": {
+     "frames": 1509,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1666
+    },
+    "sit": {
+     "ok": true,
+     "ms": 917
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2584,
+    "round": 11,
+    "frames": {
+     "frames": 1666,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1670
+    },
+    "sit": {
+     "ok": true,
+     "ms": 876
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2546,
+    "round": 12,
+    "frames": {
+     "frames": 1819,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1669
+    },
+    "sit": {
+     "ok": true,
+     "ms": 877
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2546,
+    "round": 13,
+    "frames": {
+     "frames": 1972,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1668
+    },
+    "sit": {
+     "ok": true,
+     "ms": 875
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2544,
+    "round": 14,
+    "frames": {
+     "frames": 2125,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1663
+    },
+    "sit": {
+     "ok": true,
+     "ms": 916
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2579,
+    "round": 15,
+    "frames": {
+     "frames": 2280,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1670
+    },
+    "sit": {
+     "ok": true,
+     "ms": 875
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2545,
+    "round": 16,
+    "frames": {
+     "frames": 2433,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1663
+    },
+    "sit": {
+     "ok": true,
+     "ms": 917
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2580,
     "round": 17,
     "frames": {
-     "frames": 2596,
+     "frames": 2588,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1677
+    },
+    "sit": {
+     "ok": true,
+     "ms": 915
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2593,
+    "round": 18,
+    "frames": {
+     "frames": 2744,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.8,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1670
+    },
+    "sit": {
+     "ok": true,
+     "ms": 874
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2545,
+    "round": 19,
+    "frames": {
+     "frames": 2897,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1669
+    },
+    "sit": {
+     "ok": true,
+     "ms": 877
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2547,
+    "round": 20,
+    "frames": {
+     "frames": 3050,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.8,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   }
+  ],
+  "frames": {
+   "frames": 3050,
+   "fps": 60,
+   "meanMs": 16.67,
+   "p50": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "max": 16.8,
+   "longFrames33": 0,
+   "longFrames50": 0
+  },
+  "heapMid": {
+   "jsHeapMB": 2.84,
+   "nodes": 1490,
+   "documents": 2,
+   "listeners": 162
+  },
+  "heapEnd": {
+   "jsHeapMB": 2.91,
+   "nodes": 1490,
+   "documents": 2,
+   "listeners": 162
+  },
+  "timersEnd": {
+   "intervals": 4,
+   "timeouts": 0,
+   "intervalsCreated": 4,
+   "timeoutsCreated": 1230,
+   "rafScheduled": 3082
+  },
+  "imageMemoryEnd": {
+   "imageCount": 34,
+   "imageBytes": 19161216,
+   "canvasBytes": 5415168,
+   "totalBytes": 24576384,
+   "budgetBytes": 67108864,
+   "withinBudget": true,
+   "biggest": [
+    {
+     "k": "assets/v9/room-base.png",
+     "w": 1200,
+     "h": 800,
+     "bytes": 3840000
+    },
+    {
+     "k": "assets/v9/actors/boss/walk.png",
+     "w": 1024,
+     "h": 256,
+     "bytes": 1048576
+    },
+    {
+     "k": "assets/v9/actors/wife/walk.png",
+     "w": 1024,
+     "h": 256,
+     "bytes": 1048576
+    },
+    {
+     "k": "assets/v9/actors/pickle/walk.png",
+     "w": 1024,
+     "h": 256,
+     "bytes": 1048576
+    },
+    {
+     "k": "assets/v9/actors/gpt/walk.png",
+     "w": 1024,
+     "h": 256,
+     "bytes": 1048576
+    }
+   ],
+   "canvases": [
+    {
+     "k": "office-canvas",
+     "w": 1200,
+     "h": 800,
+     "bytes": 3840000
+    },
+    {
+     "k": "renderer.glassLayer",
+     "w": 176,
+     "h": 166,
+     "bytes": 116864
+    },
+    {
+     "k": "renderer.selectionLayer",
+     "w": 512,
+     "h": 512,
+     "bytes": 1048576
+    },
+    {
+     "k": "renderer.tintLayer",
+     "w": 320,
+     "h": 320,
+     "bytes": 409600
+    },
+    {
+     "k": "office.fillCanvas",
+     "w": 8,
+     "h": 4,
+     "bytes": 128
+    }
+   ],
+   "domCanvases": 1
+  },
+  "roundSummary": {
+   "rounds": 20,
+   "allSeated": true,
+   "leaveTimeouts": 0,
+   "sitTimeouts": 0,
+   "badSitRequests": [],
+   "floatingMax": 0,
+   "duplicateRender": 0,
+   "orderFail": 0,
+   "dagCycles": 0,
+   "slipMax": 0,
+   "poseFail": [],
+   "hudOverlap": 0,
+   "hudOutside": 0,
+   "bubbleOverlapMidWalk": 0,
+   "bubbleChecks": 20,
+   "avgRoundMs": 2556
+  },
+  "seatChecksFinal": {
+   "boss": {
+    "pass": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "slip": 0
+   },
+   "wife": {
+    "pass": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "slip": 0
+   },
+   "pickle": {
+    "pass": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "slip": 0
+   },
+   "gpt": {
+    "pass": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "slip": 0
+   },
+   "gemini": {
+    "pass": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "slip": 0
+   },
+   "claude": {
+    "pass": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "slip": 0
+   },
+   "grok": {
+    "pass": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "slip": 0
+   },
+   "muse": {
+    "pass": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "slip": 0
+   }
+  },
+  "sw": {
+   "scope": "http://127.0.0.1:8143/",
+   "active": true,
+   "cacheKeys": [
+    "my-ai-office-pwa-v9-0787421ee0"
+   ],
+   "v9Keys": [
+    "my-ai-office-pwa-v9-0787421ee0"
+   ],
+   "cachedCount": 52,
+   "manifestCount": 52,
+   "missing": []
+  },
+  "foreignCacheBefore": {
+   "keys": [
+    "my-ai-office-pwa-v9-0787421ee0",
+    "foreign-app-cache-v6"
+   ],
+   "marker": "keep-me"
+  },
+  "offline": {
+   "reload": true,
+   "actors": 8,
+   "error": null,
+   "cacheKeys": [
+    "my-ai-office-pwa-v9-0787421ee0",
+    "foreign-app-cache-v6"
+   ],
+   "foreignMarker": "keep-me",
+   "seated": 4,
+   "sw": {
+    "controller": true,
+    "keys": [
+     "my-ai-office-pwa-v9-0787421ee0",
+     "foreign-app-cache-v6"
+    ]
+   }
+  },
+  "online": {
+   "reload": true,
+   "actors": 8,
+   "error": null,
+   "cacheKeys": [
+    "my-ai-office-pwa-v9-0787421ee0",
+    "foreign-app-cache-v6"
+   ],
+   "foreignMarker": "keep-me",
+   "seated": 3,
+   "swActive": true
+  },
+  "heapAfterReloads": {
+   "jsHeapMB": 2.45,
+   "nodes": 1488,
+   "documents": 2,
+   "listeners": 162
+  },
+  "console": {
+   "errors": [],
+   "warnings": [
+    "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+   ],
+   "all": 1
+  },
+  "failedRequests": []
+ },
+ "mobile": {
+  "label": "mobile",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "deviceScaleFactor": 2,
+  "shots": {
+   "mobile-rain": {
+    "path": "qa/evidence/d5-11-mobile-rain.png",
+    "bytes": 1451283
+   },
+   "stress-end": {
+    "path": "qa/evidence/d5-12-mobile-stress-end.png",
+    "bytes": 1465311
+   },
+   "app": {
+    "path": "qa/evidence/d5-13-mobile-app.png",
+    "bytes": 611947
+   }
+  },
+  "ui": {
+   "tabs": {
+    "dash": true,
+    "order": true,
+    "staff": true,
+    "road": true
+   },
+   "staffCards": 6,
+   "staffAvatarsLoaded": 6,
+   "staffLinks": 4,
+   "roadCount": "완료 3 / 10단계",
+   "roadPct": "30%",
+   "roadRows": 10,
+   "roadChips": 4,
+   "roadFillWidth": "30%",
+   "multiaiRows": 1,
+   "roadTitleText": "✅ | STEP 1 | 완료 | 공동 자료실(드라이브) 구축 |  | 00~99 트리 |  | ✅ | STEP 2 | 완료 | 업무관리 대장·지",
+   "badges": {
+    "진행중": {
+     "got": "작업중",
+     "expect": "작업중",
+     "ok": true
+    },
+    "검토필요": {
+     "got": "검토",
+     "expect": "검토",
+     "ok": true
+    },
+    "승인대기": {
+     "got": "승인대기",
+     "expect": "승인대기",
+     "ok": true
+    },
+    "보안확인필요": {
+     "got": "검토",
+     "expect": "검토",
+     "ok": true
+    },
+    "완료": {
+     "got": "완료",
+     "expect": "완료",
+     "ok": true
+    },
+    "대기": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "미지정": {
+     "got": "대기",
+     "expect": "대기",
+     "ok": true
+    },
+    "취소": {
+     "got": "취소",
+     "expect": "취소",
+     "ok": true
+    },
+    "???": {
+     "got": "확인 대기",
+     "expect": "확인 대기",
+     "ok": true
+    }
+   },
+   "badgeAllOk": true,
+   "taskCards": 6,
+   "kpi": {
+    "all": "오늘 6건",
+    "done": "1",
+    "run": "4",
+    "wait": "1"
+   },
+   "chips": {
+    "status": 7,
+    "field": 4,
+    "ai": 6
+   },
+   "roster": 8,
+   "copy": {
+    "len": 869,
+    "has1": true,
+    "has2": true,
+    "has3": true,
+    "has4": true,
+    "hasTask": true
+   },
+   "copyHead": "📋 MY AI OFFICE 현재 상태 |  | ① 현재 시각·날씨/모드 | - 날짜·시간: 2026-12-18 (금) 09:40 KST | - 화면 모드: 배경 오전 | - 업무",
+   "chat": {
+    "on": true,
+    "label": "ON",
+    "stored": "1",
+    "bubbles": 2,
+    "off": true,
+    "offBubbles": 0
+   },
+   "draft": {
+    "stored": {
+     "field": "숏츠",
+     "title": "D5 초안 복원 검증",
+     "detail": "새 업무 지시 초안이 새로고침 뒤에도 남는지 확인합니다.",
+     "priority": "높음(오늘)",
+     "ai": "자동 배정",
+     "mode": "정밀 검토",
+     "due": "",
+     "savedAt": "2026-12-18T00:40:40.535Z"
+    },
+    "ok": true
+   },
+   "detail": {
+    "visible": true,
+    "selected": "gemini",
+    "text": "제미나이 | 조사·요약 | 작업중 | ✕ | 착석 · AI 사무실 | 진행중 | 금리 동향 자료 조사"
+   },
+   "v9": {
+    "version": "9.0",
+    "ready": true,
+    "mapVersion": "v9-alpha-002"
+   }
+  },
+  "draftRestore": {
+   "title": "D5 초안 복원 검증",
+   "detail": "새 업무 지시 초안이 새로고침 뒤에도 남는지 확인합니다.",
+   "field": "true",
+   "priority": "true",
+   "mode": "true",
+   "ok": true
+  },
+  "reachability": {
+   "starts": 44,
+   "seats": 8,
+   "forward": {
+    "total": 352,
+    "broken": [],
+    "invalid": [],
+    "minLen": 1,
+    "maxLen": 6,
+    "sumLen": 789,
+    "terminalMax": 12.778,
+    "terminalMin": 0.292,
+    "startSnap": 32,
+    "avgLen": 2.24
+   },
+   "back": {
+    "total": 64,
+    "broken": []
+   },
+   "matrix": {
+    "total": 64,
+    "broken": []
+   },
+   "reachableFromAllStartsPerSeat": {
+    "boss_desk:seat_1": true,
+    "wife_desk:seat_1": true,
+    "ai_desk_1:seat_1": true,
+    "ai_desk_2:seat_1": true,
+    "ai_desk_3:seat_1": true,
+    "ai_desk_4:seat_1": true,
+    "ai_desk_5:seat_1": true,
+    "ai_desk_6:seat_1": true
+   },
+   "blockedCells": 348,
+   "cells": 1296
+  },
+  "lighting": {
+   "allIdentical": true,
+   "per": {
+    "am": true,
+    "pm": true,
+    "night": true,
+    "rain": true,
+    "snow": true
+   },
+   "units": 40
+  },
+  "auto": {
+   "kst08-clear": {
+    "kstHour": 8,
+    "wcode": null,
+    "preset": "am",
+    "label": "자동 · 오전"
+   },
+   "kst14-clear": {
+    "kstHour": 14,
+    "wcode": null,
+    "preset": "pm",
+    "label": "자동 · 오후"
+   },
+   "kst22-clear": {
+    "kstHour": 22,
+    "wcode": null,
+    "preset": "night",
+    "label": "자동 · 밤"
+   },
+   "kst10-rain(61)": {
+    "kstHour": 10,
+    "wcode": 61,
+    "preset": "rain",
+    "label": "자동 · 비"
+   },
+   "kst12-snow(71)": {
+    "kstHour": 12,
+    "wcode": 71,
+    "preset": "snow",
+    "label": "자동 · 눈"
+   }
+  },
+  "autoInvariance": {
+   "allIdentical": true,
+   "per": {
+    "am": true,
+    "pm": true,
+    "night": true,
+    "rain": true,
+    "snow": true
+   },
+   "units": 40
+  },
+  "clip": {
+   "rain": {
+    "preset": "rain",
+    "changed": 378,
+    "outsidePoly": 1,
+    "outsideBbox": 0,
+    "bboxLogical": [
+     794,
+     120,
+     952,
+     262
+    ],
+    "windowPolygon": [
+     [
+      794,
+      121
+     ],
+     [
+      954,
+      121
+     ],
+     [
+      954,
+      265
+     ],
+     [
+      794,
+      265
+     ]
+    ],
+    "windowBbox": [
+     794,
+     121,
+     954,
+     265
+    ]
+   },
+   "snow": {
+    "preset": "snow",
+    "changed": 209,
+    "outsidePoly": 0,
+    "outsideBbox": 0,
+    "bboxLogical": [
+     796,
+     138,
+     952,
+     262
+    ],
+    "windowPolygon": [
+     [
+      794,
+      121
+     ],
+     [
+      954,
+      121
+     ],
+     [
+      954,
+      265
+     ],
+     [
+      794,
+      265
+     ]
+    ],
+    "windowBbox": [
+     794,
+     121,
+     954,
+     265
+    ]
+   }
+  },
+  "glow": {
+   "am": {
+    "preset": "am",
+    "emissiveUnits": 8,
+    "glowPixels": 0,
+    "warmGlowPixels": 0,
+    "glowRatio": 0,
+    "meanLuma": 211,
+    "meanLumaNoGlow": 211,
+    "maxChannelAdd": 0
+   },
+   "night": {
+    "preset": "night",
+    "emissiveUnits": 8,
+    "glowPixels": 95901,
+    "warmGlowPixels": 84819,
+    "glowRatio": 0.0999,
+    "meanLuma": 134,
+    "meanLumaNoGlow": 131.6,
+    "maxChannelAdd": 427
+   },
+   "snow": {
+    "preset": "snow",
+    "emissiveUnits": 8,
+    "glowPixels": 0,
+    "warmGlowPixels": 0,
+    "glowRatio": 0,
+    "meanLuma": 213.6,
+    "meanLumaNoGlow": 213.6,
+    "maxChannelAdd": 0
+   }
+  },
+  "luma": {
+   "am": {
+    "preset": "am",
+    "meanLuma": 210.8
+   },
+   "pm": {
+    "preset": "pm",
+    "meanLuma": 199.1
+   },
+   "night": {
+    "preset": "night",
+    "meanLuma": 133.9
+   },
+   "rain": {
+    "preset": "rain",
+    "meanLuma": 192.1
+   },
+   "snow": {
+    "preset": "snow",
+    "meanLuma": 213.5
+   }
+  },
+  "windowLuma": {
+   "am": {
+    "preset": "am",
+    "meanLuma": 208.7,
+    "pixels": 19536
+   },
+   "night": {
+    "preset": "night",
+    "meanLuma": 102.1,
+    "pixels": 19536
+   }
+  },
+  "selection": {
+   "gpt": {
+    "actorId": "gpt",
+    "frontParts": [
+     "wife_desk:desk-top",
+     "wife_desk:monitor",
+     "ai_desk_2:chair-seat",
+     "ai_desk_2:desk-top",
+     "ai_desk_2:monitor",
+     "ai_desk_3:chair-back",
+     "ai_desk_3:chair-seat",
+     "ai_desk_3:desk-top",
+     "ai_desk_3:monitor",
+     "ai_desk_4:chair-back",
+     "ai_desk_4:chair-seat",
+     "ai_desk_4:desk-top",
+     "ai_desk_4:monitor",
+     "ai_desk_5:chair-back",
+     "ai_desk_5:chair-seat",
+     "ai_desk_5:desk-top",
+     "ai_desk_5:monitor",
+     "ai_desk_6:chair-back",
+     "ai_desk_6:chair-seat",
+     "ai_desk_6:desk-top",
+     "ai_desk_6:monitor"
+    ],
+    "opaqueFront": 38072,
+    "changedOpaque": 0,
+    "changedFront": 8,
+    "markPixels": 3183,
+    "ring": false,
+    "seated": true,
+    "ok": true
+   },
+   "boss": {
+    "actorId": "boss",
+    "frontParts": [
+     "boss_desk:chair-seat",
+     "boss_desk:desk-top",
+     "boss_desk:monitor",
+     "wife_desk:chair-back",
+     "wife_desk:chair-seat",
+     "wife_desk:desk-top",
+     "wife_desk:monitor",
+     "ai_desk_1:chair-back",
+     "ai_desk_1:chair-seat",
+     "ai_desk_1:desk-top",
+     "ai_desk_1:monitor",
+     "ai_desk_2:chair-back",
+     "ai_desk_2:chair-seat",
+     "ai_desk_2:desk-top",
+     "ai_desk_2:monitor",
+     "ai_desk_3:chair-back",
+     "ai_desk_3:chair-seat",
+     "ai_desk_3:desk-top",
+     "ai_desk_3:monitor",
+     "ai_desk_4:chair-back",
+     "ai_desk_4:chair-seat",
+     "ai_desk_4:desk-top",
+     "ai_desk_4:monitor",
+     "ai_desk_5:chair-back",
+     "ai_desk_5:chair-seat",
+     "ai_desk_5:desk-top",
+     "ai_desk_5:monitor",
+     "ai_desk_6:chair-back",
+     "ai_desk_6:chair-seat",
+     "ai_desk_6:desk-top",
+     "ai_desk_6:monitor"
+    ],
+    "opaqueFront": 55798,
+    "changedOpaque": 0,
+    "changedFront": 19,
+    "markPixels": 5800,
+    "ring": false,
+    "seated": true,
+    "ok": true
+   },
+   "muse": {
+    "actorId": "muse",
+    "frontParts": [
+     "ai_desk_6:chair-seat",
+     "ai_desk_6:desk-top",
+     "ai_desk_6:monitor"
+    ],
+    "opaqueFront": 5048,
+    "changedOpaque": 0,
+    "changedFront": 32,
+    "markPixels": 4062,
+    "ring": false,
+    "seated": true,
+    "ok": true
+   }
+  },
+  "bubbles": {
+   "boxes": 8,
+   "overlap": 0,
+   "outside": 0,
+   "detail": []
+  },
+  "imageMemoryStart": {
+   "imageCount": 34,
+   "imageBytes": 19161216,
+   "canvasBytes": 5415168,
+   "totalBytes": 24576384,
+   "budgetBytes": 67108864,
+   "withinBudget": true,
+   "biggest": [
+    {
+     "k": "assets/v9/room-base.png",
+     "w": 1200,
+     "h": 800,
+     "bytes": 3840000
+    },
+    {
+     "k": "assets/v9/actors/boss/walk.png",
+     "w": 1024,
+     "h": 256,
+     "bytes": 1048576
+    },
+    {
+     "k": "assets/v9/actors/gemini/walk.png",
+     "w": 1024,
+     "h": 256,
+     "bytes": 1048576
+    },
+    {
+     "k": "assets/v9/actors/claude/walk.png",
+     "w": 1024,
+     "h": 256,
+     "bytes": 1048576
+    },
+    {
+     "k": "assets/v9/actors/grok/walk.png",
+     "w": 1024,
+     "h": 256,
+     "bytes": 1048576
+    }
+   ],
+   "canvases": [
+    {
+     "k": "office-canvas",
+     "w": 1200,
+     "h": 800,
+     "bytes": 3840000
+    },
+    {
+     "k": "renderer.glassLayer",
+     "w": 176,
+     "h": 166,
+     "bytes": 116864
+    },
+    {
+     "k": "renderer.selectionLayer",
+     "w": 512,
+     "h": 512,
+     "bytes": 1048576
+    },
+    {
+     "k": "renderer.tintLayer",
+     "w": 320,
+     "h": 320,
+     "bytes": 409600
+    },
+    {
+     "k": "office.fillCanvas",
+     "w": 8,
+     "h": 4,
+     "bytes": 128
+    }
+   ],
+   "domCanvases": 1
+  },
+  "heapStart": {
+   "jsHeapMB": 2.63,
+   "nodes": 1490,
+   "documents": 2,
+   "listeners": 162
+  },
+  "timersStart": {
+   "intervals": 4,
+   "timeouts": 0,
+   "intervalsCreated": 4,
+   "timeoutsCreated": 5,
+   "rafScheduled": 2
+  },
+  "rounds": [
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1667
+    },
+    "sit": {
+     "ok": true,
+     "ms": 918
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2585,
+    "round": 1,
+    "frames": {
+     "frames": 128,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1667
+    },
+    "sit": {
+     "ok": true,
+     "ms": 877
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2544,
+    "round": 2,
+    "frames": {
+     "frames": 281,
      "fps": 60,
      "meanMs": 16.67,
      "p50": 16.7,
@@ -1395,9 +2460,9 @@
      }
     },
     "ms": 2580,
-    "round": 18,
+    "round": 3,
     "frames": {
-     "frames": 2751,
+     "frames": 436,
      "fps": 60,
      "meanMs": 16.67,
      "p50": 16.7,
@@ -1411,7 +2476,7 @@
    {
     "leave": {
      "ok": true,
-     "ms": 1667
+     "ms": 1669
     },
     "sit": {
      "ok": true,
@@ -1440,10 +2505,194 @@
       "detail": []
      }
     },
-    "ms": 2544,
-    "round": 19,
+    "ms": 2545,
+    "round": 4,
     "frames": {
-     "frames": 2904,
+     "frames": 589,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1663
+    },
+    "sit": {
+     "ok": true,
+     "ms": 914
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2578,
+    "round": 5,
+    "frames": {
+     "frames": 744,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1664
+    },
+    "sit": {
+     "ok": true,
+     "ms": 916
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2580,
+    "round": 6,
+    "frames": {
+     "frames": 899,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1663
+    },
+    "sit": {
+     "ok": true,
+     "ms": 916
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2579,
+    "round": 7,
+    "frames": {
+     "frames": 1054,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1666
+    },
+    "sit": {
+     "ok": true,
+     "ms": 877
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2544,
+    "round": 8,
+    "frames": {
+     "frames": 1207,
      "fps": 60,
      "meanMs": 16.67,
      "p50": 16.7,
@@ -1486,837 +2735,10 @@
       "detail": []
      }
     },
-    "ms": 2579,
-    "round": 20,
+    "ms": 2578,
+    "round": 9,
     "frames": {
-     "frames": 3059,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   }
-  ],
-  "frames": {
-   "frames": 3059,
-   "fps": 60,
-   "meanMs": 16.67,
-   "p50": 16.7,
-   "p95": 16.7,
-   "p99": 16.8,
-   "max": 16.8,
-   "longFrames33": 0,
-   "longFrames50": 0
-  },
-  "heapMid": {
-   "jsHeapMB": 2.66,
-   "nodes": 1406,
-   "documents": 2,
-   "listeners": 140
-  },
-  "heapEnd": {
-   "jsHeapMB": 2.75,
-   "nodes": 1406,
-   "documents": 2,
-   "listeners": 140
-  },
-  "timersEnd": {
-   "intervals": 3,
-   "timeouts": 0,
-   "intervalsCreated": 3,
-   "timeoutsCreated": 1238,
-   "rafScheduled": 3090
-  },
-  "imageMemoryEnd": {
-   "imageCount": 33,
-   "imageBytes": 19044352,
-   "canvasBytes": 7680000,
-   "totalBytes": 26724352,
-   "budgetBytes": 67108864,
-   "withinBudget": true,
-   "biggest": [
-    {
-     "k": "assets/v9/room-base.png",
-     "w": 1200,
-     "h": 800,
-     "bytes": 3840000
-    },
-    {
-     "k": "assets/v9/actors/boss/walk.png",
-     "w": 1024,
-     "h": 256,
-     "bytes": 1048576
-    },
-    {
-     "k": "assets/v9/actors/wife/walk.png",
-     "w": 1024,
-     "h": 256,
-     "bytes": 1048576
-    },
-    {
-     "k": "assets/v9/actors/pickle/walk.png",
-     "w": 1024,
-     "h": 256,
-     "bytes": 1048576
-    },
-    {
-     "k": "assets/v9/actors/gpt/walk.png",
-     "w": 1024,
-     "h": 256,
-     "bytes": 1048576
-    }
-   ],
-   "canvases": [
-    {
-     "k": "office-canvas",
-     "w": 1200,
-     "h": 800,
-     "bytes": 3840000
-    },
-    {
-     "k": "renderer.temp",
-     "w": 1200,
-     "h": 800,
-     "bytes": 3840000
-    }
-   ],
-   "domCanvases": 1
-  },
-  "roundSummary": {
-   "rounds": 20,
-   "allSeated": true,
-   "leaveTimeouts": 0,
-   "sitTimeouts": 0,
-   "badSitRequests": [],
-   "floatingMax": 0,
-   "duplicateRender": 0,
-   "orderFail": 0,
-   "dagCycles": 0,
-   "slipMax": 0,
-   "poseFail": [],
-   "hudOverlap": 0,
-   "hudOutside": 0,
-   "bubbleOverlapMidWalk": 0,
-   "bubbleChecks": 20,
-   "avgRoundMs": 2567
-  },
-  "seatChecksFinal": {
-   "boss": {
-    "pass": true,
-    "floatingPx": 0,
-    "footExposurePx": 0,
-    "orderOK": true,
-    "cycles": 0,
-    "slip": 0
-   },
-   "wife": {
-    "pass": true,
-    "floatingPx": 0,
-    "footExposurePx": 0,
-    "orderOK": true,
-    "cycles": 0,
-    "slip": 0
-   },
-   "pickle": {
-    "pass": true,
-    "floatingPx": 0,
-    "footExposurePx": 0,
-    "orderOK": true,
-    "cycles": 0,
-    "slip": 0
-   },
-   "gpt": {
-    "pass": true,
-    "floatingPx": 0,
-    "footExposurePx": 0,
-    "orderOK": true,
-    "cycles": 0,
-    "slip": 0
-   },
-   "gemini": {
-    "pass": true,
-    "floatingPx": 0,
-    "footExposurePx": 0,
-    "orderOK": true,
-    "cycles": 0,
-    "slip": 0
-   },
-   "claude": {
-    "pass": true,
-    "floatingPx": 0,
-    "footExposurePx": 0,
-    "orderOK": true,
-    "cycles": 0,
-    "slip": 0
-   },
-   "grok": {
-    "pass": true,
-    "floatingPx": 0,
-    "footExposurePx": 0,
-    "orderOK": true,
-    "cycles": 0,
-    "slip": 0
-   },
-   "muse": {
-    "pass": true,
-    "floatingPx": 0,
-    "footExposurePx": 0,
-    "orderOK": true,
-    "cycles": 0,
-    "slip": 0
-   }
-  },
-  "sw": {
-   "scope": "http://127.0.0.1:8143/",
-   "active": true,
-   "cacheKeys": [
-    "my-ai-office-pwa-v9-41581823b1"
-   ],
-   "v9Keys": [
-    "my-ai-office-pwa-v9-41581823b1"
-   ],
-   "cachedCount": 50,
-   "manifestCount": 50,
-   "missing": []
-  },
-  "foreignCacheBefore": {
-   "keys": [
-    "my-ai-office-pwa-v9-41581823b1",
-    "foreign-app-cache-v6"
-   ],
-   "marker": "keep-me"
-  },
-  "offline": {
-   "reload": true,
-   "actors": 8,
-   "error": null,
-   "cacheKeys": [
-    "my-ai-office-pwa-v9-41581823b1",
-    "foreign-app-cache-v6"
-   ],
-   "foreignMarker": "keep-me",
-   "seated": 4,
-   "sw": {
-    "controller": true,
-    "keys": [
-     "my-ai-office-pwa-v9-41581823b1",
-     "foreign-app-cache-v6"
-    ]
-   }
-  },
-  "online": {
-   "reload": true,
-   "actors": 8,
-   "error": null,
-   "cacheKeys": [
-    "my-ai-office-pwa-v9-41581823b1",
-    "foreign-app-cache-v6"
-   ],
-   "foreignMarker": "keep-me",
-   "seated": 3,
-   "swActive": true
-  },
-  "heapAfterReloads": {
-   "jsHeapMB": 2.26,
-   "nodes": 1419,
-   "documents": 2,
-   "listeners": 140
-  },
-  "console": {
-   "errors": [],
-   "warnings": [
-    "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
-   ],
-   "all": 1
-  },
-  "failedRequests": []
- },
- "mobile": {
-  "label": "mobile",
-  "viewport": {
-   "width": 390,
-   "height": 844
-  },
-  "deviceScaleFactor": 2,
-  "shots": {
-   "mobile-rain": {
-    "path": "qa/evidence/d5-11-mobile-rain.png",
-    "bytes": 1447819
-   },
-   "stress-end": {
-    "path": "qa/evidence/d5-12-mobile-stress-end.png",
-    "bytes": 1459625
-   },
-   "app": {
-    "path": "qa/evidence/d5-13-mobile-app.png",
-    "bytes": 615434
-   }
-  },
-  "ui": {
-   "tabs": {
-    "dash": true,
-    "order": true,
-    "staff": true,
-    "road": true
-   },
-   "staffCards": 6,
-   "staffAvatarsLoaded": 6,
-   "staffLinks": 4,
-   "roadCount": "완료 3 / 10단계",
-   "roadPct": "30%",
-   "roadRows": 10,
-   "roadChips": 4,
-   "roadFillWidth": "30%",
-   "multiaiRows": 1,
-   "roadTitleText": "✅ | STEP 1 | 완료 | 공동 자료실(드라이브) 구축 |  | 00~99 트리 |  | ✅ | STEP 2 | 완료 | 업무관리 대장·지",
-   "badges": {
-    "진행중": {
-     "got": "작업중",
-     "expect": "작업중",
-     "ok": true
-    },
-    "검토필요": {
-     "got": "검토",
-     "expect": "검토",
-     "ok": true
-    },
-    "승인대기": {
-     "got": "승인대기",
-     "expect": "승인대기",
-     "ok": true
-    },
-    "보안확인필요": {
-     "got": "검토",
-     "expect": "검토",
-     "ok": true
-    },
-    "완료": {
-     "got": "완료",
-     "expect": "완료",
-     "ok": true
-    },
-    "대기": {
-     "got": "대기",
-     "expect": "대기",
-     "ok": true
-    },
-    "미지정": {
-     "got": "대기",
-     "expect": "대기",
-     "ok": true
-    },
-    "취소": {
-     "got": "취소",
-     "expect": "취소",
-     "ok": true
-    },
-    "???": {
-     "got": "확인 대기",
-     "expect": "확인 대기",
-     "ok": true
-    }
-   },
-   "badgeAllOk": true,
-   "taskCards": 6,
-   "kpi": {
-    "all": "6건",
-    "done": "1건",
-    "run": "4건",
-    "wait": "1건"
-   },
-   "chips": {
-    "status": 7,
-    "field": 4,
-    "ai": 4
-   },
-   "roster": 8,
-   "copy": {
-    "len": 869,
-    "has1": true,
-    "has2": true,
-    "has3": true,
-    "has4": true,
-    "hasTask": true
-   },
-   "copyHead": "📋 MY AI OFFICE 현재 상태 |  | ① 현재 시각·날씨/모드 | - 날짜·시간: 2026-12-17 (목) 17:54 KST | - 화면 모드: 배경 오후 | - 업무",
-   "chat": {
-    "on": true,
-    "label": "ON",
-    "stored": "1",
-    "bubbles": 1,
-    "off": true,
-    "offBubbles": 0
-   },
-   "draft": {
-    "stored": {
-     "field": "숏츠",
-     "title": "D5 초안 복원 검증",
-     "detail": "새 업무 지시 초안이 새로고침 뒤에도 남는지 확인합니다.",
-     "priority": "높음(오늘)",
-     "ai": "자동 배정",
-     "mode": "정밀 검토",
-     "due": "",
-     "savedAt": "2026-12-17T08:54:23.837Z"
-    },
-    "ok": true
-   },
-   "detail": {
-    "visible": true,
-    "selected": "gemini",
-    "text": "제미나이 | 조사·요약 | 작업중 | ✕ | 착석 · AI 사무실 | 진행중 | 금리 동향 자료 조사"
-   },
-   "v9": {
-    "version": "9.0",
-    "ready": true,
-    "mapVersion": "v9-alpha-002"
-   }
-  },
-  "draftRestore": {
-   "title": "D5 초안 복원 검증",
-   "detail": "새 업무 지시 초안이 새로고침 뒤에도 남는지 확인합니다.",
-   "field": "true",
-   "priority": "true",
-   "mode": "true",
-   "ok": true
-  },
-  "reachability": {
-   "starts": 44,
-   "seats": 8,
-   "forward": {
-    "total": 352,
-    "broken": [],
-    "invalid": [],
-    "minLen": 1,
-    "maxLen": 6,
-    "sumLen": 789,
-    "terminalMax": 12.778,
-    "terminalMin": 0.292,
-    "startSnap": 32,
-    "avgLen": 2.24
-   },
-   "back": {
-    "total": 64,
-    "broken": []
-   },
-   "matrix": {
-    "total": 64,
-    "broken": []
-   },
-   "reachableFromAllStartsPerSeat": {
-    "boss_desk:seat_1": true,
-    "wife_desk:seat_1": true,
-    "ai_desk_1:seat_1": true,
-    "ai_desk_2:seat_1": true,
-    "ai_desk_3:seat_1": true,
-    "ai_desk_4:seat_1": true,
-    "ai_desk_5:seat_1": true,
-    "ai_desk_6:seat_1": true
-   },
-   "blockedCells": 348,
-   "cells": 1296
-  },
-  "lighting": {
-   "allIdentical": true,
-   "per": {
-    "am": true,
-    "pm": true,
-    "night": true,
-    "rain": true,
-    "snow": true
-   },
-   "units": 40
-  },
-  "auto": {
-   "kst08-clear": {
-    "kstHour": 8,
-    "wcode": null,
-    "preset": "am",
-    "label": "자동 · 오전"
-   },
-   "kst14-clear": {
-    "kstHour": 14,
-    "wcode": null,
-    "preset": "pm",
-    "label": "자동 · 오후"
-   },
-   "kst22-clear": {
-    "kstHour": 22,
-    "wcode": null,
-    "preset": "night",
-    "label": "자동 · 밤"
-   },
-   "kst10-rain(61)": {
-    "kstHour": 10,
-    "wcode": 61,
-    "preset": "rain",
-    "label": "자동 · 비"
-   },
-   "kst12-snow(71)": {
-    "kstHour": 12,
-    "wcode": 71,
-    "preset": "snow",
-    "label": "자동 · 눈"
-   }
-  },
-  "autoInvariance": {
-   "allIdentical": true,
-   "per": {
-    "am": true,
-    "pm": true,
-    "night": true,
-    "rain": true,
-    "snow": true
-   },
-   "units": 40
-  },
-  "clip": {
-   "rain": {
-    "preset": "rain",
-    "changed": 317,
-    "outsidePoly": 2,
-    "outsideBbox": 0,
-    "bboxLogical": [
-     806,
-     142,
-     932,
-     256
-    ],
-    "windowPolygon": [
-     [
-      806,
-      132
-     ],
-     [
-      934,
-      196
-     ],
-     [
-      934,
-      258
-     ],
-     [
-      806,
-      194
-     ]
-    ],
-    "windowBbox": [
-     806,
-     132,
-     934,
-     258
-    ]
-   },
-   "snow": {
-    "preset": "snow",
-    "changed": 209,
-    "outsidePoly": 2,
-    "outsideBbox": 0,
-    "bboxLogical": [
-     806,
-     140,
-     932,
-     252
-    ],
-    "windowPolygon": [
-     [
-      806,
-      132
-     ],
-     [
-      934,
-      196
-     ],
-     [
-      934,
-      258
-     ],
-     [
-      806,
-      194
-     ]
-    ],
-    "windowBbox": [
-     806,
-     132,
-     934,
-     258
-    ]
-   }
-  },
-  "glow": {
-   "am": {
-    "preset": "am",
-    "emissiveUnits": 8,
-    "glowPixels": 0,
-    "warmGlowPixels": 0,
-    "glowRatio": 0,
-    "meanLuma": 211.1,
-    "meanLumaNoGlow": 211.1,
-    "maxChannelAdd": 0
-   },
-   "night": {
-    "preset": "night",
-    "emissiveUnits": 8,
-    "glowPixels": 95962,
-    "warmGlowPixels": 84876,
-    "glowRatio": 0.09996,
-    "meanLuma": 134.8,
-    "meanLumaNoGlow": 132.4,
-    "maxChannelAdd": 427
-   },
-   "snow": {
-    "preset": "snow",
-    "emissiveUnits": 8,
-    "glowPixels": 0,
-    "warmGlowPixels": 0,
-    "glowRatio": 0,
-    "meanLuma": 213.7,
-    "meanLumaNoGlow": 213.7,
-    "maxChannelAdd": 0
-   }
-  },
-  "luma": {
-   "am": {
-    "preset": "am",
-    "meanLuma": 211
-   },
-   "pm": {
-    "preset": "pm",
-    "meanLuma": 199.3
-   },
-   "night": {
-    "preset": "night",
-    "meanLuma": 134.7
-   },
-   "rain": {
-    "preset": "rain",
-    "meanLuma": 192.3
-   },
-   "snow": {
-    "preset": "snow",
-    "meanLuma": 213.6
-   }
-  },
-  "windowLuma": {
-   "am": {
-    "preset": "am",
-    "meanLuma": 210,
-    "pixels": 13224
-   },
-   "night": {
-    "preset": "night",
-    "meanLuma": 131.7,
-    "pixels": 13224
-   }
-  },
-  "selection": {
-   "gpt": {
-    "actorId": "gpt",
-    "frontParts": [
-     "wife_desk:desk-top",
-     "wife_desk:monitor",
-     "ai_desk_2:chair-seat",
-     "ai_desk_2:desk-top",
-     "ai_desk_2:monitor",
-     "ai_desk_3:chair-back",
-     "ai_desk_3:chair-seat",
-     "ai_desk_3:desk-top",
-     "ai_desk_3:monitor",
-     "ai_desk_4:chair-back",
-     "ai_desk_4:chair-seat",
-     "ai_desk_4:desk-top",
-     "ai_desk_4:monitor",
-     "ai_desk_5:chair-back",
-     "ai_desk_5:chair-seat",
-     "ai_desk_5:desk-top",
-     "ai_desk_5:monitor",
-     "ai_desk_6:chair-back",
-     "ai_desk_6:chair-seat",
-     "ai_desk_6:desk-top",
-     "ai_desk_6:monitor"
-    ],
-    "opaqueFront": 37425,
-    "changedOpaque": 0,
-    "changedFront": 0,
-    "markPixels": 3015,
-    "ring": false,
-    "seated": true,
-    "ok": true
-   },
-   "boss": {
-    "actorId": "boss",
-    "frontParts": [
-     "boss_desk:chair-seat",
-     "boss_desk:desk-top",
-     "boss_desk:monitor",
-     "wife_desk:chair-back",
-     "wife_desk:chair-seat",
-     "wife_desk:desk-top",
-     "wife_desk:monitor",
-     "ai_desk_1:chair-back",
-     "ai_desk_1:chair-seat",
-     "ai_desk_1:desk-top",
-     "ai_desk_1:monitor",
-     "ai_desk_2:chair-back",
-     "ai_desk_2:chair-seat",
-     "ai_desk_2:desk-top",
-     "ai_desk_2:monitor",
-     "ai_desk_3:chair-back",
-     "ai_desk_3:chair-seat",
-     "ai_desk_3:desk-top",
-     "ai_desk_3:monitor",
-     "ai_desk_4:chair-back",
-     "ai_desk_4:chair-seat",
-     "ai_desk_4:desk-top",
-     "ai_desk_4:monitor",
-     "ai_desk_5:chair-back",
-     "ai_desk_5:chair-seat",
-     "ai_desk_5:desk-top",
-     "ai_desk_5:monitor",
-     "ai_desk_6:chair-back",
-     "ai_desk_6:chair-seat",
-     "ai_desk_6:desk-top",
-     "ai_desk_6:monitor"
-    ],
-    "opaqueFront": 55264,
-    "changedOpaque": 0,
-    "changedFront": 11,
-    "markPixels": 5653,
-    "ring": false,
-    "seated": true,
-    "ok": true
-   },
-   "muse": {
-    "actorId": "muse",
-    "frontParts": [
-     "ai_desk_6:chair-seat",
-     "ai_desk_6:desk-top",
-     "ai_desk_6:monitor"
-    ],
-    "opaqueFront": 4899,
-    "changedOpaque": 0,
-    "changedFront": 3,
-    "markPixels": 3480,
-    "ring": false,
-    "seated": true,
-    "ok": true
-   }
-  },
-  "bubbles": {
-   "boxes": 8,
-   "overlap": 0,
-   "outside": 0,
-   "detail": []
-  },
-  "imageMemoryStart": {
-   "imageCount": 33,
-   "imageBytes": 19044352,
-   "canvasBytes": 7680000,
-   "totalBytes": 26724352,
-   "budgetBytes": 67108864,
-   "withinBudget": true,
-   "biggest": [
-    {
-     "k": "assets/v9/room-base.png",
-     "w": 1200,
-     "h": 800,
-     "bytes": 3840000
-    },
-    {
-     "k": "assets/v9/actors/boss/walk.png",
-     "w": 1024,
-     "h": 256,
-     "bytes": 1048576
-    },
-    {
-     "k": "assets/v9/actors/wife/walk.png",
-     "w": 1024,
-     "h": 256,
-     "bytes": 1048576
-    },
-    {
-     "k": "assets/v9/actors/pickle/walk.png",
-     "w": 1024,
-     "h": 256,
-     "bytes": 1048576
-    },
-    {
-     "k": "assets/v9/actors/gpt/walk.png",
-     "w": 1024,
-     "h": 256,
-     "bytes": 1048576
-    }
-   ],
-   "canvases": [
-    {
-     "k": "office-canvas",
-     "w": 1200,
-     "h": 800,
-     "bytes": 3840000
-    },
-    {
-     "k": "renderer.temp",
-     "w": 1200,
-     "h": 800,
-     "bytes": 3840000
-    }
-   ],
-   "domCanvases": 1
-  },
-  "heapStart": {
-   "jsHeapMB": 2.44,
-   "nodes": 1406,
-   "documents": 2,
-   "listeners": 140
-  },
-  "timersStart": {
-   "intervals": 3,
-   "timeouts": 0,
-   "intervalsCreated": 3,
-   "timeoutsCreated": 4,
-   "rafScheduled": 1
-  },
-  "rounds": [
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1643
-    },
-    "sit": {
-     "ok": true,
-     "ms": 899
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2544,
-    "round": 1,
-    "frames": {
-     "frames": 124,
+     "frames": 1362,
      "fps": 60,
      "meanMs": 16.67,
      "p50": 16.7,
@@ -2330,191 +2752,7 @@
    {
     "leave": {
      "ok": true,
-     "ms": 1669
-    },
-    "sit": {
-     "ok": true,
-     "ms": 897
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2566,
-    "round": 2,
-    "frames": {
-     "frames": 278,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1674
-    },
-    "sit": {
-     "ok": true,
-     "ms": 896
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2570,
-    "round": 3,
-    "frames": {
-     "frames": 433,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.8,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1642
-    },
-    "sit": {
-     "ok": true,
-     "ms": 907
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2549,
-    "round": 4,
-    "frames": {
-     "frames": 586,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1644
-    },
-    "sit": {
-     "ok": true,
-     "ms": 896
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2541,
-    "round": 5,
-    "frames": {
-     "frames": 739,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1643
+     "ms": 1662
     },
     "sit": {
      "ok": true,
@@ -2543,194 +2781,10 @@
       "detail": []
      }
     },
-    "ms": 2560,
-    "round": 6,
-    "frames": {
-     "frames": 893,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1646
-    },
-    "sit": {
-     "ok": true,
-     "ms": 903
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2550,
-    "round": 7,
-    "frames": {
-     "frames": 1046,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1648
-    },
-    "sit": {
-     "ok": true,
-     "ms": 900
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2549,
-    "round": 8,
-    "frames": {
-     "frames": 1199,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1672
-    },
-    "sit": {
-     "ok": true,
-     "ms": 903
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2575,
-    "round": 9,
-    "frames": {
-     "frames": 1354,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1649
-    },
-    "sit": {
-     "ok": true,
-     "ms": 909
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2559,
+    "ms": 2578,
     "round": 10,
     "frames": {
-     "frames": 1508,
+     "frames": 1517,
      "fps": 60,
      "meanMs": 16.67,
      "p50": 16.7,
@@ -2744,11 +2798,11 @@
    {
     "leave": {
      "ok": true,
-     "ms": 1660
+     "ms": 1662
     },
     "sit": {
      "ok": true,
-     "ms": 900
+     "ms": 917
     },
     "seated": 8,
     "fails": [],
@@ -2773,10 +2827,240 @@
       "detail": []
      }
     },
-    "ms": 2561,
+    "ms": 2579,
     "round": 11,
     "frames": {
-     "frames": 1663,
+     "frames": 1674,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1663
+    },
+    "sit": {
+     "ok": true,
+     "ms": 916
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2579,
+    "round": 12,
+    "frames": {
+     "frames": 1829,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1663
+    },
+    "sit": {
+     "ok": true,
+     "ms": 916
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2579,
+    "round": 13,
+    "frames": {
+     "frames": 1984,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1677
+    },
+    "sit": {
+     "ok": true,
+     "ms": 915
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2593,
+    "round": 14,
+    "frames": {
+     "frames": 2140,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1663
+    },
+    "sit": {
+     "ok": true,
+     "ms": 917
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2580,
+    "round": 15,
+    "frames": {
+     "frames": 2295,
+     "fps": 60,
+     "meanMs": 16.67,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "longFrames33": 0,
+     "longFrames50": 0
+    }
+   },
+   {
+    "leave": {
+     "ok": true,
+     "ms": 1666
+    },
+    "sit": {
+     "ok": true,
+     "ms": 876
+    },
+    "seated": 8,
+    "fails": [],
+    "bubble": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0,
+     "detail": []
+    },
+    "sitRequests": [],
+    "check": {
+     "floatingMax": 0,
+     "duplicate": 0,
+     "orderFail": 0,
+     "cycles": 0,
+     "slipMax": 0,
+     "poseFail": [],
+     "hud": {
+      "boxes": 8,
+      "overlap": 0,
+      "outside": 0,
+      "detail": []
+     }
+    },
+    "ms": 2543,
+    "round": 16,
+    "frames": {
+     "frames": 2448,
      "fps": 60,
      "meanMs": 16.67,
      "p50": 16.7,
@@ -2794,7 +3078,7 @@
     },
     "sit": {
      "ok": true,
-     "ms": 901
+     "ms": 875
     },
     "seated": 8,
     "fails": [],
@@ -2819,10 +3103,10 @@
       "detail": []
      }
     },
-    "ms": 2570,
-    "round": 12,
+    "ms": 2544,
+    "round": 17,
     "frames": {
-     "frames": 1817,
+     "frames": 2601,
      "fps": 60,
      "meanMs": 16.67,
      "p50": 16.7,
@@ -2836,11 +3120,11 @@
    {
     "leave": {
      "ok": true,
-     "ms": 1637
+     "ms": 1663
     },
     "sit": {
      "ok": true,
-     "ms": 903
+     "ms": 916
     },
     "seated": 8,
     "fails": [],
@@ -2865,10 +3149,10 @@
       "detail": []
      }
     },
-    "ms": 2540,
-    "round": 13,
+    "ms": 2580,
+    "round": 18,
     "frames": {
-     "frames": 1970,
+     "frames": 2756,
      "fps": 60,
      "meanMs": 16.67,
      "p50": 16.7,
@@ -2882,11 +3166,11 @@
    {
     "leave": {
      "ok": true,
-     "ms": 1658
+     "ms": 1666
     },
     "sit": {
      "ok": true,
-     "ms": 893
+     "ms": 876
     },
     "seated": 8,
     "fails": [],
@@ -2911,56 +3195,10 @@
       "detail": []
      }
     },
-    "ms": 2551,
-    "round": 14,
+    "ms": 2542,
+    "round": 19,
     "frames": {
-     "frames": 2123,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1674
-    },
-    "sit": {
-     "ok": true,
-     "ms": 894
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2568,
-    "round": 15,
-    "frames": {
-     "frames": 2278,
+     "frames": 2909,
      "fps": 60,
      "meanMs": 16.67,
      "p50": 16.7,
@@ -2978,7 +3216,7 @@
     },
     "sit": {
      "ok": true,
-     "ms": 900
+     "ms": 877
     },
     "seated": 8,
     "fails": [],
@@ -3003,198 +3241,14 @@
       "detail": []
      }
     },
-    "ms": 2567,
-    "round": 16,
-    "frames": {
-     "frames": 2432,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1672
-    },
-    "sit": {
-     "ok": true,
-     "ms": 896
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2569,
-    "round": 17,
-    "frames": {
-     "frames": 2587,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.7,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1682
-    },
-    "sit": {
-     "ok": true,
-     "ms": 906
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2588,
-    "round": 18,
-    "frames": {
-     "frames": 2742,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.8,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1638
-    },
-    "sit": {
-     "ok": true,
-     "ms": 897
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2535,
-    "round": 19,
-    "frames": {
-     "frames": 2895,
-     "fps": 60,
-     "meanMs": 16.67,
-     "p50": 16.7,
-     "p95": 16.8,
-     "p99": 16.8,
-     "max": 16.8,
-     "longFrames33": 0,
-     "longFrames50": 0
-    }
-   },
-   {
-    "leave": {
-     "ok": true,
-     "ms": 1681
-    },
-    "sit": {
-     "ok": true,
-     "ms": 890
-    },
-    "seated": 8,
-    "fails": [],
-    "bubble": {
-     "boxes": 8,
-     "overlap": 0,
-     "outside": 0,
-     "detail": []
-    },
-    "sitRequests": [],
-    "check": {
-     "floatingMax": 0,
-     "duplicate": 0,
-     "orderFail": 0,
-     "cycles": 0,
-     "slipMax": 0,
-     "poseFail": [],
-     "hud": {
-      "boxes": 8,
-      "overlap": 0,
-      "outside": 0,
-      "detail": []
-     }
-    },
-    "ms": 2572,
+    "ms": 2544,
     "round": 20,
     "frames": {
-     "frames": 3049,
+     "frames": 3062,
      "fps": 60,
      "meanMs": 16.67,
      "p50": 16.7,
-     "p95": 16.8,
+     "p95": 16.7,
      "p99": 16.8,
      "max": 16.8,
      "longFrames33": 0,
@@ -3203,40 +3257,40 @@
    }
   ],
   "frames": {
-   "frames": 3049,
+   "frames": 3062,
    "fps": 60,
    "meanMs": 16.67,
    "p50": 16.7,
-   "p95": 16.8,
+   "p95": 16.7,
    "p99": 16.8,
    "max": 16.8,
    "longFrames33": 0,
    "longFrames50": 0
   },
   "heapMid": {
-   "jsHeapMB": 2.67,
-   "nodes": 1406,
+   "jsHeapMB": 2.87,
+   "nodes": 1490,
    "documents": 2,
-   "listeners": 140
+   "listeners": 162
   },
   "heapEnd": {
-   "jsHeapMB": 2.67,
-   "nodes": 1406,
+   "jsHeapMB": 2.94,
+   "nodes": 1490,
    "documents": 2,
-   "listeners": 140
+   "listeners": 162
   },
   "timersEnd": {
-   "intervals": 3,
+   "intervals": 4,
    "timeouts": 0,
-   "intervalsCreated": 3,
-   "timeoutsCreated": 1253,
-   "rafScheduled": 3080
+   "intervalsCreated": 4,
+   "timeoutsCreated": 1238,
+   "rafScheduled": 3094
   },
   "imageMemoryEnd": {
-   "imageCount": 33,
-   "imageBytes": 19044352,
-   "canvasBytes": 7680000,
-   "totalBytes": 26724352,
+   "imageCount": 34,
+   "imageBytes": 19161216,
+   "canvasBytes": 5415168,
+   "totalBytes": 24576384,
    "budgetBytes": 67108864,
    "withinBudget": true,
    "biggest": [
@@ -3253,19 +3307,19 @@
      "bytes": 1048576
     },
     {
-     "k": "assets/v9/actors/wife/walk.png",
+     "k": "assets/v9/actors/gemini/walk.png",
      "w": 1024,
      "h": 256,
      "bytes": 1048576
     },
     {
-     "k": "assets/v9/actors/pickle/walk.png",
+     "k": "assets/v9/actors/claude/walk.png",
      "w": 1024,
      "h": 256,
      "bytes": 1048576
     },
     {
-     "k": "assets/v9/actors/gpt/walk.png",
+     "k": "assets/v9/actors/grok/walk.png",
      "w": 1024,
      "h": 256,
      "bytes": 1048576
@@ -3279,10 +3333,28 @@
      "bytes": 3840000
     },
     {
-     "k": "renderer.temp",
-     "w": 1200,
-     "h": 800,
-     "bytes": 3840000
+     "k": "renderer.glassLayer",
+     "w": 176,
+     "h": 166,
+     "bytes": 116864
+    },
+    {
+     "k": "renderer.selectionLayer",
+     "w": 512,
+     "h": 512,
+     "bytes": 1048576
+    },
+    {
+     "k": "renderer.tintLayer",
+     "w": 320,
+     "h": 320,
+     "bytes": 409600
+    },
+    {
+     "k": "office.fillCanvas",
+     "w": 8,
+     "h": 4,
+     "bytes": 128
     }
    ],
    "domCanvases": 1
@@ -3303,7 +3375,7 @@
    "hudOutside": 0,
    "bubbleOverlapMidWalk": 0,
    "bubbleChecks": 20,
-   "avgRoundMs": 2559
+   "avgRoundMs": 2568
   },
   "seatChecksFinal": {
    "boss": {
@@ -3375,18 +3447,18 @@
    "scope": "http://127.0.0.1:8143/",
    "active": true,
    "cacheKeys": [
-    "my-ai-office-pwa-v9-41581823b1"
+    "my-ai-office-pwa-v9-0787421ee0"
    ],
    "v9Keys": [
-    "my-ai-office-pwa-v9-41581823b1"
+    "my-ai-office-pwa-v9-0787421ee0"
    ],
-   "cachedCount": 50,
-   "manifestCount": 50,
+   "cachedCount": 52,
+   "manifestCount": 52,
    "missing": []
   },
   "foreignCacheBefore": {
    "keys": [
-    "my-ai-office-pwa-v9-41581823b1",
+    "my-ai-office-pwa-v9-0787421ee0",
     "foreign-app-cache-v6"
    ],
    "marker": "keep-me"
@@ -3396,7 +3468,7 @@
    "actors": 8,
    "error": null,
    "cacheKeys": [
-    "my-ai-office-pwa-v9-41581823b1",
+    "my-ai-office-pwa-v9-0787421ee0",
     "foreign-app-cache-v6"
    ],
    "foreignMarker": "keep-me",
@@ -3404,7 +3476,7 @@
    "sw": {
     "controller": true,
     "keys": [
-     "my-ai-office-pwa-v9-41581823b1",
+     "my-ai-office-pwa-v9-0787421ee0",
      "foreign-app-cache-v6"
     ]
    }
@@ -3414,7 +3486,7 @@
    "actors": 8,
    "error": null,
    "cacheKeys": [
-    "my-ai-office-pwa-v9-41581823b1",
+    "my-ai-office-pwa-v9-0787421ee0",
     "foreign-app-cache-v6"
    ],
    "foreignMarker": "keep-me",
@@ -3422,10 +3494,10 @@
    "swActive": true
   },
   "heapAfterReloads": {
-   "jsHeapMB": 2.23,
-   "nodes": 1420,
+   "jsHeapMB": 2.4,
+   "nodes": 1489,
    "documents": 2,
-   "listeners": 140
+   "listeners": 162
   },
   "console": {
    "errors": [],
@@ -3437,5 +3509,5 @@
   "failedRequests": []
  },
  "browserVersion": "159.0.8154.6",
- "finishedAt": "2026-12-17 17:55:29"
+ "finishedAt": "2026-12-18 09:41:46"
 }

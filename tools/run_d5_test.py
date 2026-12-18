@@ -443,7 +443,13 @@ window.__d5 = {
     const canvases = [];
     const cv = document.getElementById('office-canvas');
     canvases.push({ k: 'office-canvas', w: cv.width, h: cv.height, bytes: cv.width * cv.height * 4 });
-    canvases.push({ k: 'renderer.temp', w: r.temp.width, h: r.temp.height, bytes: r.temp.width * r.temp.height * 4 });
+    // v9.0 검수 반영: 쓰이지 않던 renderer.temp(1200×800)는 제거됐다 — 실제로 들고 있는
+    // 오프스크린 캔버스(창유리 스크래치·선택 마크·틴트·여백 샘플)를 센다.
+    const extras = [['renderer.glassLayer', r._glassLayer && r._glassLayer.canvas],
+                    ['renderer.selectionLayer', r.selLayer],
+                    ['renderer.tintLayer', r.tintLayer],
+                    ['office.fillCanvas', v._fillCanvas]].filter(([, c]) => c);
+    for (const [k, c] of extras) canvases.push({ k, w: c.width, h: c.height, bytes: c.width * c.height * 4 });
     const imgBytes = imgs.reduce((s, x) => s + x.bytes, 0);
     const cvBytes = canvases.reduce((s, x) => s + x.bytes, 0);
     return {
@@ -581,7 +587,13 @@ def run_ui_tests(page):
       window.MYAIOFFICE_V9.simulate(tasks);
       await new Promise(r => setTimeout(r, 300));
       out.taskCards = document.querySelectorAll('#task-list .task').length;
-      out.kpi = { all: $('kpi-all').textContent.trim(), done: $('kpi-done').textContent.trim(), run: $('kpi-run').textContent.trim(), wait: $('kpi-wait').textContent.trim() };
+      // B안 HUD에는 #kpi-* 가 없다 — 같은 값을 보여 주는 칩으로 읽는다(대기는 칩이 없어 업무 수로 센다)
+      out.kpi = {
+        all: ($('list-count').textContent || '').trim(),
+        done: ($('res-done-n').textContent || '').trim(),
+        run: ($('res-run-n').textContent || '').trim(),
+        wait: String(window.MYAIOFFICE_V9.tasks().filter(t => t.status === '대기').length)
+      };
       out.chips = { status: document.querySelectorAll('#status-chips .chip').length, field: document.querySelectorAll('#field-chips .chip').length, ai: document.querySelectorAll('#ai-chips .chip, #ai-chips button').length };
       out.roster = document.querySelectorAll('#office-roster .roster').length;
       // ---- status copy
@@ -603,9 +615,9 @@ def run_ui_tests(page):
       $('f-title').dispatchEvent(new Event('input', { bubbles: true }));
       $('f-detail').value = '새 업무 지시 초안이 새로고침 뒤에도 남는지 확인합니다.';
       $('f-detail').dispatchEvent(new Event('input', { bubbles: true }));
-      document.querySelector('.seg[data-seg="field"] button[data-v="숏츠"]').click();
-      document.querySelector('.seg[data-seg="priority"] button[data-v="높음(오늘)"]').click();
-      document.querySelector('.seg[data-seg="mode"] button[data-v="정밀 검토"]').click();
+      document.querySelector('.segbar[data-seg="field"] button[data-v="숏츠"]').click();
+      document.querySelector('.segbar[data-seg="priority"] button[data-v="높음(오늘)"]').click();
+      document.querySelector('.segbar[data-seg="mode"] button[data-v="정밀 검토"]').click();
       await new Promise(r => setTimeout(r, 600));
       const saved = JSON.parse(localStorage.getItem('new_task_draft') || '{}');
       out.draft = { stored: saved, ok: saved.title === 'D5 초안 복원 검증' && saved.field === '숏츠' && saved.priority === '높음(오늘)' && saved.mode === '정밀 검토' && saved.detail.length > 10 };
@@ -627,7 +639,7 @@ def run_draft_restore(page):
       const $ = (id) => document.getElementById(id);
       $('tabbtn-order').click();
       const checked = (seg, v) => {
-        const b = document.querySelector('.seg[data-seg="' + seg + '"] button[data-v="' + v + '"]');
+        const b = document.querySelector('.segbar[data-seg="' + seg + '"] button[data-v="' + v + '"]');
         return b ? b.getAttribute('aria-checked') : null;
       };
       return {

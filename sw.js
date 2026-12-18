@@ -14,7 +14,7 @@ const PREFIX = 'my-ai-office-pwa-v9-';
 const MANIFEST_URL = 'data/v9/cache-manifest.json';
 // build marker — bumped together with data/v9/cache-manifest.json so a new
 // build also re-installs this worker (a byte-identical sw.js is never re-run)
-const BUILD = '0787421ee0';
+const BUILD = '984e06cda1';
 let CACHE_NAME = PREFIX + BUILD;
 
 self.addEventListener('install', (event) => {
@@ -22,9 +22,12 @@ self.addEventListener('install', (event) => {
     const res = await fetch(MANIFEST_URL, { cache: 'no-store' });
     if (!res.ok) throw new Error('v9 manifest ' + res.status);
     const manifest = await res.json();
+    // sw.js 와 매니페스트의 빌드가 어긋나면 설치하지 않는다(둘을 함께 올리는 규칙)
+    if (manifest.build !== BUILD) throw new Error('v9 build mismatch ' + manifest.build + ' != ' + BUILD);
     CACHE_NAME = PREFIX + manifest.build;
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(manifest.files);
+    // HTTP 캐시의 옛 사본을 새 캐시에 담지 않도록 reload 로 받는다(A2)
+    await cache.addAll(manifest.files.map((f) => new Request(f, { cache: 'reload' })));
     await self.skipWaiting();
   })());
 });
@@ -55,8 +58,12 @@ self.addEventListener('fetch', (event) => {
       if (res && res.ok) cache.put(req, res.clone());
       return res;
     } catch (err) {
-      const fallback = await cache.match('index.html');
-      if (fallback) return fallback;
+      // 문서 탐색일 때만 index.html 로 떨어뜨린다 — 이미지·JSON 요청에 HTML을 주면
+      // 디코딩 오류가 나고 그 오류가 캐시에 남는다(A3)
+      if (req.mode === 'navigate') {
+        const fallback = await cache.match('index.html');
+        if (fallback) return fallback;
+      }
       throw err;
     }
   })());

@@ -1,6 +1,6 @@
 {
  "url": "http://127.0.0.1:8152/index.html",
- "startedAt": "2026-12-18 08:52:33",
+ "startedAt": "2026-12-18 09:35:46",
  "desktop": {
   "label": "desktop",
   "viewport": {
@@ -168,7 +168,7 @@
     "opaqueFront": 38072,
     "changedOpaque": 0,
     "changedFront": 4,
-    "markPixels": 3238,
+    "markPixels": 3295,
     "seated": true,
     "ring": false,
     "box": [
@@ -185,7 +185,7 @@
     "opaqueFront": 55798,
     "changedOpaque": 0,
     "changedFront": 23,
-    "markPixels": 7924,
+    "markPixels": 8061,
     "seated": true,
     "ring": false,
     "box": [
@@ -202,7 +202,7 @@
     "opaqueFront": 5048,
     "changedOpaque": 0,
     "changedFront": 11,
-    "markPixels": 3728,
+    "markPixels": 3884,
     "seated": true,
     "ring": false,
     "box": [
@@ -229,7 +229,7 @@
    },
    "shot": {
     "path": "qa/evidence/polish-desktop-standing.png",
-    "bytes": 358050
+    "bytes": 358035
    },
    "pass": true
   },
@@ -248,7 +248,7 @@
   "shots": {
    "seated": {
     "path": "qa/evidence/polish-desktop-seated.png",
-    "bytes": 354985
+    "bytes": 354951
    },
    "app": "qa/evidence/polish-desktop-app.png"
   },
@@ -427,7 +427,7 @@
     "opaqueFront": 38072,
     "changedOpaque": 0,
     "changedFront": 11,
-    "markPixels": 2664,
+    "markPixels": 2721,
     "seated": true,
     "ring": false,
     "box": [
@@ -444,7 +444,7 @@
     "opaqueFront": 55798,
     "changedOpaque": 0,
     "changedFront": 23,
-    "markPixels": 7808,
+    "markPixels": 7945,
     "seated": true,
     "ring": false,
     "box": [
@@ -461,7 +461,7 @@
     "opaqueFront": 5048,
     "changedOpaque": 0,
     "changedFront": 11,
-    "markPixels": 3276,
+    "markPixels": 3484,
     "seated": true,
     "ring": false,
     "box": [
@@ -488,7 +488,7 @@
    },
    "shot": {
     "path": "qa/evidence/polish-mobile-standing.png",
-    "bytes": 200349
+    "bytes": 200347
    },
    "pass": true
   },
@@ -520,5 +520,5 @@
   "consoleErrors": []
  },
  "browserVersion": "159.0.8154.6",
- "finishedAt": "2026-12-18 08:53:03"
+ "finishedAt": "2026-12-18 09:36:17"
 }

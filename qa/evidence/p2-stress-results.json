@@ -1,14 +1,14 @@
 {
  "rounds": 20,
- "generatedAt": "2026-12-18 08:56:45",
+ "generatedAt": "2026-12-18 09:47:36",
  "start": {
-  "fps": 52.3,
+  "fps": 50.1,
   "p50": 16.7,
   "p95": 16.8,
   "over33": 4,
-  "samples": 156,
+  "samples": 157,
   "heapMB": 9.54,
-  "rafScheduled": 156,
+  "rafScheduled": 157,
   "domNodes": 515,
   "intervals": 4,
   "timeouts": 1
@@ -17,7 +17,7 @@
   {
    "left": true,
    "sat": true,
-   "ms": 2542,
+   "ms": 2543,
    "floatingMax": 0,
    "slipMax": 0,
    "duplicate": 0,
@@ -31,13 +31,13 @@
     "outside": 0
    },
    "snap": {
-    "fps": 56.8,
+    "fps": 55.8,
     "p50": 16.7,
     "p95": 16.8,
     "over33": 4,
-    "samples": 406,
+    "samples": 408,
     "heapMB": 9.54,
-    "rafScheduled": 406,
+    "rafScheduled": 408,
     "domNodes": 515,
     "intervals": 4,
     "timeouts": 0
@@ -47,7 +47,7 @@
   {
    "left": true,
    "sat": true,
-   "ms": 2527,
+   "ms": 2541,
    "floatingMax": 0,
    "slipMax": 0,
    "duplicate": 0,
@@ -61,13 +61,13 @@
     "outside": 0
    },
    "snap": {
-    "fps": 57.6,
+    "fps": 56.9,
     "p50": 16.7,
     "p95": 16.8,
     "over33": 4,
-    "samples": 558,
+    "samples": 561,
     "heapMB": 9.54,
-    "rafScheduled": 558,
+    "rafScheduled": 561,
     "domNodes": 515,
     "intervals": 4,
     "timeouts": 0
@@ -77,7 +77,7 @@
   {
    "left": true,
    "sat": true,
-   "ms": 2578,
+   "ms": 2541,
    "floatingMax": 0,
    "slipMax": 0,
    "duplicate": 0,
@@ -91,198 +91,18 @@
     "outside": 0
    },
    "snap": {
-    "fps": 58.1,
+    "fps": 57.5,
     "p50": 16.7,
     "p95": 16.8,
     "over33": 4,
-    "samples": 713,
+    "samples": 714,
     "heapMB": 9.54,
-    "rafScheduled": 713,
+    "rafScheduled": 714,
     "domNodes": 515,
     "intervals": 4,
     "timeouts": 0
    },
    "round": 3
-  },
-  {
-   "left": true,
-   "sat": true,
-   "ms": 2561,
-   "floatingMax": 0,
-   "slipMax": 0,
-   "duplicate": 0,
-   "orderFail": 0,
-   "cycles": 0,
-   "seated": 8,
-   "poseFail": [],
-   "hud": {
-    "boxes": 8,
-    "overlap": 0,
-    "outside": 0
-   },
-   "snap": {
-    "fps": 58.4,
-    "p50": 16.7,
-    "p95": 16.8,
-    "over33": 4,
-    "samples": 867,
-    "heapMB": 9.54,
-    "rafScheduled": 867,
-    "domNodes": 515,
-    "intervals": 4,
-    "timeouts": 0
-   },
-   "round": 4
-  },
-  {
-   "left": true,
-   "sat": true,
-   "ms": 2579,
-   "floatingMax": 0,
-   "slipMax": 0,
-   "duplicate": 0,
-   "orderFail": 0,
-   "cycles": 0,
-   "seated": 8,
-   "poseFail": [],
-   "hud": {
-    "boxes": 8,
-    "overlap": 0,
-    "outside": 0
-   },
-   "snap": {
-    "fps": 58.7,
-    "p50": 16.7,
-    "p95": 16.8,
-    "over33": 4,
-    "samples": 1022,
-    "heapMB": 9.54,
-    "rafScheduled": 1022,
-    "domNodes": 515,
-    "intervals": 4,
-    "timeouts": 0
-   },
-   "round": 5
-  },
-  {
-   "left": true,
-   "sat": true,
-   "ms": 2527,
-   "floatingMax": 0,
-   "slipMax": 0,
-   "duplicate": 0,
-   "orderFail": 0,
-   "cycles": 0,
-   "seated": 8,
-   "poseFail": [],
-   "hud": {
-    "boxes": 8,
-    "overlap": 0,
-    "outside": 0
-   },
-   "snap": {
-    "fps": 58.8,
-    "p50": 16.7,
-    "p95": 16.8,
-    "over33": 4,
-    "samples": 1174,
-    "heapMB": 9.54,
-    "rafScheduled": 1174,
-    "domNodes": 515,
-    "intervals": 4,
-    "timeouts": 0
-   },
-   "round": 6
-  },
-  {
-   "left": true,
-   "sat": true,
-   "ms": 2574,
-   "floatingMax": 0,
-   "slipMax": 0,
-   "duplicate": 0,
-   "orderFail": 0,
-   "cycles": 0,
-   "seated": 8,
-   "poseFail": [],
-   "hud": {
-    "boxes": 8,
-    "overlap": 0,
-    "outside": 0
-   },
-   "snap": {
-    "fps": 59,
-    "p50": 16.7,
-    "p95": 16.8,
-    "over33": 4,
-    "samples": 1329,
-    "heapMB": 9.54,
-    "rafScheduled": 1329,
-    "domNodes": 515,
-    "intervals": 4,
-    "timeouts": 0
-   },
-   "round": 7
-  },
-  {
-   "left": true,
-   "sat": true,
-   "ms": 2562,
-   "floatingMax": 0,
-   "slipMax": 0,
-   "duplicate": 0,
-   "orderFail": 0,
-   "cycles": 0,
-   "seated": 8,
-   "poseFail": [],
-   "hud": {
-    "boxes": 8,
-    "overlap": 0,
-    "outside": 0
-   },
-   "snap": {
-    "fps": 59.1,
-    "p50": 16.7,
-    "p95": 16.8,
-    "over33": 4,
-    "samples": 1483,
-    "heapMB": 9.54,
-    "rafScheduled": 1483,
-    "domNodes": 515,
-    "intervals": 4,
-    "timeouts": 0
-   },
-   "round": 8
-  },
-  {
-   "left": true,
-   "sat": true,
-   "ms": 2527,
-   "floatingMax": 0,
-   "slipMax": 0,
-   "duplicate": 0,
-   "orderFail": 0,
-   "cycles": 0,
-   "seated": 8,
-   "poseFail": [],
-   "hud": {
-    "boxes": 8,
-    "overlap": 0,
-    "outside": 0
-   },
-   "snap": {
-    "fps": 59.2,
-    "p50": 16.7,
-    "p95": 16.8,
-    "over33": 4,
-    "samples": 1635,
-    "heapMB": 9.54,
-    "rafScheduled": 1635,
-    "domNodes": 515,
-    "intervals": 4,
-    "timeouts": 0
-   },
-   "round": 9
   },
   {
    "left": true,
@@ -301,23 +121,23 @@
     "outside": 0
    },
    "snap": {
-    "fps": 59.2,
+    "fps": 57.9,
     "p50": 16.7,
     "p95": 16.8,
     "over33": 4,
-    "samples": 1788,
+    "samples": 867,
     "heapMB": 9.54,
-    "rafScheduled": 1788,
+    "rafScheduled": 867,
     "domNodes": 515,
     "intervals": 4,
     "timeouts": 0
    },
-   "round": 10
+   "round": 4
   },
   {
    "left": true,
    "sat": true,
-   "ms": 2561,
+   "ms": 2543,
    "floatingMax": 0,
    "slipMax": 0,
    "duplicate": 0,
@@ -331,18 +151,288 @@
     "outside": 0
    },
    "snap": {
-    "fps": 59.3,
+    "fps": 58.2,
     "p50": 16.7,
     "p95": 16.8,
     "over33": 4,
-    "samples": 1942,
+    "samples": 1020,
     "heapMB": 9.54,
-    "rafScheduled": 1942,
+    "rafScheduled": 1020,
+    "domNodes": 515,
+    "intervals": 4,
+    "timeouts": 0
+   },
+   "round": 5
+  },
+  {
+   "left": true,
+   "sat": true,
+   "ms": 2544,
+   "floatingMax": 0,
+   "slipMax": 0,
+   "duplicate": 0,
+   "orderFail": 0,
+   "cycles": 0,
+   "seated": 8,
+   "poseFail": [],
+   "hud": {
+    "boxes": 8,
+    "overlap": 0,
+    "outside": 0
+   },
+   "snap": {
+    "fps": 58.5,
+    "p50": 16.7,
+    "p95": 16.8,
+    "over33": 4,
+    "samples": 1173,
+    "heapMB": 9.54,
+    "rafScheduled": 1173,
+    "domNodes": 515,
+    "intervals": 4,
+    "timeouts": 0
+   },
+   "round": 6
+  },
+  {
+   "left": true,
+   "sat": true,
+   "ms": 2542,
+   "floatingMax": 0,
+   "slipMax": 0,
+   "duplicate": 0,
+   "orderFail": 0,
+   "cycles": 0,
+   "seated": 8,
+   "poseFail": [],
+   "hud": {
+    "boxes": 8,
+    "overlap": 0,
+    "outside": 0
+   },
+   "snap": {
+    "fps": 58.6,
+    "p50": 16.7,
+    "p95": 16.8,
+    "over33": 4,
+    "samples": 1326,
+    "heapMB": 9.54,
+    "rafScheduled": 1326,
+    "domNodes": 515,
+    "intervals": 4,
+    "timeouts": 0
+   },
+   "round": 7
+  },
+  {
+   "left": true,
+   "sat": true,
+   "ms": 2543,
+   "floatingMax": 0,
+   "slipMax": 0,
+   "duplicate": 0,
+   "orderFail": 0,
+   "cycles": 0,
+   "seated": 8,
+   "poseFail": [],
+   "hud": {
+    "boxes": 8,
+    "overlap": 0,
+    "outside": 0
+   },
+   "snap": {
+    "fps": 58.8,
+    "p50": 16.7,
+    "p95": 16.8,
+    "over33": 4,
+    "samples": 1479,
+    "heapMB": 9.54,
+    "rafScheduled": 1479,
+    "domNodes": 515,
+    "intervals": 4,
+    "timeouts": 0
+   },
+   "round": 8
+  },
+  {
+   "left": true,
+   "sat": true,
+   "ms": 2543,
+   "floatingMax": 0,
+   "slipMax": 0,
+   "duplicate": 0,
+   "orderFail": 0,
+   "cycles": 0,
+   "seated": 8,
+   "poseFail": [],
+   "hud": {
+    "boxes": 8,
+    "overlap": 0,
+    "outside": 0
+   },
+   "snap": {
+    "fps": 58.9,
+    "p50": 16.7,
+    "p95": 16.8,
+    "over33": 4,
+    "samples": 1632,
+    "heapMB": 9.54,
+    "rafScheduled": 1632,
+    "domNodes": 515,
+    "intervals": 4,
+    "timeouts": 0
+   },
+   "round": 9
+  },
+  {
+   "left": true,
+   "sat": true,
+   "ms": 2548,
+   "floatingMax": 0,
+   "slipMax": 0,
+   "duplicate": 0,
+   "orderFail": 0,
+   "cycles": 0,
+   "seated": 8,
+   "poseFail": [],
+   "hud": {
+    "boxes": 8,
+    "overlap": 0,
+    "outside": 0
+   },
+   "snap": {
+    "fps": 59,
+    "p50": 16.7,
+    "p95": 16.8,
+    "over33": 4,
+    "samples": 1785,
+    "heapMB": 9.54,
+    "rafScheduled": 1785,
+    "domNodes": 515,
+    "intervals": 4,
+    "timeouts": 0
+   },
+   "round": 10
+  },
+  {
+   "left": true,
+   "sat": true,
+   "ms": 2584,
+   "floatingMax": 0,
+   "slipMax": 0,
+   "duplicate": 0,
+   "orderFail": 0,
+   "cycles": 0,
+   "seated": 8,
+   "poseFail": [],
+   "hud": {
+    "boxes": 8,
+    "overlap": 0,
+    "outside": 0
+   },
+   "snap": {
+    "fps": 59.1,
+    "p50": 16.7,
+    "p95": 16.8,
+    "over33": 4,
+    "samples": 1941,
+    "heapMB": 9.54,
+    "rafScheduled": 1941,
     "domNodes": 515,
     "intervals": 4,
     "timeouts": 0
    },
    "round": 11
+  },
+  {
+   "left": true,
+   "sat": true,
+   "ms": 2541,
+   "floatingMax": 0,
+   "slipMax": 0,
+   "duplicate": 0,
+   "orderFail": 0,
+   "cycles": 0,
+   "seated": 8,
+   "poseFail": [],
+   "hud": {
+    "boxes": 8,
+    "overlap": 0,
+    "outside": 0
+   },
+   "snap": {
+    "fps": 59.1,
+    "p50": 16.7,
+    "p95": 16.8,
+    "over33": 4,
+    "samples": 2094,
+    "heapMB": 9.54,
+    "rafScheduled": 2094,
+    "domNodes": 515,
+    "intervals": 4,
+    "timeouts": 0
+   },
+   "round": 12
+  },
+  {
+   "left": true,
+   "sat": true,
+   "ms": 2547,
+   "floatingMax": 0,
+   "slipMax": 0,
+   "duplicate": 0,
+   "orderFail": 0,
+   "cycles": 0,
+   "seated": 8,
+   "poseFail": [],
+   "hud": {
+    "boxes": 8,
+    "overlap": 0,
+    "outside": 0
+   },
+   "snap": {
+    "fps": 59.2,
+    "p50": 16.7,
+    "p95": 16.8,
+    "over33": 4,
+    "samples": 2248,
+    "heapMB": 9.54,
+    "rafScheduled": 2248,
+    "domNodes": 515,
+    "intervals": 4,
+    "timeouts": 0
+   },
+   "round": 13
+  },
+  {
+   "left": true,
+   "sat": true,
+   "ms": 2581,
+   "floatingMax": 0,
+   "slipMax": 0,
+   "duplicate": 0,
+   "orderFail": 0,
+   "cycles": 0,
+   "seated": 8,
+   "poseFail": [],
+   "hud": {
+    "boxes": 8,
+    "overlap": 0,
+    "outside": 0
+   },
+   "snap": {
+    "fps": 59.2,
+    "p50": 16.7,
+    "p95": 16.8,
+    "over33": 4,
+    "samples": 2403,
+    "heapMB": 9.54,
+    "rafScheduled": 2403,
+    "domNodes": 515,
+    "intervals": 4,
+    "timeouts": 0
+   },
+   "round": 14
   },
   {
    "left": true,
@@ -365,99 +455,9 @@
     "p50": 16.7,
     "p95": 16.8,
     "over33": 4,
-    "samples": 2095,
+    "samples": 2556,
     "heapMB": 9.54,
-    "rafScheduled": 2095,
-    "domNodes": 515,
-    "intervals": 4,
-    "timeouts": 0
-   },
-   "round": 12
-  },
-  {
-   "left": true,
-   "sat": true,
-   "ms": 2561,
-   "floatingMax": 0,
-   "slipMax": 0,
-   "duplicate": 0,
-   "orderFail": 0,
-   "cycles": 0,
-   "seated": 8,
-   "poseFail": [],
-   "hud": {
-    "boxes": 8,
-    "overlap": 0,
-    "outside": 0
-   },
-   "snap": {
-    "fps": 59.4,
-    "p50": 16.7,
-    "p95": 16.8,
-    "over33": 4,
-    "samples": 2249,
-    "heapMB": 9.54,
-    "rafScheduled": 2249,
-    "domNodes": 515,
-    "intervals": 4,
-    "timeouts": 0
-   },
-   "round": 13
-  },
-  {
-   "left": true,
-   "sat": true,
-   "ms": 2576,
-   "floatingMax": 0,
-   "slipMax": 0,
-   "duplicate": 0,
-   "orderFail": 0,
-   "cycles": 0,
-   "seated": 8,
-   "poseFail": [],
-   "hud": {
-    "boxes": 8,
-    "overlap": 0,
-    "outside": 0
-   },
-   "snap": {
-    "fps": 59.4,
-    "p50": 16.7,
-    "p95": 16.8,
-    "over33": 4,
-    "samples": 2404,
-    "heapMB": 9.54,
-    "rafScheduled": 2404,
-    "domNodes": 515,
-    "intervals": 4,
-    "timeouts": 0
-   },
-   "round": 14
-  },
-  {
-   "left": true,
-   "sat": true,
-   "ms": 2561,
-   "floatingMax": 0,
-   "slipMax": 0,
-   "duplicate": 0,
-   "orderFail": 0,
-   "cycles": 0,
-   "seated": 8,
-   "poseFail": [],
-   "hud": {
-    "boxes": 8,
-    "overlap": 0,
-    "outside": 0
-   },
-   "snap": {
-    "fps": 59.5,
-    "p50": 16.7,
-    "p95": 16.8,
-    "over33": 4,
-    "samples": 2558,
-    "heapMB": 9.54,
-    "rafScheduled": 2558,
+    "rafScheduled": 2556,
     "domNodes": 515,
     "intervals": 4,
     "timeouts": 0
@@ -467,7 +467,7 @@
   {
    "left": true,
    "sat": true,
-   "ms": 2551,
+   "ms": 2543,
    "floatingMax": 0,
    "slipMax": 0,
    "duplicate": 0,
@@ -481,13 +481,13 @@
     "outside": 0
    },
    "snap": {
-    "fps": 59.5,
+    "fps": 59.3,
     "p50": 16.7,
     "p95": 16.8,
     "over33": 4,
-    "samples": 2711,
+    "samples": 2709,
     "heapMB": 9.54,
-    "rafScheduled": 2711,
+    "rafScheduled": 2709,
     "domNodes": 515,
     "intervals": 4,
     "timeouts": 0
@@ -497,7 +497,7 @@
   {
    "left": true,
    "sat": true,
-   "ms": 2553,
+   "ms": 2544,
    "floatingMax": 0,
    "slipMax": 0,
    "duplicate": 0,
@@ -511,13 +511,13 @@
     "outside": 0
    },
    "snap": {
-    "fps": 59.5,
+    "fps": 59.4,
     "p50": 16.7,
     "p95": 16.8,
     "over33": 4,
-    "samples": 2865,
+    "samples": 2862,
     "heapMB": 9.54,
-    "rafScheduled": 2865,
+    "rafScheduled": 2862,
     "domNodes": 515,
     "intervals": 4,
     "timeouts": 0
@@ -527,7 +527,7 @@
   {
    "left": true,
    "sat": true,
-   "ms": 2545,
+   "ms": 2542,
    "floatingMax": 0,
    "slipMax": 0,
    "duplicate": 0,
@@ -547,7 +547,7 @@
     "over33": 0,
     "samples": 3000,
     "heapMB": 9.54,
-    "rafScheduled": 3018,
+    "rafScheduled": 3015,
     "domNodes": 515,
     "intervals": 4,
     "timeouts": 0
@@ -557,7 +557,7 @@
   {
    "left": true,
    "sat": true,
-   "ms": 2560,
+   "ms": 2543,
    "floatingMax": 0,
    "slipMax": 0,
    "duplicate": 0,
@@ -577,7 +577,7 @@
     "over33": 0,
     "samples": 3000,
     "heapMB": 9.54,
-    "rafScheduled": 3172,
+    "rafScheduled": 3168,
     "domNodes": 515,
     "intervals": 4,
     "timeouts": 0
@@ -587,7 +587,7 @@
   {
    "left": true,
    "sat": true,
-   "ms": 2577,
+   "ms": 2543,
    "floatingMax": 0,
    "slipMax": 0,
    "duplicate": 0,
@@ -607,7 +607,7 @@
     "over33": 0,
     "samples": 3000,
     "heapMB": 9.54,
-    "rafScheduled": 3327,
+    "rafScheduled": 3321,
     "domNodes": 515,
     "intervals": 4,
     "timeouts": 0
@@ -622,19 +622,19 @@
   "over33": 0,
   "samples": 3000,
   "heapMB": 9.54,
-  "rafScheduled": 3327,
+  "rafScheduled": 3321,
   "domNodes": 515,
   "intervals": 4,
   "timeouts": 0
  },
  "afterReload": {
-  "fps": 56.6,
+  "fps": 53.2,
   "p50": 16.7,
-  "p95": 16.8,
-  "over33": 1,
-  "samples": 154,
+  "p95": 16.7,
+  "over33": 2,
+  "samples": 153,
   "heapMB": 9.54,
-  "rafScheduled": 155,
+  "rafScheduled": 154,
   "domNodes": 515,
   "intervals": 4,
   "timeouts": 1

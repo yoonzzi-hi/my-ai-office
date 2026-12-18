@@ -101,11 +101,11 @@ def main():
               const t = document.getElementById('f-title');
               t.value = 'D4 검증용 초안';
               t.dispatchEvent(new Event('input', { bubbles: true }));
-              document.querySelector('.seg[data-seg="field"] button[data-v="숏츠"]').click();
+              document.querySelector('.segbar[data-seg="field"] button[data-v="숏츠"]').click();
               await new Promise(r => setTimeout(r, 400));
               out.draftSaved = (JSON.parse(localStorage.getItem('new_task_draft') || '{}').title || '') === 'D4 검증용 초안';
               // KPI + chips rendered
-              out.kpiCount = document.querySelectorAll('#kpis .kpi').length;
+              out.kpiCount = document.querySelectorAll('#res .r').length;
               out.statusChips = document.querySelectorAll('#status-chips .chip').length;
               out.fieldChips = document.querySelectorAll('#field-chips .chip').length;
               // chat toggle
@@ -144,8 +144,8 @@ def main():
               await new Promise(r => setTimeout(r, 1800));
               out.simTasks = window.MYAIOFFICE_V9.tasks().length;
               out.taskCards = document.querySelectorAll('#task-list .task').length;
-              out.kpiAll = document.getElementById('kpi-all').textContent.trim();
-              out.kpiDone = document.getElementById('kpi-done').textContent.trim();
+              out.kpiAll = document.getElementById('list-count').textContent.trim();
+              out.kpiDone = document.getElementById('res-done-n').textContent.trim();
               out.badges = Object.fromEntries(Object.entries(v.state.ui.statuses).map(([k, s]) => [k, s && s.label]));
               v.select('gpt'); v.select('gpt');
               out.gptDetail = (document.getElementById('office-detail').innerText || '').split(String.fromCharCode(10)).join(' | ').slice(0, 140);

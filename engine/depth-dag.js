@@ -53,10 +53,14 @@ export function orderRenderUnits(units, opts = {}) {
   };
 
   // ---- 1. explicit seat-group edges ----
+  const groupPred = new Map(units.map(u => [u.id, []]));
   let groupsApplied = 0;
   for (const grp of (opts.seatGroups || [])) {
     const present = grp.order.filter(id => byId.has(id));
-    teams: for (let i = 0; i < present.length - 1; i++) addEdge(present[i], present[i + 1]);
+    for (let i = 0; i < present.length - 1; i++) {
+      addEdge(present[i], present[i + 1]);
+      groupPred.get(present[i + 1]).push(present[i]);
+    }
     if (present.length > 1) groupsApplied++;
   }
 
@@ -97,14 +101,18 @@ export function orderRenderUnits(units, opts = {}) {
 
   const cycles = [];
   if (order.length !== units.length) {
-    // cycle detection: remaining nodes
-    for (const u of units) {
-      if (!order.includes(u.id)) cycles.push(u.id);
+    // 순환이 생긴 노드는 간선을 무시하고 채우되, 같은 station(그룹) 안의
+    // 앞 부품이 이미 놓인 것을 먼저 고른다 — 의자/사람/상판 순서가 뒤집히지 않게
+    const done = new Set(order);
+    const rest = units.filter(u => !done.has(u.id));
+    while (rest.length) {
+      rest.sort((a, b) => cmpKey(stableKey(a), stableKey(b)));
+      const pick = rest.find(u => groupPred.get(u.id).every(p => done.has(p))) || rest[0];
+      rest.splice(rest.indexOf(pick), 1);
+      done.add(pick.id);
+      order.push(pick.id);
+      cycles.push(pick.id);
     }
-    // debug fallback (preview only, not a release pass)
-    const rest = units.filter(u => !order.includes(u.id))
-      .sort((a, b) => cmpKey(stableKey(a), stableKey(b)));
-    for (const u of rest) order.push(u.id);
   }
 
   let edgeCount = 0;

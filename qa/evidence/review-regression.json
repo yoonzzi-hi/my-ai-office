@@ -1,0 +1,149 @@
+{
+ "root": "/workspace/work/v90/repo",
+ "checks": {
+  "A1_bootTaskFlush": true,
+  "A14_reservationFlag": true,
+  "A5_settlingOrder": true,
+  "A4_cycleKeepsGroupOrder": true,
+  "A9_rosterDomStable": true,
+  "A13c_bubbleFits": true,
+  "A10_pointerCancelRecovers": true,
+  "A11_doubleTapKeepsSelection": true,
+  "A12_autoPersists": true,
+  "A2_swCacheExact": true,
+  "A3_offlineImageNoHtml": true,
+  "noPageErrors": true
+ },
+ "values": {
+  "A1": {
+   "claude": "작업중",
+   "readyBefore": true,
+   "tasks": 1
+  },
+  "A14": {
+   "seatedFlags": [
+    false,
+    "seated"
+   ],
+   "leftFlags": [
+    true,
+    "idle"
+   ]
+  },
+  "A5": {
+   "req": true,
+   "mode": "seated",
+   "order": {
+    "chairBack": 13,
+    "actor": 14,
+    "deskTop": 21,
+    "monitor": 22
+   },
+   "ok": true
+  },
+  "A4": {
+   "order": [
+    "r",
+    "p",
+    "q"
+   ],
+   "cycles": 3
+  },
+  "A9": {
+   "same": true,
+   "count": 8
+  },
+  "A13c": {
+   "boxes": [
+    {
+     "x": 352,
+     "y": 216,
+     "w": 17,
+     "h": 17
+    },
+    {
+     "x": 640,
+     "y": 220,
+     "w": 17,
+     "h": 17
+    },
+    {
+     "x": 224,
+     "y": 279,
+     "w": 17,
+     "h": 17
+    },
+    {
+     "x": 684,
+     "y": 254,
+     "w": 184,
+     "h": 60
+    },
+    {
+     "x": 480,
+     "y": 311,
+     "w": 17,
+     "h": 17
+    },
+    {
+     "x": 704,
+     "y": 334,
+     "w": 17,
+     "h": 17
+    },
+    {
+     "x": 896,
+     "y": 352,
+     "w": 17,
+     "h": 17
+    },
+    {
+     "x": 736,
+     "y": 434,
+     "w": 17,
+     "h": 17
+    }
+   ],
+   "inside": true,
+   "maxW": 184
+  },
+  "A10": {
+   "during": {
+    "gesture": "tap",
+    "ptrs": 1
+   },
+   "after": {
+    "gesture": null,
+    "ptrs": 0
+   },
+   "selected": "gemini"
+  },
+  "A11": {
+   "selected": "pickle",
+   "zoom": 1
+  },
+  "A12": {
+   "stored": "auto",
+   "auto": true,
+   "preset": "am"
+  },
+  "A2": {
+   "keys": [
+    "my-ai-office-pwa-v9-984e06cda1"
+   ],
+   "buildKey": "my-ai-office-pwa-v9-984e06cda1",
+   "manifestBuild": "984e06cda1",
+   "files": 52,
+   "cachedMatchesServed": true,
+   "cachedLen": 145114
+  },
+  "A3": {
+   "rejected": true,
+   "error": "TypeError: Failed to fetch"
+  }
+ },
+ "pageErrors": [],
+ "allPass": true,
+ "passCount": 12,
+ "total": 12
+}
