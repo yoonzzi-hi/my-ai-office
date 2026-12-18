@@ -139,3 +139,20 @@
 2. **D7 §4-1 GAS 실연동**은 이번 범위 밖 — 여전히 `🔴 연결 지연`(Phase 2 옵션 A).
 3. P2 잔여(이번 범위 아님): P2-8 성능 최적화 3종(실기기 병목 확인 후), 교차 검수 추가 제안(모니터 발광 색온도·책상 폭 +10~12%·팬 관성 등).
 4. 실기기(안드로이드) 확인은 이번 변경분(마스크·틴트·AO)에 대해 **미수행** — 다음 실기기 확인 때 밤/비/눈 프리셋과 책상 확대를 함께 봐 주시면 좋다.
+
+---
+
+## 6. 배포·라이브 확인 (GitHub Pages)
+
+| 항목 | 값 |
+|---|---|
+| 커밋 | `e304b04` (`rebuild/v9.0` = `main`, `origin` 동기화) |
+| 라이브 매니페스트 | `https://yoonzzi-hi.github.io/my-ai-office/data/v9/cache-manifest.json` → **build `0787421ee0`** · 파일 **52** |
+| 라이브 자산 | `assets/v9/window-glass-mask.png` 200(4,494B) · `desk-top.png` 200 · `sw.js` `const BUILD = '0787421ee0'` |
+| 라이브 부팅 | `__V9__.ready = true` · `validation.ok = true` · SW active · 캐시 `my-ai-office-pwa-v9-0787421ee0` 1개 |
+| 라이브 프리셋 | am/pm/night/rain/snow 모두 캐릭터 8 + 파츠 32 렌더 |
+| 라이브 오류 | 콘솔 0 / 페이지 0 / 요청 0 |
+| 증거 | `qa/evidence/p2-live-{am,pm,night,rain,snow}.png` · 도구 `tools/live_p2_check.py` |
+| 보존 | `archive/v8.4` = 태그 `v8.4` = `420b263` **무변경** (푸시·태그 이동 없음) |
+
+> Pages 반영 시점: `main` 푸시 후 약 60~80초 뒤 매니페스트가 `087bbaf921 → 0787421ee0`으로 바뀌는 것을 폴링으로 확인했다.
