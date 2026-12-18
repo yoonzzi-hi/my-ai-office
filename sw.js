@@ -14,7 +14,7 @@ const PREFIX = 'my-ai-office-pwa-v9-';
 const MANIFEST_URL = 'data/v9/cache-manifest.json';
 // build marker — bumped together with data/v9/cache-manifest.json so a new
 // build also re-installs this worker (a byte-identical sw.js is never re-run)
-const BUILD = '984e06cda1';
+const BUILD = '7e27cc238e';
 let CACHE_NAME = PREFIX + BUILD;
 
 self.addEventListener('install', (event) => {

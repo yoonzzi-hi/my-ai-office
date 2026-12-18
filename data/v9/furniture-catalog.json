@@ -1,394 +1,2857 @@
 {
-  "schemaVersion": 1,
-  "catalogVersion": "v9-catalog-002",
-  "defs": [
-    {
-      "id": "desk-a",
-      "name": "업무 데스크 A (허니 오크)",
-      "variants": {
-        "SW": {
-          "footprint": {
-            "w": 2,
-            "d": 1
-          },
-          "colliders": [
-            {
-              "x": 0,
-              "y": 0,
-              "w": 2,
-              "d": 1
-            },
-            {
-              "x": 0.2,
-              "y": -0.45,
-              "w": 0.6,
-              "d": 0.5
-            }
-          ],
-          "parts": [
-            {
-              "id": "chair-back",
-              "role": "chair",
-              "src": "assets/v9/furniture/desk-a/chair-back.png",
-              "size": {
-                "w": 320,
-                "h": 256
-              },
-              "anchorPx": {
-                "x": 160,
-                "y": 214
-              },
-              "local": {
-                "x": 0.5,
-                "y": 0.0,
-                "z": 0
-              },
-              "bounds": {
-                "minX": 0.15,
-                "maxX": 0.85,
-                "minY": -0.45,
-                "maxY": 0.35,
-                "minZ": 0.3,
-                "maxZ": 0.97
-              },
-              "localOrder": 10,
-              "note": "의자 등받이(뒤). anchor = 좌석 ground point"
-            },
-            {
-              "id": "chair-seat",
-              "role": "chair",
-              "src": "assets/v9/furniture/desk-a/chair-seat.png",
-              "size": {
-                "w": 320,
-                "h": 256
-              },
-              "anchorPx": {
-                "x": 160,
-                "y": 214
-              },
-              "local": {
-                "x": 0.5,
-                "y": 0.0,
-                "z": 0
-              },
-              "bounds": {
-                "minX": 0.15,
-                "maxX": 0.85,
-                "minY": -0.45,
-                "maxY": 0.3,
-                "minZ": 0,
-                "maxZ": 0.32
-              },
-              "localOrder": 22,
-              "note": "의자 좌판 앞면·다리. 착석 캐릭터 뒤(=화면 앞)에 그려 엉덩이 접점을 가린다"
-            },
-            {
-              "id": "desk-top",
-              "role": "desk",
-              "src": "assets/v9/furniture/desk-a/desk-top.png",
-              "size": {
-                "w": 320,
-                "h": 256
-              },
-              "anchorPx": {
-                "x": 160,
-                "y": 214
-              },
-              "local": {
-                "x": 1.0,
-                "y": 0.5,
-                "z": 0
-              },
-              "bounds": {
-                "minX": 0,
-                "maxX": 2,
-                "minY": 0,
-                "maxY": 1,
-                "minZ": 0,
-                "maxZ": 0.59
-              },
-              "localOrder": 30,
-              "note": "책상 상판 + 앞면 두께 + 다리. anchor = footprint ground center, top surface z=0.50"
-            },
-            {
-              "id": "monitor",
-              "role": "monitor",
-              "src": "assets/v9/furniture/desk-a/monitor.png",
-              "size": {
-                "w": 320,
-                "h": 256
-              },
-              "anchorPx": {
-                "x": 160,
-                "y": 214
-              },
-              "local": {
-                "x": 0.35,
-                "y": 0.65,
-                "z": 0.5
-              },
-              "bounds": {
-                "minX": 0.2,
-                "maxX": 0.5,
-                "minY": 0.5,
-                "maxY": 0.8,
-                "minZ": 0.5,
-                "maxZ": 1.06
-              },
-              "localOrder": 40,
-              "emissive": {
-                "color": "#FFE27A",
-                "radiusPx": 46
-              },
-              "note": "모니터 받침+본체(뒷면). anchor = 책상 상면(z=0.5) 위 받침 하단"
-            }
-          ],
-          "slots": [
-            {
-              "id": "seat_1",
-              "groundLocal": {
-                "x": 0.5,
-                "y": 0.0
-              },
-              "seatHeightPx": 28.8,
-              "pxOffset": {
-                "x": 0,
-                "y": 0
-              },
-              "entryLocal": {
-                "x": 0.5,
-                "y": -1.4
-              },
-              "facing": "SW",
-              "capacity": 1
-            }
-          ],
-          "order": [
-            "chair-back",
-            "actor:seat_1",
-            "chair-seat",
-            "desk-top",
-            "monitor"
-          ],
-          "ao": {
-            "note": "접지 그림자(AO): 다리 밑 타이트 타원 4개 + 상판 아래 몸체 풀. local 좌표는 인스턴스 원점 기준.",
-            "legs": [
-              [
-                0.18,
-                0.18
-              ],
-              [
-                1.82,
-                0.18
-              ],
-              [
-                0.18,
-                0.82
-              ],
-              [
-                1.82,
-                0.82
-              ]
-            ],
-            "legRadiusPx": 10.5,
-            "legAlphaScale": 1.9,
-            "bodyPool": true
-          }
-        }
+ "schemaVersion": 1,
+ "catalogVersion": "v9-catalog-003",
+ "defs": [
+  {
+   "id": "desk-ai-1",
+   "name": "AI 업무 데스크 1",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.9,
+      "d": 1.0
+     },
+     "colliders": [
+      {
+       "x": -0.89,
+       "y": 0.44,
+       "w": 1.62,
+       "d": 0.8
+      },
+      {
+       "x": -0.32,
+       "y": -0.32,
+       "w": 0.64,
+       "d": 0.64
       }
-    },
-    {
-      "id": "desk-b",
-      "name": "대표실 데스크 B (월넛)",
-      "variants": {
-        "SW": {
-          "footprint": {
-            "w": 2,
-            "d": 1
-          },
-          "colliders": [
-            {
-              "x": 0,
-              "y": 0,
-              "w": 2,
-              "d": 1
-            },
-            {
-              "x": 0.2,
-              "y": -0.45,
-              "w": 0.6,
-              "d": 0.5
-            }
-          ],
-          "parts": [
-            {
-              "id": "chair-back",
-              "role": "chair",
-              "src": "assets/v9/furniture/desk-b/chair-back.png",
-              "size": {
-                "w": 320,
-                "h": 256
-              },
-              "anchorPx": {
-                "x": 160,
-                "y": 214
-              },
-              "local": {
-                "x": 0.5,
-                "y": 0.0,
-                "z": 0
-              },
-              "bounds": {
-                "minX": 0.15,
-                "maxX": 0.85,
-                "minY": -0.45,
-                "maxY": 0.35,
-                "minZ": 0.3,
-                "maxZ": 0.97
-              },
-              "localOrder": 10,
-              "note": "의자 등받이(뒤). anchor = 좌석 ground point"
-            },
-            {
-              "id": "chair-seat",
-              "role": "chair",
-              "src": "assets/v9/furniture/desk-b/chair-seat.png",
-              "size": {
-                "w": 320,
-                "h": 256
-              },
-              "anchorPx": {
-                "x": 160,
-                "y": 214
-              },
-              "local": {
-                "x": 0.5,
-                "y": 0.0,
-                "z": 0
-              },
-              "bounds": {
-                "minX": 0.15,
-                "maxX": 0.85,
-                "minY": -0.45,
-                "maxY": 0.3,
-                "minZ": 0,
-                "maxZ": 0.32
-              },
-              "localOrder": 22,
-              "note": "의자 좌판 앞면·다리. 착석 캐릭터 뒤(=화면 앞)에 그려 엉덩이 접점을 가린다"
-            },
-            {
-              "id": "desk-top",
-              "role": "desk",
-              "src": "assets/v9/furniture/desk-b/desk-top.png",
-              "size": {
-                "w": 320,
-                "h": 256
-              },
-              "anchorPx": {
-                "x": 160,
-                "y": 214
-              },
-              "local": {
-                "x": 1.0,
-                "y": 0.5,
-                "z": 0
-              },
-              "bounds": {
-                "minX": 0,
-                "maxX": 2,
-                "minY": 0,
-                "maxY": 1,
-                "minZ": 0,
-                "maxZ": 0.59
-              },
-              "localOrder": 30
-            },
-            {
-              "id": "monitor",
-              "role": "monitor",
-              "src": "assets/v9/furniture/desk-b/monitor.png",
-              "size": {
-                "w": 320,
-                "h": 256
-              },
-              "anchorPx": {
-                "x": 160,
-                "y": 214
-              },
-              "local": {
-                "x": 0.35,
-                "y": 0.65,
-                "z": 0.5
-              },
-              "bounds": {
-                "minX": 0.2,
-                "maxX": 0.5,
-                "minY": 0.5,
-                "maxY": 0.8,
-                "minZ": 0.5,
-                "maxZ": 1.06
-              },
-              "localOrder": 40,
-              "emissive": {
-                "color": "#FFE27A",
-                "radiusPx": 46
-              }
-            }
-          ],
-          "slots": [
-            {
-              "id": "seat_1",
-              "groundLocal": {
-                "x": 0.5,
-                "y": 0.0
-              },
-              "seatHeightPx": 28.8,
-              "pxOffset": {
-                "x": 0,
-                "y": 0
-              },
-              "entryLocal": {
-                "x": 0.5,
-                "y": -1.4
-              },
-              "facing": "SW",
-              "capacity": 1
-            }
-          ],
-          "order": [
-            "chair-back",
-            "actor:seat_1",
-            "chair-seat",
-            "desk-top",
-            "monitor"
-          ],
-          "ao": {
-            "note": "접지 그림자(AO): 다리 밑 타이트 타원 4개 + 상판 아래 몸체 풀. local 좌표는 인스턴스 원점 기준.",
-            "legs": [
-              [
-                0.18,
-                0.18
-              ],
-              [
-                1.82,
-                0.18
-              ],
-              [
-                0.18,
-                0.82
-              ],
-              [
-                1.82,
-                0.82
-              ]
-            ],
-            "legRadiusPx": 10.5,
-            "legAlphaScale": 1.9,
-            "bodyPool": true
-          }
-        }
+     ],
+     "noShadow": true,
+     "parts": [
+      {
+       "id": "chair-back",
+       "src": "assets/v9/furniture/desk-ai-1/chair-back.png",
+       "size": {
+        "w": 93,
+        "h": 92
+       },
+       "anchorPx": {
+        "x": 68.91,
+        "y": 48.58
+       },
+       "local": {
+        "x": -0.0013,
+        "y": 0.0004,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 10,
+       "bounds": {
+        "minX": -2.57,
+        "maxX": 1.72,
+        "minY": -1.87,
+        "maxY": 2.42,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       }
+      },
+      {
+       "id": "chair-seat",
+       "src": "assets/v9/furniture/desk-ai-1/chair-seat.png",
+       "size": {
+        "w": 93,
+        "h": 92
+       },
+       "anchorPx": {
+        "x": 68.91,
+        "y": 48.58
+       },
+       "local": {
+        "x": -0.0013,
+        "y": 0.0004,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 22,
+       "bounds": {
+        "minX": -2.57,
+        "maxX": 1.72,
+        "minY": -1.87,
+        "maxY": 2.42,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       }
+      },
+      {
+       "id": "desk",
+       "src": "assets/v9/furniture/desk-ai-1/desk.png",
+       "size": {
+        "w": 93,
+        "h": 92
+       },
+       "anchorPx": {
+        "x": 68.91,
+        "y": 48.58
+       },
+       "local": {
+        "x": -0.0013,
+        "y": 0.0004,
+        "z": 0
+       },
+       "role": "desk",
+       "localOrder": 30,
+       "bounds": {
+        "minX": -2.57,
+        "maxX": 1.72,
+        "minY": -1.87,
+        "maxY": 2.42,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "emissive": {
+        "cx": 28.3,
+        "cy": 32.5,
+        "radiusPx": 34
+       },
+       "note": "책상 상판+모니터(합성)."
       }
+     ],
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 25.943396226415093,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": -0.94,
+        "y": -0.16
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
+     "order": [
+      "chair-back",
+      "actor:seat_1",
+      "chair-seat",
+      "desk"
+     ],
+     "ao": {
+      "note": "접지 그림자는 배경 그림에 포함(noShadow).",
+      "legs": [],
+      "bodyPool": false
+     }
     }
-  ]
+   }
+  },
+  {
+   "id": "desk-ai-2",
+   "name": "AI 업무 데스크 2",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.9,
+      "d": 1.0
+     },
+     "colliders": [
+      {
+       "x": -0.88,
+       "y": 0.44,
+       "w": 1.62,
+       "d": 0.8
+      },
+      {
+       "x": -0.32,
+       "y": -0.32,
+       "w": 0.64,
+       "d": 0.64
+      }
+     ],
+     "noShadow": true,
+     "parts": [
+      {
+       "id": "chair-back",
+       "src": "assets/v9/furniture/desk-ai-2/chair-back.png",
+       "size": {
+        "w": 92,
+        "h": 90
+       },
+       "anchorPx": {
+        "x": 68.13,
+        "y": 48.55
+       },
+       "local": {
+        "x": 0.0035,
+        "y": -0.0018,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 10,
+       "bounds": {
+        "minX": -2.56,
+        "maxX": 1.64,
+        "minY": -1.87,
+        "maxY": 2.33,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       }
+      },
+      {
+       "id": "chair-seat",
+       "src": "assets/v9/furniture/desk-ai-2/chair-seat.png",
+       "size": {
+        "w": 92,
+        "h": 90
+       },
+       "anchorPx": {
+        "x": 68.13,
+        "y": 48.55
+       },
+       "local": {
+        "x": 0.0035,
+        "y": -0.0018,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 22,
+       "bounds": {
+        "minX": -2.56,
+        "maxX": 1.64,
+        "minY": -1.87,
+        "maxY": 2.33,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       }
+      },
+      {
+       "id": "desk",
+       "src": "assets/v9/furniture/desk-ai-2/desk.png",
+       "size": {
+        "w": 92,
+        "h": 90
+       },
+       "anchorPx": {
+        "x": 68.13,
+        "y": 48.55
+       },
+       "local": {
+        "x": 0.0035,
+        "y": -0.0018,
+        "z": 0
+       },
+       "role": "desk",
+       "localOrder": 30,
+       "bounds": {
+        "minX": -2.56,
+        "maxX": 1.64,
+        "minY": -1.87,
+        "maxY": 2.33,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "emissive": {
+        "cx": 28.3,
+        "cy": 32.5,
+        "radiusPx": 34
+       },
+       "note": "책상 상판+모니터(합성)."
+      }
+     ],
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 25.943396226415093,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": -1.0,
+        "y": -0.22
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
+     "order": [
+      "chair-back",
+      "actor:seat_1",
+      "chair-seat",
+      "desk"
+     ],
+     "ao": {
+      "note": "접지 그림자는 배경 그림에 포함(noShadow).",
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "desk-ai-3",
+   "name": "AI 업무 데스크 3",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.9,
+      "d": 1.0
+     },
+     "colliders": [
+      {
+       "x": -0.88,
+       "y": 0.45,
+       "w": 1.62,
+       "d": 0.8
+      },
+      {
+       "x": -0.32,
+       "y": -0.32,
+       "w": 0.64,
+       "d": 0.64
+      }
+     ],
+     "noShadow": true,
+     "parts": [
+      {
+       "id": "chair-back",
+       "src": "assets/v9/furniture/desk-ai-3/chair-back.png",
+       "size": {
+        "w": 93,
+        "h": 91
+       },
+       "anchorPx": {
+        "x": 68.87,
+        "y": 49.0
+       },
+       "local": {
+        "x": 0.0011,
+        "y": 0.0039,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 10,
+       "bounds": {
+        "minX": -2.56,
+        "maxX": 1.67,
+        "minY": -1.87,
+        "maxY": 2.36,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       }
+      },
+      {
+       "id": "chair-seat",
+       "src": "assets/v9/furniture/desk-ai-3/chair-seat.png",
+       "size": {
+        "w": 93,
+        "h": 91
+       },
+       "anchorPx": {
+        "x": 68.87,
+        "y": 49.0
+       },
+       "local": {
+        "x": 0.0011,
+        "y": 0.0039,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 22,
+       "bounds": {
+        "minX": -2.56,
+        "maxX": 1.67,
+        "minY": -1.87,
+        "maxY": 2.36,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       }
+      },
+      {
+       "id": "desk",
+       "src": "assets/v9/furniture/desk-ai-3/desk.png",
+       "size": {
+        "w": 93,
+        "h": 91
+       },
+       "anchorPx": {
+        "x": 68.87,
+        "y": 49.0
+       },
+       "local": {
+        "x": 0.0011,
+        "y": 0.0039,
+        "z": 0
+       },
+       "role": "desk",
+       "localOrder": 30,
+       "bounds": {
+        "minX": -2.56,
+        "maxX": 1.67,
+        "minY": -1.87,
+        "maxY": 2.36,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "emissive": {
+        "cx": 28.3,
+        "cy": 32.5,
+        "radiusPx": 34
+       },
+       "note": "책상 상판+모니터(합성)."
+      }
+     ],
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 25.943396226415093,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": -0.7,
+        "y": 1.83
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
+     "order": [
+      "chair-back",
+      "actor:seat_1",
+      "chair-seat",
+      "desk"
+     ],
+     "ao": {
+      "note": "접지 그림자는 배경 그림에 포함(noShadow).",
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "desk-ai-4",
+   "name": "AI 업무 데스크 4",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.9,
+      "d": 1.0
+     },
+     "colliders": [
+      {
+       "x": -0.9,
+       "y": 0.45,
+       "w": 1.63,
+       "d": 0.81
+      },
+      {
+       "x": -0.32,
+       "y": -0.32,
+       "w": 0.64,
+       "d": 0.64
+      }
+     ],
+     "noShadow": true,
+     "parts": [
+      {
+       "id": "chair-back",
+       "src": "assets/v9/furniture/desk-ai-4/chair-back.png",
+       "size": {
+        "w": 94,
+        "h": 101
+       },
+       "anchorPx": {
+        "x": 69.66,
+        "y": 48.83
+       },
+       "local": {
+        "x": -0.0006,
+        "y": 0.0025,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 10,
+       "bounds": {
+        "minX": -2.58,
+        "maxX": 1.99,
+        "minY": -1.87,
+        "maxY": 2.7,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       }
+      },
+      {
+       "id": "chair-seat",
+       "src": "assets/v9/furniture/desk-ai-4/chair-seat.png",
+       "size": {
+        "w": 94,
+        "h": 101
+       },
+       "anchorPx": {
+        "x": 69.66,
+        "y": 48.83
+       },
+       "local": {
+        "x": -0.0006,
+        "y": 0.0025,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 22,
+       "bounds": {
+        "minX": -2.58,
+        "maxX": 1.99,
+        "minY": -1.87,
+        "maxY": 2.7,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       }
+      },
+      {
+       "id": "desk",
+       "src": "assets/v9/furniture/desk-ai-4/desk.png",
+       "size": {
+        "w": 94,
+        "h": 101
+       },
+       "anchorPx": {
+        "x": 69.66,
+        "y": 48.83
+       },
+       "local": {
+        "x": -0.0006,
+        "y": 0.0025,
+        "z": 0
+       },
+       "role": "desk",
+       "localOrder": 30,
+       "bounds": {
+        "minX": -2.58,
+        "maxX": 1.99,
+        "minY": -1.87,
+        "maxY": 2.7,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "emissive": {
+        "cx": 28.3,
+        "cy": 32.5,
+        "radiusPx": 34
+       },
+       "note": "책상 상판+모니터(합성)."
+      }
+     ],
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 25.943396226415093,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": 0.76,
+        "y": -0.31
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
+     "order": [
+      "chair-back",
+      "actor:seat_1",
+      "chair-seat",
+      "desk"
+     ],
+     "ao": {
+      "note": "접지 그림자는 배경 그림에 포함(noShadow).",
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "desk-ai-5",
+   "name": "AI 업무 데스크 5",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.9,
+      "d": 1.0
+     },
+     "colliders": [
+      {
+       "x": -0.92,
+       "y": 0.44,
+       "w": 1.67,
+       "d": 0.85
+      },
+      {
+       "x": -0.32,
+       "y": -0.32,
+       "w": 0.64,
+       "d": 0.64
+      }
+     ],
+     "noShadow": true,
+     "parts": [
+      {
+       "id": "chair-back",
+       "src": "assets/v9/furniture/desk-ai-5/chair-back.png",
+       "size": {
+        "w": 96,
+        "h": 105
+       },
+       "anchorPx": {
+        "x": 71.0,
+        "y": 48.68
+       },
+       "local": {
+        "x": 0.0037,
+        "y": -0.0013,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 10,
+       "bounds": {
+        "minX": -2.61,
+        "maxX": 2.13,
+        "minY": -1.89,
+        "maxY": 2.84,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       }
+      },
+      {
+       "id": "chair-seat",
+       "src": "assets/v9/furniture/desk-ai-5/chair-seat.png",
+       "size": {
+        "w": 96,
+        "h": 105
+       },
+       "anchorPx": {
+        "x": 71.0,
+        "y": 48.68
+       },
+       "local": {
+        "x": 0.0037,
+        "y": -0.0013,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 22,
+       "bounds": {
+        "minX": -2.61,
+        "maxX": 2.13,
+        "minY": -1.89,
+        "maxY": 2.84,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       }
+      },
+      {
+       "id": "desk",
+       "src": "assets/v9/furniture/desk-ai-5/desk.png",
+       "size": {
+        "w": 96,
+        "h": 105
+       },
+       "anchorPx": {
+        "x": 71.0,
+        "y": 48.68
+       },
+       "local": {
+        "x": 0.0037,
+        "y": -0.0013,
+        "z": 0
+       },
+       "role": "desk",
+       "localOrder": 30,
+       "bounds": {
+        "minX": -2.61,
+        "maxX": 2.13,
+        "minY": -1.89,
+        "maxY": 2.84,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "emissive": {
+        "cx": 28.3,
+        "cy": 32.5,
+        "radiusPx": 34
+       },
+       "note": "책상 상판+모니터(합성)."
+      }
+     ],
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 25.943396226415093,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": 1.17,
+        "y": -0.46
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
+     "order": [
+      "chair-back",
+      "actor:seat_1",
+      "chair-seat",
+      "desk"
+     ],
+     "ao": {
+      "note": "접지 그림자는 배경 그림에 포함(noShadow).",
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "desk-ai-6",
+   "name": "AI 업무 데스크 6",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.9,
+      "d": 1.0
+     },
+     "colliders": [
+      {
+       "x": -0.93,
+       "y": 0.44,
+       "w": 1.67,
+       "d": 0.85
+      },
+      {
+       "x": -0.32,
+       "y": -0.32,
+       "w": 0.64,
+       "d": 0.64
+      }
+     ],
+     "noShadow": true,
+     "parts": [
+      {
+       "id": "chair-back",
+       "src": "assets/v9/furniture/desk-ai-6/chair-back.png",
+       "size": {
+        "w": 96,
+        "h": 104
+       },
+       "anchorPx": {
+        "x": 71.0,
+        "y": 48.45
+       },
+       "local": {
+        "x": -0.0046,
+        "y": 0.0029,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 10,
+       "bounds": {
+        "minX": -2.61,
+        "maxX": 2.09,
+        "minY": -1.88,
+        "maxY": 2.82,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       }
+      },
+      {
+       "id": "chair-seat",
+       "src": "assets/v9/furniture/desk-ai-6/chair-seat.png",
+       "size": {
+        "w": 96,
+        "h": 104
+       },
+       "anchorPx": {
+        "x": 71.0,
+        "y": 48.45
+       },
+       "local": {
+        "x": -0.0046,
+        "y": 0.0029,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 22,
+       "bounds": {
+        "minX": -2.61,
+        "maxX": 2.09,
+        "minY": -1.88,
+        "maxY": 2.82,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       }
+      },
+      {
+       "id": "desk",
+       "src": "assets/v9/furniture/desk-ai-6/desk.png",
+       "size": {
+        "w": 96,
+        "h": 104
+       },
+       "anchorPx": {
+        "x": 71.0,
+        "y": 48.45
+       },
+       "local": {
+        "x": -0.0046,
+        "y": 0.0029,
+        "z": 0
+       },
+       "role": "desk",
+       "localOrder": 30,
+       "bounds": {
+        "minX": -2.61,
+        "maxX": 2.09,
+        "minY": -1.88,
+        "maxY": 2.82,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "emissive": {
+        "cx": 28.3,
+        "cy": 32.5,
+        "radiusPx": 34
+       },
+       "note": "책상 상판+모니터(합성)."
+      }
+     ],
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 25.943396226415093,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": 0.2,
+        "y": 1.77
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
+     "order": [
+      "chair-back",
+      "actor:seat_1",
+      "chair-seat",
+      "desk"
+     ],
+     "ao": {
+      "note": "접지 그림자는 배경 그림에 포함(noShadow).",
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "desk-ceo-1",
+   "name": "대표실 데스크 1",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 2.1,
+      "d": 1.4
+     },
+     "colliders": [
+      {
+       "x": -1.17,
+       "y": 0.25,
+       "w": 1.86,
+       "d": 1.33
+      },
+      {
+       "x": -0.34,
+       "y": -0.34,
+       "w": 0.68,
+       "d": 0.68
+      }
+     ],
+     "noShadow": true,
+     "parts": [
+      {
+       "id": "chair-back",
+       "src": "assets/v9/furniture/desk-ceo-1/chair-back.png",
+       "size": {
+        "w": 126,
+        "h": 92
+       },
+       "anchorPx": {
+        "x": 95.13,
+        "y": 51.11
+       },
+       "local": {
+        "x": -0.0038,
+        "y": -0.0042,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 10,
+       "bounds": {
+        "minX": -3.07,
+        "maxX": 1.74,
+        "minY": -2.07,
+        "maxY": 2.74,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       }
+      },
+      {
+       "id": "chair-seat",
+       "src": "assets/v9/furniture/desk-ceo-1/chair-seat.png",
+       "size": {
+        "w": 126,
+        "h": 92
+       },
+       "anchorPx": {
+        "x": 95.13,
+        "y": 51.11
+       },
+       "local": {
+        "x": -0.0038,
+        "y": -0.0042,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 22,
+       "bounds": {
+        "minX": -3.07,
+        "maxX": 1.74,
+        "minY": -2.07,
+        "maxY": 2.74,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       }
+      },
+      {
+       "id": "desk",
+       "src": "assets/v9/furniture/desk-ceo-1/desk.png",
+       "size": {
+        "w": 126,
+        "h": 92
+       },
+       "anchorPx": {
+        "x": 95.13,
+        "y": 51.11
+       },
+       "local": {
+        "x": -0.0038,
+        "y": -0.0042,
+        "z": 0
+       },
+       "role": "desk",
+       "localOrder": 30,
+       "bounds": {
+        "minX": -3.07,
+        "maxX": 1.74,
+        "minY": -2.07,
+        "maxY": 2.74,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "대표실 책상 상판+모니터."
+      }
+     ],
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 26.41509433962264,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": 0.1,
+        "y": 2.51
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
+     "order": [
+      "chair-back",
+      "actor:seat_1",
+      "chair-seat",
+      "desk"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "desk-ceo-2",
+   "name": "대표실 데스크 2",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 2.1,
+      "d": 1.4
+     },
+     "colliders": [
+      {
+       "x": -0.66,
+       "y": 0.42,
+       "w": 2.3,
+       "d": 1.59
+      },
+      {
+       "x": -0.34,
+       "y": -0.34,
+       "w": 0.68,
+       "d": 0.68
+      }
+     ],
+     "noShadow": true,
+     "parts": [
+      {
+       "id": "chair-back",
+       "src": "assets/v9/furniture/desk-ceo-2/chair-back.png",
+       "size": {
+        "w": 140,
+        "h": 109
+       },
+       "anchorPx": {
+        "x": 96.15,
+        "y": 55.06
+       },
+       "local": {
+        "x": 0.0004,
+        "y": -0.0043,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 10,
+       "bounds": {
+        "minX": -3.2,
+        "maxX": 2.36,
+        "minY": -2.39,
+        "maxY": 3.16,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       }
+      },
+      {
+       "id": "chair-seat",
+       "src": "assets/v9/furniture/desk-ceo-2/chair-seat.png",
+       "size": {
+        "w": 140,
+        "h": 109
+       },
+       "anchorPx": {
+        "x": 96.15,
+        "y": 55.06
+       },
+       "local": {
+        "x": 0.0004,
+        "y": -0.0043,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 22,
+       "bounds": {
+        "minX": -3.2,
+        "maxX": 2.36,
+        "minY": -2.39,
+        "maxY": 3.16,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       }
+      },
+      {
+       "id": "desk",
+       "src": "assets/v9/furniture/desk-ceo-2/desk.png",
+       "size": {
+        "w": 140,
+        "h": 109
+       },
+       "anchorPx": {
+        "x": 96.15,
+        "y": 55.06
+       },
+       "local": {
+        "x": 0.0004,
+        "y": -0.0043,
+        "z": 0
+       },
+       "role": "desk",
+       "localOrder": 30,
+       "bounds": {
+        "minX": -3.2,
+        "maxX": 2.36,
+        "minY": -2.39,
+        "maxY": 3.16,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "대표실 책상 상판+모니터."
+      }
+     ],
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 26.41509433962264,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": -0.16,
+        "y": -0.91
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
+     "order": [
+      "chair-back",
+      "actor:seat_1",
+      "chair-seat",
+      "desk"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "collab-table",
+   "name": "6인 타원형 단체 테이블",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 3.4,
+      "d": 2.2
+     },
+     "colliders": [
+      {
+       "x": -1.52,
+       "y": -1.43,
+       "w": 3.08,
+       "d": 2.93
+      }
+     ],
+     "noShadow": true,
+     "parts": [
+      {
+       "id": "chairs-far",
+       "src": "assets/v9/furniture/collab-table/chairs-far.png",
+       "size": {
+        "w": 162,
+        "h": 104
+       },
+       "anchorPx": {
+        "x": 81.0,
+        "y": 103.0
+       },
+       "local": {
+        "x": -0.6606,
+        "y": -0.1119,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 8,
+       "bounds": {
+        "minX": -5.13,
+        "maxX": 0.6,
+        "minY": -4.58,
+        "maxY": 1.15,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "원거리 의자 3개(테이블 뒤)."
+      },
+      {
+       "id": "table",
+       "src": "assets/v9/furniture/collab-table/table.png",
+       "size": {
+        "w": 145,
+        "h": 105
+       },
+       "anchorPx": {
+        "x": 70.42,
+        "y": 95.28
+       },
+       "local": {
+        "x": -0.0047,
+        "y": -0.0001,
+        "z": 0
+       },
+       "role": "desk",
+       "localOrder": 30,
+       "bounds": {
+        "minX": -4.04,
+        "maxX": 1.45,
+        "minY": -4.11,
+        "maxY": 1.39,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "6인 타원형 단체 테이블."
+      },
+      {
+       "id": "chairs-near",
+       "src": "assets/v9/furniture/collab-table/chairs-near.png",
+       "size": {
+        "w": 166,
+        "h": 95
+       },
+       "anchorPx": {
+        "x": 55.42,
+        "y": 61.28
+       },
+       "local": {
+        "x": -0.0047,
+        "y": -0.0001,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 50,
+       "bounds": {
+        "minX": -2.75,
+        "maxX": 2.75,
+        "minY": -3.61,
+        "maxY": 1.89,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "근거리 의자 3개(테이블 앞)."
+      }
+     ],
+     "slots": [
+      {
+       "id": "seat_tl",
+       "groundLocal": {
+        "x": -2.75,
+        "y": -1.03
+       },
+       "seatHeightPx": 25.943396226415093,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": -2.77,
+        "y": -0.94
+       },
+       "facing": "SW",
+       "capacity": 1
+      },
+      {
+       "id": "seat_tr",
+       "groundLocal": {
+        "x": -1.21,
+        "y": -2.09
+       },
+       "seatHeightPx": 25.943396226415093,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": -1.27,
+        "y": -1.94
+       },
+       "facing": "SW",
+       "capacity": 1
+      },
+      {
+       "id": "seat_l",
+       "groundLocal": {
+        "x": -1.7,
+        "y": 0.52
+       },
+       "seatHeightPx": 25.943396226415093,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": -2.27,
+        "y": 0.06
+       },
+       "facing": "SW",
+       "capacity": 1
+      },
+      {
+       "id": "seat_r",
+       "groundLocal": {
+        "x": 1.17,
+        "y": -1.18
+       },
+       "seatHeightPx": 25.943396226415093,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": 1.23,
+        "y": -1.94
+       },
+       "facing": "SW",
+       "capacity": 1
+      },
+      {
+       "id": "seat_bl",
+       "groundLocal": {
+        "x": 0.04,
+        "y": 0.66
+       },
+       "seatHeightPx": 25.943396226415093,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": 0.23,
+        "y": 2.06
+       },
+       "facing": "SW",
+       "capacity": 1
+      },
+      {
+       "id": "seat_br",
+       "groundLocal": {
+        "x": 1.25,
+        "y": -0.01
+       },
+       "seatHeightPx": 25.943396226415093,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": 2.23,
+        "y": 0.06
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
+     "order": [
+      "chairs-far",
+      "actor:seat_tl",
+      "actor:seat_tr",
+      "actor:seat_l",
+      "table",
+      "actor:seat_r",
+      "actor:seat_bl",
+      "actor:seat_br",
+      "chairs-near"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "pantry-bar",
+   "name": "탕비실 바테이블",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 2.4,
+      "d": 0.9
+     },
+     "colliders": [
+      {
+       "x": -1.1,
+       "y": -1.1,
+       "w": 2.21,
+       "d": 2.21
+      }
+     ],
+     "noShadow": true,
+     "parts": [
+      {
+       "id": "bar",
+       "src": "assets/v9/furniture/pantry-bar/bar.png",
+       "size": {
+        "w": 168,
+        "h": 99
+       },
+       "anchorPx": {
+        "x": 82.66,
+        "y": 84.92
+       },
+       "local": {
+        "x": 0.0023,
+        "y": 0.0029,
+        "z": 0
+       },
+       "role": "desk",
+       "localOrder": 24,
+       "bounds": {
+        "minX": -3.9,
+        "maxX": 1.74,
+        "minY": -3.95,
+        "maxY": 1.7,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "탕비실 바테이블(꽃병 포함)."
+      }
+     ],
+     "slots": [],
+     "order": [
+      "bar"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "pantry-stool-1",
+   "name": "탕비실 스툴",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 0.8,
+      "d": 0.8
+     },
+     "colliders": [
+      {
+       "x": -0.3,
+       "y": -0.3,
+       "w": 0.6,
+       "d": 0.6
+      }
+     ],
+     "noShadow": true,
+     "parts": [
+      {
+       "id": "stool",
+       "src": "assets/v9/furniture/pantry-stool-1/stool.png",
+       "size": {
+        "w": 66,
+        "h": 45
+       },
+       "anchorPx": {
+        "x": 32.92,
+        "y": 32.64
+       },
+       "local": {
+        "x": 0.0014,
+        "y": -0.0013,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 12,
+       "bounds": {
+        "minX": -1.53,
+        "maxX": 0.84,
+        "minY": -1.55,
+        "maxY": 0.82,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "탕비실 스툴."
+      }
+     ],
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 18.867924528301884,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": -0.08,
+        "y": -1.96
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
+     "order": [
+      "stool",
+      "actor:seat_1"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "pantry-stool-2",
+   "name": "탕비실 스툴",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 0.8,
+      "d": 0.8
+     },
+     "colliders": [
+      {
+       "x": -0.3,
+       "y": -0.3,
+       "w": 0.6,
+       "d": 0.6
+      }
+     ],
+     "noShadow": true,
+     "parts": [
+      {
+       "id": "stool",
+       "src": "assets/v9/furniture/pantry-stool-2/stool.png",
+       "size": {
+        "w": 63,
+        "h": 47
+       },
+       "anchorPx": {
+        "x": 30.98,
+        "y": 34.64
+       },
+       "local": {
+        "x": -0.0021,
+        "y": 0.0022,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 12,
+       "bounds": {
+        "minX": -1.56,
+        "maxX": 0.79,
+        "minY": -1.56,
+        "maxY": 0.8,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "탕비실 스툴."
+      }
+     ],
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 18.867924528301884,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": 0.15,
+        "y": -1.19
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
+     "order": [
+      "stool",
+      "actor:seat_1"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "garden-bench-1",
+   "name": "정원 벤치",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.7,
+      "d": 0.8
+     },
+     "colliders": [
+      {
+       "x": -0.95,
+       "y": -0.35,
+       "w": 1.9,
+       "d": 0.7
+      }
+     ],
+     "noShadow": true,
+     "parts": [
+      {
+       "id": "bench",
+       "src": "assets/v9/furniture/garden-bench-1/bench.png",
+       "size": {
+        "w": 182,
+        "h": 67
+       },
+       "anchorPx": {
+        "x": 93.77,
+        "y": 55.28
+       },
+       "local": {
+        "x": -0.0022,
+        "y": -0.0026,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 14,
+       "bounds": {
+        "minX": -3.08,
+        "maxX": 1.63,
+        "minY": -2.99,
+        "maxY": 1.72,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "정원 벤치."
+      }
+     ],
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 20.754716981132074,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": 0.18,
+        "y": -0.89
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
+     "order": [
+      "bench",
+      "actor:seat_1"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "garden-bench-2",
+   "name": "정원 벤치",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.7,
+      "d": 0.8
+     },
+     "colliders": [
+      {
+       "x": -0.95,
+       "y": -0.35,
+       "w": 1.9,
+       "d": 0.7
+      }
+     ],
+     "noShadow": true,
+     "parts": [
+      {
+       "id": "bench",
+       "src": "assets/v9/furniture/garden-bench-2/bench.png",
+       "size": {
+        "w": 107,
+        "h": 57
+       },
+       "anchorPx": {
+        "x": 51.51,
+        "y": 43.28
+       },
+       "local": {
+        "x": 0.0037,
+        "y": 0.0015,
+        "z": 0
+       },
+       "role": "chair",
+       "localOrder": 14,
+       "bounds": {
+        "minX": -2.55,
+        "maxX": 1.18,
+        "minY": -2.53,
+        "maxY": 1.2,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "정원 벤치."
+      }
+     ],
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 20.754716981132074,
+       "pxOffset": {
+        "x": 0,
+        "y": 0
+       },
+       "entryLocal": {
+        "x": -0.31,
+        "y": -0.89
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
+     "order": [
+      "bench",
+      "actor:seat_1"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-front-1",
+   "name": "앞벽 가림부 1",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-front-1/wall.png",
+       "size": {
+        "w": 63,
+        "h": 54
+       },
+       "anchorPx": {
+        "x": 37.18,
+        "y": 51.42
+       },
+       "local": {
+        "x": -0.003,
+        "y": 0.004,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -9.05,
+        "maxX": 8.95,
+        "minY": -17.35,
+        "maxY": 0.65,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "앞벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-front-2",
+   "name": "앞벽 가림부 2",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-front-2/wall.png",
+       "size": {
+        "w": 63,
+        "h": 34
+       },
+       "anchorPx": {
+        "x": 31.18,
+        "y": 31.15
+       },
+       "local": {
+        "x": -0.0024,
+        "y": -0.0032,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -9.51,
+        "maxX": 8.49,
+        "minY": -16.13,
+        "maxY": 1.87,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "앞벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-front-3",
+   "name": "앞벽 가림부 3",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-front-3/wall.png",
+       "size": {
+        "w": 36,
+        "h": 51
+       },
+       "anchorPx": {
+        "x": 18.09,
+        "y": 48.58
+       },
+       "local": {
+        "x": -0.0046,
+        "y": -0.0013,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -10.54,
+        "maxX": 7.46,
+        "minY": -15.69,
+        "maxY": 2.31,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "앞벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-front-5",
+   "name": "앞벽 가림부 5",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-front-5/wall.png",
+       "size": {
+        "w": 32,
+        "h": 33
+       },
+       "anchorPx": {
+        "x": 15.91,
+        "y": 30.15
+       },
+       "local": {
+        "x": 0.0014,
+        "y": 0.0031,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -12.58,
+        "maxX": 5.42,
+        "minY": -13.05,
+        "maxY": 4.95,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "앞벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-front-6",
+   "name": "앞벽 가림부 6",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-front-6/wall.png",
+       "size": {
+        "w": 63,
+        "h": 33
+       },
+       "anchorPx": {
+        "x": 30.72,
+        "y": 30.15
+       },
+       "local": {
+        "x": 0.0015,
+        "y": 0.0029,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -13.28,
+        "maxX": 4.72,
+        "minY": -12.35,
+        "maxY": 5.65,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "앞벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-front-7",
+   "name": "앞벽 가림부 7",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-front-7/wall.png",
+       "size": {
+        "w": 63,
+        "h": 33
+       },
+       "anchorPx": {
+        "x": 31.09,
+        "y": 30.15
+       },
+       "local": {
+        "x": 0.0049,
+        "y": -0.0005,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -14.22,
+        "maxX": 3.78,
+        "minY": -11.41,
+        "maxY": 6.59,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "앞벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-front-8",
+   "name": "앞벽 가림부 8",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-front-8/wall.png",
+       "size": {
+        "w": 64,
+        "h": 40
+       },
+       "anchorPx": {
+        "x": 31.51,
+        "y": 37.15
+       },
+       "local": {
+        "x": -0.0011,
+        "y": -0.0045,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -15.17,
+        "maxX": 2.83,
+        "minY": -10.47,
+        "maxY": 7.53,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "앞벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-front-9",
+   "name": "앞벽 가림부 9",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-front-9/wall.png",
+       "size": {
+        "w": 63,
+        "h": 33
+       },
+       "anchorPx": {
+        "x": 30.85,
+        "y": 30.15
+       },
+       "local": {
+        "x": 0.0017,
+        "y": 0.0027,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -16.11,
+        "maxX": 1.89,
+        "minY": -9.52,
+        "maxY": 8.48,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "앞벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-front-10",
+   "name": "앞벽 가림부 10",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-front-10/wall.png",
+       "size": {
+        "w": 63,
+        "h": 59
+       },
+       "anchorPx": {
+        "x": 28.73,
+        "y": 56.13
+       },
+       "local": {
+        "x": -0.0032,
+        "y": -0.001,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -17.55,
+        "maxX": 0.45,
+        "minY": -9.15,
+        "maxY": 8.85,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "앞벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-front-11",
+   "name": "앞벽 가림부 11",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-front-11/wall.png",
+       "size": {
+        "w": 64,
+        "h": 59
+       },
+       "anchorPx": {
+        "x": 29.77,
+        "y": 56.13
+       },
+       "local": {
+        "x": 0.0005,
+        "y": -0.0048,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -18.5,
+        "maxX": -0.5,
+        "minY": -8.2,
+        "maxY": 9.8,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "앞벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-front-12",
+   "name": "앞벽 가림부 12",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-front-12/wall.png",
+       "size": {
+        "w": 63,
+        "h": 56
+       },
+       "anchorPx": {
+        "x": 33.78,
+        "y": 53.13
+       },
+       "local": {
+        "x": -0.0037,
+        "y": -0.0006,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -19.52,
+        "maxX": -1.52,
+        "minY": -7.18,
+        "maxY": 10.82,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "앞벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-front-13",
+   "name": "앞벽 가림부 13",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-front-13/wall.png",
+       "size": {
+        "w": 41,
+        "h": 59
+       },
+       "anchorPx": {
+        "x": 19.68,
+        "y": 56.13
+       },
+       "local": {
+        "x": 0.0035,
+        "y": 0.0023,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -20.23,
+        "maxX": -2.23,
+        "minY": -6.46,
+        "maxY": 11.54,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "앞벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-inner-1",
+   "name": "내부 벽 가림부 1",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-inner-1/wall.png",
+       "size": {
+        "w": 55,
+        "h": 160
+       },
+       "anchorPx": {
+        "x": 27.26,
+        "y": 158.08
+       },
+       "local": {
+        "x": -0.0049,
+        "y": -0.0004,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -5.98,
+        "maxX": 12.02,
+        "minY": -14.53,
+        "maxY": 3.47,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "내부 벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-inner-2",
+   "name": "내부 벽 가림부 2",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-inner-2/wall.png",
+       "size": {
+        "w": 56,
+        "h": 154
+       },
+       "anchorPx": {
+        "x": 19.46,
+        "y": 151.53
+       },
+       "local": {
+        "x": -0.0001,
+        "y": 0.0031,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -6.43,
+        "maxX": 11.57,
+        "minY": -13.6,
+        "maxY": 4.4,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "내부 벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-inner-3",
+   "name": "내부 벽 가림부 3",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-inner-3/wall.png",
+       "size": {
+        "w": 56,
+        "h": 245
+       },
+       "anchorPx": {
+        "x": 30.44,
+        "y": 242.94
+       },
+       "local": {
+        "x": -0.0025,
+        "y": 0.0014,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -9.82,
+        "maxX": 8.18,
+        "minY": -14.99,
+        "maxY": 3.01,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "내부 벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-inner-4",
+   "name": "내부 벽 가림부 4",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-inner-4/wall.png",
+       "size": {
+        "w": 56,
+        "h": 206
+       },
+       "anchorPx": {
+        "x": 26.81,
+        "y": 203.49
+       },
+       "local": {
+        "x": 0.0024,
+        "y": 0.0033,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -9.26,
+        "maxX": 8.74,
+        "minY": -12.89,
+        "maxY": 5.11,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "내부 벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-inner-5",
+   "name": "내부 벽 가림부 5",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-inner-5/wall.png",
+       "size": {
+        "w": 56,
+        "h": 131
+       },
+       "anchorPx": {
+        "x": 15.36,
+        "y": 128.81
+       },
+       "local": {
+        "x": 0.0029,
+        "y": -0.0047,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -8.7,
+        "maxX": 9.3,
+        "minY": -11.04,
+        "maxY": 6.96,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "내부 벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "wall-inner-6",
+   "name": "내부 벽 가림부 6",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.4
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "wall",
+       "src": "assets/v9/furniture/wall-inner-6/wall.png",
+       "size": {
+        "w": 24,
+        "h": 154
+       },
+       "anchorPx": {
+        "x": 13.52,
+        "y": 151.94
+       },
+       "local": {
+        "x": -0.0024,
+        "y": 0.0013,
+        "z": 0
+       },
+       "role": "wall",
+       "localOrder": 60,
+       "bounds": {
+        "minX": -12.04,
+        "maxX": 5.96,
+        "minY": -12.77,
+        "maxY": 5.23,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "내부 벽 가림부"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "wall"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "door-entrance",
+   "name": "현관 아치문",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.5
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "door",
+       "src": "assets/v9/furniture/door-entrance/door.png",
+       "size": {
+        "w": 126,
+        "h": 113
+       },
+       "anchorPx": {
+        "x": 63.38,
+        "y": 57.79
+       },
+       "local": {
+        "x": 0.0019,
+        "y": 0.0026,
+        "z": 0
+       },
+       "role": "door",
+       "localOrder": 66,
+       "bounds": {
+        "minX": -10.56,
+        "maxX": 7.44,
+        "minY": -13.36,
+        "maxY": 4.64,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "현관 아치문"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "door"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  },
+  {
+   "id": "door-ai",
+   "name": "복도·AI 아치문",
+   "variants": {
+    "SW": {
+     "footprint": {
+      "w": 1.0,
+      "d": 0.5
+     },
+     "colliders": [],
+     "noShadow": true,
+     "wallOccluder": true,
+     "noCollider": true,
+     "parts": [
+      {
+       "id": "door",
+       "src": "assets/v9/furniture/door-ai/door.png",
+       "size": {
+        "w": 66,
+        "h": 93
+       },
+       "anchorPx": {
+        "x": 31.49,
+        "y": 47.7
+       },
+       "local": {
+        "x": -0.0018,
+        "y": -0.0021,
+        "z": 0
+       },
+       "role": "door",
+       "localOrder": 66,
+       "bounds": {
+        "minX": -8.5,
+        "maxX": 9.5,
+        "minY": -11.36,
+        "maxY": 6.64,
+        "minZ": 0,
+        "maxZ": 2
+       },
+       "note": "복도·AI 아치문"
+      }
+     ],
+     "slots": [],
+     "order": [
+      "door"
+     ],
+     "ao": {
+      "legs": [],
+      "bodyPool": false
+     }
+    }
+   }
+  }
+ ]
 }

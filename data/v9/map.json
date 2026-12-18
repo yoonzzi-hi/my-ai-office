@@ -1,248 +1,763 @@
 {
-  "schemaVersion": 1,
-  "mapVersion": "v9-alpha-002",
-  "projection": {
-    "tileW": 64,
-    "tileH": 32,
-    "originX": 600,
-    "originY": 154,
-    "heightPxPerUnit": 96,
-    "cols": 18,
-    "rows": 18,
-    "measured": true
+ "schemaVersion": 1,
+ "mapVersion": "v9-p2c-001",
+ "projection": {
+  "tileW": 64,
+  "tileH": 32,
+  "originX": 600,
+  "originY": 154,
+  "heightPxPerUnit": 96,
+  "cols": 18,
+  "rows": 18,
+  "measured": true
+ },
+ "room": {
+  "src": "assets/v9/room-base.png",
+  "width": 1200,
+  "height": 800,
+  "floorCorners": [
+   [
+    24,
+    442
+   ],
+   [
+    600,
+    154
+   ],
+   [
+    1176,
+    442
+   ],
+   [
+    600,
+    730
+   ]
+  ]
+ },
+ "zones": [
+  {
+   "id": "boss",
+   "label": "대표실",
+   "color": "#B98A4E",
+   "labelAt": {
+    "x": 2.0,
+    "y": 5.3
+   }
   },
-  "room": {
-    "src": "assets/v9/room-base.png",
-    "width": 1200,
-    "height": 800,
-    "floorCorners": [
-      [
-        24,
-        442
-      ],
-      [
-        600,
-        154
-      ],
-      [
-        1176,
-        442
-      ],
-      [
-        600,
-        730
-      ]
-    ]
+  {
+   "id": "pantry",
+   "label": "탕비실",
+   "color": "#7AA05B",
+   "labelAt": {
+    "x": 3.0,
+    "y": 16.0
+   }
   },
-  "zones": [
-    {
-      "id": "boss",
-      "label": "대표실",
-      "color": "#B98A4E",
-      "labelAt": {
-        "x": 1.2,
-        "y": 16.4
-      },
-      "seats": [
-        "boss_desk:seat_1",
-        "wife_desk:seat_1"
-      ]
-    },
-    {
-      "id": "ai",
-      "label": "AI 사무실",
-      "color": "#5B8AA6",
-      "labelAt": {
-        "x": 9.5,
-        "y": 15.0
-      },
-      "seats": [
-        "ai_desk_1:seat_1",
-        "ai_desk_2:seat_1",
-        "ai_desk_3:seat_1",
-        "ai_desk_4:seat_1",
-        "ai_desk_5:seat_1",
-        "ai_desk_6:seat_1"
-      ]
-    }
+  {
+   "id": "corridor",
+   "label": "중앙 복도",
+   "color": "#C9A25E",
+   "labelAt": {
+    "x": 7.4,
+    "y": 13.2
+   }
+  },
+  {
+   "id": "ai",
+   "label": "AI 사무실",
+   "color": "#5B8AA6",
+   "labelAt": {
+    "x": 12.2,
+    "y": 7.2
+   }
+  },
+  {
+   "id": "garden",
+   "label": "정원",
+   "color": "#6FAF5F",
+   "labelAt": {
+    "x": 13.5,
+    "y": 16.3
+   }
+  }
+ ],
+ "fixedStructures": [],
+ "walkable": {
+  "polygon": [
+   [
+    5.85,
+    0.95
+   ],
+   [
+    17.25,
+    0.95
+   ],
+   [
+    17.25,
+    4.6
+   ],
+   [
+    17.95,
+    5.1
+   ],
+   [
+    17.95,
+    5.25
+   ],
+   [
+    10.64,
+    12.56
+   ],
+   [
+    10.5,
+    12.42
+   ],
+   [
+    9.0,
+    10.92
+   ],
+   [
+    5.85,
+    7.77
+   ]
   ],
-  "fixedStructures": [],
-  "walkable": {
-    "polygon": [
-      [
-        0.4,
-        0.4
-      ],
-      [
-        17.6,
-        0.4
-      ],
-      [
-        17.6,
-        17.6
-      ],
-      [
-        0.4,
-        17.6
-      ]
+  "polygons": {
+   "boss": [
+    [
+     0.95,
+     1.35
+    ],
+    [
+     3.5,
+     1.35
+    ],
+    [
+     3.5,
+     8.5
+    ],
+    [
+     5.5,
+     8.5
+    ],
+    [
+     5.5,
+     10.95
+    ],
+    [
+     0.95,
+     11.1
     ]
+   ],
+   "arch_boss": [
+    [
+     4.8,
+     10.8
+    ],
+    [
+     5.9,
+     10.8
+    ],
+    [
+     5.9,
+     12.0
+    ],
+    [
+     4.8,
+     12.0
+    ]
+   ],
+   "pantry": [
+    [
+     1.15,
+     12.45
+    ],
+    [
+     5.2,
+     12.45
+    ],
+    [
+     5.2,
+     17.35
+    ],
+    [
+     1.15,
+     17.35
+    ]
+   ],
+   "corridor": [
+    [
+     4.95,
+     11.7
+    ],
+    [
+     8.85,
+     11.7
+    ],
+    [
+     8.85,
+     13.25
+    ],
+    [
+     10.2,
+     13.25
+    ],
+    [
+     10.2,
+     14.25
+    ],
+    [
+     7.45,
+     15.15
+    ],
+    [
+     4.95,
+     15.15
+    ]
+   ],
+   "ai": [
+    [
+     5.85,
+     0.95
+    ],
+    [
+     17.25,
+     0.95
+    ],
+    [
+     17.25,
+     4.6
+    ],
+    [
+     17.95,
+     5.1
+    ],
+    [
+     17.95,
+     5.25
+    ],
+    [
+     10.64,
+     12.56
+    ],
+    [
+     10.5,
+     12.42
+    ],
+    [
+     9.0,
+     10.92
+    ],
+    [
+     5.85,
+     7.77
+    ]
+   ],
+   "garden": [
+    [
+     10.6,
+     15.7
+    ],
+    [
+     17.7,
+     8.55
+    ],
+    [
+     17.75,
+     16.6
+    ],
+    [
+     16.6,
+     17.75
+    ],
+    [
+     11.3,
+     17.75
+    ],
+    [
+     10.35,
+     16.3
+    ]
+   ],
+   "door_ai": [
+    [
+     7.45,
+     10.8
+    ],
+    [
+     9.4,
+     10.8
+    ],
+    [
+     9.4,
+     11.55
+    ],
+    [
+     8.9,
+     11.9
+    ],
+    [
+     7.45,
+     11.9
+    ]
+   ],
+   "door_entrance": [
+    [
+     10.0,
+     13.3
+    ],
+    [
+     10.85,
+     13.3
+    ],
+    [
+     10.85,
+     16.4
+    ],
+    [
+     10.0,
+     16.4
+    ]
+   ]
+  }
+ },
+ "furniture": [
+  {
+   "id": "ai_desk_1",
+   "defId": "desk-ai-1",
+   "x": 8.19,
+   "y": 2.41,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "ai"
   },
-  "furniture": [
-    {
-      "id": "boss_desk",
-      "defId": "desk-b",
-      "x": 2,
-      "y": 10,
-      "facing": "SW",
-      "rotation": 0,
-      "zone": "boss"
-    },
-    {
-      "id": "wife_desk",
-      "defId": "desk-b",
-      "x": 2,
-      "y": 14,
-      "facing": "SW",
-      "rotation": 0,
-      "zone": "boss"
-    },
-    {
-      "id": "ai_desk_1",
-      "defId": "desk-a",
-      "x": 7,
-      "y": 6,
-      "facing": "SW",
-      "rotation": 0,
-      "zone": "ai"
-    },
-    {
-      "id": "ai_desk_2",
-      "defId": "desk-a",
-      "x": 11,
-      "y": 6,
-      "facing": "SW",
-      "rotation": 0,
-      "zone": "ai"
-    },
-    {
-      "id": "ai_desk_3",
-      "defId": "desk-a",
-      "x": 15,
-      "y": 6,
-      "facing": "SW",
-      "rotation": 0,
-      "zone": "ai"
-    },
-    {
-      "id": "ai_desk_4",
-      "defId": "desk-a",
-      "x": 7,
-      "y": 11,
-      "facing": "SW",
-      "rotation": 0,
-      "zone": "ai"
-    },
-    {
-      "id": "ai_desk_5",
-      "defId": "desk-a",
-      "x": 11,
-      "y": 11,
-      "facing": "SW",
-      "rotation": 0,
-      "zone": "ai"
-    },
-    {
-      "id": "ai_desk_6",
-      "defId": "desk-a",
-      "x": 15,
-      "y": 11,
-      "facing": "SW",
-      "rotation": 0,
-      "zone": "ai"
-    }
+  {
+   "id": "ai_desk_2",
+   "defId": "desk-ai-2",
+   "x": 10.75,
+   "y": 1.97,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "ai"
+  },
+  {
+   "id": "ai_desk_3",
+   "defId": "desk-ai-3",
+   "x": 13.45,
+   "y": 1.92,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "ai"
+  },
+  {
+   "id": "ai_desk_4",
+   "defId": "desk-ai-4",
+   "x": 10.99,
+   "y": 4.56,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "ai"
+  },
+  {
+   "id": "ai_desk_5",
+   "defId": "desk-ai-5",
+   "x": 13.58,
+   "y": 4.21,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "ai"
+  },
+  {
+   "id": "ai_desk_6",
+   "defId": "desk-ai-6",
+   "x": 16.05,
+   "y": 1.98,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "ai"
+  },
+  {
+   "id": "ceo_desk_1",
+   "defId": "desk-ceo-1",
+   "x": 2.65,
+   "y": 3.24,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "boss"
+  },
+  {
+   "id": "ceo_desk_2",
+   "defId": "desk-ceo-2",
+   "x": 2.41,
+   "y": 6.66,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "boss"
+  },
+  {
+   "id": "collab_table",
+   "defId": "collab-table",
+   "x": 9.52,
+   "y": 8.69,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "ai"
+  },
+  {
+   "id": "pantry_bar",
+   "defId": "pantry-bar",
+   "x": 5.99,
+   "y": 16.75,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "pantry"
+  },
+  {
+   "id": "pantry_stool_1",
+   "defId": "pantry-stool-1",
+   "x": 6.33,
+   "y": 16.71,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "pantry"
+  },
+  {
+   "id": "pantry_stool_2",
+   "defId": "pantry-stool-2",
+   "x": 7.1,
+   "y": 15.94,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "pantry"
+  },
+  {
+   "id": "garden_bench_1",
+   "defId": "garden-bench-1",
+   "x": 13.07,
+   "y": 17.64,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "garden"
+  },
+  {
+   "id": "garden_bench_2",
+   "defId": "garden-bench-2",
+   "x": 17.56,
+   "y": 13.14,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "garden"
+  },
+  {
+   "id": "wall_front_1",
+   "defId": "wall-front-1",
+   "x": 9.05,
+   "y": 17.35,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "wall_front_2",
+   "defId": "wall-front-2",
+   "x": 9.51,
+   "y": 16.13,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "wall_front_3",
+   "defId": "wall-front-3",
+   "x": 10.54,
+   "y": 15.69,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "wall_front_5",
+   "defId": "wall-front-5",
+   "x": 12.58,
+   "y": 13.05,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "wall_front_6",
+   "defId": "wall-front-6",
+   "x": 13.28,
+   "y": 12.35,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "wall_front_7",
+   "defId": "wall-front-7",
+   "x": 14.22,
+   "y": 11.41,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "wall_front_8",
+   "defId": "wall-front-8",
+   "x": 15.17,
+   "y": 10.47,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "wall_front_9",
+   "defId": "wall-front-9",
+   "x": 16.11,
+   "y": 9.52,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "wall_front_10",
+   "defId": "wall-front-10",
+   "x": 17.55,
+   "y": 9.15,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "wall_front_11",
+   "defId": "wall-front-11",
+   "x": 18.5,
+   "y": 8.2,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "wall_front_12",
+   "defId": "wall-front-12",
+   "x": 19.52,
+   "y": 7.18,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "wall_front_13",
+   "defId": "wall-front-13",
+   "x": 20.23,
+   "y": 6.46,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "wall_inner_1",
+   "defId": "wall-inner-1",
+   "x": 5.98,
+   "y": 14.53,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "wall_inner_2",
+   "defId": "wall-inner-2",
+   "x": 6.43,
+   "y": 13.6,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "wall_inner_3",
+   "defId": "wall-inner-3",
+   "x": 9.82,
+   "y": 14.99,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "wall_inner_4",
+   "defId": "wall-inner-4",
+   "x": 9.26,
+   "y": 12.89,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "wall_inner_5",
+   "defId": "wall-inner-5",
+   "x": 8.7,
+   "y": 11.04,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "wall_inner_6",
+   "defId": "wall-inner-6",
+   "x": 12.04,
+   "y": 12.77,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "wall"
+  },
+  {
+   "id": "door_entrance",
+   "defId": "door-entrance",
+   "x": 10.56,
+   "y": 13.36,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "door"
+  },
+  {
+   "id": "door_ai",
+   "defId": "door-ai",
+   "x": 8.5,
+   "y": 11.36,
+   "facing": "SW",
+   "rotation": 0,
+   "zone": "door"
+  }
+ ],
+ "assignments": {
+  "boss": "ceo_desk_1:seat_1",
+  "wife": "ceo_desk_2:seat_1",
+  "pickle": "ai_desk_1:seat_1",
+  "gpt": "ai_desk_2:seat_1",
+  "gemini": "ai_desk_3:seat_1",
+  "claude": "ai_desk_4:seat_1",
+  "grok": "ai_desk_5:seat_1",
+  "muse": "ai_desk_6:seat_1"
+ },
+ "meeting": {
+  "table": "collab_table",
+  "seats": [
+   "collab_table:seat_tl",
+   "collab_table:seat_tr",
+   "collab_table:seat_l",
+   "collab_table:seat_r",
+   "collab_table:seat_bl",
+   "collab_table:seat_br"
   ],
   "assignments": {
-    "boss": "boss_desk:seat_1",
-    "wife": "wife_desk:seat_1",
-    "pickle": "ai_desk_1:seat_1",
-    "gpt": "ai_desk_2:seat_1",
-    "gemini": "ai_desk_3:seat_1",
-    "claude": "ai_desk_4:seat_1",
-    "grok": "ai_desk_5:seat_1",
-    "muse": "ai_desk_6:seat_1"
+   "pickle": "collab_table:seat_tl",
+   "gpt": "collab_table:seat_tr",
+   "gemini": "collab_table:seat_l",
+   "claude": "collab_table:seat_r",
+   "grok": "collab_table:seat_bl",
+   "muse": "collab_table:seat_br"
+  }
+ },
+ "spawns": [
+  {
+   "actorId": "boss",
+   "x": 1.25,
+   "y": 5.75
   },
-  "spawns": [
+  {
+   "actorId": "wife",
+   "x": 1.25,
+   "y": 8.75
+  },
+  {
+   "actorId": "pickle",
+   "x": 9.25,
+   "y": 2.25
+  },
+  {
+   "actorId": "gpt",
+   "x": 12.25,
+   "y": 3.75
+  },
+  {
+   "actorId": "gemini",
+   "x": 14.75,
+   "y": 3.75
+  },
+  {
+   "actorId": "claude",
+   "x": 12.25,
+   "y": 6.25
+  },
+  {
+   "actorId": "grok",
+   "x": 15.25,
+   "y": 5.25
+  },
+  {
+   "actorId": "muse",
+   "x": 16.75,
+   "y": 3.75
+  }
+ ],
+ "weatherAreas": [
+  {
+   "id": "windows3",
+   "note": "아치 창 3개(대표실 1 + AI 사무실 위-오른쪽 2). 마스크는 1200x800 전면 캔버스.",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     1200,
+     0
+    ],
+    [
+     1200,
+     800
+    ],
+    [
+     0,
+     800
+    ]
+   ],
+   "mask": {
+    "src": "assets/v9/window-glass-mask.png",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 800
+   },
+   "windows": [
     {
-      "actorId": "boss",
-      "x": 1.0,
-      "y": 9.0
+     "id": "ceo",
+     "bbox": [
+      389,
+      178,
+      76,
+      64
+     ]
     },
     {
-      "actorId": "wife",
-      "x": 1.0,
-      "y": 13.0
+     "id": "ai1",
+     "bbox": [
+      837,
+      249,
+      72,
+      60
+     ]
     },
     {
-      "actorId": "pickle",
-      "x": 7.5,
-      "y": 3.0
-    },
-    {
-      "actorId": "gpt",
-      "x": 11.5,
-      "y": 3.0
-    },
-    {
-      "actorId": "gemini",
-      "x": 15.5,
-      "y": 3.0
-    },
-    {
-      "actorId": "claude",
-      "x": 7.5,
-      "y": 8.0
-    },
-    {
-      "actorId": "grok",
-      "x": 11.5,
-      "y": 8.0
-    },
-    {
-      "actorId": "muse",
-      "x": 15.5,
-      "y": 8.0
+     "id": "ai2",
+     "bbox": [
+      984,
+      320,
+      76,
+      63
+     ]
     }
-  ],
-  "weatherAreas": [
-    {
-      "id": "window_right",
-      "note": "창유리 6판(3열×2행) 실제 영역. polygon은 이제 판 전부를 감싸는 bbox이며, 파티클·밤 틴트는 mask 알파로만 잘린다(창살·창틀은 마스크에서 제외되어 앞쪽에 남는다).",
-      "polygon": [
-        [
-          794,
-          121
-        ],
-        [
-          954,
-          121
-        ],
-        [
-          954,
-          265
-        ],
-        [
-          794,
-          265
-        ]
-      ],
-      "mask": {
-        "src": "assets/v9/window-glass-mask.png",
-        "x": 788,
-        "y": 112,
-        "w": 176,
-        "h": 166
-      },
-      "glassPixels": 9699
-    }
-  ]
+   ],
+   "glassPixels": 5737
+  }
+ ]
 }

@@ -1,92 +1,33 @@
 {
-  "generatedFrom": "tools/make_window_mask_v9.py",
+  "generatedFrom": "tools/make_room_v91.py",
   "source": "assets/v9/room-base.png",
   "mask": {
     "path": "assets/v9/window-glass-mask.png",
-    "x": 788,
-    "y": 112,
-    "w": 176,
-    "h": 166,
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 800,
     "size": [
-      176,
-      166
+      1200,
+      800
     ]
   },
-  "panes": [
-    {
-      "x": 796,
-      "y": 122,
-      "w": 39,
-      "h": 45,
-      "area": 1180
-    },
-    {
-      "x": 843,
-      "y": 139,
-      "w": 56,
-      "h": 60,
-      "area": 1766
-    },
-    {
-      "x": 795,
-      "y": 159,
-      "w": 39,
-      "h": 46,
-      "area": 1101
-    },
-    {
-      "x": 907,
-      "y": 172,
-      "w": 47,
-      "h": 57,
-      "area": 1399
-    },
-    {
-      "x": 842,
-      "y": 183,
-      "w": 56,
-      "h": 54,
-      "area": 1495
-    },
-    {
-      "x": 905,
-      "y": 214,
-      "w": 48,
-      "h": 51,
-      "area": 1318
-    }
+  "windows": [
+    "ceo",
+    "ai1",
+    "ai2"
   ],
-  "paneCount": 6,
-  "glassPixels": 9699,
-  "glassBbox": [
-    794,
-    121,
-    954,
-    265
+  "perWindowPx": {
+    "ceo": 1715,
+    "ai1": 2027,
+    "ai2": 1995
+  },
+  "glassPixels": 5737,
+  "bbox": [
+    388,
+    178,
+    1060,
+    382
   ],
-  "mullionPixelsInsideBbox": 10324,
-  "mullionClean": true,
-  "oldPolygon": {
-    "polygon": [
-      [
-        806,
-        132
-      ],
-      [
-        934,
-        196
-      ],
-      [
-        934,
-        258
-      ],
-      [
-        806,
-        194
-      ]
-    ],
-    "coveredGlassPx": 6408,
-    "glassInsideOldPolygonRatio": 0.6607,
-    "nonGlassInsideOldPolygonPx": 1719
-  }
+  "note": "아치 창 3개(대표실 1 + AI 사무실 위-오른쪽 2)의 유리판만 알파 255. 창살·창틀·벽은 0."
 }

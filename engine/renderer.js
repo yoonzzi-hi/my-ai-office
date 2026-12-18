@@ -286,6 +286,8 @@ export class Renderer {
       const def = this.world.catalog.defs.find(d => d.id === inst.defId);
       const variant = def?.variants?.[inst.facing];
       const fp = variant?.footprint || { w: 2, d: 1 };
+      // P2-C: 배경 그림에 이미 그려진 접지 그림자를 쓰는 가구는 추가 AO 타원을 그리지 않는다
+      if (variant && variant.noShadow) continue;
       const c = toScreen({ x: inst.x + fp.w / 2, y: inst.y + fp.d / 2 }, proj);
       ellipse(c.x, c.y + 6, 68 * (fp.w / 2) * 0.75, 20, alpha0 * 1.15);
       // AO: one tight pool under every leg (data-driven, furniture-catalog `ao`)
@@ -371,9 +373,10 @@ export class Renderer {
     // spills past the monitor silhouette instead of filling it
     for (const u of built.units) {
       if (u.kind !== 'part' || !u.part.emissive) continue;
-      const cx = u.drawRect.x + 160;
-      const cy = u.drawRect.y + 182;
-      const R = (u.part.emissive.radiusPx || 46) * 1.55;
+      const em = u.part.emissive;
+      const cx = u.drawRect.x + (em.cx != null ? em.cx : 160);
+      const cy = u.drawRect.y + (em.cy != null ? em.cy : 182);
+      const R = (em.radiusPx || 46) * 1.55;
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
       const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, R);
@@ -406,8 +409,12 @@ export class Renderer {
     // cut to the real glass panes at the end: the cream mullions and the frame
     // therefore stay *in front* of the rain/snow (P2-3 창살 깊이)
     const L = g.ctx;
-    const bx0 = g.mask.x, by0 = g.mask.y;
-    const bw = g.mask.w, bh = g.mask.h;
+    // P2-C: 창 3개(대표실 1 + AI 사무실 2) 각각의 유리 영역 상자 안에서만 파티클을 뿌린다.
+    // 마스크 알파로 잘리므로 창살·창틀·벽에는 그려지지 않는다.
+    const area = (this.world.map.weatherAreas || []).find(a => a.mask);
+    const wins = (area && area.windows && area.windows.length)
+      ? area.windows.map(w => w.bbox)
+      : [[g.mask.x, g.mask.y, g.mask.w, g.mask.h]];
     const t = state.clock || 0;
     if (kind === 'rain') {
       const n = preset.weatherCount || 70;
@@ -415,6 +422,7 @@ export class Renderer {
       L.lineWidth = 1.3;
       L.beginPath();
       for (let i = 0; i < n; i++) {
+        const [bx0, by0, bw, bh] = wins[i % wins.length];
         const seed = (i * 9301 + 49297) % 233280 / 233280;
         const seed2 = (i * 4177 + 12345) % 18731 / 18731;
         const sp = 190 + seed * 120;
@@ -429,6 +437,7 @@ export class Renderer {
       const n = preset.weatherCount || 60;
       L.fillStyle = 'rgba(255, 255, 255, 0.9)';
       for (let i = 0; i < n; i++) {
+        const [bx0, by0, bw, bh] = wins[i % wins.length];
         const seed = (i * 7919 + 104729) % 233280 / 233280;
         const seed2 = (i * 3571 + 7919) % 18731 / 18731;
         const sp = 22 + seed * 22;

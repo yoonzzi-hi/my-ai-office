@@ -1,563 +1,563 @@
 {
-  "schemaVersion": 1,
-  "actorsVersion": "v9-actors-002",
-  "cell": [
-    256,
-    256
-  ],
-  "scaleNote": "0.55 logical px per source px (256 cell ≈ 141 px sprite)",
-  "actors": [
-    {
-      "id": "boss",
-      "displayName": "윤찌",
-      "role": "대표",
-      "portrait": "assets/v9/actors/boss/idle.png",
-      "scale": 0.55,
-      "mirrorPolicy": "explicit",
-      "poses": {
-        "idle": {
-          "SW": {
-            "src": "assets/v9/actors/boss/idle.png",
-            "frames": 1,
-            "fps": 0,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              243
-            ],
-            "headAnchor": [
-              128,
-              43
-            ]
-          }
-        },
-        "walk": {
-          "SW": {
-            "src": "assets/v9/actors/boss/walk.png",
-            "frames": 4,
-            "fps": 8,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              243
-            ],
-            "headAnchor": [
-              128,
-              43
-            ],
-            "topShakePx": 0
-          }
-        },
-        "sit": {
-          "SW": {
-            "src": "assets/v9/actors/boss/sit.png",
-            "frames": 1,
-            "fps": 0,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              190
-            ],
-            "headAnchor": [
-              128,
-              29
-            ],
-            "anchorMeasured": true
-          }
-        }
-      }
+ "schemaVersion": 1,
+ "actorsVersion": "v9-actors-003",
+ "cell": [
+  256,
+  256
+ ],
+ "scaleNote": "0.55 logical px per source px (256 cell ≈ 141 px sprite)",
+ "actors": [
+  {
+   "id": "boss",
+   "displayName": "윤찌",
+   "role": "대표",
+   "portrait": "assets/v9/actors/boss/idle.png",
+   "scale": 0.34,
+   "mirrorPolicy": "explicit",
+   "poses": {
+    "idle": {
+     "SW": {
+      "src": "assets/v9/actors/boss/idle.png",
+      "frames": 1,
+      "fps": 0,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       43
+      ]
+     }
     },
-    {
-      "id": "wife",
-      "displayName": "은진",
-      "role": "와이프",
-      "portrait": "assets/v9/actors/wife/idle.png",
-      "scale": 0.55,
-      "mirrorPolicy": "explicit",
-      "poses": {
-        "idle": {
-          "SW": {
-            "src": "assets/v9/actors/wife/idle.png",
-            "frames": 1,
-            "fps": 0,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              243
-            ],
-            "headAnchor": [
-              128,
-              41
-            ]
-          }
-        },
-        "walk": {
-          "SW": {
-            "src": "assets/v9/actors/wife/walk.png",
-            "frames": 4,
-            "fps": 8,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              243
-            ],
-            "headAnchor": [
-              128,
-              41
-            ],
-            "topShakePx": 0
-          }
-        },
-        "sit": {
-          "SW": {
-            "src": "assets/v9/actors/wife/sit.png",
-            "frames": 1,
-            "fps": 0,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              190
-            ],
-            "headAnchor": [
-              128,
-              27
-            ],
-            "anchorMeasured": true
-          }
-        }
-      }
+    "walk": {
+     "SW": {
+      "src": "assets/v9/actors/boss/walk.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       43
+      ],
+      "topShakePx": 0
+     }
     },
-    {
-      "id": "pickle",
-      "displayName": "피클",
-      "role": "비서 · 총괄",
-      "portrait": "assets/v9/actors/pickle/idle.png",
-      "scale": 0.55,
-      "mirrorPolicy": "explicit",
-      "poses": {
-        "idle": {
-          "SW": {
-            "src": "assets/v9/actors/pickle/idle.png",
-            "frames": 1,
-            "fps": 0,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              243
-            ],
-            "headAnchor": [
-              128,
-              21
-            ]
-          }
-        },
-        "walk": {
-          "SW": {
-            "src": "assets/v9/actors/pickle/walk.png",
-            "frames": 4,
-            "fps": 8,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              243
-            ],
-            "headAnchor": [
-              128,
-              21
-            ],
-            "topShakePx": 0
-          }
-        },
-        "sit": {
-          "SW": {
-            "src": "assets/v9/actors/pickle/sit.png",
-            "frames": 1,
-            "fps": 0,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              190
-            ],
-            "headAnchor": [
-              128,
-              7
-            ],
-            "anchorMeasured": true
-          }
-        }
-      }
-    },
-    {
-      "id": "gpt",
-      "displayName": "GPT",
-      "role": "기획·글쓰기",
-      "portrait": "assets/v9/actors/gpt/idle.png",
-      "scale": 0.55,
-      "mirrorPolicy": "explicit",
-      "poses": {
-        "idle": {
-          "SW": {
-            "src": "assets/v9/actors/gpt/idle.png",
-            "frames": 1,
-            "fps": 0,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              243
-            ],
-            "headAnchor": [
-              128,
-              42
-            ]
-          }
-        },
-        "walk": {
-          "SW": {
-            "src": "assets/v9/actors/gpt/walk.png",
-            "frames": 4,
-            "fps": 8,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              243
-            ],
-            "headAnchor": [
-              128,
-              42
-            ],
-            "topShakePx": 0
-          }
-        },
-        "sit": {
-          "SW": {
-            "src": "assets/v9/actors/gpt/sit.png",
-            "frames": 1,
-            "fps": 0,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              190
-            ],
-            "headAnchor": [
-              128,
-              31
-            ],
-            "anchorMeasured": true
-          }
-        }
-      }
-    },
-    {
-      "id": "gemini",
-      "displayName": "제미나이",
-      "role": "조사·요약",
-      "portrait": "assets/v9/actors/gemini/idle.png",
-      "scale": 0.55,
-      "mirrorPolicy": "explicit",
-      "poses": {
-        "idle": {
-          "SW": {
-            "src": "assets/v9/actors/gemini/idle.png",
-            "frames": 1,
-            "fps": 0,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              243
-            ],
-            "headAnchor": [
-              128,
-              29
-            ]
-          }
-        },
-        "walk": {
-          "SW": {
-            "src": "assets/v9/actors/gemini/walk.png",
-            "frames": 4,
-            "fps": 8,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              243
-            ],
-            "headAnchor": [
-              128,
-              29
-            ],
-            "topShakePx": 0
-          }
-        },
-        "sit": {
-          "SW": {
-            "src": "assets/v9/actors/gemini/sit.png",
-            "frames": 1,
-            "fps": 0,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              190
-            ],
-            "headAnchor": [
-              128,
-              15
-            ],
-            "anchorMeasured": true
-          }
-        }
-      }
-    },
-    {
-      "id": "claude",
-      "displayName": "클로드",
-      "role": "검토·구조화",
-      "portrait": "assets/v9/actors/claude/idle.png",
-      "scale": 0.55,
-      "mirrorPolicy": "explicit",
-      "poses": {
-        "idle": {
-          "SW": {
-            "src": "assets/v9/actors/claude/idle.png",
-            "frames": 1,
-            "fps": 0,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              243
-            ],
-            "headAnchor": [
-              128,
-              41
-            ]
-          }
-        },
-        "walk": {
-          "SW": {
-            "src": "assets/v9/actors/claude/walk.png",
-            "frames": 4,
-            "fps": 8,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              243
-            ],
-            "headAnchor": [
-              128,
-              41
-            ],
-            "topShakePx": 0
-          }
-        },
-        "sit": {
-          "SW": {
-            "src": "assets/v9/actors/claude/sit.png",
-            "frames": 1,
-            "fps": 0,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              190
-            ],
-            "headAnchor": [
-              128,
-              27
-            ],
-            "anchorMeasured": true
-          }
-        }
-      }
-    },
-    {
-      "id": "grok",
-      "displayName": "그록",
-      "role": "정보·분석",
-      "portrait": "assets/v9/actors/grok/idle.png",
-      "scale": 0.55,
-      "mirrorPolicy": "explicit",
-      "poses": {
-        "idle": {
-          "SW": {
-            "src": "assets/v9/actors/grok/idle.png",
-            "frames": 1,
-            "fps": 0,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              243
-            ],
-            "headAnchor": [
-              128,
-              41
-            ]
-          }
-        },
-        "walk": {
-          "SW": {
-            "src": "assets/v9/actors/grok/walk.png",
-            "frames": 4,
-            "fps": 8,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              243
-            ],
-            "headAnchor": [
-              128,
-              41
-            ],
-            "topShakePx": 0
-          }
-        },
-        "sit": {
-          "SW": {
-            "src": "assets/v9/actors/grok/sit.png",
-            "frames": 1,
-            "fps": 0,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              190
-            ],
-            "headAnchor": [
-              128,
-              27
-            ],
-            "anchorMeasured": true
-          }
-        }
-      }
-    },
-    {
-      "id": "muse",
-      "displayName": "뮤즈",
-      "role": "부총괄",
-      "portrait": "assets/v9/actors/muse/idle.png",
-      "scale": 0.55,
-      "mirrorPolicy": "explicit",
-      "poses": {
-        "idle": {
-          "SW": {
-            "src": "assets/v9/actors/muse/idle.png",
-            "frames": 1,
-            "fps": 0,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              243
-            ],
-            "headAnchor": [
-              128,
-              33
-            ]
-          }
-        },
-        "walk": {
-          "SW": {
-            "src": "assets/v9/actors/muse/walk.png",
-            "frames": 4,
-            "fps": 8,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              243
-            ],
-            "headAnchor": [
-              128,
-              33
-            ],
-            "topShakePx": 0
-          }
-        },
-        "sit": {
-          "SW": {
-            "src": "assets/v9/actors/muse/sit.png",
-            "frames": 1,
-            "fps": 0,
-            "cell": [
-              256,
-              256
-            ],
-            "anchor": [
-              128,
-              190
-            ],
-            "headAnchor": [
-              128,
-              19
-            ],
-            "anchorMeasured": true
-          }
-        }
-      }
+    "sit": {
+     "SW": {
+      "src": "assets/v9/actors/boss/sit.png",
+      "frames": 1,
+      "fps": 0,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       190
+      ],
+      "headAnchor": [
+       128,
+       29
+      ],
+      "anchorMeasured": true
+     }
     }
-  ]
+   }
+  },
+  {
+   "id": "wife",
+   "displayName": "은진",
+   "role": "와이프",
+   "portrait": "assets/v9/actors/wife/idle.png",
+   "scale": 0.34,
+   "mirrorPolicy": "explicit",
+   "poses": {
+    "idle": {
+     "SW": {
+      "src": "assets/v9/actors/wife/idle.png",
+      "frames": 1,
+      "fps": 0,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       41
+      ]
+     }
+    },
+    "walk": {
+     "SW": {
+      "src": "assets/v9/actors/wife/walk.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       41
+      ],
+      "topShakePx": 0
+     }
+    },
+    "sit": {
+     "SW": {
+      "src": "assets/v9/actors/wife/sit.png",
+      "frames": 1,
+      "fps": 0,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       190
+      ],
+      "headAnchor": [
+       128,
+       27
+      ],
+      "anchorMeasured": true
+     }
+    }
+   }
+  },
+  {
+   "id": "pickle",
+   "displayName": "피클",
+   "role": "비서 · 총괄",
+   "portrait": "assets/v9/actors/pickle/idle.png",
+   "scale": 0.34,
+   "mirrorPolicy": "explicit",
+   "poses": {
+    "idle": {
+     "SW": {
+      "src": "assets/v9/actors/pickle/idle.png",
+      "frames": 1,
+      "fps": 0,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       21
+      ]
+     }
+    },
+    "walk": {
+     "SW": {
+      "src": "assets/v9/actors/pickle/walk.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       21
+      ],
+      "topShakePx": 0
+     }
+    },
+    "sit": {
+     "SW": {
+      "src": "assets/v9/actors/pickle/sit.png",
+      "frames": 1,
+      "fps": 0,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       190
+      ],
+      "headAnchor": [
+       128,
+       7
+      ],
+      "anchorMeasured": true
+     }
+    }
+   }
+  },
+  {
+   "id": "gpt",
+   "displayName": "GPT",
+   "role": "기획·글쓰기",
+   "portrait": "assets/v9/actors/gpt/idle.png",
+   "scale": 0.34,
+   "mirrorPolicy": "explicit",
+   "poses": {
+    "idle": {
+     "SW": {
+      "src": "assets/v9/actors/gpt/idle.png",
+      "frames": 1,
+      "fps": 0,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       42
+      ]
+     }
+    },
+    "walk": {
+     "SW": {
+      "src": "assets/v9/actors/gpt/walk.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       42
+      ],
+      "topShakePx": 0
+     }
+    },
+    "sit": {
+     "SW": {
+      "src": "assets/v9/actors/gpt/sit.png",
+      "frames": 1,
+      "fps": 0,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       190
+      ],
+      "headAnchor": [
+       128,
+       31
+      ],
+      "anchorMeasured": true
+     }
+    }
+   }
+  },
+  {
+   "id": "gemini",
+   "displayName": "제미나이",
+   "role": "조사·요약",
+   "portrait": "assets/v9/actors/gemini/idle.png",
+   "scale": 0.34,
+   "mirrorPolicy": "explicit",
+   "poses": {
+    "idle": {
+     "SW": {
+      "src": "assets/v9/actors/gemini/idle.png",
+      "frames": 1,
+      "fps": 0,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       29
+      ]
+     }
+    },
+    "walk": {
+     "SW": {
+      "src": "assets/v9/actors/gemini/walk.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       29
+      ],
+      "topShakePx": 0
+     }
+    },
+    "sit": {
+     "SW": {
+      "src": "assets/v9/actors/gemini/sit.png",
+      "frames": 1,
+      "fps": 0,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       190
+      ],
+      "headAnchor": [
+       128,
+       15
+      ],
+      "anchorMeasured": true
+     }
+    }
+   }
+  },
+  {
+   "id": "claude",
+   "displayName": "클로드",
+   "role": "검토·구조화",
+   "portrait": "assets/v9/actors/claude/idle.png",
+   "scale": 0.34,
+   "mirrorPolicy": "explicit",
+   "poses": {
+    "idle": {
+     "SW": {
+      "src": "assets/v9/actors/claude/idle.png",
+      "frames": 1,
+      "fps": 0,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       41
+      ]
+     }
+    },
+    "walk": {
+     "SW": {
+      "src": "assets/v9/actors/claude/walk.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       41
+      ],
+      "topShakePx": 0
+     }
+    },
+    "sit": {
+     "SW": {
+      "src": "assets/v9/actors/claude/sit.png",
+      "frames": 1,
+      "fps": 0,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       190
+      ],
+      "headAnchor": [
+       128,
+       27
+      ],
+      "anchorMeasured": true
+     }
+    }
+   }
+  },
+  {
+   "id": "grok",
+   "displayName": "그록",
+   "role": "정보·분석",
+   "portrait": "assets/v9/actors/grok/idle.png",
+   "scale": 0.34,
+   "mirrorPolicy": "explicit",
+   "poses": {
+    "idle": {
+     "SW": {
+      "src": "assets/v9/actors/grok/idle.png",
+      "frames": 1,
+      "fps": 0,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       41
+      ]
+     }
+    },
+    "walk": {
+     "SW": {
+      "src": "assets/v9/actors/grok/walk.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       41
+      ],
+      "topShakePx": 0
+     }
+    },
+    "sit": {
+     "SW": {
+      "src": "assets/v9/actors/grok/sit.png",
+      "frames": 1,
+      "fps": 0,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       190
+      ],
+      "headAnchor": [
+       128,
+       27
+      ],
+      "anchorMeasured": true
+     }
+    }
+   }
+  },
+  {
+   "id": "muse",
+   "displayName": "뮤즈",
+   "role": "부총괄",
+   "portrait": "assets/v9/actors/muse/idle.png",
+   "scale": 0.34,
+   "mirrorPolicy": "explicit",
+   "poses": {
+    "idle": {
+     "SW": {
+      "src": "assets/v9/actors/muse/idle.png",
+      "frames": 1,
+      "fps": 0,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       33
+      ]
+     }
+    },
+    "walk": {
+     "SW": {
+      "src": "assets/v9/actors/muse/walk.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       33
+      ],
+      "topShakePx": 0
+     }
+    },
+    "sit": {
+     "SW": {
+      "src": "assets/v9/actors/muse/sit.png",
+      "frames": 1,
+      "fps": 0,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       190
+      ],
+      "headAnchor": [
+       128,
+       19
+      ],
+      "anchorMeasured": true
+     }
+    }
+   }
+  }
+ ]
 }

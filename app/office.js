@@ -433,8 +433,32 @@ export class OfficeView {
     const sc = this.speed;
     this.seatCtl.speed = 2.3 * (this.motion ? sc : sc * 0.0001);
     this.seatCtl.update(this.motion ? dt : 0.0000001);
+    // P2-C: 회의/협업 모드 — AI 6인이 6인 타원형 단체 테이블 좌석으로 모였다가 돌아간다
+    const meet = this.world.map.meeting;
+    if (this.meetingOn && meet && meet.assignments) {
+      for (const [aid, seatId] of Object.entries(meet.assignments)) {
+        const a = this.seatCtl.getActor(aid);
+        if (!a) continue;
+        if (a.mode === 'idle' && !a.seatId) this.seatCtl.requestSit(aid, seatId);
+        else if ((a.mode === 'seated' || a.mode === 'settling') && a.seatId !== seatId) this.seatCtl.requestLeave(aid);
+      }
+      this._returningFromMeeting = true;
+    } else if (this._returningFromMeeting && meet && meet.assignments) {
+      let pending = false;
+      for (const [aid, ownSeat] of Object.entries(this.world.map.assignments || {})) {
+        if (!meet.assignments[aid]) continue;
+        const a = this.seatCtl.getActor(aid);
+        if (!a) continue;
+        if (a.mode === 'seated' && a.seatId === ownSeat) continue;
+        pending = true;
+        if (a.mode === 'idle' && !a.seatId) this.seatCtl.requestSit(aid, ownSeat);
+        else if ((a.mode === 'seated' || a.mode === 'settling') && a.seatId && a.seatId !== ownSeat) this.seatCtl.requestLeave(aid);
+      }
+      if (!pending) this._returningFromMeeting = false;
+    }
     for (const q of this.autoSeatAt) {
       if (q.done) continue;
+      if (this.meetingOn && this.world.map.meeting && this.world.map.meeting.assignments[q.id]) { q.done = true; continue; }
       if (this.state.clock >= q.at) {
         q.done = true;
         const seatId = this.world.map.assignments[q.id];
@@ -482,6 +506,14 @@ export class OfficeView {
       this.state.ui.statuses[a.id] = per[a.id] ? per[a.id].st : { key: 'idle', label: '업무 없음', color: '#B9C0CC' };
     }
     this._tasks = list;
+    // 회의/협업 상태: 검토·승인대기 업무가 3인 이상에게 몰리면 단체 테이블로 모인다
+    if (list.length) {
+      const rev = Object.keys(ID_TO_AI_NAME).filter(id => {
+        const st = this.state.ui.statuses[id];
+        return st && (st.key === 'review' || st.key === 'approve');
+      }).length;
+      this.setMeeting(rev >= 3);
+    }
     this.renderRoster();
     this.drawDetail();
   }
@@ -504,6 +536,9 @@ export class OfficeView {
         break;
       case 'focused':
         if (data.actorId) this.setStatus(data.actorId, BADGE.working);
+        break;
+      case 'meeting':
+        this.setMeeting(data.on !== false);
         break;
       case 'order': {
         this.say('pickle', '새 업무 지시를 접수했어요 🥒', 3600);
@@ -552,6 +587,15 @@ export class OfficeView {
     if (!seatId) return { ok: false, reason: 'no_assignment' };
     return this.seatCtl.requestSit(actorId, seatId);
   }
+
+  /** 회의/협업 상태: AI 6인을 6인 타원형 단체 테이블(graph.map.meeting)로 모은다/돌려보낸다 */
+  setMeeting(on) {
+    const next = !!on;
+    if (!next && this.meetingOn) this._returningFromMeeting = true;
+    this.meetingOn = next;
+    return this.meetingOn;
+  }
+  isMeeting() { return !!this.meetingOn; }
 
   leaveSeat(actorId) { return this.seatCtl.requestLeave(actorId); }
 
@@ -1008,15 +1052,29 @@ export class OfficeView {
     res.cycles = built.cycles.length;
     const inst = seat.furnitureId;
     const idx = (id) => built.orderIndex.get(id);
-    res.order = [idx(inst + ':chair-back'), idx('actor:' + actorId), idx(inst + ':desk-top'), idx(inst + ':monitor')];
-    res.orderOK = res.order[0] < res.order[1] && res.order[1] < res.order[2] && res.order[2] < res.order[3];
+    // P2-C: 좌석 그룹 순서(카탈로그 variant.order)를 그대로 검사한다 — 의자 뒤 → 캐릭터 → 의자 앞 → 책상/테이블
+    const finst = this.world.map.furniture.find(f => f.id === inst) || {};
+    const fdef = this.world.catalog.defs.find(d => d.id === finst.defId);
+    const variant = fdef && fdef.variants[finst.facing];
+    const seq = (variant?.order || []).map(o => {
+      if (!o.startsWith('actor:')) return { id: inst + ':' + o, k: idx(inst + ':' + o) };
+      if (o.slice(6) === seat.slotId) return { id: 'actor:' + actorId, k: idx('actor:' + actorId) };
+      return null;
+    }).filter(Boolean);
+    res.order = seq.map(s => s.k);
+    const ai = idx('actor:' + actorId);
+    const myPos = seq.findIndex(s => s.id === 'actor:' + actorId);
+    res.orderOK = myPos >= 0 ? (
+      seq.every((s, k) => s.id === 'actor:' + actorId ? true : (k < myPos ? s.k < ai : s.k > ai)) &&
+      seq.every((s, k) => k === 0 ? s.k >= 0 : s.k > seq[k - 1].k)
+    ) : false;
     // foot exposure: opaque actor pixels below the contact line not covered by a front layer
     const ac = this.renderer.actorLayer(this.state, actorId);
     const oc = this.renderer.occluderLayer(this.state, actorId);
     const A = ac.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, 1200, 800).data;
     const O = oc.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, 1200, 800).data;
     let exposed = 0;
-    const y0 = Math.min(799, Math.max(0, Math.floor(seat.contact.y + 0.5)));
+    const y0 = Math.min(799, Math.max(0, Math.floor(seat.contact.y + 1.5)));  // 스프라이트 스케일 안티에일리어싱 여유 1.5px
     for (let y = y0; y < 800; y++) {
       for (let x = 0; x < 1200; x++) {
         const i = (y * 1200 + x) * 4;
@@ -1115,7 +1173,7 @@ export class OfficeView {
     const seatId = this.world.map.assignments.gpt;
     const out = {};
     if (this.seatCtl.actors[dummy]) delete this.seatCtl.actors[dummy];
-    this.seatCtl.actors[dummy] = { id: dummy, x: 11.8, y: 2.2, pose: 'idle', facing: 'SW', seatId: null,
+    this.seatCtl.actors[dummy] = { id: dummy, x: 12.4, y: 6.2, pose: 'idle', facing: 'SW', seatId: null,
       mode: 'idle', targetSeat: null, path: [], pathIndex: 0, walkTime: 0, walkDist: 0, facingVec: { x: 0, y: 1 } };
     const gpt = this.seatCtl.getActor('gpt');
     if (gpt.mode !== 'idle') { this.seatCtl.requestLeave('gpt'); this.stepUntil(() => gpt.mode === 'idle', 1200); }

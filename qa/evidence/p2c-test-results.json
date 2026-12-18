@@ -1,0 +1,1244 @@
+{
+ "generatedAt": "2026-12-18 16:30:57",
+ "static": {
+  "roomBase": {
+   "size": [
+    1200,
+    800
+   ],
+   "ok": true
+  },
+  "windowMask": {
+   "size": [
+    1200,
+    800
+   ],
+   "glassPx": 5355,
+   "bbox": [
+    388,
+    178,
+    1060,
+    382
+   ],
+   "ok": true,
+   "perWindow": {
+    "ceo": 1715,
+    "ai1": 2027,
+    "ai2": 1995
+   },
+   "windows": 3
+  },
+  "catalog": {
+   "defs": 34,
+   "parts": 52,
+   "instances": 34,
+   "polygons": 8,
+   "meetingSeats": 6
+  }
+ },
+ "desktop": {
+  "label": "desktop",
+  "boot": {
+   "err": null,
+   "modes": {
+    "toEntry": 1,
+    "idle": 7
+   },
+   "seats": 18,
+   "actors": 8,
+   "mapVersion": "v9-p2c-001",
+   "catalogVersion": "v9-catalog-003",
+   "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+   }
+  },
+  "reach": {
+   "total": 144,
+   "fail": [],
+   "disconnected": 0,
+   "extraFail": 0
+  },
+  "dag": {
+   "units": 60,
+   "order": 60,
+   "cycles": [],
+   "edges": 32,
+   "ambiguous": 59,
+   "frontParts": 52,
+   "actors": 8
+  },
+  "step": {},
+  "rounds": [
+   {
+    "round": 1,
+    "sitPass": 8,
+    "sitTotal": 8,
+    "leavePass": 8,
+    "leaveTotal": 8,
+    "maxFloat": 0,
+    "footExposure": 0,
+    "orderFail": 0,
+    "cycles": 0,
+    "dup": 0,
+    "fails": [],
+    "hud": null
+   },
+   {
+    "round": 2,
+    "sitPass": 8,
+    "sitTotal": 8,
+    "leavePass": 8,
+    "leaveTotal": 8,
+    "maxFloat": 0,
+    "footExposure": 0,
+    "orderFail": 0,
+    "cycles": 0,
+    "dup": 0,
+    "fails": [],
+    "hud": null
+   },
+   {
+    "round": 3,
+    "sitPass": 8,
+    "sitTotal": 8,
+    "leavePass": 8,
+    "leaveTotal": 8,
+    "maxFloat": 0,
+    "footExposure": 0,
+    "orderFail": 0,
+    "cycles": 0,
+    "dup": 0,
+    "fails": [],
+    "hud": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0
+    }
+   }
+  ],
+  "meeting": [
+   {
+    "actorId": "pickle",
+    "seatId": "collab_table:seat_tl",
+    "seated": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "pass": true,
+    "err": null
+   },
+   {
+    "actorId": "gpt",
+    "seatId": "collab_table:seat_tr",
+    "seated": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "pass": true,
+    "err": null
+   },
+   {
+    "actorId": "gemini",
+    "seatId": "collab_table:seat_l",
+    "seated": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "pass": true,
+    "err": null
+   },
+   {
+    "actorId": "claude",
+    "seatId": "collab_table:seat_r",
+    "seated": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "pass": true,
+    "err": null
+   },
+   {
+    "actorId": "grok",
+    "seatId": "collab_table:seat_bl",
+    "seated": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "pass": true,
+    "err": null
+   },
+   {
+    "actorId": "muse",
+    "seatId": "collab_table:seat_br",
+    "seated": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "pass": true,
+    "err": null
+   }
+  ],
+  "meetingSeats": [
+   "pickle@collab_table:seat_tl",
+   "gpt@collab_table:seat_tr",
+   "gemini@collab_table:seat_l",
+   "claude@collab_table:seat_r",
+   "grok@collab_table:seat_bl",
+   "muse@collab_table:seat_br"
+  ],
+  "meetingBack": [
+   {
+    "actorId": "pickle",
+    "back": true,
+    "floatingPx": 0,
+    "orderOK": true,
+    "pass": true
+   },
+   {
+    "actorId": "gpt",
+    "back": true,
+    "floatingPx": 0,
+    "orderOK": true,
+    "pass": true
+   },
+   {
+    "actorId": "gemini",
+    "back": true,
+    "floatingPx": 0,
+    "orderOK": true,
+    "pass": true
+   },
+   {
+    "actorId": "claude",
+    "back": true,
+    "floatingPx": 0,
+    "orderOK": true,
+    "pass": true
+   },
+   {
+    "actorId": "grok",
+    "back": true,
+    "floatingPx": 0,
+    "orderOK": true,
+    "pass": true
+   },
+   {
+    "actorId": "muse",
+    "back": true,
+    "floatingPx": 0,
+    "orderOK": true,
+    "pass": true
+   }
+  ],
+  "alt": {
+   "total": 8,
+   "pass": 8,
+   "detail": [
+    {
+     "ok": true,
+     "steps": 652,
+     "actorId": "pickle",
+     "seatId": "pantry_stool_1:seat_1",
+     "floatingPx": 0,
+     "footExposurePx": 0,
+     "orderOK": true,
+     "cycles": 0,
+     "duplicateRender": 0,
+     "slip": 0,
+     "pose": "sit",
+     "pass": true,
+     "err": null
+    },
+    {
+     "ok": true,
+     "steps": 508,
+     "actorId": "gpt",
+     "seatId": "pantry_stool_2:seat_1",
+     "floatingPx": 0,
+     "footExposurePx": 0,
+     "orderOK": true,
+     "cycles": 0,
+     "duplicateRender": 0,
+     "slip": 0,
+     "pose": "sit",
+     "pass": true,
+     "err": null
+    },
+    {
+     "ok": true,
+     "steps": 493,
+     "actorId": "boss",
+     "seatId": "garden_bench_1:seat_1",
+     "floatingPx": 0,
+     "footExposurePx": 0,
+     "orderOK": true,
+     "cycles": 0,
+     "duplicateRender": 0,
+     "slip": 0,
+     "pose": "sit",
+     "pass": true,
+     "err": null
+    },
+    {
+     "ok": true,
+     "steps": 528,
+     "actorId": "wife",
+     "seatId": "garden_bench_2:seat_1",
+     "floatingPx": 0,
+     "footExposurePx": 0,
+     "orderOK": true,
+     "cycles": 0,
+     "duplicateRender": 0,
+     "slip": 0,
+     "pose": "sit",
+     "pass": true,
+     "err": null
+    },
+    {
+     "ok": true,
+     "steps": 328,
+     "actorId": "gemini",
+     "seatId": "collab_table:seat_tl",
+     "floatingPx": 0,
+     "footExposurePx": 0,
+     "orderOK": true,
+     "cycles": 0,
+     "duplicateRender": 0,
+     "slip": 0,
+     "pose": "sit",
+     "pass": true,
+     "err": null
+    },
+    {
+     "ok": true,
+     "steps": 117,
+     "actorId": "claude",
+     "seatId": "collab_table:seat_tr",
+     "floatingPx": 0,
+     "footExposurePx": 0,
+     "orderOK": true,
+     "cycles": 0,
+     "duplicateRender": 0,
+     "slip": 0,
+     "pose": "sit",
+     "pass": true,
+     "err": null
+    },
+    {
+     "ok": true,
+     "steps": 291,
+     "actorId": "grok",
+     "seatId": "collab_table:seat_l",
+     "floatingPx": 0,
+     "footExposurePx": 0,
+     "orderOK": true,
+     "cycles": 0,
+     "duplicateRender": 0,
+     "slip": 0,
+     "pose": "sit",
+     "pass": true,
+     "err": null
+    },
+    {
+     "ok": true,
+     "steps": 289,
+     "actorId": "muse",
+     "seatId": "collab_table:seat_bl",
+     "floatingPx": 0,
+     "footExposurePx": 0,
+     "orderOK": true,
+     "cycles": 0,
+     "duplicateRender": 0,
+     "slip": 0,
+     "pose": "sit",
+     "pass": true,
+     "err": null
+    }
+   ]
+  },
+  "backHome": [
+   {
+    "ok": true,
+    "steps": 51,
+    "actorId": "boss",
+    "seatId": "ceo_desk_1:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "slip": 0,
+    "pose": "sit",
+    "pass": true,
+    "err": null
+   },
+   {
+    "ok": true,
+    "steps": 117,
+    "actorId": "wife",
+    "seatId": "ceo_desk_2:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "slip": 0,
+    "pose": "sit",
+    "pass": true,
+    "err": null
+   },
+   {
+    "ok": true,
+    "steps": 108,
+    "actorId": "pickle",
+    "seatId": "ai_desk_1:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "slip": 0,
+    "pose": "sit",
+    "pass": true,
+    "err": null
+   },
+   {
+    "ok": true,
+    "steps": 306,
+    "actorId": "gpt",
+    "seatId": "ai_desk_2:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "slip": 0,
+    "pose": "sit",
+    "pass": true,
+    "err": null
+   },
+   {
+    "ok": true,
+    "steps": 395,
+    "actorId": "gemini",
+    "seatId": "ai_desk_3:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "slip": 0,
+    "pose": "sit",
+    "pass": true,
+    "err": null
+   },
+   {
+    "ok": true,
+    "steps": 238,
+    "actorId": "claude",
+    "seatId": "ai_desk_4:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "slip": 0,
+    "pose": "sit",
+    "pass": true,
+    "err": null
+   },
+   {
+    "ok": true,
+    "steps": 53,
+    "actorId": "grok",
+    "seatId": "ai_desk_5:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "slip": 0,
+    "pose": "sit",
+    "pass": true,
+    "err": null
+   },
+   {
+    "ok": true,
+    "steps": 25,
+    "actorId": "muse",
+    "seatId": "ai_desk_6:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "slip": 0,
+    "pose": "sit",
+    "pass": true,
+    "err": null
+   }
+  ],
+  "presetInvariance": {
+   "allIdentical": true,
+   "per": {
+    "am": true,
+    "pm": true,
+    "night": true,
+    "rain": true,
+    "snow": true
+   },
+   "units": 60
+  },
+  "weatherClip": {
+   "rain": {
+    "preset": "rain",
+    "changed": 1567,
+    "outsideMask": 0
+   },
+   "snow": {
+    "preset": "snow",
+    "changed": 812,
+    "outsideMask": 0
+   }
+  },
+  "tint": {
+   "changedPixels": 5404,
+   "changedOutsideMask": 0,
+   "lumaBefore": 84.7,
+   "lumaAfter": 59.8,
+   "ratio": 0.706,
+   "maskPx": 4009
+  },
+  "luma": {
+   "am": 181.9,
+   "pm": 172.9,
+   "night": 114.3,
+   "rain": 165.5,
+   "snow": 187.3
+  },
+  "shots": [
+   "/workspace/work/v90/qa/p2c-new-office-desktop-am.png",
+   "/workspace/work/v90/qa/p2c-new-office-desktop-pm.png",
+   "/workspace/work/v90/qa/p2c-new-office-desktop-night.png",
+   "/workspace/work/v90/qa/p2c-new-office-desktop-rain.png",
+   "/workspace/work/v90/qa/p2c-new-office-desktop-snow.png",
+   "/workspace/work/v90/qa/p2c-new-office-desktop-meeting.png",
+   "/workspace/work/v90/qa/p2c-new-office-desktop-pantry-garden.png"
+  ],
+  "errors": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": []
+  },
+  "errorCount": {
+   "console": 0,
+   "pageerror": 0,
+   "requestfailed": 0
+  }
+ },
+ "mobile": {
+  "label": "mobile",
+  "boot": {
+   "err": null,
+   "modes": {
+    "toEntry": 1,
+    "idle": 7
+   },
+   "seats": 18,
+   "actors": 8,
+   "mapVersion": "v9-p2c-001",
+   "catalogVersion": "v9-catalog-003",
+   "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+   }
+  },
+  "reach": {
+   "total": 144,
+   "fail": [],
+   "disconnected": 0,
+   "extraFail": 0
+  },
+  "dag": {
+   "units": 60,
+   "order": 60,
+   "cycles": [],
+   "edges": 32,
+   "ambiguous": 59,
+   "frontParts": 52,
+   "actors": 8
+  },
+  "step": {},
+  "rounds": [
+   {
+    "round": 1,
+    "sitPass": 8,
+    "sitTotal": 8,
+    "leavePass": 8,
+    "leaveTotal": 8,
+    "maxFloat": 0,
+    "footExposure": 0,
+    "orderFail": 0,
+    "cycles": 0,
+    "dup": 0,
+    "fails": [],
+    "hud": null
+   },
+   {
+    "round": 2,
+    "sitPass": 8,
+    "sitTotal": 8,
+    "leavePass": 8,
+    "leaveTotal": 8,
+    "maxFloat": 0,
+    "footExposure": 0,
+    "orderFail": 0,
+    "cycles": 0,
+    "dup": 0,
+    "fails": [],
+    "hud": null
+   },
+   {
+    "round": 3,
+    "sitPass": 8,
+    "sitTotal": 8,
+    "leavePass": 8,
+    "leaveTotal": 8,
+    "maxFloat": 0,
+    "footExposure": 0,
+    "orderFail": 0,
+    "cycles": 0,
+    "dup": 0,
+    "fails": [],
+    "hud": {
+     "boxes": 8,
+     "overlap": 0,
+     "outside": 0
+    }
+   }
+  ],
+  "meeting": [
+   {
+    "actorId": "pickle",
+    "seatId": "collab_table:seat_tl",
+    "seated": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "pass": true,
+    "err": null
+   },
+   {
+    "actorId": "gpt",
+    "seatId": "collab_table:seat_tr",
+    "seated": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "pass": true,
+    "err": null
+   },
+   {
+    "actorId": "gemini",
+    "seatId": "collab_table:seat_l",
+    "seated": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "pass": true,
+    "err": null
+   },
+   {
+    "actorId": "claude",
+    "seatId": "collab_table:seat_r",
+    "seated": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "pass": true,
+    "err": null
+   },
+   {
+    "actorId": "grok",
+    "seatId": "collab_table:seat_bl",
+    "seated": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "pass": true,
+    "err": null
+   },
+   {
+    "actorId": "muse",
+    "seatId": "collab_table:seat_br",
+    "seated": true,
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "pass": true,
+    "err": null
+   }
+  ],
+  "meetingSeats": [
+   "pickle@collab_table:seat_tl",
+   "gpt@collab_table:seat_tr",
+   "gemini@collab_table:seat_l",
+   "claude@collab_table:seat_r",
+   "grok@collab_table:seat_bl",
+   "muse@collab_table:seat_br"
+  ],
+  "meetingBack": [
+   {
+    "actorId": "pickle",
+    "back": true,
+    "floatingPx": 0,
+    "orderOK": true,
+    "pass": true
+   },
+   {
+    "actorId": "gpt",
+    "back": true,
+    "floatingPx": 0,
+    "orderOK": true,
+    "pass": true
+   },
+   {
+    "actorId": "gemini",
+    "back": true,
+    "floatingPx": 0,
+    "orderOK": true,
+    "pass": true
+   },
+   {
+    "actorId": "claude",
+    "back": true,
+    "floatingPx": 0,
+    "orderOK": true,
+    "pass": true
+   },
+   {
+    "actorId": "grok",
+    "back": true,
+    "floatingPx": 0,
+    "orderOK": true,
+    "pass": true
+   },
+   {
+    "actorId": "muse",
+    "back": true,
+    "floatingPx": 0,
+    "orderOK": true,
+    "pass": true
+   }
+  ],
+  "alt": {
+   "total": 8,
+   "pass": 8,
+   "detail": [
+    {
+     "ok": true,
+     "steps": 652,
+     "actorId": "pickle",
+     "seatId": "pantry_stool_1:seat_1",
+     "floatingPx": 0,
+     "footExposurePx": 0,
+     "orderOK": true,
+     "cycles": 0,
+     "duplicateRender": 0,
+     "slip": 0,
+     "pose": "sit",
+     "pass": true,
+     "err": null
+    },
+    {
+     "ok": true,
+     "steps": 508,
+     "actorId": "gpt",
+     "seatId": "pantry_stool_2:seat_1",
+     "floatingPx": 0,
+     "footExposurePx": 0,
+     "orderOK": true,
+     "cycles": 0,
+     "duplicateRender": 0,
+     "slip": 0,
+     "pose": "sit",
+     "pass": true,
+     "err": null
+    },
+    {
+     "ok": true,
+     "steps": 493,
+     "actorId": "boss",
+     "seatId": "garden_bench_1:seat_1",
+     "floatingPx": 0,
+     "footExposurePx": 0,
+     "orderOK": true,
+     "cycles": 0,
+     "duplicateRender": 0,
+     "slip": 0,
+     "pose": "sit",
+     "pass": true,
+     "err": null
+    },
+    {
+     "ok": true,
+     "steps": 528,
+     "actorId": "wife",
+     "seatId": "garden_bench_2:seat_1",
+     "floatingPx": 0,
+     "footExposurePx": 0,
+     "orderOK": true,
+     "cycles": 0,
+     "duplicateRender": 0,
+     "slip": 0,
+     "pose": "sit",
+     "pass": true,
+     "err": null
+    },
+    {
+     "ok": true,
+     "steps": 328,
+     "actorId": "gemini",
+     "seatId": "collab_table:seat_tl",
+     "floatingPx": 0,
+     "footExposurePx": 0,
+     "orderOK": true,
+     "cycles": 0,
+     "duplicateRender": 0,
+     "slip": 0,
+     "pose": "sit",
+     "pass": true,
+     "err": null
+    },
+    {
+     "ok": true,
+     "steps": 117,
+     "actorId": "claude",
+     "seatId": "collab_table:seat_tr",
+     "floatingPx": 0,
+     "footExposurePx": 0,
+     "orderOK": true,
+     "cycles": 0,
+     "duplicateRender": 0,
+     "slip": 0,
+     "pose": "sit",
+     "pass": true,
+     "err": null
+    },
+    {
+     "ok": true,
+     "steps": 291,
+     "actorId": "grok",
+     "seatId": "collab_table:seat_l",
+     "floatingPx": 0,
+     "footExposurePx": 0,
+     "orderOK": true,
+     "cycles": 0,
+     "duplicateRender": 0,
+     "slip": 0,
+     "pose": "sit",
+     "pass": true,
+     "err": null
+    },
+    {
+     "ok": true,
+     "steps": 289,
+     "actorId": "muse",
+     "seatId": "collab_table:seat_bl",
+     "floatingPx": 0,
+     "footExposurePx": 0,
+     "orderOK": true,
+     "cycles": 0,
+     "duplicateRender": 0,
+     "slip": 0,
+     "pose": "sit",
+     "pass": true,
+     "err": null
+    }
+   ]
+  },
+  "backHome": [
+   {
+    "ok": true,
+    "steps": 51,
+    "actorId": "boss",
+    "seatId": "ceo_desk_1:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "slip": 0,
+    "pose": "sit",
+    "pass": true,
+    "err": null
+   },
+   {
+    "ok": true,
+    "steps": 117,
+    "actorId": "wife",
+    "seatId": "ceo_desk_2:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "slip": 0,
+    "pose": "sit",
+    "pass": true,
+    "err": null
+   },
+   {
+    "ok": true,
+    "steps": 108,
+    "actorId": "pickle",
+    "seatId": "ai_desk_1:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "slip": 0,
+    "pose": "sit",
+    "pass": true,
+    "err": null
+   },
+   {
+    "ok": true,
+    "steps": 306,
+    "actorId": "gpt",
+    "seatId": "ai_desk_2:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "slip": 0,
+    "pose": "sit",
+    "pass": true,
+    "err": null
+   },
+   {
+    "ok": true,
+    "steps": 395,
+    "actorId": "gemini",
+    "seatId": "ai_desk_3:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "slip": 0,
+    "pose": "sit",
+    "pass": true,
+    "err": null
+   },
+   {
+    "ok": true,
+    "steps": 238,
+    "actorId": "claude",
+    "seatId": "ai_desk_4:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "slip": 0,
+    "pose": "sit",
+    "pass": true,
+    "err": null
+   },
+   {
+    "ok": true,
+    "steps": 53,
+    "actorId": "grok",
+    "seatId": "ai_desk_5:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "slip": 0,
+    "pose": "sit",
+    "pass": true,
+    "err": null
+   },
+   {
+    "ok": true,
+    "steps": 25,
+    "actorId": "muse",
+    "seatId": "ai_desk_6:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "slip": 0,
+    "pose": "sit",
+    "pass": true,
+    "err": null
+   }
+  ],
+  "presetInvariance": {
+   "allIdentical": true,
+   "per": {
+    "am": true,
+    "pm": true,
+    "night": true,
+    "rain": true,
+    "snow": true
+   },
+   "units": 60
+  },
+  "weatherClip": {
+   "rain": {
+    "preset": "rain",
+    "changed": 1646,
+    "outsideMask": 0
+   },
+   "snow": {
+    "preset": "snow",
+    "changed": 802,
+    "outsideMask": 0
+   }
+  },
+  "tint": {
+   "changedPixels": 5286,
+   "changedOutsideMask": 0,
+   "lumaBefore": 92.1,
+   "lumaAfter": 64.7,
+   "ratio": 0.703,
+   "maskPx": 4009
+  },
+  "luma": {
+   "am": 182.5,
+   "pm": 173.5,
+   "night": 114.6,
+   "rain": 166.1,
+   "snow": 188
+  },
+  "gesture": {
+   "home": {
+    "zoom": 1,
+    "pan": {
+     "x": 0,
+     "y": -7.9
+    },
+    "min": 1,
+    "max": 2.4,
+    "moved": false,
+    "covers": true,
+    "visibleCovered": true,
+    "visible": {
+     "top": 98,
+     "bottom": 340.8,
+     "h": 242.8
+    },
+    "gap": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0
+    },
+    "stage": {
+     "w": 390,
+     "h": 358.8,
+     "innerW": 538,
+     "innerH": 359
+    },
+    "limits": {
+     "xMin": -74,
+     "xMax": 74,
+     "yMin": -26.1,
+     "yMax": 90.1
+    },
+    "baseLimits": {
+     "yMin": -8.1,
+     "yMax": -7.9
+    }
+   },
+   "zoom": {
+    "zoom": 1.8,
+    "pan": {
+     "x": 0,
+     "y": -14.22
+    },
+    "min": 1,
+    "max": 2.4,
+    "moved": true,
+    "covers": true,
+    "visibleCovered": true,
+    "visible": {
+     "top": 98,
+     "bottom": 340.8,
+     "h": 242.8
+    },
+    "gap": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0
+    },
+    "stage": {
+     "w": 390,
+     "h": 358.8,
+     "innerW": 538,
+     "innerH": 359
+    },
+    "limits": {
+     "xMin": -289.2,
+     "xMax": 289.2,
+     "yMin": -169.7,
+     "yMax": 233.7
+    },
+    "baseLimits": {
+     "yMin": -151.7,
+     "yMax": 135.7
+    }
+   },
+   "pan": {
+    "zoom": 1.8,
+    "pan": {
+     "x": -40,
+     "y": -44.22
+    },
+    "min": 1,
+    "max": 2.4,
+    "moved": true,
+    "covers": true,
+    "visibleCovered": true,
+    "visible": {
+     "top": 98,
+     "bottom": 340.8,
+     "h": 242.8
+    },
+    "gap": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0
+    },
+    "stage": {
+     "w": 390,
+     "h": 358.8,
+     "innerW": 538,
+     "innerH": 359
+    },
+    "limits": {
+     "xMin": -289.2,
+     "xMax": 289.2,
+     "yMin": -169.7,
+     "yMax": 233.7
+    },
+    "baseLimits": {
+     "yMin": -151.7,
+     "yMax": 135.7
+    }
+   },
+   "reset": {
+    "zoom": 1,
+    "pan": {
+     "x": 0,
+     "y": -7.9
+    },
+    "min": 1,
+    "max": 2.4,
+    "moved": false,
+    "covers": true,
+    "visibleCovered": true,
+    "visible": {
+     "top": 98,
+     "bottom": 340.8,
+     "h": 242.8
+    },
+    "gap": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0
+    },
+    "stage": {
+     "w": 390,
+     "h": 358.8,
+     "innerW": 538,
+     "innerH": 359
+    },
+    "limits": {
+     "xMin": -74,
+     "xMax": 74,
+     "yMin": -26.1,
+     "yMax": 90.1
+    },
+    "baseLimits": {
+     "yMin": -8.1,
+     "yMax": -7.9
+    }
+   }
+  },
+  "shots": [
+   "/workspace/work/v90/qa/p2c-new-office-mobile-am.png",
+   "/workspace/work/v90/qa/p2c-new-office-mobile-pm.png",
+   "/workspace/work/v90/qa/p2c-new-office-mobile-night.png",
+   "/workspace/work/v90/qa/p2c-new-office-mobile-rain.png",
+   "/workspace/work/v90/qa/p2c-new-office-mobile-snow.png",
+   "/workspace/work/v90/qa/p2c-new-office-mobile-meeting.png",
+   "/workspace/work/v90/qa/p2c-new-office-mobile-pantry-garden.png"
+  ],
+  "errors": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": []
+  },
+  "errorCount": {
+   "console": 0,
+   "pageerror": 0,
+   "requestfailed": 0
+  }
+ },
+ "checks": {
+  "desktop_boot": true,
+  "desktop_reach": true,
+  "desktop_rounds": true,
+  "desktop_meeting": true,
+  "desktop_meetingBack": true,
+  "desktop_alt": true,
+  "desktop_backHome": true,
+  "desktop_presets": true,
+  "desktop_weatherClip": true,
+  "desktop_tint": true,
+  "desktop_cycles": true,
+  "desktop_errors": true,
+  "mobile_boot": true,
+  "mobile_reach": true,
+  "mobile_rounds": true,
+  "mobile_meeting": true,
+  "mobile_meetingBack": true,
+  "mobile_alt": true,
+  "mobile_backHome": true,
+  "mobile_presets": true,
+  "mobile_weatherClip": true,
+  "mobile_tint": true,
+  "mobile_cycles": true,
+  "mobile_errors": true,
+  "mobile_gesture": true,
+  "static_roombase": true,
+  "static_windowmask": true,
+  "static_parts": true
+ },
+ "allPass": true
+}

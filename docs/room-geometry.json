@@ -1,144 +1,172 @@
 {
-  "source": "파스텔 아치 창문이 있는 아늑한 방 디오라마.png",
+  "generatedFrom": "tools/make_room_v91.py",
+  "source": "햇살이 비추는 아치형 창의 AI 사무실.png",
   "sourceSize": [
     1536,
     1024
   ],
-  "method": "homography (4 measured floor corners -> locked guide corners)",
-  "homography": [
+  "method": "homography(실측 바닥·벽 축 → 2:1 격자) + 중앙 1/1.06 축소",
+  "homographySourceToV1": [
     [
-      0.8561831221417068,
-      0.03225031250312243,
-      -55.49397091635276
+      0.7582606833267257,
+      -0.14941152485945614,
+      84.70497971964667
     ],
     [
-      -0.001953425368601896,
-      0.8864359329674669,
-      -91.1498754545854
+      0.027825024212546984,
+      0.5847121414851809,
+      48.58096804645206
     ],
     [
-      -2.3275581330079477e-06,
-      5.931447994529274e-05,
+      4.6889891104848864e-05,
+      -0.0001893506957100249,
       1.0
     ]
   ],
-  "sourceCorners": {
-    "L": [
-      70.52,
-      619.86
-    ],
-    "T": [
-      765.45,
-      280.83
-    ],
-    "R": [
-      1460.9,
-      621.35
-    ],
-    "B": [
-      768.15,
-      974.15
-    ]
-  },
-  "sourceMeasurement": {
-    "lines": {
-      "bottom_left": {
-        "slope": 0.5079,
-        "maxResidualPx": 141.41,
-        "meanResidualPx": 139.94
-      },
-      "bottom_right": {
-        "slope": -0.5093,
-        "maxResidualPx": 291.51,
-        "meanResidualPx": 289.79
-      },
-      "top_left": {
-        "slope": -0.4879,
-        "maxResidualPx": 184.72,
-        "meanResidualPx": 182.46
-      },
-      "top_right": {
-        "slope": 0.4896,
-        "maxResidualPx": 37.12,
-        "meanResidualPx": 35.19
-      }
-    },
-    "maxErrorPx": 336.65
-  },
+  "scaleAbout600_400": 0.9433962264150942,
   "output": "assets/v9/room-base.png",
   "outputSize": [
     1200,
     800
   ],
-  "lines": {
-    "bottom_left": {
-      "slope": 0.4999,
-      "maxResidualPx": 0.06,
-      "meanResidualPx": 0.05
-    },
-    "bottom_right": {
-      "slope": -0.5004,
-      "maxResidualPx": 0.13,
-      "meanResidualPx": 0.08
-    },
-    "top_left": {
-      "slope": -0.5002,
-      "maxResidualPx": 0.19,
-      "meanResidualPx": 0.16
-    },
-    "top_right": {
-      "slope": 0.499,
-      "maxResidualPx": 0.34,
-      "meanResidualPx": 0.21
-    }
+  "axisSlopesV1": {
+    "aiLeftBackWall": -0.507,
+    "aiRightBackWall": 0.507,
+    "ceoBackLeftWall": -0.449
   },
-  "corners": {
-    "L": {
-      "measured": [
-        24.25,
-        442.09
-      ],
-      "guide": [
-        24.0,
-        442.0
-      ],
-      "errorPx": 0.27
+  "note": "v1 좌표에서 AI 사무실 좌·우 뒷벽 바닥선 기울기 ±0.50 확인. 최종 room-base.png 는 균일 축소라 기울기 유지.",
+  "seats": [
+    {
+      "seat": "ai_desk_1:seat_1",
+      "defId": "desk-ai-1",
+      "x": 8.19,
+      "y": 2.41,
+      "anchorPx": [
+        796,
+        319
+      ]
     },
-    "T": {
-      "measured": [
-        599.47,
-        154.38
-      ],
-      "guide": [
-        600.0,
-        154.0
-      ],
-      "errorPx": 0.65
+    {
+      "seat": "ai_desk_2:seat_1",
+      "defId": "desk-ai-2",
+      "x": 10.75,
+      "y": 1.97,
+      "anchorPx": [
+        898,
+        355
+      ]
     },
-    "R": {
-      "measured": [
-        1175.8,
-        441.94
-      ],
-      "guide": [
-        1176.0,
-        442.0
-      ],
-      "errorPx": 0.21
+    {
+      "seat": "ai_desk_3:seat_1",
+      "defId": "desk-ai-3",
+      "x": 13.45,
+      "y": 1.92,
+      "anchorPx": [
+        991,
+        400
+      ]
     },
-    "B": {
-      "measured": [
-        600.15,
-        729.99
-      ],
-      "guide": [
-        600.0,
-        730.0
-      ],
-      "errorPx": 0.15
+    {
+      "seat": "ai_desk_4:seat_1",
+      "defId": "desk-ai-4",
+      "x": 10.99,
+      "y": 4.56,
+      "anchorPx": [
+        818,
+        403
+      ]
+    },
+    {
+      "seat": "ai_desk_5:seat_1",
+      "defId": "desk-ai-5",
+      "x": 13.58,
+      "y": 4.21,
+      "anchorPx": [
+        918,
+        441
+      ]
+    },
+    {
+      "seat": "ai_desk_6:seat_1",
+      "defId": "desk-ai-6",
+      "x": 16.05,
+      "y": 1.98,
+      "anchorPx": [
+        1077,
+        445
+      ]
+    },
+    {
+      "seat": "ceo_desk_1:seat_1",
+      "defId": "desk-ceo-1",
+      "x": 2.65,
+      "y": 3.24
+    },
+    {
+      "seat": "ceo_desk_2:seat_1",
+      "defId": "desk-ceo-2",
+      "x": 2.41,
+      "y": 6.66
+    },
+    {
+      "seat": "collab_table:seat_tl",
+      "defId": "collab-table",
+      "x": 6.773584905660377,
+      "y": 7.658018867924528
+    },
+    {
+      "seat": "collab_table:seat_tr",
+      "defId": "collab-table",
+      "x": 8.306603773584905,
+      "y": 6.596698113207547
+    },
+    {
+      "seat": "collab_table:seat_l",
+      "defId": "collab-table",
+      "x": 7.820165094339623,
+      "y": 9.205778301886792
+    },
+    {
+      "seat": "collab_table:seat_r",
+      "defId": "collab-table",
+      "x": 10.694575471698112,
+      "y": 7.51061320754717
+    },
+    {
+      "seat": "collab_table:seat_bl",
+      "defId": "collab-table",
+      "x": 9.559551886792452,
+      "y": 9.35318396226415
+    },
+    {
+      "seat": "collab_table:seat_br",
+      "defId": "collab-table",
+      "x": 10.768278301886792,
+      "y": 8.675117924528301
+    },
+    {
+      "seat": "pantry_stool_1:seat_1",
+      "defId": "pantry-stool-1",
+      "x": 6.33,
+      "y": 16.71
+    },
+    {
+      "seat": "pantry_stool_2:seat_1",
+      "defId": "pantry-stool-2",
+      "x": 7.1,
+      "y": 15.94
+    },
+    {
+      "seat": "garden_bench_1:seat_1",
+      "defId": "garden-bench-1",
+      "x": 13.07,
+      "y": 17.64
+    },
+    {
+      "seat": "garden_bench_2:seat_1",
+      "defId": "garden-bench-2",
+      "x": 17.56,
+      "y": 13.14
     }
-  },
-  "maxErrorPx": 0.65,
-  "pass": true,
-  "tolerancePx": 3.0
+  ]
 }

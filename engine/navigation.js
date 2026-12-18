@@ -42,6 +42,7 @@ export class NavigationGrid {
       const def = this.catalog.defs.find(d => d.id === inst.defId);
       const v = def?.variants?.[inst.facing];
       if (!v) continue;
+      if (v.noCollider) continue;   // 벽 가림부·문 파츠처럼 길을 막지 않는 장식 파츠
       const list = (v.colliders && v.colliders.length)
         ? v.colliders
         : [{ x: 0, y: 0, w: v.footprint.w, d: v.footprint.d }];
@@ -56,13 +57,23 @@ export class NavigationGrid {
     const radius = this.radius + this.extra;
     const cols = this.colliders();
     this.occupancySource = cols;
-    const poly = (this.map.walkable && this.map.walkable.polygon) || null;
+    // walkable: 단일 polygon(구 스키마) 또는 polygons(다구역: 배열 또는 {이름: 폴리곤})
+    const w = this.map.walkable || {};
+    let polys = [];
+    if (Array.isArray(w.polygons)) polys = w.polygons;
+    else if (w.polygons && typeof w.polygons === 'object') polys = Object.values(w.polygons);
+    if (!polys.length && w.polygon) polys = [w.polygon];
+    this.walkPolys = polys;
     for (let cy = 0; cy < this.rows; cy++) {
       for (let cx = 0; cx < this.cols; cx++) {
         const c = this.cellCenter(cx, cy);
         let blocked = false;
         if (c.x < 0 || c.y < 0 || c.x > this.proj.cols || c.y > this.proj.rows) blocked = true;
-        if (!blocked && poly && !pointInPoly(c, poly)) blocked = true;
+        if (!blocked && polys.length) {
+          let inside = false;
+          for (const poly of polys) { if (pointInPoly(c, poly)) { inside = true; break; } }
+          if (!inside) blocked = true;
+        }
         if (!blocked) {
           for (const b of cols) {
             if (c.x > b.x0 - radius && c.x < b.x1 + radius &&
@@ -79,16 +90,23 @@ export class NavigationGrid {
     return !this.blocked[this.idx(cx, cy)];
   }
 
-  /** true when the straight segment a->b stays outside every expanded collider */
+  /** true when the straight segment a->b stays outside every expanded collider
+   *  (and inside the walkable polygons, when declared) */
   lineFree(a, b, skip = null) {
     const radius = this.radius + this.extra;
     const dist = Math.hypot(b.x - a.x, b.y - a.y);
     const steps = Math.max(2, Math.ceil(dist / 0.12));
+    const polys = this.walkPolys || [];
     for (let i = 0; i <= steps; i++) {
       const t = i / steps;
       const x = a.x + (b.x - a.x) * t;
       const y = a.y + (b.y - a.y) * t;
       if (x < 0 || y < 0 || x > this.proj.cols || y > this.proj.rows) return false;
+      if (polys.length) {
+        let inside = false;
+        for (const poly of polys) { if (pointInPoly({ x, y }, poly)) { inside = true; break; } }
+        if (!inside) return false;
+      }
       for (const c of this.occupancySource) {
         if (skip && skip === c) continue;
         if (x > c.x0 - radius && x < c.x1 + radius && y > c.y0 - radius && y < c.y1 + radius) return false;
