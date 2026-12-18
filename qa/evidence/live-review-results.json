@@ -1,0 +1,91 @@
+{
+ "url": "https://yoonzzi-hi.github.io/my-ai-office/",
+ "expectedBuild": "984e06cda1",
+ "polls": [
+  {
+   "t": 2.7,
+   "build": "984e06cda1",
+   "files": 52
+  }
+ ],
+ "liveBuild": "984e06cda1",
+ "buildMatches": true,
+ "boot": {
+  "ready": true,
+  "validation": true,
+  "actors": 8,
+  "parts": 32,
+  "sw": true,
+  "caches": [
+   "my-ai-office-pwa-v9-984e06cda1"
+  ],
+  "version": "9.0"
+ },
+ "presets": {
+  "am": {
+   "actors": 8,
+   "parts": 32,
+   "cycles": 0
+  },
+  "pm": {
+   "actors": 8,
+   "parts": 32,
+   "cycles": 0
+  },
+  "night": {
+   "actors": 8,
+   "parts": 32,
+   "cycles": 0
+  },
+  "rain": {
+   "actors": 8,
+   "parts": 32,
+   "cycles": 0
+  },
+  "snow": {
+   "actors": 8,
+   "parts": 32,
+   "cycles": 0
+  }
+ },
+ "A9_roster": {
+  "same": true,
+  "count": 8
+ },
+ "A11_doubleTap": {
+  "selected": "gemini",
+  "zoom": 1
+ },
+ "errorsBeforeIntentional": {
+  "console": [],
+  "page": [],
+  "request": []
+ },
+ "A3_offlineImage": {
+  "rejected": true,
+  "error": "TypeError: Failed to fetch"
+ },
+ "errors": {
+  "console": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "page": [],
+  "request": [
+   "https://yoonzzi-hi.github.io/my-ai-office/assets/v9/__missing__.png :: net::ERR_FAILED"
+  ]
+ },
+ "checks": {
+  "buildMatches": true,
+  "bootReady": true,
+  "validation": true,
+  "actors8": true,
+  "parts32": true,
+  "swCacheNewBuild": true,
+  "presets5": true,
+  "errorsZero": true,
+  "A9_rosterStable": true,
+  "A11_doubleTapKeeps": true,
+  "A3_offlineImageNoHtml": true
+ },
+ "allPass": true
+}
