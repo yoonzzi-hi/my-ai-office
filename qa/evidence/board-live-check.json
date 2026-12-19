@@ -1,7 +1,7 @@
 {
- "url": "https://yoonzzi-hi.github.io/my-ai-office/?live=1797657245",
- "expectBuild": "6bfc94a075",
- "checkedAt": "2026-12-19 14:14:06",
+ "url": "https://yoonzzi-hi.github.io/my-ai-office/?live=1797657461",
+ "expectBuild": "0fafafd17d",
+ "checkedAt": "2026-12-19 14:17:42",
  "desktop": {
   "label": "desktop",
   "viewport": {
@@ -12,8 +12,8 @@
   "info": {
    "map": "v9-p2c-001",
    "validation": true,
-   "manifestBuild": "6bfc94a075",
-   "swBuild": "6bfc94a075",
+   "manifestBuild": "0fafafd17d",
+   "swBuild": "0fafafd17d",
    "files": 96,
    "hasDrawer": true,
    "hasToggle": true
@@ -385,7 +385,7 @@
     },
     "min": 1,
     "max": 2.4,
-    "moved": true,
+    "moved": false,
     "covers": true,
     "visibleCovered": true,
     "visible": {
@@ -451,8 +451,8 @@
   "info": {
    "map": "v9-p2c-001",
    "validation": true,
-   "manifestBuild": "6bfc94a075",
-   "swBuild": "6bfc94a075",
+   "manifestBuild": "0fafafd17d",
+   "swBuild": "0fafafd17d",
    "files": 96,
    "hasDrawer": true,
    "hasToggle": true
@@ -788,24 +788,24 @@
     "right": 390
    },
    "inner": {
-    "x": -148,
-    "y": 7.9,
+    "x": -74,
+    "y": 0,
     "w": 538,
     "h": 359,
-    "top": 7.9,
-    "bottom": 366.9,
-    "left": -148,
-    "right": 390
+    "top": 0,
+    "bottom": 359,
+    "left": -74,
+    "right": 464
    },
    "canvasCss": {
-    "x": -148,
-    "y": 7.9,
+    "x": -74,
+    "y": 0,
     "w": 538,
     "h": 359,
-    "top": 7.9,
-    "bottom": 366.9,
-    "left": -148,
-    "right": 390
+    "top": 0,
+    "bottom": 359,
+    "left": -74,
+    "right": 464
    },
    "innerRatio": 1.4986,
    "cssScaleX": 0.44833,
@@ -819,13 +819,13 @@
    "zoomState": {
     "zoom": 1,
     "pan": {
-     "x": -74,
-     "y": 0
+     "x": 0,
+     "y": -7.9
     },
     "min": 1,
     "max": 2.4,
-    "moved": true,
-    "covers": false,
+    "moved": false,
+    "covers": true,
     "visibleCovered": true,
     "visible": {
      "top": 98,
@@ -833,10 +833,10 @@
      "h": 242.8
     },
     "gap": {
-     "top": 7.9,
+     "top": 0,
      "bottom": 0,
      "left": 0,
-     "right": 3.7
+     "right": 0
     },
     "stage": {
      "w": 390,
@@ -864,8 +864,8 @@
     "h": 242.796875
    },
    "centered": {
-    "dx": -74,
-    "dy": -31.99
+    "dx": 0,
+    "dy": -39.89
    },
    "seated": 8
   },
@@ -896,9 +896,9 @@
   "mobile_default": true,
   "mobile_collapsed": true,
   "mobile_pan": true,
-  "mobile_expanded": false,
+  "mobile_expanded": true,
   "mobile_uniformScale": true,
   "mobile_errors": true
  },
- "allPass": false
+ "allPass": true
 }

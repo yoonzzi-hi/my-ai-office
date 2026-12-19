@@ -108,3 +108,15 @@
 - `qa/evidence/board-desktop-default.png` / `board-desktop-collapsed.png` / `board-desktop-collapsed-pan.png`
 - `qa/evidence/board-min-test-results.json`
 - `qa/evidence/ratio-source-vs-roombase.png` / `ratio-measurement.json`
+- 라이브: `qa/evidence/board-live-{mobile,desktop}-{default,collapsed,collapsed-pan}.png`, `board-live-check.json`
+
+---
+
+## 3. 라이브 (GitHub Pages) 확인 — 2026-12-19
+- `https://yoonzzi-hi.github.io/my-ai-office/` · 커밋 `28b9e06` · 캐시 빌드 **0fafafd17d** · 프리캐시 96파일
+  (manifest.build = sw.js BUILD = 0fafafd17d 확인)
+- 검증: `tools/live_board_check.py` — 데스크톱 1280×1000 · 모바일 390×844 DPR2, 18/18 통과
+  - 빌드 일치 · UI(드로어·토글 버튼) 존재 · 8인 착석 8/8
+  - 기본 → 핸들 탭으로 접힘 → 팬 → 화살표로 펼침 복귀(홈 재정렬, covers)
+  - 캔버스 배율 X·Y 차 0.09% 이하(균일), 콘솔 0 / 페이지 오류 0 / 요청 실패 0
+- `archive/v8.4` · `v8.4` 태그(`420b263`) 무변경
