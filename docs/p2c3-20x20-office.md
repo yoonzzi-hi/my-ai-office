@@ -91,3 +91,13 @@
 - 스크린샷 14장 `qa/evidence/p2c-new-office-{desktop,mobile}-{am,pm,night,rain,snow,meeting,pantry-garden}.png` 갱신
 - `qa/evidence/board-min-test-results.json`: 업무 보드 접기/펼치기·요약 바·팬·스와이프·기존 기능 전부 통과
 - `qa/gesture-test-results.json`: 터치 핀치·4방향 드래그 팬(세로 팬 포함)·더블탭 리셋·좌석 회귀 16/16 통과
+
+## 6. 라이브 (GitHub Pages)
+
+- https://yoonzzi-hi.github.io/my-ai-office/ · 커밋 `8372b1b` · Pages 빌드 `built`
+- 라이브 매니페스트/`sw.js` 빌드 **12e500b087** (94 files) · `mapVersion` v9-p2c-003 · `catalogVersion` v9-catalog-005 ·
+  `validation` ok · 좌석 18 · 8인 착석 · `glassPixels` 10,401 — `qa/evidence/p2c-live-check.json` (`ok: true`)
+- 데스크톱 1280×1000 · 모바일 390×844 DPR2: 콘솔 0 / 페이지 오류 0 / 요청 실패 0
+- 업무 보드 기본→접힘→팬→펼침: `qa/evidence/board-live-check.json` **allPass** · 라이브 제스처: `qa/gesture-live-results.json` (빌드 일치·오류 0)
+- 라이브 스크린샷: `qa/evidence/board-live-{desktop,mobile}-{default,collapsed,collapsed-pan}.png`,
+  `qa/evidence/p2c-new-office-live-{desktop,mobile}.png`(및 `-canvas`), `qa/evidence/gesture-live-*.png`

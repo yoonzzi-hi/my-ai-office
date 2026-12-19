@@ -1,7 +1,7 @@
 {
- "url": "https://yoonzzi-hi.github.io/my-ai-office/?live=1797661605",
- "expectBuild": "332216f703",
- "checkedAt": "2026-12-19 15:26:46",
+ "url": "https://yoonzzi-hi.github.io/my-ai-office/?live=1797686794",
+ "expectBuild": "12e500b087",
+ "checkedAt": "2026-12-19 22:26:35",
  "desktop": {
   "label": "desktop",
   "viewport": {
@@ -10,10 +10,10 @@
   },
   "dpr": 1,
   "info": {
-   "map": "v9-p2c-002",
+   "map": "v9-p2c-003",
    "validation": true,
-   "manifestBuild": "332216f703",
-   "swBuild": "332216f703",
+   "manifestBuild": "12e500b087",
+   "swBuild": "12e500b087",
    "files": 94,
    "hasDrawer": true,
    "hasToggle": true
@@ -449,10 +449,10 @@
   },
   "dpr": 2,
   "info": {
-   "map": "v9-p2c-002",
+   "map": "v9-p2c-003",
    "validation": true,
-   "manifestBuild": "332216f703",
-   "swBuild": "332216f703",
+   "manifestBuild": "12e500b087",
+   "swBuild": "12e500b087",
    "files": 94,
    "hasDrawer": true,
    "hasToggle": true

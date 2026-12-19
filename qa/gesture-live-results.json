@@ -1,9 +1,9 @@
 {
  "url": "https://yoonzzi-hi.github.io/my-ai-office/",
- "expectBuild": "087bbaf921",
- "checkedAt": "2026-12-17 23:55:15",
+ "expectBuild": "12e500b087",
+ "checkedAt": "2026-12-19 22:27:05",
  "desktop": {
-  "build": "087bbaf921",
+  "build": "12e500b087",
   "errors": {
    "console": [],
    "page": [],
@@ -85,8 +85,8 @@
    "gap": {
     "top": 0,
     "bottom": 0,
-    "left": 45.4,
-    "right": 45.4
+    "left": 42.7,
+    "right": 42.7
    },
    "stage": {
     "w": 1100,
@@ -106,10 +106,10 @@
    },
    "selected": null,
    "inner": [
-    69.2,
-    -137.4,
-    1141.6,
-    761.6
+    61.8,
+    -142.4,
+    1156.4,
+    771.5
    ],
    "stageRect": [
     90,
@@ -253,19 +253,19 @@
    "assets/v9/actors/wife/sit.png",
    "assets/v9/actors/wife/walk.png",
    "assets/v9/fonts/PretendardVariable.woff2",
-   "assets/v9/furniture/desk-a/chair-back.png",
-   "assets/v9/furniture/desk-a/chair-seat.png",
-   "assets/v9/furniture/desk-a/desk-top.png",
-   "assets/v9/furniture/desk-a/monitor.png",
-   "assets/v9/furniture/desk-b/chair-back.png",
-   "assets/v9/furniture/desk-b/chair-seat.png",
-   "assets/v9/furniture/desk-b/desk-top.png",
-   "assets/v9/furniture/desk-b/monitor.png",
-   "assets/v9/room-base.png",
-   "data/v9/actors.json",
-   "data/v9/cache-manifest.json",
-   "data/v9/environments.json",
-   "data/v9/furniture-catalog.json"
+   "assets/v9/furniture/collab-table/chairs-far.png",
+   "assets/v9/furniture/collab-table/chairs-near.png",
+   "assets/v9/furniture/collab-table/table.png",
+   "assets/v9/furniture/desk-ai-1/chair-back.png",
+   "assets/v9/furniture/desk-ai-1/chair-seat.png",
+   "assets/v9/furniture/desk-ai-1/desk.png",
+   "assets/v9/furniture/desk-ai-2/chair-back.png",
+   "assets/v9/furniture/desk-ai-2/chair-seat.png",
+   "assets/v9/furniture/desk-ai-2/desk.png",
+   "assets/v9/furniture/desk-ai-3/chair-back.png",
+   "assets/v9/furniture/desk-ai-3/chair-seat.png",
+   "assets/v9/furniture/desk-ai-3/desk.png",
+   "assets/v9/furniture/desk-ai-4/chair-back.png"
   ],
   "vpanHome": {
    "zoom": 1,
@@ -347,7 +347,7 @@
   "vpanPass": true
  },
  "mobile": {
-  "build": "087bbaf921",
+  "build": "12e500b087",
   "errors": {
    "console": [],
    "page": [],
@@ -450,10 +450,10 @@
    },
    "selected": null,
    "inner": [
-    -221.8,
-    -103,
-    833.7,
-    556.3
+    -228.9,
+    -107.9,
+    847.8,
+    565.7
    ],
    "stageRect": [
     0,
@@ -650,19 +650,19 @@
    "assets/v9/actors/wife/sit.png",
    "assets/v9/actors/wife/walk.png",
    "assets/v9/fonts/PretendardVariable.woff2",
-   "assets/v9/furniture/desk-a/chair-back.png",
-   "assets/v9/furniture/desk-a/chair-seat.png",
-   "assets/v9/furniture/desk-a/desk-top.png",
-   "assets/v9/furniture/desk-a/monitor.png",
-   "assets/v9/furniture/desk-b/chair-back.png",
-   "assets/v9/furniture/desk-b/chair-seat.png",
-   "assets/v9/furniture/desk-b/desk-top.png",
-   "assets/v9/furniture/desk-b/monitor.png",
-   "assets/v9/room-base.png",
-   "data/v9/actors.json",
-   "data/v9/cache-manifest.json",
-   "data/v9/environments.json",
-   "data/v9/furniture-catalog.json"
+   "assets/v9/furniture/collab-table/chairs-far.png",
+   "assets/v9/furniture/collab-table/chairs-near.png",
+   "assets/v9/furniture/collab-table/table.png",
+   "assets/v9/furniture/desk-ai-1/chair-back.png",
+   "assets/v9/furniture/desk-ai-1/chair-seat.png",
+   "assets/v9/furniture/desk-ai-1/desk.png",
+   "assets/v9/furniture/desk-ai-2/chair-back.png",
+   "assets/v9/furniture/desk-ai-2/chair-seat.png",
+   "assets/v9/furniture/desk-ai-2/desk.png",
+   "assets/v9/furniture/desk-ai-3/chair-back.png",
+   "assets/v9/furniture/desk-ai-3/chair-seat.png",
+   "assets/v9/furniture/desk-ai-3/desk.png",
+   "assets/v9/furniture/desk-ai-4/chair-back.png"
   ],
   "vpanHome": {
    "zoom": 1,
