@@ -1,7 +1,7 @@
 {
  "mode": "local",
  "build": "b71755c321",
- "ts": "2026-12-19 23:29:50",
+ "ts": "2026-12-19 23:32:14",
  "static": {
   "files": {
    "idle.png": {
@@ -685,7 +685,7 @@
     }
    }
   },
-  "autoSteps": 167,
+  "autoSteps": 165,
   "modesAfterAuto": {
    "boss": "seated",
    "wife": "seated",
@@ -1129,6 +1129,7 @@
     "warnings": []
    }
   },
+  "hudSeatChip": "8",
   "shots": [
    "qa/evidence/v93-pickle-local-desktop-page-seated.png",
    "qa/evidence/v93-pickle-local-desktop-sit.png",
@@ -1166,7 +1167,7 @@
    "framesByFacing": {
     "NW": {
      "0": 1,
-     "2": 1,
+     "1": 1,
      "3": 1
     }
    },
@@ -2111,6 +2112,7 @@
     "warnings": []
    }
   },
+  "hudSeatChip": "8",
   "shots": [
    "qa/evidence/v93-pickle-local-mobile-page-seated.png",
    "qa/evidence/v93-pickle-local-mobile-sit.png",
@@ -2144,6 +2146,7 @@
   "desktop_walk4dirReal": true,
   "desktop_round8": true,
   "desktop_errors0": true,
+  "desktop_hudSeat8": true,
   "mobile_boot": true,
   "mobile_images": true,
   "mobile_poseDirs": true,
@@ -2156,7 +2159,8 @@
   "mobile_frameTable": true,
   "mobile_walk4dirReal": true,
   "mobile_round8": true,
-  "mobile_errors0": true
+  "mobile_errors0": true,
+  "mobile_hudSeat8": true
  },
  "ok": true
 }

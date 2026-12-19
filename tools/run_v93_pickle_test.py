@@ -474,8 +474,13 @@ def run_session(p, url, label, vp, dpr=1, mobile=False, mode="local"):
     }
     out["modesFinal"] = pg.evaluate("() => window.__v93.counts()")
 
-    # 최종 화면(오전, 8인 착석) 페이지/캔버스
+    # 최종 화면(오전, 8인 착석) 페이지/캔버스 — HUD 착석 카운터(1.5초 주기)가 8로 갱신될 때까지 기다린다
     pg.evaluate("() => { const v = window.OfficeView; v.state.ui.bubbles = {}; v.state.ui.selected = null; v.applyPreset('am', true); v.frozen = true; v.renderer.draw(v.state); }")
+    try:
+        pg.wait_for_function("() => document.getElementById('res-seat-n') && document.getElementById('res-seat-n').textContent === '8'", timeout=8000)
+    except Exception:  # noqa: BLE001
+        pass
+    out["hudSeatChip"] = pg.evaluate("() => document.getElementById('res-seat-n') ? document.getElementById('res-seat-n').textContent : null")
     pg.wait_for_timeout(200)
     final_page = os.path.join(EVID, prefix + ".png")
     pg.screenshot(path=final_page)
@@ -595,6 +600,7 @@ def summarize(res, mode):
                                      and rr["maxFloat"] <= 2.0 and rr["footExposure"] == 0 and rr["orderFail"] == 0
                                      and rr["cycles"] == 0 and rr["dup"] == 0)
         checks[f"{label}_errors0"] = all(c == 0 for c in r["errorCount"].values())
+        checks[f"{label}_hudSeat8"] = r.get("hudSeatChip") == "8"
         if mode == "live":
             sv = r["served"]
             checks[f"{label}_liveBuild"] = (sv["build"] == sv["manifestBuild"] and sv["manifestBuild"] == res["http"]["manifestBuild"]
