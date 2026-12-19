@@ -208,6 +208,16 @@ def run_session(p, label, vp, dpr=1, mobile=False):
     pg.wait_for_timeout(600)
     out["collapsedTabBack"] = pg.evaluate(GEOM)
 
+    # 접힌 상태에서 팬한 뒤 다시 펼치면(확대 전 zoom 1) 중앙 홈으로 재정렬된다
+    sc = pg.evaluate("() => window.__bm.stageCenter()")
+    drag(pg, sc["x"], sc["y"], sc["x"] - 90, sc["y"], steps=8)
+    pg.wait_for_timeout(250)
+    panned = pg.evaluate("() => window.OfficeView.zoomState().pan.x")
+    hc = pg.evaluate("() => window.__bm.handleCenter()")
+    pg.mouse.click(hc["x"], hc["y"])
+    pg.wait_for_timeout(700)
+    out["panThenExpand"] = {"pannedX": panned, "after": pg.evaluate(GEOM)}
+
     out["errors"] = {k: v[:5] for k, v in logs.items()}
     out["errorCount"] = {k: len(v) for k, v in logs.items()}
     b.close()
@@ -267,6 +277,11 @@ def main():
         checks[f"{nm}_collapsedTabBack"] = (r["collapsedTabBack"]["isMin"] is True
                                             and r["collapsedTabBack"]["zoomState"]["visibleCovered"] is True
                                             and abs(r["collapsedTabBack"]["centered"]["dy"]) <= 1.5)
+        pe = r["panThenExpand"]
+        checks[f"{nm}_panThenExpandHomes"] = (abs(pe["pannedX"]) > 20 and pe["after"]["isMin"] is False
+                                               and abs(pe["after"]["zoomState"]["pan"]["x"] - d["zoomState"]["pan"]["x"]) < 0.5
+                                               and abs(pe["after"]["zoomState"]["pan"]["y"] - d["zoomState"]["pan"]["y"]) < 0.5
+                                               and pe["after"]["zoomState"]["covers"] is True)
         checks[f"{nm}_errors"] = all(v == 0 for v in r["errorCount"].values())
 
     result = {"generatedAt": time.strftime("%Y-%m-%d %H:%M:%S"), "desktop": desktop, "mobile": mobile,
@@ -277,7 +292,10 @@ def main():
     if not result["allPass"]:
         for nm, r in (("desktop", desktop), ("mobile", mobile)):
             print("==", nm, "errors", r["errors"])
-            for k in ("default", "collapsed", "expanded", "collapsedPan", "swipeDown", "swipeUp", "collapsedTabBack"):
+            for k in ("default", "collapsed", "expanded", "collapsedPan", "swipeDown", "swipeUp", "collapsedTabBack", "panThenExpand"):
+                if k == "panThenExpand":
+                    print("  panThenExpand", r[k]["pannedX"], r[k]["after"]["zoomState"]["pan"], r[k]["after"]["zoomState"]["covers"], r[k]["after"]["isMin"])
+                    continue
                 g = r[k]
                 print(" ", k, "stage", g["stage"]["h"], "drawer", g["drawer"]["h"], "@", g["drawer"]["top"],
                       "inner", g["inner"]["w"], g["inner"]["h"], "@", g["inner"]["y"], "min", g["isMin"],

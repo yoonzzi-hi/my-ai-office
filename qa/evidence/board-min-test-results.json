@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19 14:10:55",
+ "generatedAt": "2026-12-19 14:16:21",
  "desktop": {
   "label": "desktop",
   "viewport": {
@@ -1241,6 +1241,139 @@
     "dy": 0
    },
    "seated": 8
+  },
+  "panThenExpand": {
+   "pannedX": -35,
+   "after": {
+    "stage": {
+     "x": 90,
+     "y": 0,
+     "w": 1100,
+     "h": 486.7,
+     "top": 0,
+     "bottom": 486.7,
+     "left": 90,
+     "right": 1190
+    },
+    "office": {
+     "x": 90,
+     "y": 0,
+     "w": 1100,
+     "h": 486.7,
+     "top": 0,
+     "bottom": 486.7,
+     "left": 90,
+     "right": 1190
+    },
+    "drawer": {
+     "x": 90,
+     "y": 468.7,
+     "w": 1100,
+     "h": 467.3,
+     "top": 468.7,
+     "bottom": 936,
+     "left": 90,
+     "right": 1190
+    },
+    "topbar": {
+     "x": 90,
+     "y": 0,
+     "w": 1100,
+     "h": 98,
+     "top": 0,
+     "bottom": 98,
+     "left": 90,
+     "right": 1190
+    },
+    "inner": {
+     "x": 275,
+     "y": -0.1,
+     "w": 730,
+     "h": 487,
+     "top": -0.1,
+     "bottom": 486.9,
+     "left": 275,
+     "right": 1005
+    },
+    "canvasCss": {
+     "x": 275,
+     "y": -0.1,
+     "w": 730,
+     "h": 487,
+     "top": -0.1,
+     "bottom": 486.9,
+     "left": 275,
+     "right": 1005
+    },
+    "canvasAttr": {
+     "w": 1200,
+     "h": 800
+    },
+    "innerRatio": 1.499,
+    "canvasCssRatio": 1.499,
+    "cssScaleX": 0.60833,
+    "cssScaleY": 0.60875,
+    "isMin": false,
+    "dashMin": false,
+    "bodyMin": false,
+    "bodyHidden": false,
+    "toggleExpanded": "true",
+    "miniVisible": false,
+    "countText": "오늘 3건",
+    "miniText": "진행률 1 / 3",
+    "zoomState": {
+     "zoom": 1,
+     "pan": {
+      "x": 0,
+      "y": 0
+     },
+     "min": 1,
+     "max": 2.4,
+     "moved": false,
+     "covers": true,
+     "visibleCovered": true,
+     "visible": {
+      "top": 98,
+      "bottom": 468.7,
+      "h": 370.7
+     },
+     "gap": {
+      "top": 0,
+      "bottom": 0,
+      "left": 185,
+      "right": 185
+     },
+     "stage": {
+      "w": 1100,
+      "h": 486.7,
+      "innerW": 730,
+      "innerH": 487
+     },
+     "limits": {
+      "xMin": 185,
+      "xMax": -185,
+      "yMin": -18.14,
+      "yMax": 98.14
+     },
+     "baseLimits": {
+      "yMin": -0.14,
+      "yMax": 0.14
+     }
+    },
+    "visibleRect": {
+     "left": 90,
+     "right": 1190,
+     "top": 98,
+     "bottom": 468.71875,
+     "w": 1100,
+     "h": 370.71875
+    },
+    "centered": {
+     "dx": 0,
+     "dy": -40
+    },
+    "seated": 8
+   }
   },
   "errors": {
    "console": [],
@@ -2495,6 +2628,139 @@
    },
    "seated": 8
   },
+  "panThenExpand": {
+   "pannedX": -78.75,
+   "after": {
+    "stage": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 358.8,
+     "top": 0,
+     "bottom": 358.8,
+     "left": 0,
+     "right": 390
+    },
+    "office": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 358.8,
+     "top": 0,
+     "bottom": 358.8,
+     "left": 0,
+     "right": 390
+    },
+    "drawer": {
+     "x": 0,
+     "y": 340.8,
+     "w": 390,
+     "h": 439.2,
+     "top": 340.8,
+     "bottom": 780,
+     "left": 0,
+     "right": 390
+    },
+    "topbar": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 98,
+     "top": 0,
+     "bottom": 98,
+     "left": 0,
+     "right": 390
+    },
+    "inner": {
+     "x": -74,
+     "y": 0,
+     "w": 538,
+     "h": 359,
+     "top": 0,
+     "bottom": 359,
+     "left": -74,
+     "right": 464
+    },
+    "canvasCss": {
+     "x": -74,
+     "y": 0,
+     "w": 538,
+     "h": 359,
+     "top": 0,
+     "bottom": 359,
+     "left": -74,
+     "right": 464
+    },
+    "canvasAttr": {
+     "w": 1200,
+     "h": 800
+    },
+    "innerRatio": 1.4986,
+    "canvasCssRatio": 1.4986,
+    "cssScaleX": 0.44833,
+    "cssScaleY": 0.44875,
+    "isMin": false,
+    "dashMin": false,
+    "bodyMin": false,
+    "bodyHidden": false,
+    "toggleExpanded": "true",
+    "miniVisible": false,
+    "countText": "오늘 3건",
+    "miniText": "진행률 1 / 3",
+    "zoomState": {
+     "zoom": 1,
+     "pan": {
+      "x": 0,
+      "y": -7.9
+     },
+     "min": 1,
+     "max": 2.4,
+     "moved": false,
+     "covers": true,
+     "visibleCovered": true,
+     "visible": {
+      "top": 98,
+      "bottom": 340.8,
+      "h": 242.8
+     },
+     "gap": {
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0
+     },
+     "stage": {
+      "w": 390,
+      "h": 358.8,
+      "innerW": 538,
+      "innerH": 359
+     },
+     "limits": {
+      "xMin": -74,
+      "xMax": 74,
+      "yMin": -26.1,
+      "yMax": 90.1
+     },
+     "baseLimits": {
+      "yMin": -8.1,
+      "yMax": -7.9
+     }
+    },
+    "visibleRect": {
+     "left": 0,
+     "right": 390,
+     "top": 98,
+     "bottom": 340.796875,
+     "w": 390,
+     "h": 242.796875
+    },
+    "centered": {
+     "dx": 0,
+     "dy": -39.89
+    },
+    "seated": 8
+   }
+  },
   "errors": {
    "console": [],
    "pageerror": [],
@@ -2524,6 +2790,7 @@
   "desktop_tabRoundTrip": true,
   "desktop_sheet": true,
   "desktop_collapsedTabBack": true,
+  "desktop_panThenExpandHomes": true,
   "desktop_errors": true,
   "mobile_seated8": true,
   "mobile_default_uniformScale": true,
@@ -2542,6 +2809,7 @@
   "mobile_tabRoundTrip": true,
   "mobile_sheet": true,
   "mobile_collapsedTabBack": true,
+  "mobile_panThenExpandHomes": true,
   "mobile_errors": true
  },
  "allPass": true

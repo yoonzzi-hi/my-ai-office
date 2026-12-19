@@ -1,0 +1,904 @@
+{
+ "url": "https://yoonzzi-hi.github.io/my-ai-office/?live=1797657245",
+ "expectBuild": "6bfc94a075",
+ "checkedAt": "2026-12-19 14:14:06",
+ "desktop": {
+  "label": "desktop",
+  "viewport": {
+   "width": 1280,
+   "height": 1000
+  },
+  "dpr": 1,
+  "info": {
+   "map": "v9-p2c-001",
+   "validation": true,
+   "manifestBuild": "6bfc94a075",
+   "swBuild": "6bfc94a075",
+   "files": 96,
+   "hasDrawer": true,
+   "hasToggle": true
+  },
+  "default": {
+   "stage": {
+    "x": 90,
+    "y": 0,
+    "w": 1100,
+    "h": 486.7,
+    "top": 0,
+    "bottom": 486.7,
+    "left": 90,
+    "right": 1190
+   },
+   "drawer": {
+    "x": 90,
+    "y": 468.7,
+    "w": 1100,
+    "h": 467.3,
+    "top": 468.7,
+    "bottom": 936,
+    "left": 90,
+    "right": 1190
+   },
+   "inner": {
+    "x": 275,
+    "y": -0.1,
+    "w": 730,
+    "h": 487,
+    "top": -0.1,
+    "bottom": 486.9,
+    "left": 275,
+    "right": 1005
+   },
+   "canvasCss": {
+    "x": 275,
+    "y": -0.1,
+    "w": 730,
+    "h": 487,
+    "top": -0.1,
+    "bottom": 486.9,
+    "left": 275,
+    "right": 1005
+   },
+   "innerRatio": 1.499,
+   "cssScaleX": 0.60833,
+   "cssScaleY": 0.60875,
+   "isMin": false,
+   "bodyHidden": false,
+   "miniVisible": false,
+   "miniText": "진행률 0 / 0",
+   "countText": "오늘 0건",
+   "toggleExpanded": "true",
+   "zoomState": {
+    "zoom": 1,
+    "pan": {
+     "x": 0,
+     "y": 0
+    },
+    "min": 1,
+    "max": 2.4,
+    "moved": false,
+    "covers": true,
+    "visibleCovered": true,
+    "visible": {
+     "top": 98,
+     "bottom": 468.7,
+     "h": 370.7
+    },
+    "gap": {
+     "top": 0,
+     "bottom": 0,
+     "left": 185,
+     "right": 185
+    },
+    "stage": {
+     "w": 1100,
+     "h": 486.7,
+     "innerW": 730,
+     "innerH": 487
+    },
+    "limits": {
+     "xMin": 185,
+     "xMax": -185,
+     "yMin": -18.14,
+     "yMax": 98.14
+    },
+    "baseLimits": {
+     "yMin": -0.14,
+     "yMax": 0.14
+    }
+   },
+   "visibleRect": {
+    "left": 90,
+    "right": 1190,
+    "top": 98,
+    "bottom": 468.71875,
+    "w": 1100,
+    "h": 370.71875
+   },
+   "centered": {
+    "dx": 0,
+    "dy": -40
+   },
+   "seated": 8
+  },
+  "collapsed": {
+   "stage": {
+    "x": 90,
+    "y": 0,
+    "w": 1100,
+    "h": 896,
+    "top": 0,
+    "bottom": 896,
+    "left": 90,
+    "right": 1190
+   },
+   "drawer": {
+    "x": 90,
+    "y": 878,
+    "w": 1100,
+    "h": 58,
+    "top": 878,
+    "bottom": 936,
+    "left": 90,
+    "right": 1190
+   },
+   "inner": {
+    "x": 55,
+    "y": 98,
+    "w": 1170,
+    "h": 780,
+    "top": 98,
+    "bottom": 878,
+    "left": 55,
+    "right": 1225
+   },
+   "canvasCss": {
+    "x": 55,
+    "y": 98,
+    "w": 1170,
+    "h": 780,
+    "top": 98,
+    "bottom": 878,
+    "left": 55,
+    "right": 1225
+   },
+   "innerRatio": 1.5,
+   "cssScaleX": 0.975,
+   "cssScaleY": 0.975,
+   "isMin": true,
+   "bodyHidden": true,
+   "miniVisible": true,
+   "miniText": "진행률 0 / 0",
+   "countText": "오늘 0건",
+   "toggleExpanded": "false",
+   "zoomState": {
+    "zoom": 1,
+    "pan": {
+     "x": 0,
+     "y": 0
+    },
+    "min": 1,
+    "max": 2.4,
+    "moved": false,
+    "covers": false,
+    "visibleCovered": true,
+    "visible": {
+     "top": 98,
+     "bottom": 878,
+     "h": 780
+    },
+    "gap": {
+     "top": 98,
+     "bottom": 18,
+     "left": 0,
+     "right": 0
+    },
+    "stage": {
+     "w": 1100,
+     "h": 896,
+     "innerW": 1170,
+     "innerH": 780
+    },
+    "limits": {
+     "xMin": -35,
+     "xMax": 35,
+     "yMin": 0,
+     "yMax": 0
+    },
+    "baseLimits": {
+     "yMin": 18,
+     "yMax": -98
+    }
+   },
+   "visibleRect": {
+    "left": 90,
+    "right": 1190,
+    "top": 98,
+    "bottom": 878,
+    "w": 1100,
+    "h": 780
+   },
+   "centered": {
+    "dx": 0,
+    "dy": 0
+   },
+   "seated": 8
+  },
+  "collapsedPan": {
+   "stage": {
+    "x": 90,
+    "y": 0,
+    "w": 1100,
+    "h": 896,
+    "top": 0,
+    "bottom": 896,
+    "left": 90,
+    "right": 1190
+   },
+   "drawer": {
+    "x": 90,
+    "y": 878,
+    "w": 1100,
+    "h": 58,
+    "top": 878,
+    "bottom": 936,
+    "left": 90,
+    "right": 1190
+   },
+   "inner": {
+    "x": 20,
+    "y": 98,
+    "w": 1170,
+    "h": 780,
+    "top": 98,
+    "bottom": 878,
+    "left": 20,
+    "right": 1190
+   },
+   "canvasCss": {
+    "x": 20,
+    "y": 98,
+    "w": 1170,
+    "h": 780,
+    "top": 98,
+    "bottom": 878,
+    "left": 20,
+    "right": 1190
+   },
+   "innerRatio": 1.5,
+   "cssScaleX": 0.975,
+   "cssScaleY": 0.975,
+   "isMin": true,
+   "bodyHidden": true,
+   "miniVisible": true,
+   "miniText": "진행률 0 / 0",
+   "countText": "오늘 0건",
+   "toggleExpanded": "false",
+   "zoomState": {
+    "zoom": 1,
+    "pan": {
+     "x": -35,
+     "y": 0
+    },
+    "min": 1,
+    "max": 2.4,
+    "moved": true,
+    "covers": false,
+    "visibleCovered": true,
+    "visible": {
+     "top": 98,
+     "bottom": 878,
+     "h": 780
+    },
+    "gap": {
+     "top": 98,
+     "bottom": 18,
+     "left": 0,
+     "right": 0
+    },
+    "stage": {
+     "w": 1100,
+     "h": 896,
+     "innerW": 1170,
+     "innerH": 780
+    },
+    "limits": {
+     "xMin": -35,
+     "xMax": 35,
+     "yMin": 0,
+     "yMax": 0
+    },
+    "baseLimits": {
+     "yMin": 18,
+     "yMax": -98
+    }
+   },
+   "visibleRect": {
+    "left": 90,
+    "right": 1190,
+    "top": 98,
+    "bottom": 878,
+    "w": 1100,
+    "h": 780
+   },
+   "centered": {
+    "dx": -35,
+    "dy": 0
+   },
+   "seated": 8
+  },
+  "expanded": {
+   "stage": {
+    "x": 90,
+    "y": 0,
+    "w": 1100,
+    "h": 486.7,
+    "top": 0,
+    "bottom": 486.7,
+    "left": 90,
+    "right": 1190
+   },
+   "drawer": {
+    "x": 90,
+    "y": 468.7,
+    "w": 1100,
+    "h": 467.3,
+    "top": 468.7,
+    "bottom": 936,
+    "left": 90,
+    "right": 1190
+   },
+   "inner": {
+    "x": 275,
+    "y": -0.1,
+    "w": 730,
+    "h": 487,
+    "top": -0.1,
+    "bottom": 486.9,
+    "left": 275,
+    "right": 1005
+   },
+   "canvasCss": {
+    "x": 275,
+    "y": -0.1,
+    "w": 730,
+    "h": 487,
+    "top": -0.1,
+    "bottom": 486.9,
+    "left": 275,
+    "right": 1005
+   },
+   "innerRatio": 1.499,
+   "cssScaleX": 0.60833,
+   "cssScaleY": 0.60875,
+   "isMin": false,
+   "bodyHidden": false,
+   "miniVisible": false,
+   "miniText": "진행률 0 / 0",
+   "countText": "오늘 0건",
+   "toggleExpanded": "true",
+   "zoomState": {
+    "zoom": 1,
+    "pan": {
+     "x": 0,
+     "y": 0
+    },
+    "min": 1,
+    "max": 2.4,
+    "moved": true,
+    "covers": true,
+    "visibleCovered": true,
+    "visible": {
+     "top": 98,
+     "bottom": 468.7,
+     "h": 370.7
+    },
+    "gap": {
+     "top": 0,
+     "bottom": 0,
+     "left": 185,
+     "right": 185
+    },
+    "stage": {
+     "w": 1100,
+     "h": 486.7,
+     "innerW": 730,
+     "innerH": 487
+    },
+    "limits": {
+     "xMin": 185,
+     "xMax": -185,
+     "yMin": -18.14,
+     "yMax": 98.14
+    },
+    "baseLimits": {
+     "yMin": -0.14,
+     "yMax": 0.14
+    }
+   },
+   "visibleRect": {
+    "left": 90,
+    "right": 1190,
+    "top": 98,
+    "bottom": 468.71875,
+    "w": 1100,
+    "h": 370.71875
+   },
+   "centered": {
+    "dx": 0,
+    "dy": -40
+   },
+   "seated": 8
+  },
+  "errors": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": []
+  },
+  "errorCount": {
+   "console": 0,
+   "pageerror": 0,
+   "requestfailed": 0
+  }
+ },
+ "mobile": {
+  "label": "mobile",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "dpr": 2,
+  "info": {
+   "map": "v9-p2c-001",
+   "validation": true,
+   "manifestBuild": "6bfc94a075",
+   "swBuild": "6bfc94a075",
+   "files": 96,
+   "hasDrawer": true,
+   "hasToggle": true
+  },
+  "default": {
+   "stage": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 358.8,
+    "top": 0,
+    "bottom": 358.8,
+    "left": 0,
+    "right": 390
+   },
+   "drawer": {
+    "x": 0,
+    "y": 340.8,
+    "w": 390,
+    "h": 439.2,
+    "top": 340.8,
+    "bottom": 780,
+    "left": 0,
+    "right": 390
+   },
+   "inner": {
+    "x": -74,
+    "y": 0,
+    "w": 538,
+    "h": 359,
+    "top": 0,
+    "bottom": 359,
+    "left": -74,
+    "right": 464
+   },
+   "canvasCss": {
+    "x": -74,
+    "y": 0,
+    "w": 538,
+    "h": 359,
+    "top": 0,
+    "bottom": 359,
+    "left": -74,
+    "right": 464
+   },
+   "innerRatio": 1.4986,
+   "cssScaleX": 0.44833,
+   "cssScaleY": 0.44875,
+   "isMin": false,
+   "bodyHidden": false,
+   "miniVisible": false,
+   "miniText": "진행률 0 / 0",
+   "countText": "오늘 0건",
+   "toggleExpanded": "true",
+   "zoomState": {
+    "zoom": 1,
+    "pan": {
+     "x": 0,
+     "y": -7.9
+    },
+    "min": 1,
+    "max": 2.4,
+    "moved": false,
+    "covers": true,
+    "visibleCovered": true,
+    "visible": {
+     "top": 98,
+     "bottom": 340.8,
+     "h": 242.8
+    },
+    "gap": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0
+    },
+    "stage": {
+     "w": 390,
+     "h": 358.8,
+     "innerW": 538,
+     "innerH": 359
+    },
+    "limits": {
+     "xMin": -74,
+     "xMax": 74,
+     "yMin": -26.1,
+     "yMax": 90.1
+    },
+    "baseLimits": {
+     "yMin": -8.1,
+     "yMax": -7.9
+    }
+   },
+   "visibleRect": {
+    "left": 0,
+    "right": 390,
+    "top": 98,
+    "bottom": 340.796875,
+    "w": 390,
+    "h": 242.796875
+   },
+   "centered": {
+    "dx": 0,
+    "dy": -39.89
+   },
+   "seated": 8
+  },
+  "collapsed": {
+   "stage": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 740,
+    "top": 0,
+    "bottom": 740,
+    "left": 0,
+    "right": 390
+   },
+   "drawer": {
+    "x": 0,
+    "y": 722,
+    "w": 390,
+    "h": 58,
+    "top": 722,
+    "bottom": 780,
+    "left": 0,
+    "right": 390
+   },
+   "inner": {
+    "x": -273,
+    "y": 98,
+    "w": 936,
+    "h": 624,
+    "top": 98,
+    "bottom": 722,
+    "left": -273,
+    "right": 663
+   },
+   "canvasCss": {
+    "x": -273,
+    "y": 98,
+    "w": 936,
+    "h": 624,
+    "top": 98,
+    "bottom": 722,
+    "left": -273,
+    "right": 663
+   },
+   "innerRatio": 1.5,
+   "cssScaleX": 0.78,
+   "cssScaleY": 0.78,
+   "isMin": true,
+   "bodyHidden": true,
+   "miniVisible": true,
+   "miniText": "진행률 0 / 0",
+   "countText": "오늘 0건",
+   "toggleExpanded": "false",
+   "zoomState": {
+    "zoom": 1,
+    "pan": {
+     "x": 0,
+     "y": 0
+    },
+    "min": 1,
+    "max": 2.4,
+    "moved": false,
+    "covers": false,
+    "visibleCovered": true,
+    "visible": {
+     "top": 98,
+     "bottom": 722,
+     "h": 624
+    },
+    "gap": {
+     "top": 98,
+     "bottom": 18,
+     "left": 0,
+     "right": 0
+    },
+    "stage": {
+     "w": 390,
+     "h": 740,
+     "innerW": 936,
+     "innerH": 624
+    },
+    "limits": {
+     "xMin": -273,
+     "xMax": 273,
+     "yMin": 0,
+     "yMax": 0
+    },
+    "baseLimits": {
+     "yMin": 18,
+     "yMax": -98
+    }
+   },
+   "visibleRect": {
+    "left": 0,
+    "right": 390,
+    "top": 98,
+    "bottom": 722,
+    "w": 390,
+    "h": 624
+   },
+   "centered": {
+    "dx": 0,
+    "dy": 0
+   },
+   "seated": 8
+  },
+  "collapsedPan": {
+   "stage": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 740,
+    "top": 0,
+    "bottom": 740,
+    "left": 0,
+    "right": 390
+   },
+   "drawer": {
+    "x": 0,
+    "y": 722,
+    "w": 390,
+    "h": 58,
+    "top": 722,
+    "bottom": 780,
+    "left": 0,
+    "right": 390
+   },
+   "inner": {
+    "x": -351.8,
+    "y": 98,
+    "w": 936,
+    "h": 624,
+    "top": 98,
+    "bottom": 722,
+    "left": -351.8,
+    "right": 584.3
+   },
+   "canvasCss": {
+    "x": -351.8,
+    "y": 98,
+    "w": 936,
+    "h": 624,
+    "top": 98,
+    "bottom": 722,
+    "left": -351.8,
+    "right": 584.3
+   },
+   "innerRatio": 1.5,
+   "cssScaleX": 0.78,
+   "cssScaleY": 0.78,
+   "isMin": true,
+   "bodyHidden": true,
+   "miniVisible": true,
+   "miniText": "진행률 0 / 0",
+   "countText": "오늘 0건",
+   "toggleExpanded": "false",
+   "zoomState": {
+    "zoom": 1,
+    "pan": {
+     "x": -78.75,
+     "y": 0
+    },
+    "min": 1,
+    "max": 2.4,
+    "moved": true,
+    "covers": false,
+    "visibleCovered": true,
+    "visible": {
+     "top": 98,
+     "bottom": 722,
+     "h": 624
+    },
+    "gap": {
+     "top": 98,
+     "bottom": 18,
+     "left": 0,
+     "right": 0
+    },
+    "stage": {
+     "w": 390,
+     "h": 740,
+     "innerW": 936,
+     "innerH": 624
+    },
+    "limits": {
+     "xMin": -273,
+     "xMax": 273,
+     "yMin": 0,
+     "yMax": 0
+    },
+    "baseLimits": {
+     "yMin": 18,
+     "yMax": -98
+    }
+   },
+   "visibleRect": {
+    "left": 0,
+    "right": 390,
+    "top": 98,
+    "bottom": 722,
+    "w": 390,
+    "h": 624
+   },
+   "centered": {
+    "dx": -78.75,
+    "dy": 0
+   },
+   "seated": 8
+  },
+  "expanded": {
+   "stage": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 358.8,
+    "top": 0,
+    "bottom": 358.8,
+    "left": 0,
+    "right": 390
+   },
+   "drawer": {
+    "x": 0,
+    "y": 340.8,
+    "w": 390,
+    "h": 439.2,
+    "top": 340.8,
+    "bottom": 780,
+    "left": 0,
+    "right": 390
+   },
+   "inner": {
+    "x": -148,
+    "y": 7.9,
+    "w": 538,
+    "h": 359,
+    "top": 7.9,
+    "bottom": 366.9,
+    "left": -148,
+    "right": 390
+   },
+   "canvasCss": {
+    "x": -148,
+    "y": 7.9,
+    "w": 538,
+    "h": 359,
+    "top": 7.9,
+    "bottom": 366.9,
+    "left": -148,
+    "right": 390
+   },
+   "innerRatio": 1.4986,
+   "cssScaleX": 0.44833,
+   "cssScaleY": 0.44875,
+   "isMin": false,
+   "bodyHidden": false,
+   "miniVisible": false,
+   "miniText": "진행률 0 / 0",
+   "countText": "오늘 0건",
+   "toggleExpanded": "true",
+   "zoomState": {
+    "zoom": 1,
+    "pan": {
+     "x": -74,
+     "y": 0
+    },
+    "min": 1,
+    "max": 2.4,
+    "moved": true,
+    "covers": false,
+    "visibleCovered": true,
+    "visible": {
+     "top": 98,
+     "bottom": 340.8,
+     "h": 242.8
+    },
+    "gap": {
+     "top": 7.9,
+     "bottom": 0,
+     "left": 0,
+     "right": 3.7
+    },
+    "stage": {
+     "w": 390,
+     "h": 358.8,
+     "innerW": 538,
+     "innerH": 359
+    },
+    "limits": {
+     "xMin": -74,
+     "xMax": 74,
+     "yMin": -26.1,
+     "yMax": 90.1
+    },
+    "baseLimits": {
+     "yMin": -8.1,
+     "yMax": -7.9
+    }
+   },
+   "visibleRect": {
+    "left": 0,
+    "right": 390,
+    "top": 98,
+    "bottom": 340.796875,
+    "w": 390,
+    "h": 242.796875
+   },
+   "centered": {
+    "dx": -74,
+    "dy": -31.99
+   },
+   "seated": 8
+  },
+  "errors": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": []
+  },
+  "errorCount": {
+   "console": 0,
+   "pageerror": 0,
+   "requestfailed": 0
+  }
+ },
+ "checks": {
+  "desktop_build": true,
+  "desktop_uiPresent": true,
+  "desktop_seated8": true,
+  "desktop_default": true,
+  "desktop_collapsed": true,
+  "desktop_pan": true,
+  "desktop_expanded": true,
+  "desktop_uniformScale": true,
+  "desktop_errors": true,
+  "mobile_build": true,
+  "mobile_uiPresent": true,
+  "mobile_seated8": true,
+  "mobile_default": true,
+  "mobile_collapsed": true,
+  "mobile_pan": true,
+  "mobile_expanded": false,
+  "mobile_uniformScale": true,
+  "mobile_errors": true
+ },
+ "allPass": false
+}

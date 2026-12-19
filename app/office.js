@@ -156,6 +156,11 @@ export class OfficeView {
     const drawer = document.querySelector('.drawer');
     const imm = !!(office && (office.classList.contains('is-imm') || document.fullscreenElement));
     const boardMin = !imm && !!(drawer && drawer.classList.contains('is-min'));
+    // 보드를 내리거나 올리는 순간 — 확대 전(zoom 1)이라면 사용자가 접힌 상태에서 옮겨 둔
+    // 자리까지 포함해 가시 영역 중앙(홈)으로 다시 앉힌다. 확대 상태면 그 자리를 유지한다.
+    const modeChanged = this._lastBoardMin !== undefined && this._lastBoardMin !== boardMin;
+    this._lastBoardMin = boardMin;
+    if (modeChanged && this.zoom <= this.ZOOM_MIN + 1e-6) this._userMoved = false;
     if (boardMin) {
       // 업무 보드를 내린 상태: 가시 영역(상단 HUD 아래 ~ 얇아진 보드 요약 바 위)을
       // 그림(3:2)이 빈틈없이 덮도록 맞추고, 그 가시 영역 가운데에 앉힌다.
