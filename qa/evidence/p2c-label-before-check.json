@@ -1,0 +1,191 @@
+{
+ "desktop": {
+  "ready": true,
+  "err": null,
+  "map": "v9-p2c-001",
+  "catalog": "v9-catalog-003",
+  "validation": true,
+  "seats": 18,
+  "actors": 8,
+  "build": "8918e34210",
+  "manifestBuild": "8918e34210",
+  "manifestFiles": 96,
+  "seated": 8,
+  "zoneLabelDraws": 10,
+  "hits": [
+   {
+    "t": "대표실",
+    "x": 494,
+    "y": 272,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(120, 88, 52, 0.3)"
+   },
+   {
+    "t": "대표실",
+    "x": 494,
+    "y": 271,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(255, 252, 244, 0.82)"
+   },
+   {
+    "t": "탕비실",
+    "x": 184,
+    "y": 460,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(120, 88, 52, 0.3)"
+   },
+   {
+    "t": "탕비실",
+    "x": 184,
+    "y": 458,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(255, 252, 244, 0.82)"
+   },
+   {
+    "t": "중앙 복도",
+    "x": 414,
+    "y": 485,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(120, 88, 52, 0.3)"
+   },
+   {
+    "t": "중앙 복도",
+    "x": 414,
+    "y": 484,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(255, 252, 244, 0.82)"
+   },
+   {
+    "t": "AI 사무실",
+    "x": 760,
+    "y": 466,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(120, 88, 52, 0.3)"
+   },
+   {
+    "t": "AI 사무실",
+    "x": 760,
+    "y": 464,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(255, 252, 244, 0.82)"
+   },
+   {
+    "t": "정원",
+    "x": 510,
+    "y": 632,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(120, 88, 52, 0.3)"
+   },
+   {
+    "t": "정원",
+    "x": 510,
+    "y": 631,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(255, 252, 244, 0.82)"
+   }
+  ],
+  "totalTextDraws": 24,
+  "hasZoneLabelMethod": "function",
+  "errors": {
+   "console": 0,
+   "pageerror": 0,
+   "requestfailed": 0
+  },
+  "errorSamples": {}
+ },
+ "mobile": {
+  "ready": true,
+  "err": null,
+  "map": "v9-p2c-001",
+  "catalog": "v9-catalog-003",
+  "validation": true,
+  "seats": 18,
+  "actors": 8,
+  "build": "8918e34210",
+  "manifestBuild": "8918e34210",
+  "manifestFiles": 96,
+  "seated": 8,
+  "zoneLabelDraws": 10,
+  "hits": [
+   {
+    "t": "대표실",
+    "x": 494,
+    "y": 272,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(120, 88, 52, 0.3)"
+   },
+   {
+    "t": "대표실",
+    "x": 494,
+    "y": 271,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(255, 252, 244, 0.82)"
+   },
+   {
+    "t": "탕비실",
+    "x": 184,
+    "y": 460,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(120, 88, 52, 0.3)"
+   },
+   {
+    "t": "탕비실",
+    "x": 184,
+    "y": 458,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(255, 252, 244, 0.82)"
+   },
+   {
+    "t": "중앙 복도",
+    "x": 414,
+    "y": 485,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(120, 88, 52, 0.3)"
+   },
+   {
+    "t": "중앙 복도",
+    "x": 414,
+    "y": 484,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(255, 252, 244, 0.82)"
+   },
+   {
+    "t": "AI 사무실",
+    "x": 760,
+    "y": 466,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(120, 88, 52, 0.3)"
+   },
+   {
+    "t": "AI 사무실",
+    "x": 760,
+    "y": 464,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(255, 252, 244, 0.82)"
+   },
+   {
+    "t": "정원",
+    "x": 510,
+    "y": 632,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(120, 88, 52, 0.3)"
+   },
+   {
+    "t": "정원",
+    "x": 510,
+    "y": 631,
+    "font": "bold 16px system-ui, sans-serif",
+    "fill": "rgba(255, 252, 244, 0.82)"
+   }
+  ],
+  "totalTextDraws": 10,
+  "hasZoneLabelMethod": "function",
+  "errors": {
+   "console": 0,
+   "pageerror": 0,
+   "requestfailed": 0
+  },
+  "errorSamples": {}
+ },
+ "ok": true
+}

@@ -68,6 +68,7 @@
 
 
 ## 6. 라이브 (GitHub Pages)
-- `https://yoonzzi-hi.github.io/my-ai-office/` · 빌드 `8918e34210` · 프리캐시 96파일
+- `https://yoonzzi-hi.github.io/my-ai-office/` · 빌드 `1f2ff6408f` · 프리캐시 96파일
+- 2026-12-19 사용자 피드백: 구역 흰색 위치 라벨(대표실·탕비실·중앙 복도·AI 사무실·정원) 제거 — `engine/renderer.js`의 `drawZoneLabels` 호출과 함수를 삭제. 구도·가구·캐릭터·HUD·기능 변경 없음(전후 캔버스 차이는 5개 라벨 글자 픽셀 2,479개뿐).
 - 데스크톱 1280×1000 · 모바일 390×844 DPR2: `__V9__.ready=true`, validation ok, 18석, 8인 자동 착석 8/8,
-  콘솔 0 / 페이지 오류 0 / 요청 실패 0 (`qa/evidence/p2c-live-check.json`, `qa/evidence/p2c-new-office-live-*.png`)
+  콘솔 0 / 페이지 오류 0 / 요청 실패 0, 구역 라벨 fillText 0회(전 10회) — `qa/evidence/p2c-label-after-check.json`, `p2c-label-before-*`, `p2c-label-after-*`, `p2c-label-diff-desktop.png`

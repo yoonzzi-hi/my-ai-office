@@ -1,0 +1,49 @@
+{
+ "desktop": {
+  "ready": true,
+  "err": null,
+  "map": "v9-p2c-001",
+  "catalog": "v9-catalog-003",
+  "validation": true,
+  "seats": 18,
+  "actors": 8,
+  "build": "1f2ff6408f",
+  "manifestBuild": "1f2ff6408f",
+  "manifestFiles": 96,
+  "seated": 8,
+  "zoneLabelDraws": 0,
+  "hits": [],
+  "totalTextDraws": 14,
+  "hasZoneLabelMethod": "undefined",
+  "errors": {
+   "console": 0,
+   "pageerror": 0,
+   "requestfailed": 0
+  },
+  "errorSamples": {}
+ },
+ "mobile": {
+  "ready": true,
+  "err": null,
+  "map": "v9-p2c-001",
+  "catalog": "v9-catalog-003",
+  "validation": true,
+  "seats": 18,
+  "actors": 8,
+  "build": "1f2ff6408f",
+  "manifestBuild": "1f2ff6408f",
+  "manifestFiles": 96,
+  "seated": 8,
+  "zoneLabelDraws": 0,
+  "hits": [],
+  "totalTextDraws": 0,
+  "hasZoneLabelMethod": "undefined",
+  "errors": {
+   "console": 0,
+   "pageerror": 0,
+   "requestfailed": 0
+  },
+  "errorSamples": {}
+ },
+ "ok": true
+}
