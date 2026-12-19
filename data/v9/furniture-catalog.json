@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "v9-catalog-003",
+ "catalogVersion": "v9-catalog-004",
  "defs": [
   {
    "id": "desk-ai-1",
@@ -13,10 +13,10 @@
      },
      "colliders": [
       {
-       "x": -0.89,
-       "y": 0.44,
-       "w": 1.62,
-       "d": 0.8
+       "x": -0.64,
+       "y": 0.54,
+       "w": 1.4,
+       "d": 0.69
       },
       {
        "x": -0.32,
@@ -31,25 +31,25 @@
        "id": "chair-back",
        "src": "assets/v9/furniture/desk-ai-1/chair-back.png",
        "size": {
-        "w": 93,
-        "h": 92
+        "w": 81,
+        "h": 74
        },
        "anchorPx": {
-        "x": 68.91,
-        "y": 48.58
+        "x": 60.34,
+        "y": 37.89
        },
        "local": {
-        "x": -0.0013,
-        "y": 0.0004,
+        "x": 0.003,
+        "y": 0.0049,
         "z": 0
        },
        "role": "chair",
        "localOrder": 10,
        "bounds": {
-        "minX": -2.57,
-        "maxX": 1.72,
-        "minY": -1.87,
-        "maxY": 2.42,
+        "minX": -2.1,
+        "maxX": 1.43,
+        "minY": -1.48,
+        "maxY": 2.05,
         "minZ": 0.0,
         "maxZ": 1.35
        }
@@ -58,25 +58,25 @@
        "id": "chair-seat",
        "src": "assets/v9/furniture/desk-ai-1/chair-seat.png",
        "size": {
-        "w": 93,
-        "h": 92
+        "w": 81,
+        "h": 74
        },
        "anchorPx": {
-        "x": 68.91,
-        "y": 48.58
+        "x": 60.34,
+        "y": 37.89
        },
        "local": {
-        "x": -0.0013,
-        "y": 0.0004,
+        "x": 0.003,
+        "y": 0.0049,
         "z": 0
        },
        "role": "chair",
        "localOrder": 22,
        "bounds": {
-        "minX": -2.57,
-        "maxX": 1.72,
-        "minY": -1.87,
-        "maxY": 2.42,
+        "minX": -2.1,
+        "maxX": 1.43,
+        "minY": -1.48,
+        "maxY": 2.05,
         "minZ": 0.0,
         "maxZ": 1.35
        }
@@ -85,32 +85,32 @@
        "id": "desk",
        "src": "assets/v9/furniture/desk-ai-1/desk.png",
        "size": {
-        "w": 93,
-        "h": 92
+        "w": 81,
+        "h": 74
        },
        "anchorPx": {
-        "x": 68.91,
-        "y": 48.58
+        "x": 60.34,
+        "y": 37.89
        },
        "local": {
-        "x": -0.0013,
-        "y": 0.0004,
+        "x": 0.003,
+        "y": 0.0049,
         "z": 0
        },
        "role": "desk",
        "localOrder": 30,
        "bounds": {
-        "minX": -2.57,
-        "maxX": 1.72,
-        "minY": -1.87,
-        "maxY": 2.42,
+        "minX": -2.1,
+        "maxX": 1.43,
+        "minY": -1.48,
+        "maxY": 2.05,
         "minZ": 0.0,
         "maxZ": 1.35
        },
        "emissive": {
-        "cx": 28.3,
-        "cy": 32.5,
-        "radiusPx": 34
+        "cx": 24.5,
+        "cy": 27.2,
+        "radiusPx": 29.4
        },
        "note": "책상 상판+모니터(합성)."
       }
@@ -128,8 +128,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": -0.94,
-        "y": -0.16
+        "x": -0.78,
+        "y": -0.08
        },
        "facing": "SW",
        "capacity": 1
@@ -160,10 +160,10 @@
      },
      "colliders": [
       {
-       "x": -0.88,
-       "y": 0.44,
-       "w": 1.62,
-       "d": 0.8
+       "x": -0.66,
+       "y": 0.55,
+       "w": 1.4,
+       "d": 0.69
       },
       {
        "x": -0.32,
@@ -178,25 +178,25 @@
        "id": "chair-back",
        "src": "assets/v9/furniture/desk-ai-2/chair-back.png",
        "size": {
-        "w": 92,
-        "h": 90
+        "w": 81,
+        "h": 74
        },
        "anchorPx": {
-        "x": 68.13,
-        "y": 48.55
+        "x": 61.19,
+        "y": 38.3
        },
        "local": {
-        "x": 0.0035,
-        "y": -0.0018,
+        "x": -0.0001,
+        "y": -0.001,
         "z": 0
        },
        "role": "chair",
        "localOrder": 10,
        "bounds": {
-        "minX": -2.56,
-        "maxX": 1.64,
-        "minY": -1.87,
-        "maxY": 2.33,
+        "minX": -2.12,
+        "maxX": 1.39,
+        "minY": -1.48,
+        "maxY": 2.03,
         "minZ": 0.0,
         "maxZ": 1.35
        }
@@ -205,25 +205,25 @@
        "id": "chair-seat",
        "src": "assets/v9/furniture/desk-ai-2/chair-seat.png",
        "size": {
-        "w": 92,
-        "h": 90
+        "w": 81,
+        "h": 74
        },
        "anchorPx": {
-        "x": 68.13,
-        "y": 48.55
+        "x": 61.19,
+        "y": 38.3
        },
        "local": {
-        "x": 0.0035,
-        "y": -0.0018,
+        "x": -0.0001,
+        "y": -0.001,
         "z": 0
        },
        "role": "chair",
        "localOrder": 22,
        "bounds": {
-        "minX": -2.56,
-        "maxX": 1.64,
-        "minY": -1.87,
-        "maxY": 2.33,
+        "minX": -2.12,
+        "maxX": 1.39,
+        "minY": -1.48,
+        "maxY": 2.03,
         "minZ": 0.0,
         "maxZ": 1.35
        }
@@ -232,32 +232,32 @@
        "id": "desk",
        "src": "assets/v9/furniture/desk-ai-2/desk.png",
        "size": {
-        "w": 92,
-        "h": 90
+        "w": 81,
+        "h": 74
        },
        "anchorPx": {
-        "x": 68.13,
-        "y": 48.55
+        "x": 61.19,
+        "y": 38.3
        },
        "local": {
-        "x": 0.0035,
-        "y": -0.0018,
+        "x": -0.0001,
+        "y": -0.001,
         "z": 0
        },
        "role": "desk",
        "localOrder": 30,
        "bounds": {
-        "minX": -2.56,
-        "maxX": 1.64,
-        "minY": -1.87,
-        "maxY": 2.33,
+        "minX": -2.12,
+        "maxX": 1.39,
+        "minY": -1.48,
+        "maxY": 2.03,
         "minZ": 0.0,
         "maxZ": 1.35
        },
        "emissive": {
-        "cx": 28.3,
-        "cy": 32.5,
-        "radiusPx": 34
+        "cx": 24.5,
+        "cy": 27.2,
+        "radiusPx": 29.4
        },
        "note": "책상 상판+모니터(합성)."
       }
@@ -275,8 +275,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": -1.0,
-        "y": -0.22
+        "x": -0.95,
+        "y": -0.07
        },
        "facing": "SW",
        "capacity": 1
@@ -307,10 +307,10 @@
      },
      "colliders": [
       {
-       "x": -0.88,
-       "y": 0.45,
-       "w": 1.62,
-       "d": 0.8
+       "x": -0.62,
+       "y": 0.51,
+       "w": 1.4,
+       "d": 0.69
       },
       {
        "x": -0.32,
@@ -325,25 +325,25 @@
        "id": "chair-back",
        "src": "assets/v9/furniture/desk-ai-3/chair-back.png",
        "size": {
-        "w": 93,
-        "h": 91
+        "w": 80,
+        "h": 72
        },
        "anchorPx": {
-        "x": 68.87,
-        "y": 49.0
+        "x": 57.83,
+        "y": 38.21
        },
        "local": {
-        "x": 0.0011,
-        "y": 0.0039,
+        "x": -0.0043,
+        "y": 0.0048,
         "z": 0
        },
        "role": "chair",
        "localOrder": 10,
        "bounds": {
-        "minX": -2.56,
-        "maxX": 1.67,
-        "minY": -1.87,
-        "maxY": 2.36,
+        "minX": -2.08,
+        "maxX": 1.37,
+        "minY": -1.51,
+        "maxY": 1.94,
         "minZ": 0.0,
         "maxZ": 1.35
        }
@@ -352,25 +352,25 @@
        "id": "chair-seat",
        "src": "assets/v9/furniture/desk-ai-3/chair-seat.png",
        "size": {
-        "w": 93,
-        "h": 91
+        "w": 80,
+        "h": 72
        },
        "anchorPx": {
-        "x": 68.87,
-        "y": 49.0
+        "x": 57.83,
+        "y": 38.21
        },
        "local": {
-        "x": 0.0011,
-        "y": 0.0039,
+        "x": -0.0043,
+        "y": 0.0048,
         "z": 0
        },
        "role": "chair",
        "localOrder": 22,
        "bounds": {
-        "minX": -2.56,
-        "maxX": 1.67,
-        "minY": -1.87,
-        "maxY": 2.36,
+        "minX": -2.08,
+        "maxX": 1.37,
+        "minY": -1.51,
+        "maxY": 1.94,
         "minZ": 0.0,
         "maxZ": 1.35
        }
@@ -379,32 +379,32 @@
        "id": "desk",
        "src": "assets/v9/furniture/desk-ai-3/desk.png",
        "size": {
-        "w": 93,
-        "h": 91
+        "w": 80,
+        "h": 72
        },
        "anchorPx": {
-        "x": 68.87,
-        "y": 49.0
+        "x": 57.83,
+        "y": 38.21
        },
        "local": {
-        "x": 0.0011,
-        "y": 0.0039,
+        "x": -0.0043,
+        "y": 0.0048,
         "z": 0
        },
        "role": "desk",
        "localOrder": 30,
        "bounds": {
-        "minX": -2.56,
-        "maxX": 1.67,
-        "minY": -1.87,
-        "maxY": 2.36,
+        "minX": -2.08,
+        "maxX": 1.37,
+        "minY": -1.51,
+        "maxY": 1.94,
         "minZ": 0.0,
         "maxZ": 1.35
        },
        "emissive": {
-        "cx": 28.3,
-        "cy": 32.5,
-        "radiusPx": 34
+        "cx": 24.5,
+        "cy": 27.2,
+        "radiusPx": 29.4
        },
        "note": "책상 상판+모니터(합성)."
       }
@@ -422,8 +422,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": -0.7,
-        "y": 1.83
+        "x": 0.82,
+        "y": -0.02
        },
        "facing": "SW",
        "capacity": 1
@@ -454,10 +454,10 @@
      },
      "colliders": [
       {
-       "x": -0.9,
-       "y": 0.45,
-       "w": 1.63,
-       "d": 0.81
+       "x": -0.62,
+       "y": 0.54,
+       "w": 1.39,
+       "d": 0.68
       },
       {
        "x": -0.32,
@@ -472,25 +472,25 @@
        "id": "chair-back",
        "src": "assets/v9/furniture/desk-ai-4/chair-back.png",
        "size": {
-        "w": 94,
-        "h": 101
+        "w": 80,
+        "h": 76
        },
        "anchorPx": {
-        "x": 69.66,
-        "y": 48.83
+        "x": 59.21,
+        "y": 36.81
        },
        "local": {
-        "x": -0.0006,
-        "y": 0.0025,
+        "x": 0.0005,
+        "y": 0.0027,
         "z": 0
        },
        "role": "chair",
        "localOrder": 10,
        "bounds": {
-        "minX": -2.58,
-        "maxX": 1.99,
-        "minY": -1.87,
-        "maxY": 2.7,
+        "minX": -2.06,
+        "maxX": 1.52,
+        "minY": -1.46,
+        "maxY": 2.13,
         "minZ": 0.0,
         "maxZ": 1.35
        }
@@ -499,25 +499,25 @@
        "id": "chair-seat",
        "src": "assets/v9/furniture/desk-ai-4/chair-seat.png",
        "size": {
-        "w": 94,
-        "h": 101
+        "w": 80,
+        "h": 76
        },
        "anchorPx": {
-        "x": 69.66,
-        "y": 48.83
+        "x": 59.21,
+        "y": 36.81
        },
        "local": {
-        "x": -0.0006,
-        "y": 0.0025,
+        "x": 0.0005,
+        "y": 0.0027,
         "z": 0
        },
        "role": "chair",
        "localOrder": 22,
        "bounds": {
-        "minX": -2.58,
-        "maxX": 1.99,
-        "minY": -1.87,
-        "maxY": 2.7,
+        "minX": -2.06,
+        "maxX": 1.52,
+        "minY": -1.46,
+        "maxY": 2.13,
         "minZ": 0.0,
         "maxZ": 1.35
        }
@@ -526,32 +526,32 @@
        "id": "desk",
        "src": "assets/v9/furniture/desk-ai-4/desk.png",
        "size": {
-        "w": 94,
-        "h": 101
+        "w": 80,
+        "h": 76
        },
        "anchorPx": {
-        "x": 69.66,
-        "y": 48.83
+        "x": 59.21,
+        "y": 36.81
        },
        "local": {
-        "x": -0.0006,
-        "y": 0.0025,
+        "x": 0.0005,
+        "y": 0.0027,
         "z": 0
        },
        "role": "desk",
        "localOrder": 30,
        "bounds": {
-        "minX": -2.58,
-        "maxX": 1.99,
-        "minY": -1.87,
-        "maxY": 2.7,
+        "minX": -2.06,
+        "maxX": 1.52,
+        "minY": -1.46,
+        "maxY": 2.13,
         "minZ": 0.0,
         "maxZ": 1.35
        },
        "emissive": {
-        "cx": 28.3,
-        "cy": 32.5,
-        "radiusPx": 34
+        "cx": 24.2,
+        "cy": 27.0,
+        "radiusPx": 29.1
        },
        "note": "책상 상판+모니터(합성)."
       }
@@ -569,8 +569,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": 0.76,
-        "y": -0.31
+        "x": -1.2,
+        "y": 0.09
        },
        "facing": "SW",
        "capacity": 1
@@ -601,10 +601,10 @@
      },
      "colliders": [
       {
-       "x": -0.92,
-       "y": 0.44,
-       "w": 1.67,
-       "d": 0.85
+       "x": -0.56,
+       "y": 0.53,
+       "w": 1.45,
+       "d": 0.71
       },
       {
        "x": -0.32,
@@ -619,25 +619,25 @@
        "id": "chair-back",
        "src": "assets/v9/furniture/desk-ai-5/chair-back.png",
        "size": {
-        "w": 96,
-        "h": 105
+        "w": 83,
+        "h": 78
        },
        "anchorPx": {
-        "x": 71.0,
-        "y": 48.68
+        "x": 57.57,
+        "y": 38.11
        },
        "local": {
-        "x": 0.0037,
-        "y": -0.0013,
+        "x": 0.0036,
+        "y": -0.0016,
         "z": 0
        },
        "role": "chair",
        "localOrder": 10,
        "bounds": {
-        "minX": -2.61,
-        "maxX": 2.13,
-        "minY": -1.89,
-        "maxY": 2.84,
+        "minX": -2.07,
+        "maxX": 1.63,
+        "minY": -1.56,
+        "maxY": 2.14,
         "minZ": 0.0,
         "maxZ": 1.35
        }
@@ -646,25 +646,25 @@
        "id": "chair-seat",
        "src": "assets/v9/furniture/desk-ai-5/chair-seat.png",
        "size": {
-        "w": 96,
-        "h": 105
+        "w": 83,
+        "h": 78
        },
        "anchorPx": {
-        "x": 71.0,
-        "y": 48.68
+        "x": 57.57,
+        "y": 38.11
        },
        "local": {
-        "x": 0.0037,
-        "y": -0.0013,
+        "x": 0.0036,
+        "y": -0.0016,
         "z": 0
        },
        "role": "chair",
        "localOrder": 22,
        "bounds": {
-        "minX": -2.61,
-        "maxX": 2.13,
-        "minY": -1.89,
-        "maxY": 2.84,
+        "minX": -2.07,
+        "maxX": 1.63,
+        "minY": -1.56,
+        "maxY": 2.14,
         "minZ": 0.0,
         "maxZ": 1.35
        }
@@ -673,32 +673,32 @@
        "id": "desk",
        "src": "assets/v9/furniture/desk-ai-5/desk.png",
        "size": {
-        "w": 96,
-        "h": 105
+        "w": 83,
+        "h": 78
        },
        "anchorPx": {
-        "x": 71.0,
-        "y": 48.68
+        "x": 57.57,
+        "y": 38.11
        },
        "local": {
-        "x": 0.0037,
-        "y": -0.0013,
+        "x": 0.0036,
+        "y": -0.0016,
         "z": 0
        },
        "role": "desk",
        "localOrder": 30,
        "bounds": {
-        "minX": -2.61,
-        "maxX": 2.13,
-        "minY": -1.89,
-        "maxY": 2.84,
+        "minX": -2.07,
+        "maxX": 1.63,
+        "minY": -1.56,
+        "maxY": 2.14,
         "minZ": 0.0,
         "maxZ": 1.35
        },
        "emissive": {
-        "cx": 28.3,
-        "cy": 32.5,
-        "radiusPx": 34
+        "cx": 25.4,
+        "cy": 28.0,
+        "radiusPx": 30.5
        },
        "note": "책상 상판+모니터(합성)."
       }
@@ -716,8 +716,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": 1.17,
-        "y": -0.46
+        "x": 0.21,
+        "y": 1.91
        },
        "facing": "SW",
        "capacity": 1
@@ -748,10 +748,10 @@
      },
      "colliders": [
       {
-       "x": -0.93,
-       "y": 0.44,
-       "w": 1.67,
-       "d": 0.85
+       "x": -0.67,
+       "y": 0.56,
+       "w": 1.4,
+       "d": 0.69
       },
       {
        "x": -0.32,
@@ -766,25 +766,25 @@
        "id": "chair-back",
        "src": "assets/v9/furniture/desk-ai-6/chair-back.png",
        "size": {
-        "w": 96,
-        "h": 104
+        "w": 80,
+        "h": 75
        },
        "anchorPx": {
-        "x": 71.0,
-        "y": 48.45
+        "x": 61.64,
+        "y": 37.83
        },
        "local": {
-        "x": -0.0046,
-        "y": 0.0029,
+        "x": 0.0047,
+        "y": 0.0022,
         "z": 0
        },
        "role": "chair",
        "localOrder": 10,
        "bounds": {
-        "minX": -2.61,
-        "maxX": 2.09,
-        "minY": -1.88,
-        "maxY": 2.82,
+        "minX": -2.13,
+        "maxX": 1.43,
+        "minY": -1.46,
+        "maxY": 2.11,
         "minZ": 0.0,
         "maxZ": 1.35
        }
@@ -793,25 +793,25 @@
        "id": "chair-seat",
        "src": "assets/v9/furniture/desk-ai-6/chair-seat.png",
        "size": {
-        "w": 96,
-        "h": 104
+        "w": 80,
+        "h": 75
        },
        "anchorPx": {
-        "x": 71.0,
-        "y": 48.45
+        "x": 61.64,
+        "y": 37.83
        },
        "local": {
-        "x": -0.0046,
-        "y": 0.0029,
+        "x": 0.0047,
+        "y": 0.0022,
         "z": 0
        },
        "role": "chair",
        "localOrder": 22,
        "bounds": {
-        "minX": -2.61,
-        "maxX": 2.09,
-        "minY": -1.88,
-        "maxY": 2.82,
+        "minX": -2.13,
+        "maxX": 1.43,
+        "minY": -1.46,
+        "maxY": 2.11,
         "minZ": 0.0,
         "maxZ": 1.35
        }
@@ -820,32 +820,32 @@
        "id": "desk",
        "src": "assets/v9/furniture/desk-ai-6/desk.png",
        "size": {
-        "w": 96,
-        "h": 104
+        "w": 80,
+        "h": 75
        },
        "anchorPx": {
-        "x": 71.0,
-        "y": 48.45
+        "x": 61.64,
+        "y": 37.83
        },
        "local": {
-        "x": -0.0046,
-        "y": 0.0029,
+        "x": 0.0047,
+        "y": 0.0022,
         "z": 0
        },
        "role": "desk",
        "localOrder": 30,
        "bounds": {
-        "minX": -2.61,
-        "maxX": 2.09,
-        "minY": -1.88,
-        "maxY": 2.82,
+        "minX": -2.13,
+        "maxX": 1.43,
+        "minY": -1.46,
+        "maxY": 2.11,
         "minZ": 0.0,
         "maxZ": 1.35
        },
        "emissive": {
-        "cx": 28.3,
-        "cy": 32.5,
-        "radiusPx": 34
+        "cx": 24.5,
+        "cy": 27.2,
+        "radiusPx": 29.4
        },
        "note": "책상 상판+모니터(합성)."
       }
@@ -863,8 +863,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": 0.2,
-        "y": 1.77
+        "x": -1.0,
+        "y": -0.17
        },
        "facing": "SW",
        "capacity": 1
@@ -895,10 +895,10 @@
      },
      "colliders": [
       {
-       "x": -1.17,
-       "y": 0.25,
-       "w": 1.86,
-       "d": 1.33
+       "x": -1.25,
+       "y": 0.24,
+       "w": 1.96,
+       "d": 1.43
       },
       {
        "x": -0.34,
@@ -913,25 +913,25 @@
        "id": "chair-back",
        "src": "assets/v9/furniture/desk-ceo-1/chair-back.png",
        "size": {
-        "w": 126,
-        "h": 92
+        "w": 133,
+        "h": 89
        },
        "anchorPx": {
-        "x": 95.13,
-        "y": 51.11
+        "x": 100.42,
+        "y": 49.57
        },
        "local": {
-        "x": -0.0038,
-        "y": -0.0042,
+        "x": 0.0029,
+        "y": 0.0025,
         "z": 0
        },
        "role": "chair",
        "localOrder": 10,
        "bounds": {
-        "minX": -3.07,
-        "maxX": 1.74,
-        "minY": -2.07,
-        "maxY": 2.74,
+        "minX": -3.09,
+        "maxX": 1.71,
+        "minY": -2.03,
+        "maxY": 2.77,
         "minZ": 0.0,
         "maxZ": 1.35
        }
@@ -940,25 +940,25 @@
        "id": "chair-seat",
        "src": "assets/v9/furniture/desk-ceo-1/chair-seat.png",
        "size": {
-        "w": 126,
-        "h": 92
+        "w": 133,
+        "h": 89
        },
        "anchorPx": {
-        "x": 95.13,
-        "y": 51.11
+        "x": 100.42,
+        "y": 49.57
        },
        "local": {
-        "x": -0.0038,
-        "y": -0.0042,
+        "x": 0.0029,
+        "y": 0.0025,
         "z": 0
        },
        "role": "chair",
        "localOrder": 22,
        "bounds": {
-        "minX": -3.07,
-        "maxX": 1.74,
-        "minY": -2.07,
-        "maxY": 2.74,
+        "minX": -3.09,
+        "maxX": 1.71,
+        "minY": -2.03,
+        "maxY": 2.77,
         "minZ": 0.0,
         "maxZ": 1.35
        }
@@ -967,25 +967,25 @@
        "id": "desk",
        "src": "assets/v9/furniture/desk-ceo-1/desk.png",
        "size": {
-        "w": 126,
-        "h": 92
+        "w": 133,
+        "h": 89
        },
        "anchorPx": {
-        "x": 95.13,
-        "y": 51.11
+        "x": 100.42,
+        "y": 49.57
        },
        "local": {
-        "x": -0.0038,
-        "y": -0.0042,
+        "x": 0.0029,
+        "y": 0.0025,
         "z": 0
        },
        "role": "desk",
        "localOrder": 30,
        "bounds": {
-        "minX": -3.07,
-        "maxX": 1.74,
-        "minY": -2.07,
-        "maxY": 2.74,
+        "minX": -3.09,
+        "maxX": 1.71,
+        "minY": -2.03,
+        "maxY": 2.77,
         "minZ": 0.0,
         "maxZ": 1.35
        },
@@ -1005,8 +1005,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": 0.1,
-        "y": 2.51
+        "x": -0.24,
+        "y": -0.79
        },
        "facing": "SW",
        "capacity": 1
@@ -1036,10 +1036,10 @@
      },
      "colliders": [
       {
-       "x": -0.66,
-       "y": 0.42,
-       "w": 2.3,
-       "d": 1.59
+       "x": -0.8,
+       "y": 0.32,
+       "w": 2.09,
+       "d": 1.5
       },
       {
        "x": -0.34,
@@ -1054,25 +1054,25 @@
        "id": "chair-back",
        "src": "assets/v9/furniture/desk-ceo-2/chair-back.png",
        "size": {
-        "w": 140,
-        "h": 109
+        "w": 129,
+        "h": 87
        },
        "anchorPx": {
-        "x": 96.15,
-        "y": 55.06
+        "x": 92.77,
+        "y": 44.45
        },
        "local": {
-        "x": 0.0004,
-        "y": -0.0043,
+        "x": -0.0019,
+        "y": 0.0002,
         "z": 0
        },
        "role": "chair",
        "localOrder": 10,
        "bounds": {
-        "minX": -3.2,
-        "maxX": 2.36,
-        "minY": -2.39,
-        "maxY": 3.16,
+        "minX": -2.83,
+        "maxX": 1.88,
+        "minY": -1.95,
+        "maxY": 2.77,
         "minZ": 0.0,
         "maxZ": 1.35
        }
@@ -1081,25 +1081,25 @@
        "id": "chair-seat",
        "src": "assets/v9/furniture/desk-ceo-2/chair-seat.png",
        "size": {
-        "w": 140,
-        "h": 109
+        "w": 129,
+        "h": 87
        },
        "anchorPx": {
-        "x": 96.15,
-        "y": 55.06
+        "x": 92.77,
+        "y": 44.45
        },
        "local": {
-        "x": 0.0004,
-        "y": -0.0043,
+        "x": -0.0019,
+        "y": 0.0002,
         "z": 0
        },
        "role": "chair",
        "localOrder": 22,
        "bounds": {
-        "minX": -3.2,
-        "maxX": 2.36,
-        "minY": -2.39,
-        "maxY": 3.16,
+        "minX": -2.83,
+        "maxX": 1.88,
+        "minY": -1.95,
+        "maxY": 2.77,
         "minZ": 0.0,
         "maxZ": 1.35
        }
@@ -1108,25 +1108,25 @@
        "id": "desk",
        "src": "assets/v9/furniture/desk-ceo-2/desk.png",
        "size": {
-        "w": 140,
-        "h": 109
+        "w": 129,
+        "h": 87
        },
        "anchorPx": {
-        "x": 96.15,
-        "y": 55.06
+        "x": 92.77,
+        "y": 44.45
        },
        "local": {
-        "x": 0.0004,
-        "y": -0.0043,
+        "x": -0.0019,
+        "y": 0.0002,
         "z": 0
        },
        "role": "desk",
        "localOrder": 30,
        "bounds": {
-        "minX": -3.2,
-        "maxX": 2.36,
-        "minY": -2.39,
-        "maxY": 3.16,
+        "minX": -2.83,
+        "maxX": 1.88,
+        "minY": -1.95,
+        "maxY": 2.77,
         "minZ": 0.0,
         "maxZ": 1.35
        },
@@ -1146,8 +1146,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": -0.16,
-        "y": -0.91
+        "x": 0.05,
+        "y": -0.83
        },
        "facing": "SW",
        "capacity": 1
@@ -1177,10 +1177,10 @@
      },
      "colliders": [
       {
-       "x": -1.52,
-       "y": -1.43,
-       "w": 3.08,
-       "d": 2.93
+       "x": 0.15,
+       "y": 0.15,
+       "w": 1.96,
+       "d": 1.93
       }
      ],
      "noShadow": true,
@@ -1189,25 +1189,25 @@
        "id": "chairs-far",
        "src": "assets/v9/furniture/collab-table/chairs-far.png",
        "size": {
-        "w": 162,
-        "h": 104
+        "w": 115,
+        "h": 89
        },
        "anchorPx": {
-        "x": 81.0,
-        "y": 103.0
+        "x": 76.98,
+        "y": 47.38
        },
        "local": {
-        "x": -0.6606,
-        "y": -0.1119,
+        "x": 0.0009,
+        "y": 0.0027,
         "z": 0
        },
        "role": "chair",
        "localOrder": 8,
        "bounds": {
-        "minX": -5.13,
-        "maxX": 0.6,
-        "minY": -4.58,
-        "maxY": 1.15,
+        "minX": -2.66,
+        "maxX": 1.86,
+        "minY": -2.04,
+        "maxY": 2.48,
         "minZ": 0.0,
         "maxZ": 1.35
        },
@@ -1217,25 +1217,25 @@
        "id": "table",
        "src": "assets/v9/furniture/collab-table/table.png",
        "size": {
-        "w": 145,
-        "h": 105
+        "w": 116,
+        "h": 68
        },
        "anchorPx": {
-        "x": 70.42,
-        "y": 95.28
+        "x": 56.98,
+        "y": 34.38
        },
        "local": {
-        "x": -0.0047,
-        "y": -0.0001,
+        "x": 0.0009,
+        "y": 0.0027,
         "z": 0
        },
        "role": "desk",
        "localOrder": 30,
        "bounds": {
-        "minX": -4.04,
-        "maxX": 1.45,
-        "minY": -4.11,
-        "maxY": 1.39,
+        "minX": -1.94,
+        "maxX": 1.95,
+        "minY": -1.95,
+        "maxY": 1.94,
         "minZ": 0.0,
         "maxZ": 1.35
        },
@@ -1245,25 +1245,25 @@
        "id": "chairs-near",
        "src": "assets/v9/furniture/collab-table/chairs-near.png",
        "size": {
-        "w": 166,
-        "h": 95
+        "w": 112,
+        "h": 84
        },
        "anchorPx": {
-        "x": 55.42,
-        "y": 61.28
+        "x": 35.98,
+        "y": 18.38
        },
        "local": {
-        "x": -0.0047,
-        "y": -0.0001,
+        "x": 0.0009,
+        "y": 0.0027,
         "z": 0
        },
        "role": "chair",
        "localOrder": 50,
        "bounds": {
-        "minX": -2.75,
-        "maxX": 2.75,
-        "minY": -3.61,
-        "maxY": 1.89,
+        "minX": -1.1,
+        "maxX": 3.22,
+        "minY": -1.72,
+        "maxY": 2.6,
         "minZ": 0.0,
         "maxZ": 1.35
        },
@@ -1274,8 +1274,8 @@
       {
        "id": "seat_tl",
        "groundLocal": {
-        "x": -2.75,
-        "y": -1.03
+        "x": -0.99,
+        "y": 0.7
        },
        "seatHeightPx": 25.943396226415093,
        "pxOffset": {
@@ -1283,8 +1283,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": -2.77,
-        "y": -0.94
+        "x": -1.12,
+        "y": 0.6
        },
        "facing": "SW",
        "capacity": 1
@@ -1292,8 +1292,8 @@
       {
        "id": "seat_tr",
        "groundLocal": {
-        "x": -1.21,
-        "y": -2.09
+        "x": 0.25,
+        "y": -0.19
        },
        "seatHeightPx": 25.943396226415093,
        "pxOffset": {
@@ -1301,8 +1301,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": -1.27,
-        "y": -1.94
+        "x": 0.38,
+        "y": -0.4
        },
        "facing": "SW",
        "capacity": 1
@@ -1310,8 +1310,8 @@
       {
        "id": "seat_l",
        "groundLocal": {
-        "x": -1.7,
-        "y": 0.52
+        "x": 0.28,
+        "y": 1.9
        },
        "seatHeightPx": 25.943396226415093,
        "pxOffset": {
@@ -1319,8 +1319,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": -2.27,
-        "y": 0.06
+        "x": 0.38,
+        "y": 2.6
        },
        "facing": "SW",
        "capacity": 1
@@ -1328,8 +1328,8 @@
       {
        "id": "seat_r",
        "groundLocal": {
-        "x": 1.17,
-        "y": -1.18
+        "x": 1.55,
+        "y": -0.19
        },
        "seatHeightPx": 25.943396226415093,
        "pxOffset": {
@@ -1337,8 +1337,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": 1.23,
-        "y": -1.94
+        "x": 1.38,
+        "y": -0.4
        },
        "facing": "SW",
        "capacity": 1
@@ -1346,8 +1346,8 @@
       {
        "id": "seat_bl",
        "groundLocal": {
-        "x": 0.04,
-        "y": 0.66
+        "x": 1.64,
+        "y": 1.85
        },
        "seatHeightPx": 25.943396226415093,
        "pxOffset": {
@@ -1355,8 +1355,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": 0.23,
-        "y": 2.06
+        "x": 1.88,
+        "y": 2.6
        },
        "facing": "SW",
        "capacity": 1
@@ -1364,8 +1364,8 @@
       {
        "id": "seat_br",
        "groundLocal": {
-        "x": 1.25,
-        "y": -0.01
+        "x": 2.61,
+        "y": 1.11
        },
        "seatHeightPx": 25.943396226415093,
        "pxOffset": {
@@ -1373,8 +1373,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": 2.23,
-        "y": 0.06
+        "x": 2.88,
+        "y": 1.1
        },
        "facing": "SW",
        "capacity": 1
@@ -1409,10 +1409,10 @@
      },
      "colliders": [
       {
-       "x": -1.1,
-       "y": -1.1,
-       "w": 2.21,
-       "d": 2.21
+       "x": -0.24,
+       "y": -0.41,
+       "w": 1.3,
+       "d": 1.36
       }
      ],
      "noShadow": true,
@@ -1421,25 +1421,25 @@
        "id": "bar",
        "src": "assets/v9/furniture/pantry-bar/bar.png",
        "size": {
-        "w": 168,
-        "h": 99
+        "w": 98,
+        "h": 65
        },
        "anchorPx": {
-        "x": 82.66,
-        "y": 84.92
+        "x": 44.6,
+        "y": 48.66
        },
        "local": {
-        "x": 0.0023,
-        "y": 0.0029,
+        "x": -0.0012,
+        "y": -0.0,
         "z": 0
        },
        "role": "desk",
        "localOrder": 24,
        "bounds": {
-        "minX": -3.9,
-        "maxX": 1.74,
-        "minY": -3.95,
-        "maxY": 1.7,
+        "minX": -2.18,
+        "maxX": 1.32,
+        "minY": -2.33,
+        "maxY": 1.17,
         "minZ": 0.0,
         "maxZ": 1.35
        },
@@ -1480,25 +1480,25 @@
        "id": "stool",
        "src": "assets/v9/furniture/pantry-stool-1/stool.png",
        "size": {
-        "w": 66,
-        "h": 45
+        "w": 38,
+        "h": 34
        },
        "anchorPx": {
-        "x": 32.92,
-        "y": 32.64
+        "x": 17.83,
+        "y": 24.26
        },
        "local": {
-        "x": 0.0014,
-        "y": -0.0013,
+        "x": -0.0038,
+        "y": -0.0047,
         "z": 0
        },
        "role": "chair",
        "localOrder": 12,
        "bounds": {
-        "minX": -1.53,
-        "maxX": 0.84,
-        "minY": -1.55,
-        "maxY": 0.82,
+        "minX": -1.04,
+        "maxX": 0.5,
+        "minY": -1.07,
+        "maxY": 0.47,
         "minZ": 0.0,
         "maxZ": 1.35
        },
@@ -1518,8 +1518,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": -0.08,
-        "y": -1.96
+        "x": -0.9,
+        "y": 0.0
        },
        "facing": "SW",
        "capacity": 1
@@ -1559,25 +1559,25 @@
        "id": "stool",
        "src": "assets/v9/furniture/pantry-stool-2/stool.png",
        "size": {
-        "w": 63,
-        "h": 47
+        "w": 38,
+        "h": 34
        },
        "anchorPx": {
-        "x": 30.98,
-        "y": 34.64
+        "x": 17.79,
+        "y": 24.26
        },
        "local": {
-        "x": -0.0021,
-        "y": 0.0022,
+        "x": -0.0031,
+        "y": 0.0046,
         "z": 0
        },
        "role": "chair",
        "localOrder": 12,
        "bounds": {
-        "minX": -1.56,
-        "maxX": 0.79,
-        "minY": -1.56,
-        "maxY": 0.8,
+        "minX": -1.03,
+        "maxX": 0.5,
+        "minY": -1.06,
+        "maxY": 0.48,
         "minZ": 0.0,
         "maxZ": 1.35
        },
@@ -1597,8 +1597,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": 0.15,
-        "y": -1.19
+        "x": 0.07,
+        "y": -0.96
        },
        "facing": "SW",
        "capacity": 1
@@ -1638,25 +1638,25 @@
        "id": "bench",
        "src": "assets/v9/furniture/garden-bench-1/bench.png",
        "size": {
-        "w": 182,
-        "h": 67
+        "w": 78,
+        "h": 43
        },
        "anchorPx": {
-        "x": 93.77,
-        "y": 55.28
+        "x": 38.34,
+        "y": 35.77
        },
        "local": {
-        "x": -0.0022,
-        "y": -0.0026,
+        "x": -0.003,
+        "y": 0.0039,
         "z": 0
        },
        "role": "chair",
        "localOrder": 14,
        "bounds": {
-        "minX": -3.08,
-        "maxX": 1.63,
-        "minY": -2.99,
-        "maxY": 1.72,
+        "minX": -1.77,
+        "maxX": 0.76,
+        "minY": -1.79,
+        "maxY": 0.74,
         "minZ": 0.0,
         "maxZ": 1.35
        },
@@ -1676,8 +1676,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": 0.18,
-        "y": -0.89
+        "x": 0.03,
+        "y": 0.86
        },
        "facing": "SW",
        "capacity": 1
@@ -1717,25 +1717,25 @@
        "id": "bench",
        "src": "assets/v9/furniture/garden-bench-2/bench.png",
        "size": {
-        "w": 107,
-        "h": 57
+        "w": 80,
+        "h": 44
        },
        "anchorPx": {
-        "x": 51.51,
-        "y": 43.28
+        "x": 41.83,
+        "y": 35.77
        },
        "local": {
-        "x": 0.0037,
-        "y": 0.0015,
+        "x": -0.0041,
+        "y": 0.005,
         "z": 0
        },
        "role": "chair",
        "localOrder": 14,
        "bounds": {
-        "minX": -2.55,
-        "maxX": 1.18,
-        "minY": -2.53,
-        "maxY": 1.2,
+        "minX": -1.92,
+        "maxX": 0.82,
+        "minY": -1.91,
+        "maxY": 0.83,
         "minZ": 0.0,
         "maxZ": 1.35
        },
@@ -1755,8 +1755,8 @@
         "y": 0
        },
        "entryLocal": {
-        "x": -0.31,
-        "y": -0.89
+        "x": -0.01,
+        "y": 0.9
        },
        "facing": "SW",
        "capacity": 1
@@ -1792,24 +1792,24 @@
        "src": "assets/v9/furniture/wall-front-1/wall.png",
        "size": {
         "w": 63,
-        "h": 54
+        "h": 48
        },
        "anchorPx": {
-        "x": 37.18,
-        "y": 51.42
+        "x": 27.55,
+        "y": 46.09
        },
        "local": {
-        "x": -0.003,
-        "y": 0.004,
+        "x": 0.001,
+        "y": -0.0026,
         "z": 0
        },
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -9.05,
-        "maxX": 8.95,
-        "minY": -17.35,
-        "maxY": 0.65,
+        "minX": -6.62,
+        "maxX": 11.38,
+        "minY": -15.95,
+        "maxY": 2.05,
         "minZ": 0,
         "maxZ": 2
        },
@@ -1845,25 +1845,25 @@
        "id": "wall",
        "src": "assets/v9/furniture/wall-front-2/wall.png",
        "size": {
-        "w": 63,
-        "h": 34
+        "w": 64,
+        "h": 48
        },
        "anchorPx": {
-        "x": 31.18,
-        "y": 31.15
+        "x": 38.45,
+        "y": 46.09
        },
        "local": {
-        "x": -0.0024,
-        "y": -0.0032,
+        "x": -0.0013,
+        "y": -0.0003,
         "z": 0
        },
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -9.51,
-        "maxX": 8.49,
-        "minY": -16.13,
-        "maxY": 1.87,
+        "minX": -7.73,
+        "maxX": 10.27,
+        "minY": -14.84,
+        "maxY": 3.16,
         "minZ": 0,
         "maxZ": 2
        },
@@ -1899,25 +1899,25 @@
        "id": "wall",
        "src": "assets/v9/furniture/wall-front-3/wall.png",
        "size": {
-        "w": 36,
-        "h": 51
+        "w": 57,
+        "h": 21
        },
        "anchorPx": {
-        "x": 18.09,
-        "y": 48.58
+        "x": 28.06,
+        "y": 18.94
        },
        "local": {
-        "x": -0.0046,
-        "y": -0.0013,
+        "x": -0.0027,
+        "y": -0.0033,
         "z": 0
        },
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -10.54,
-        "maxX": 7.46,
-        "minY": -15.69,
-        "maxY": 2.31,
+        "minX": -8.08,
+        "maxX": 9.92,
+        "minY": -13.61,
+        "maxY": 4.39,
         "minZ": 0,
         "maxZ": 2
        },
@@ -1953,25 +1953,25 @@
        "id": "wall",
        "src": "assets/v9/furniture/wall-front-5/wall.png",
        "size": {
-        "w": 32,
-        "h": 33
+        "w": 50,
+        "h": 28
        },
        "anchorPx": {
-        "x": 15.91,
-        "y": 30.15
+        "x": 24.28,
+        "y": 25.94
        },
        "local": {
-        "x": 0.0014,
-        "y": 0.0031,
+        "x": 0.002,
+        "y": 0.002,
         "z": 0
        },
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -12.58,
-        "maxX": 5.42,
-        "minY": -13.05,
-        "maxY": 4.95,
+        "minX": -10.11,
+        "maxX": 7.89,
+        "minY": -11.57,
+        "maxY": 6.43,
         "minZ": 0,
         "maxZ": 2
        },
@@ -2008,24 +2008,24 @@
        "src": "assets/v9/furniture/wall-front-6/wall.png",
        "size": {
         "w": 63,
-        "h": 33
+        "h": 21
        },
        "anchorPx": {
-        "x": 30.72,
-        "y": 30.15
+        "x": 31.08,
+        "y": 18.94
        },
        "local": {
-        "x": 0.0015,
-        "y": 0.0029,
+        "x": 0.0025,
+        "y": 0.0014,
         "z": 0
        },
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -13.28,
-        "maxX": 4.72,
-        "minY": -12.35,
-        "maxY": 5.65,
+        "minX": -10.95,
+        "maxX": 7.05,
+        "minY": -10.73,
+        "maxY": 7.27,
         "minZ": 0,
         "maxZ": 2
        },
@@ -2061,25 +2061,25 @@
        "id": "wall",
        "src": "assets/v9/furniture/wall-front-7/wall.png",
        "size": {
-        "w": 63,
-        "h": 33
+        "w": 64,
+        "h": 21
        },
        "anchorPx": {
-        "x": 31.09,
-        "y": 30.15
+        "x": 31.45,
+        "y": 18.94
        },
        "local": {
-        "x": 0.0049,
-        "y": -0.0005,
+        "x": -0.0041,
+        "y": -0.002,
         "z": 0
        },
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -14.22,
-        "maxX": 3.78,
-        "minY": -11.41,
-        "maxY": 6.59,
+        "minX": -11.9,
+        "maxX": 6.1,
+        "minY": -9.79,
+        "maxY": 8.21,
         "minZ": 0,
         "maxZ": 2
        },
@@ -2115,25 +2115,25 @@
        "id": "wall",
        "src": "assets/v9/furniture/wall-front-8/wall.png",
        "size": {
-        "w": 64,
-        "h": 40
+        "w": 63,
+        "h": 21
        },
        "anchorPx": {
-        "x": 31.51,
-        "y": 37.15
+        "x": 30.83,
+        "y": 18.94
        },
        "local": {
-        "x": -0.0011,
-        "y": -0.0045,
+        "x": -0.0007,
+        "y": 0.0046,
         "z": 0
        },
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -15.17,
-        "maxX": 2.83,
-        "minY": -10.47,
-        "maxY": 7.53,
+        "minX": -12.84,
+        "maxX": 5.16,
+        "minY": -8.84,
+        "maxY": 9.16,
         "minZ": 0,
         "maxZ": 2
        },
@@ -2170,24 +2170,24 @@
        "src": "assets/v9/furniture/wall-front-9/wall.png",
        "size": {
         "w": 63,
-        "h": 33
+        "h": 43
        },
        "anchorPx": {
-        "x": 30.85,
-        "y": 30.15
+        "x": 31.54,
+        "y": 41.09
        },
        "local": {
-        "x": 0.0017,
-        "y": 0.0027,
+        "x": 0.0001,
+        "y": -0.0017,
         "z": 0
        },
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -16.11,
-        "maxX": 1.89,
-        "minY": -9.52,
-        "maxY": 8.48,
+        "minX": -14.23,
+        "maxX": 3.77,
+        "minY": -8.34,
+        "maxY": 9.66,
         "minZ": 0,
         "maxZ": 2
        },
@@ -2223,25 +2223,25 @@
        "id": "wall",
        "src": "assets/v9/furniture/wall-front-10/wall.png",
        "size": {
-        "w": 63,
-        "h": 59
+        "w": 64,
+        "h": 48
        },
        "anchorPx": {
-        "x": 28.73,
-        "y": 56.13
+        "x": 22.23,
+        "y": 46.09
        },
        "local": {
-        "x": -0.0032,
-        "y": -0.001,
+        "x": 0.0021,
+        "y": -0.0037,
         "z": 0
        },
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -17.55,
-        "maxX": 0.45,
-        "minY": -9.15,
-        "maxY": 8.85,
+        "minX": -15.02,
+        "maxX": 2.98,
+        "minY": -7.55,
+        "maxY": 10.45,
         "minZ": 0,
         "maxZ": 2
        },
@@ -2277,133 +2277,25 @@
        "id": "wall",
        "src": "assets/v9/furniture/wall-front-11/wall.png",
        "size": {
-        "w": 64,
-        "h": 59
+        "w": 59,
+        "h": 35
        },
        "anchorPx": {
-        "x": 29.77,
-        "y": 56.13
+        "x": 31.76,
+        "y": 33.09
        },
        "local": {
-        "x": 0.0005,
-        "y": -0.0048,
+        "x": 0.0042,
+        "y": 0.0042,
         "z": 0
        },
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -18.5,
-        "maxX": -0.5,
-        "minY": -8.2,
-        "maxY": 9.8,
-        "minZ": 0,
-        "maxZ": 2
-       },
-       "note": "앞벽 가림부"
-      }
-     ],
-     "slots": [],
-     "order": [
-      "wall"
-     ],
-     "ao": {
-      "legs": [],
-      "bodyPool": false
-     }
-    }
-   }
-  },
-  {
-   "id": "wall-front-12",
-   "name": "앞벽 가림부 12",
-   "variants": {
-    "SW": {
-     "footprint": {
-      "w": 1.0,
-      "d": 0.4
-     },
-     "colliders": [],
-     "noShadow": true,
-     "wallOccluder": true,
-     "noCollider": true,
-     "parts": [
-      {
-       "id": "wall",
-       "src": "assets/v9/furniture/wall-front-12/wall.png",
-       "size": {
-        "w": 63,
-        "h": 56
-       },
-       "anchorPx": {
-        "x": 33.78,
-        "y": 53.13
-       },
-       "local": {
-        "x": -0.0037,
-        "y": -0.0006,
-        "z": 0
-       },
-       "role": "wall",
-       "localOrder": 60,
-       "bounds": {
-        "minX": -19.52,
-        "maxX": -1.52,
-        "minY": -7.18,
-        "maxY": 10.82,
-        "minZ": 0,
-        "maxZ": 2
-       },
-       "note": "앞벽 가림부"
-      }
-     ],
-     "slots": [],
-     "order": [
-      "wall"
-     ],
-     "ao": {
-      "legs": [],
-      "bodyPool": false
-     }
-    }
-   }
-  },
-  {
-   "id": "wall-front-13",
-   "name": "앞벽 가림부 13",
-   "variants": {
-    "SW": {
-     "footprint": {
-      "w": 1.0,
-      "d": 0.4
-     },
-     "colliders": [],
-     "noShadow": true,
-     "wallOccluder": true,
-     "noCollider": true,
-     "parts": [
-      {
-       "id": "wall",
-       "src": "assets/v9/furniture/wall-front-13/wall.png",
-       "size": {
-        "w": 41,
-        "h": 59
-       },
-       "anchorPx": {
-        "x": 19.68,
-        "y": 56.13
-       },
-       "local": {
-        "x": 0.0035,
-        "y": 0.0023,
-        "z": 0
-       },
-       "role": "wall",
-       "localOrder": 60,
-       "bounds": {
-        "minX": -20.23,
-        "maxX": -2.23,
-        "minY": -6.46,
-        "maxY": 11.54,
+        "minX": -16.12,
+        "maxX": 1.88,
+        "minY": -6.44,
+        "maxY": 11.56,
         "minZ": 0,
         "maxZ": 2
        },
@@ -2440,24 +2332,24 @@
        "src": "assets/v9/furniture/wall-inner-1/wall.png",
        "size": {
         "w": 55,
-        "h": 160
+        "h": 147
        },
        "anchorPx": {
-        "x": 27.26,
-        "y": 158.08
+        "x": 32.86,
+        "y": 144.34
        },
        "local": {
-        "x": -0.0049,
-        "y": -0.0004,
+        "x": -0.0028,
+        "y": 0.004,
         "z": 0
        },
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -5.98,
-        "maxX": 12.02,
-        "minY": -14.53,
-        "maxY": 3.47,
+        "minX": -7.98,
+        "maxX": 10.02,
+        "minY": -13.29,
+        "maxY": 4.71,
         "minZ": 0,
         "maxZ": 2
        },
@@ -2493,25 +2385,25 @@
        "id": "wall",
        "src": "assets/v9/furniture/wall-inner-2/wall.png",
        "size": {
-        "w": 56,
-        "h": 154
+        "w": 55,
+        "h": 105
        },
        "anchorPx": {
-        "x": 19.46,
-        "y": 151.53
+        "x": 25.2,
+        "y": 102.58
        },
        "local": {
-        "x": -0.0001,
-        "y": 0.0031,
+        "x": 0.0046,
+        "y": 0.0045,
         "z": 0
        },
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -6.43,
-        "maxX": 11.57,
-        "minY": -13.6,
-        "maxY": 4.4,
+        "minX": -6.47,
+        "maxX": 11.53,
+        "minY": -10.37,
+        "maxY": 7.63,
         "minZ": 0,
         "maxZ": 2
        },
@@ -2548,24 +2440,24 @@
        "src": "assets/v9/furniture/wall-inner-3/wall.png",
        "size": {
         "w": 56,
-        "h": 245
+        "h": 202
        },
        "anchorPx": {
-        "x": 30.44,
-        "y": 242.94
+        "x": 32.72,
+        "y": 199.34
        },
        "local": {
-        "x": -0.0025,
-        "y": 0.0014,
+        "x": -0.0044,
+        "y": -0.0044,
         "z": 0
        },
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -9.82,
-        "maxX": 8.18,
-        "minY": -14.99,
-        "maxY": 3.01,
+        "minX": -9.62,
+        "maxX": 8.38,
+        "minY": -11.66,
+        "maxY": 6.34,
         "minZ": 0,
         "maxZ": 2
        },
@@ -2602,24 +2494,24 @@
        "src": "assets/v9/furniture/wall-inner-4/wall.png",
        "size": {
         "w": 56,
-        "h": 206
+        "h": 229
        },
        "anchorPx": {
-        "x": 26.81,
-        "y": 203.49
+        "x": 24.84,
+        "y": 226.34
        },
        "local": {
-        "x": 0.0024,
-        "y": 0.0033,
+        "x": 0.0006,
+        "y": 0.0006,
         "z": 0
        },
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -9.26,
-        "maxX": 8.74,
-        "minY": -12.89,
-        "maxY": 5.11,
+        "minX": -10.32,
+        "maxX": 7.68,
+        "minY": -10.95,
+        "maxY": 7.05,
         "minZ": 0,
         "maxZ": 2
        },
@@ -2656,24 +2548,24 @@
        "src": "assets/v9/furniture/wall-inner-5/wall.png",
        "size": {
         "w": 56,
-        "h": 131
+        "h": 69
        },
        "anchorPx": {
-        "x": 15.36,
-        "y": 128.81
+        "x": 27.33,
+        "y": 66.49
        },
        "local": {
-        "x": 0.0029,
-        "y": -0.0047,
+        "x": -0.0001,
+        "y": -0.0042,
         "z": 0
        },
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -8.7,
-        "maxX": 9.3,
-        "minY": -11.04,
-        "maxY": 6.96,
+        "minX": -5.38,
+        "maxX": 12.62,
+        "minY": -4.28,
+        "maxY": 13.72,
         "minZ": 0,
         "maxZ": 2
        },
@@ -2709,25 +2601,25 @@
        "id": "wall",
        "src": "assets/v9/furniture/wall-inner-6/wall.png",
        "size": {
-        "w": 24,
-        "h": 154
+        "w": 56,
+        "h": 70
        },
        "anchorPx": {
-        "x": 13.52,
-        "y": 151.94
+        "x": 21.3,
+        "y": 68.06
        },
        "local": {
-        "x": -0.0024,
-        "y": 0.0013,
+        "x": -0.0011,
+        "y": -0.0028,
         "z": 0
        },
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -12.04,
-        "maxX": 5.96,
-        "minY": -12.77,
-        "maxY": 5.23,
+        "minX": -5.82,
+        "maxX": 12.18,
+        "minY": -3.25,
+        "maxY": 14.75,
         "minZ": 0,
         "maxZ": 2
        },
@@ -2763,16 +2655,16 @@
        "id": "door",
        "src": "assets/v9/furniture/door-entrance/door.png",
        "size": {
-        "w": 126,
-        "h": 113
+        "w": 84,
+        "h": 81
        },
        "anchorPx": {
-        "x": 63.38,
-        "y": 57.79
+        "x": 42.0,
+        "y": 80.0
        },
        "local": {
-        "x": 0.0019,
-        "y": 0.0026,
+        "x": -0.8256,
+        "y": -0.2194,
         "z": 0
        },
        "role": "door",
@@ -2817,16 +2709,16 @@
        "id": "door",
        "src": "assets/v9/furniture/door-ai/door.png",
        "size": {
-        "w": 66,
-        "h": 93
+        "w": 47,
+        "h": 62
        },
        "anchorPx": {
-        "x": 31.49,
-        "y": 47.7
+        "x": 23.5,
+        "y": 61.0
        },
        "local": {
-        "x": -0.0018,
-        "y": -0.0021,
+        "x": -0.8672,
+        "y": -0.6803,
         "z": 0
        },
        "role": "door",

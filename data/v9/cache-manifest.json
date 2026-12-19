@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "build": "0fafafd17d",
+ "build": "332216f703",
  "generatedFrom": "tools/build_cache_manifest.py",
  "files": [
   "index.html",
@@ -56,7 +56,6 @@
   "assets/v9/furniture/desk-ai-2/chair-back.png",
   "assets/v9/furniture/desk-ai-2/chair-seat.png",
   "assets/v9/furniture/desk-ai-2/desk.png",
-  "assets/v9/furniture/wall-front-12/wall.png",
   "assets/v9/furniture/pantry-stool-2/stool.png",
   "assets/v9/furniture/wall-front-2/wall.png",
   "assets/v9/furniture/garden-bench-1/bench.png",
@@ -97,7 +96,6 @@
   "assets/v9/furniture/desk-ceo-1/chair-seat.png",
   "assets/v9/furniture/desk-ceo-1/desk.png",
   "assets/v9/furniture/wall-inner-4/wall.png",
-  "assets/v9/furniture/wall-front-13/wall.png",
   "assets/v9/guide/2to1-grid-guide.png"
  ]
 }

@@ -1,25 +1,25 @@
 {
-  "generatedFrom": "tools/make_room_v91.py",
-  "source": "햇살이 비추는 아치형 창의 AI 사무실.png",
+  "generatedFrom": "tools/make_room_v92.py",
+  "source": "정밀한 디메트릭 오피스 정원 디오라마.png",
   "sourceSize": [
     1536,
     1024
   ],
-  "method": "homography(실측 바닥·벽 축 → 2:1 격자) + 중앙 1/1.06 축소",
+  "method": "2:1 slope-fit affine(원본 iso 축 −0.5857/+0.5830 → ±0.500) + 18x18 격자 fit(등배 0.9→0.915) + 중앙 1/1.06 축소",
   "homographySourceToV1": [
     [
-      0.7582606833267257,
-      -0.14941152485945614,
-      84.70497971964667
+      0.66149081,
+      0.0,
+      87.6145533
     ],
     [
-      0.027825024212546984,
-      0.5847121414851809,
-      48.58096804645206
+      0.000764107635,
+      0.566005656,
+      75.9673347
     ],
     [
-      4.6889891104848864e-05,
-      -0.0001893506957100249,
+      0.0,
+      0.0,
       1.0
     ]
   ],
@@ -30,143 +30,144 @@
     800
   ],
   "axisSlopesV1": {
-    "aiLeftBackWall": -0.507,
-    "aiRightBackWall": 0.507,
-    "ceoBackLeftWall": -0.449
+    "aiLeftBackWall": -0.503,
+    "aiRightBackWall": 0.501,
+    "sourceAiLeftBack": -0.5857,
+    "sourceAiRightBack": 0.583
   },
   "note": "v1 좌표에서 AI 사무실 좌·우 뒷벽 바닥선 기울기 ±0.50 확인. 최종 room-base.png 는 균일 축소라 기울기 유지.",
   "seats": [
     {
       "seat": "ai_desk_1:seat_1",
       "defId": "desk-ai-1",
-      "x": 8.19,
-      "y": 2.41,
+      "x": 7.03,
+      "y": 2.83,
       "anchorPx": [
-        796,
-        319
+        742.4,
+        306.6
       ]
     },
     {
       "seat": "ai_desk_2:seat_1",
       "defId": "desk-ai-2",
-      "x": 10.75,
-      "y": 1.97,
+      "x": 9.2,
+      "y": 2.32,
       "anchorPx": [
-        898,
-        355
+        833.4,
+        334.6
       ]
     },
     {
       "seat": "ai_desk_3:seat_1",
       "defId": "desk-ai-3",
-      "x": 13.45,
-      "y": 1.92,
+      "x": 11.43,
+      "y": 2.27,
       "anchorPx": [
-        991,
-        400
+        910.4,
+        371.6
       ]
     },
     {
       "seat": "ai_desk_4:seat_1",
       "defId": "desk-ai-4",
-      "x": 10.99,
-      "y": 4.56,
+      "x": 9.45,
+      "y": 4.66,
       "anchorPx": [
-        818,
-        403
+        762.4,
+        378.6
       ]
     },
     {
       "seat": "ai_desk_5:seat_1",
       "defId": "desk-ai-5",
-      "x": 13.58,
-      "y": 4.21,
+      "x": 11.54,
+      "y": 4.34,
       "anchorPx": [
-        918,
-        441
+        844.4,
+        408.6
       ]
     },
     {
       "seat": "ai_desk_6:seat_1",
       "defId": "desk-ai-6",
-      "x": 16.05,
-      "y": 1.98,
+      "x": 13.75,
+      "y": 2.42,
       "anchorPx": [
-        1077,
-        445
+        984.4,
+        413.6
       ]
     },
     {
       "seat": "ceo_desk_1:seat_1",
       "defId": "desk-ceo-1",
-      "x": 2.65,
-      "y": 3.24
+      "x": 2.49,
+      "y": 3.54
     },
     {
       "seat": "ceo_desk_2:seat_1",
       "defId": "desk-ceo-2",
-      "x": 2.41,
-      "y": 6.66
+      "x": 2.2,
+      "y": 7.08
     },
     {
       "seat": "collab_table:seat_tl",
       "defId": "collab-table",
-      "x": 6.773584905660377,
-      "y": 7.658018867924528
+      "x": 5.883254716981132,
+      "y": 7.345518867924529
     },
     {
       "seat": "collab_table:seat_tr",
       "defId": "collab-table",
-      "x": 8.306603773584905,
-      "y": 6.596698113207547
+      "x": 7.121462264150944,
+      "y": 6.461084905660378
     },
     {
       "seat": "collab_table:seat_l",
       "defId": "collab-table",
-      "x": 7.820165094339623,
-      "y": 9.205778301886792
+      "x": 7.150943396226415,
+      "y": 8.554245283018869
     },
     {
       "seat": "collab_table:seat_r",
       "defId": "collab-table",
-      "x": 10.694575471698112,
-      "y": 7.51061320754717
+      "x": 8.418632075471699,
+      "y": 6.461084905660378
     },
     {
       "seat": "collab_table:seat_bl",
       "defId": "collab-table",
-      "x": 9.559551886792452,
-      "y": 9.35318396226415
+      "x": 8.507075471698114,
+      "y": 8.495283018867925
     },
     {
       "seat": "collab_table:seat_br",
       "defId": "collab-table",
-      "x": 10.768278301886792,
-      "y": 8.675117924528301
+      "x": 9.47995283018868,
+      "y": 7.758254716981133
     },
     {
       "seat": "pantry_stool_1:seat_1",
       "defId": "pantry-stool-1",
-      "x": 6.33,
-      "y": 16.71
+      "x": 5.15,
+      "y": 14.75
     },
     {
       "seat": "pantry_stool_2:seat_1",
       "defId": "pantry-stool-2",
-      "x": 7.1,
-      "y": 15.94
+      "x": 5.68,
+      "y": 14.21
     },
     {
       "seat": "garden_bench_1:seat_1",
       "defId": "garden-bench-1",
-      "x": 13.07,
-      "y": 17.64
+      "x": 10.22,
+      "y": 15.39
     },
     {
       "seat": "garden_bench_2:seat_1",
       "defId": "garden-bench-2",
-      "x": 17.56,
-      "y": 13.14
+      "x": 14.26,
+      "y": 11.35
     }
   ]
 }

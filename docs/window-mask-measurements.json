@@ -1,5 +1,5 @@
 {
-  "generatedFrom": "tools/make_room_v91.py",
+  "generatedFrom": "tools/make_room_v92.py",
   "source": "assets/v9/room-base.png",
   "mask": {
     "path": "assets/v9/window-glass-mask.png",
@@ -18,16 +18,16 @@
     "ai2"
   ],
   "perWindowPx": {
-    "ceo": 1591,
-    "ai1": 1914,
-    "ai2": 1839
+    "ceo": 3149,
+    "ai1": 2526,
+    "ai2": 2313
   },
-  "glassPixels": 5344,
+  "glassPixels": 7988,
   "bbox": [
-    388,
-    178,
-    1060,
-    382
+    378,
+    184,
+    986,
+    356
   ],
   "note": "아치 창 3개(대표실 1 + AI 사무실 위-오른쪽 2)의 유리판만 알파 255. 창살·창틀·벽은 0."
 }

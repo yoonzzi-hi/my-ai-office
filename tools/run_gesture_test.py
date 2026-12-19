@@ -60,18 +60,26 @@ def actor_point(page, actor_id):
 
 
 def visible_actor(page, ids):
-    """무대 안쪽이고 HUD·시트에 가려지지 않은(최상위 요소가 캔버스) 캐릭터를 고른다."""
+    """무대 안쪽이고 HUD·시트에 가려지지 않은(최상위 요소가 캔버스) 캐릭터를 고른다.
+
+    HUD는 캔버스 위에 그려지므로 elementFromPoint 로는 구분되지 않는다 —
+    _visibleRect()(HUD 아래 ~ 드로어 위) 밴드 안쪽의 점만 고른다.
+    """
     st = page.evaluate(STATE_JS)
     sx, sy, sw, sh = st["stage"]
-    for aid in ids:
-        p = actor_point(page, aid)
-        if not (sx + 12 <= p["x"] <= sx + sw - 12 and sy + 12 <= p["y"] <= sy + sh - 12):
-            continue
-        top = page.evaluate("""(pt) => { const e = document.elementFromPoint(pt.x, pt.y);
-                                          return e ? (e.id || e.tagName) : null; }""", p)
-        if top in ("office-canvas", "OFFICE-CANVAS", "office-stage"):
-            p["top"] = top
-            return aid, p
+    vr = page.evaluate("() => { const r = window.OfficeView._visibleRect();\n                                 return [r.left, r.top, r.right, r.bottom]; }")
+    for strict in (True, False):
+        for aid in ids:
+            p = actor_point(page, aid)
+            if not (sx + 12 <= p["x"] <= sx + sw - 12 and sy + 12 <= p["y"] <= sy + sh - 12):
+                continue
+            if strict and not (vr[0] + 10 <= p["x"] <= vr[2] - 10 and vr[1] + 10 <= p["y"] <= vr[3] - 10):
+                continue
+            top = page.evaluate("""(pt) => { const e = document.elementFromPoint(pt.x, pt.y);
+                                              return e ? (e.id || e.tagName) : null; }""", p)
+            if top in ("office-canvas", "OFFICE-CANVAS", "office-stage"):
+                p["top"] = top
+                return aid, p
     return None, None
 
 

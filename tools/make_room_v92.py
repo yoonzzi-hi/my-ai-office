@@ -1,0 +1,882 @@
+#!/usr/bin/env python3
+"""MY AI OFFICE v9.0 — Phase 2-C(2): 1차 생성본(정밀한 디메트릭 오피스 정원 디오라마.png) 기반
+2:1 정합 · 창유리 마스크(아치 창 3개) · 가구 파츠 분리 · 4구역 맵 데이터 생성 (v9.2 = v9-p2c-002).
+
+원본의 등각 축 기울기(AI 사무실 좌·우 뒷벽 −0.5857 / +0.5830)를 2:1 목표 ±0.500 으로 맞추는
+아핀 호모그래피 H_OPT 로 v1(1200x800)을 만들고, 1/K(1.06) 축소로 final(1200x800)을 만든다.
+최종 room-base 실측 기울기: −0.503 / +0.501. 모든 구역·정원이 18x18 격자(0..18) 안에 들어온다.
+모든 실측 박스는 v1 px 로 적고, 스크립트가 final px / 타일 좌표로 변환한다.
+"""
+import json
+import math
+import os
+import cv2
+import numpy as np
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = "/workspace/downloads/정밀한 디메트릭 오피스 정원 디오라마.png"
+OUT = os.path.join(ROOT, "assets/v9")
+FURN = os.path.join(OUT, "furniture")
+V91 = os.path.join(ROOT, "data/v9")
+
+W, H = 1200, 800
+K = 1.06                      # zoom-out about (600,400)
+CXY = (600.0, 400.0)
+
+H_OPT = np.array([
+    [0.661490810, 0.0, 87.6145533],
+    [0.000764107635, 0.566005656, 75.9673347],
+    [0.0, 0.0, 1.0],
+], dtype=float)
+
+A_SCALE3 = np.array([
+    [1.0 / K, 0, CXY[0] - CXY[0] / K],
+    [0, 1.0 / K, CXY[1] - CXY[1] / K],
+    [0, 0, 1],
+], dtype=float)
+A_SCALE = A_SCALE3[:2]
+
+TILE_W, TILE_H = 64, 32
+ORIGIN_X, ORIGIN_Y = 600, 154
+HEIGHT_PX = 96.0
+
+
+def v1_to_final_xy(x, y):
+    return ((x - CXY[0]) / K + CXY[0], (y - CXY[1]) / K + CXY[1])
+
+
+def v1_tile(x, y):
+    u = ((x - ORIGIN_X) / (TILE_W / 2.0) + (y - ORIGIN_Y) / (TILE_H / 2.0)) / 2.0
+    v = ((y - ORIGIN_Y) / (TILE_H / 2.0) - (x - ORIGIN_X) / (TILE_W / 2.0)) / 2.0
+    return u, v
+
+
+def tile_from_v1(x, y):
+    u1, v1 = v1_tile(x, y)
+    c = (CXY[1] - ORIGIN_Y) / 32.0   # 7.6875
+    return (u1 - c) / K + c, (v1 - c) / K + c
+
+
+def to_screen(u, v):
+    return ORIGIN_X + (u - v) * TILE_W / 2.0, ORIGIN_Y + (u + v) * TILE_H / 2.0
+
+
+def r2(t):
+    return (round(float(t[0]), 2), round(float(t[1]), 2))
+
+
+# ---------------------------------------------------------------- windows
+WINDOWS = {'ceo': [(349.9, 252.1), (349.9, 214.2), (366.4, 196.1), (389.4, 180.4), (424.0, 168.1), (450.4, 169.7), (453.7, 212.5), (412.5, 230.7), (371.3, 245.5)], 'ai1': [(797.9, 220.8), (809.4, 210.9), (832.5, 209.2), (869.5, 235.6), (872.0, 286.6), (840.7, 278.4), (809.4, 270.2), (797.9, 253.7)], 'ai2': [(934.6, 299.0), (947.8, 289.1), (970.8, 288.3), (1008.7, 316.3), (1011.2, 359.1), (972.5, 348.4), (939.5, 337.7), (932.9, 319.6)]}
+
+
+def build_window_mask(v1_rgb):
+    im = v1_rgb.astype(int)
+    R, G, B = im[..., 0], im[..., 1], im[..., 2]
+    fol = ((B < 78) & (G > 105) & (G > B + 50) & (R < 246) & (G > R - 45)).astype(np.uint8) * 255
+    # 하늘·반사로 밝은 유리면(분홍 배경 제외: B>165 & G>B & G>205)
+    sky = ((R > 235) & (G > 205) & (B > 165) & (B < 240) & (G > B)).astype(np.uint8) * 255
+    glass = cv2.bitwise_or(fol, sky)
+    out = np.zeros((H, W), np.uint8)
+    for name, poly in WINDOWS.items():
+        pm = np.zeros((H, W), np.uint8)
+        cv2.fillPoly(pm, [np.array(poly, np.int32)], 255)
+        m = cv2.bitwise_and(glass, pm)
+        m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        # 유리판 위쪽의 밝은(반사) 부분까지 채운다: 세로 닫기 → 열림 폴리곤 안으로 제한
+        cl = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (9, 45)))
+        er = cv2.erode(pm, np.ones((5, 5), np.uint8))
+        m2 = cv2.bitwise_and(cl, er)
+        out = np.maximum(out, m2)
+    return cv2.GaussianBlur(out, (3, 3), 0.6)
+
+
+# ---------------------------------------------------------------- mask helpers
+def poly_mask(poly):
+    m = np.zeros((H, W), np.uint8)
+    cv2.fillPoly(m, [np.array(poly, np.int32)], 255)
+    return m
+
+
+def polys_mask(polys):
+    m = np.zeros((H, W), np.uint8)
+    for p in polys:
+        cv2.fillPoly(m, [np.array(p, np.int32)], 255)
+    return m
+
+
+def rect(x0, y0, x1, y1):
+    return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+
+class PartBuilder:
+    def __init__(self, final_rgb):
+        self.final = final_rgb
+        self.parts = {}
+
+    def add(self, def_id, part_id, crop_v1, mask_v1, anchor_v1, inst_xy, role=None, localOrder=30, bounds=None,
+            emissive=None, note=None):
+        x0, y0, x1, y1 = crop_v1
+        fx0, fy0 = v1_to_final_xy(x0, y0)
+        fx1, fy1 = v1_to_final_xy(x1, y1)
+        fx0, fy0, fx1, fy1 = int(math.floor(fx0)), int(math.floor(fy0)), int(math.ceil(fx1)), int(math.ceil(fy1))
+        fx0, fy0 = max(0, fx0), max(0, fy0)
+        fx1, fy1 = min(W, fx1), min(H, fy1)
+        w, h = fx1 - fx0, fy1 - fy0
+        # 그림은 final 좌표에서 그대로 잘라 낸다
+        crop = np.ascontiguousarray(self.final[fy0:fy1, fx0:fx1])
+        # 마스크는 v1 좌표 → final crop 좌표로 리사이즈 워프
+        sx = (fx1 - fx0) / float(x1 - x0)
+        sy = (fy1 - fy0) / float(y1 - y0)
+        M = np.array([[sx, 0, -x0 * sx], [0, sy, -y0 * sy]], dtype=float)
+        mask = cv2.warpAffine(mask_v1, M, (w, h), flags=cv2.INTER_LINEAR)
+        rgba = cv2.cvtColor(crop, cv2.COLOR_RGB2RGBA)
+        rgba[..., 3] = mask
+        d = os.path.join(FURN, def_id)
+        os.makedirs(d, exist_ok=True)
+        Image.fromarray(rgba).save(os.path.join(d, part_id + ".png"), optimize=True)
+        ax, ay = v1_to_final_xy(*anchor_v1)
+        axp, ayp = ax - fx0, ay - fy0
+        # anchorPx 는 그림 안에 있어야 한다(로더 검증). 밖이면 crop 하단 중앙을 기준으로 local 을 다시 계산
+        if not (0 <= axp <= w and 0 <= ayp <= h):
+            axp, ayp = w / 2.0, h - 1.0
+        axs, ays = fx0 + axp, fy0 + ayp
+        lu = ((axs - ORIGIN_X) / (TILE_W / 2.0) + (ays - ORIGIN_Y) / (TILE_H / 2.0)) / 2.0
+        lv = ((ays - ORIGIN_Y) / (TILE_H / 2.0) - (axs - ORIGIN_X) / (TILE_W / 2.0)) / 2.0
+        local = {"x": round(lu - inst_xy[0], 4), "y": round(lv - inst_xy[1], 4), "z": 0}
+        info = {
+            "id": part_id,
+            "src": f"assets/v9/furniture/{def_id}/{part_id}.png",
+            "size": {"w": w, "h": h},
+            "anchorPx": {"x": round(axp, 2), "y": round(ayp, 2)},
+            "local": local,
+        }
+        if role:
+            info["role"] = role
+        info["localOrder"] = localOrder
+        if bounds:
+            info["bounds"] = bounds
+        if emissive:
+            info["emissive"] = emissive
+        if note:
+            info["note"] = note
+        self.parts.setdefault(def_id, {})[part_id] = info
+        return info
+
+
+def bbox_of_mask(mask, pad=2):
+    ys, xs = np.where(mask > 16)
+    return (max(0, int(xs.min()) - pad), max(0, int(ys.min()) - pad),
+            min(W, int(xs.max()) + pad + 1), min(H, int(ys.max()) + pad + 1))
+
+
+def color_masks(v1):
+    im = v1.astype(int)
+    R, G, B = im[..., 0], im[..., 1], im[..., 2]
+    green = ((G >= R - 25) & (G > B + 40) & (G > 100) & (B < 115)).astype(np.uint8) * 255
+    return im, R, G, B, green
+
+
+# ======================================================================
+#  LAYOUT  (all distances in v1 px unless noted)
+# ======================================================================
+
+# --- AI 책상 6세트: (defId, crop bbox, (cx,cy) 좌석 바닥 기준 px)
+AI_DESKS = [('desk-ai-1', (679.4, 266.6, 763.4, 344.6), (742.4, 306.6)), ('desk-ai-2', (769.4, 294.6, 853.4, 371.6), (833.4, 334.6)), ('desk-ai-3', (849.4, 331.6, 933.4, 406.6), (910.4, 371.6)), ('desk-ai-4', (700.4, 339.6, 783.4, 419.6), (762.4, 378.6)), ('desk-ai-5', (783.4, 368.6, 870.4, 450.6), (844.4, 408.6)), ('desk-ai-6', (919.4, 373.6, 1003.4, 452.6), (984.4, 413.6))]
+# chair poly relative to bbox (w,h): (rx0,ry0,rx1,ry1) in fraction of w for x, px for y
+CHAIR_REL = {"fx0": 0.56, "fx1": 0.92, "y1": 46, "seatLine": 32}
+
+# --- 대표실 책상 2세트
+CEO_DESKS = [('desk-ceo-1', (458.4, 189.6, 598.4, 282.6), (564.4, 241.6), [(70, 2), (132, 2), (136, 28), (131, 56), (104, 56), (93, 40), (70, 28)], 36), ('desk-ceo-2', (336.4, 249.6, 472.4, 341.6), (434.4, 296.6), [(90, 3), (132, 3), (136, 30), (130, 56), (102, 56), (92, 40), (90, 28)], 38)]
+
+# --- 6인 타원형 단체 테이블
+COLLAB_ANCHOR = (607.4, 368.6)
+COLLAB_TABLE_POLY = [(549.4, 368.6), (562.4, 350.6), (584.4, 340.6), (607.4, 335.6), (630.4, 339.6), (654.4, 350.6), (666.4, 368.6), (656.4, 386.6), (634.4, 396.6), (607.4, 401.6), (581.4, 396.6), (559.4, 384.6)]
+COLLAB_CHAIRS_FAR = {'seat_tl': ((531.4, 318.6, 572.4, 370.6), [(532.4, 323.6), (566.4, 321.6), (572.4, 355.6), (566.4, 365.6), (538.4, 363.6), (532.4, 347.6)], (550.4, 363.6)), 'seat_tr': ((604.4, 324.6, 644.4, 376.6), [(606.4, 328.6), (638.4, 327.6), (644.4, 361.6), (638.4, 371.6), (610.4, 369.6), (606.4, 353.6)], (622.4, 369.6)), 'seat_l': ((527.4, 360.6, 575.4, 414.6), [(530.4, 365.6), (568.4, 363.6), (574.4, 397.6), (566.4, 409.6), (534.4, 407.6), (528.4, 391.6)], (552.4, 405.6))}
+COLLAB_CHAIRS_NEAR = {'seat_r': ((646.4, 348.6, 685.4, 401.6), [(650.4, 352.6), (680.4, 352.6), (684.4, 383.6), (676.4, 395.6), (650.4, 393.6), (646.4, 375.6)], (666.4, 391.6)), 'seat_bl': ((571.4, 380.6, 626.4, 435.6), [(574.4, 385.6), (616.4, 383.6), (624.4, 419.6), (616.4, 431.6), (582.4, 429.6), (572.4, 413.6)], (600.4, 427.6)), 'seat_br': ((630.4, 385.6, 685.4, 439.6), [(634.4, 389.6), (676.4, 387.6), (684.4, 423.6), (674.4, 435.6), (640.4, 433.6), (630.4, 417.6)], (658.4, 431.6))}
+
+# --- 탕비실 바테이블 · 스툴 2개
+BAR_ANCHOR = (278.4, 469.6)
+BAR_POLY = [(234.4, 432.6), (278.4, 421.6), (332.4, 435.6), (332.4, 479.6), (288.4, 483.6), (236.4, 475.6)]
+STOOLS = [('pantry-stool-1', (258.4, 449.6, 292.4, 484.6), (274.4, 476.6)), ('pantry-stool-2', (294.4, 449.6, 328.4, 484.6), (310.4, 476.6))]
+
+# --- 정원 벤치 2개
+BENCHES = [('garden-bench-1', (386.4, 532.6, 464.4, 579.6), (424.4, 573.6)), ('garden-bench-2', (654.4, 530.6, 742.4, 579.6), (698.4, 573.6))]
+
+# v1 px 직선/영역: 앞벽 밴드(y 498..545) 와 내부 벽(타일 공간 조건)
+FRONT_WALL_BAND = rect(256.4, 475.6, 956.4, 522.6)
+INNER_WALL_BAND = [(330, 250), (520, 250), (520, 520), (330, 520)]
+
+
+def main():
+    os.makedirs(FURN, exist_ok=True)
+    os.makedirs(V91, exist_ok=True)
+    src = cv2.cvtColor(cv2.imread(SRC), cv2.COLOR_BGR2RGB)
+    v1 = cv2.warpPerspective(src, H_OPT, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
+    bg = np.median(np.vstack([v1[:8, :8].reshape(-1, 3), v1[:8, -8:].reshape(-1, 3),
+                              v1[-8:, :8].reshape(-1, 3), v1[-8:, -8:].reshape(-1, 3)]), axis=0).astype(int)
+    final = cv2.warpAffine(v1, A_SCALE, (W, H), flags=cv2.INTER_LANCZOS4,
+                           borderMode=cv2.BORDER_CONSTANT, borderValue=tuple(int(v) for v in bg))
+    Image.fromarray(final).save(os.path.join(OUT, "room-base.png"), optimize=True)
+
+    # ---- window mask
+    wm_v1 = build_window_mask(v1)
+    wm = cv2.warpAffine(wm_v1, A_SCALE, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
+    wm = cv2.GaussianBlur(wm, (3, 3), 0.5)
+    wm_rgba = np.zeros((H, W, 4), np.uint8)
+    wm_rgba[..., :3] = 255
+    wm_rgba[..., 3] = wm
+    Image.fromarray(wm_rgba, "RGBA").save(os.path.join(OUT, "window-glass-mask.png"), optimize=True)
+    # 창별 유리 bbox (최종 캔버스 px) — 비/눈 파티클 분포용
+    win_boxes = []
+    for name, poly in WINDOWS.items():
+        m1 = cv2.bitwise_and(wm_v1, poly_mask(poly))
+        mf = cv2.warpAffine(m1, A_SCALE, (W, H), flags=cv2.INTER_NEAREST, borderValue=0)
+        yy2, xx2 = np.where(mf > 16)
+        if len(xx2):
+            win_boxes.append({"id": name, "bbox": [int(xx2.min()), int(yy2.min()),
+                                                   int(xx2.max() - xx2.min() + 1), int(yy2.max() - yy2.min() + 1)]})
+    per = {}
+    for wb in win_boxes:
+        bx, by, bw, bh = wb["bbox"]
+        per[wb["id"]] = int((wm[by:by + bh, bx:bx + bw] > 16).sum())
+    ys, xs = np.where(wm > 16)
+    with open(os.path.join(ROOT, "docs/window-mask-measurements.json"), "w", encoding="utf-8") as f:
+        json.dump({
+            "generatedFrom": "tools/make_room_v92.py",
+            "source": "assets/v9/room-base.png",
+            "mask": {"path": "assets/v9/window-glass-mask.png", "x": 0, "y": 0, "w": W, "h": H, "size": [W, H]},
+            "windows": list(WINDOWS.keys()),
+            "perWindowPx": per,
+            "glassPixels": int(sum(per.values())),
+            "bbox": [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())],
+            "note": "아치 창 3개(대표실 1 + AI 사무실 위-오른쪽 2)의 유리판만 알파 255. 창살·창틀·벽은 0.",
+        }, f, ensure_ascii=False, indent=2)
+
+    im, R, G, B, green = color_masks(v1)
+    PB = PartBuilder(final)
+
+    # ================================================================ defs
+    defs = []          # furniture-catalog defs
+    instances = []     # map.furniture
+    spawns = []
+    assignments = {}
+    seats_meta = []    # for docs
+
+    def tile_of(px):
+        return r2(tile_from_v1(*px))
+
+    def bounds_from_crop(crop_v1, inst_xy, pad=0.0):
+        x0, y0, x1, y1 = crop_v1
+        cs = [tile_from_v1(x0, y0), tile_from_v1(x1, y0), tile_from_v1(x1, y1), tile_from_v1(x0, y1)]
+        us = [c[0] for c in cs]
+        vs = [c[1] for c in cs]
+        return {
+            "minX": round(min(us) - inst_xy[0] - pad, 2), "maxX": round(max(us) - inst_xy[0] + pad, 2),
+            "minY": round(min(vs) - inst_xy[1] - pad, 2), "maxY": round(max(vs) - inst_xy[1] + pad, 2),
+            "minZ": 0.0, "maxZ": 1.35,
+        }
+
+    # ---------------- AI desks
+    for def_id, crop, seat_px in AI_DESKS:
+        x0, y0, x1, y1 = [int(round(v)) for v in crop]
+        w = x1 - x0
+        cx0 = int(round(x0 + CHAIR_REL["fx0"] * w))
+        cx1 = int(round(x0 + CHAIR_REL["fx1"] * w))
+        cy0, cy1 = y0, y0 + CHAIR_REL["y1"]
+        seat_line = y0 + CHAIR_REL["seatLine"]
+        chair_poly = [(cx0, cy0), (cx1, cy0), (cx1, cy0 + 24), (cx1 - 2, cy1),
+                      (cx0 + 16, cy1), (cx0 + 10, cy0 + 30), (cx0, cy0 + 24)]
+        ib = np.zeros((H, W), np.uint8)
+        ib[y0:y1, x0:x1] = 255
+        fg = cv2.bitwise_and(cv2.bitwise_not(green), ib)
+        fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+        cm = poly_mask(chair_poly)
+        chair = cv2.bitwise_and(fg, cm)
+        ygrid = np.arange(H)[:, None]
+        back = np.where(ygrid < seat_line, chair, 0).astype(np.uint8)
+        seatp = np.where(ygrid >= seat_line, chair, 0).astype(np.uint8)
+        desk = cv2.bitwise_and(fg, cv2.bitwise_not(cm))
+        inst = tile_of(seat_px)
+        anchor = seat_px
+        b_crop = bounds_from_crop(crop, inst)
+        # 콜라이더: 책상 상판(화면 타일) + 높이 보정(28px) — A1 기준 상대 오프셋을 각 bbox 폭에 맞춰 스케일
+        sc = w / 97.0
+        desk_h_px = 28.0 * sc
+        corners = [tile_from_v1(x0 + dx * sc, y0 + (dy + 28.0) * sc) for dx, dy in
+                   [(0, 29), (28, 16), (82, 43), (53, 55)]]
+        dus = [c[0] for c in corners]
+        dvs = [c[1] for c in corners]
+        col = {
+            "x": round(min(dus) - inst[0], 2), "y": round(min(dvs) - inst[1], 2),
+            "w": round(max(dus) - min(dus), 2), "d": round(max(dvs) - min(dvs), 2),
+        }
+        chair_col = {"x": round(-0.32, 2), "y": round(-0.32, 2), "w": 0.64, "d": 0.64}
+        mon_px = (x0 + 30 * sc, y0 + 26 * sc)   # emissive centre (monitor) approx
+        mon_f = v1_to_final_xy(*mon_px)
+        fx0, fy0 = v1_to_final_xy(x0, y0)
+        emis = {"cx": round(mon_f[0] - fx0, 1), "cy": round(mon_f[1] - fy0 + 6, 1), "radiusPx": round(34 * sc, 1)}
+        parts = [
+            PB.add(def_id, "chair-back", crop, back, anchor, inst, role="chair", localOrder=10, bounds=b_crop),
+            PB.add(def_id, "chair-seat", crop, seatp, anchor, inst, role="chair", localOrder=22, bounds=b_crop),
+            PB.add(def_id, "desk", crop, desk, anchor, inst, role="desk", localOrder=30, bounds=b_crop, emissive=emis,
+                   note="책상 상판+모니터(합성)."),
+        ]
+        slots = [{
+            "id": "seat_1", "groundLocal": {"x": 0, "y": 0}, "seatHeightPx": 27.5 / K,
+            "pxOffset": {"x": 0, "y": 0}, "entryLocal": {"x": 0, "y": -1.4}, "facing": "SW", "capacity": 1,
+        }]
+        defs.append({
+            "id": def_id, "name": f"AI 업무 데스크 {def_id[-1]}",
+            "variants": {"SW": {
+                "footprint": {"w": 1.9, "d": 1.0},
+                "colliders": [col, chair_col],
+                "noShadow": True,
+                "parts": parts,
+                "slots": slots,
+                "order": ["chair-back", "actor:seat_1", "chair-seat", "desk"],
+                "ao": {"note": "접지 그림자는 배경 그림에 포함(noShadow).", "legs": [], "bodyPool": False},
+            }},
+        })
+        instances.append({"id": f"ai_desk_{def_id[-1]}", "defId": def_id, "x": inst[0], "y": inst[1],
+                          "facing": "SW", "rotation": 0, "zone": "ai"})
+        seats_meta.append({"seat": f"ai_desk_{def_id[-1]}:seat_1", "defId": def_id, "x": inst[0], "y": inst[1],
+                           "anchorPx": list(anchor)})
+
+    # ---------------- CEO desks
+    for def_id, crop, seat_px, chair_rel, seat_line_off in CEO_DESKS:
+        x0, y0, x1, y1 = [int(round(v)) for v in crop]
+        ib = np.zeros((H, W), np.uint8)
+        ib[y0:y1, x0:x1] = 255
+        # fg: 어두운 나무(책상·모니터·다리) + 밝은 쿠션(의자)
+        fg = (((G < 132) & (B < 75)) | ((B > 130) & (R > 240) & (G > 195))).astype(np.uint8) * 255
+        fg = cv2.bitwise_and(fg, ib)
+        fg = cv2.morphologyEx(fg, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+        fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+        cpoly = [(x0 + px, y0 + py) for px, py in chair_rel]
+        cm = poly_mask(cpoly)
+        chair = cv2.bitwise_and(fg, cm)
+        ygrid = np.arange(H)[:, None]
+        sl = y0 + seat_line_off
+        back = np.where(ygrid < sl, chair, 0).astype(np.uint8)
+        seatp = np.where(ygrid >= sl, chair, 0).astype(np.uint8)
+        desk = cv2.bitwise_and(fg, cv2.bitwise_not(cm))
+        inst = tile_of(seat_px)
+        b_crop = bounds_from_crop(crop, inst)
+        # footprint from top-face px corners + height correction
+        if def_id == "desk-ceo-1":
+            top_pts = [(465.4, 216.6), (511.4, 201.6), (580.4, 225.6), (538.4, 242.6)]
+            dh = 32.0
+        else:
+            top_pts = [(345.4, 287.6), (396.4, 267.6), (467.4, 297.6), (415.4, 311.6)]
+            dh = 26.4
+        corners = [tile_from_v1(px, py + dh) for px, py in top_pts]
+        dus = [c[0] for c in corners]
+        dvs = [c[1] for c in corners]
+        col = {"x": round(min(dus) - inst[0], 2), "y": round(min(dvs) - inst[1], 2),
+               "w": round(max(dus) - min(dus), 2), "d": round(max(dvs) - min(dvs), 2)}
+        chair_col = {"x": -0.34, "y": -0.34, "w": 0.68, "d": 0.68}
+        parts = [
+            PB.add(def_id, "chair-back", crop, back, seat_px, inst, role="chair", localOrder=10, bounds=b_crop),
+            PB.add(def_id, "chair-seat", crop, seatp, seat_px, inst, role="chair", localOrder=22, bounds=b_crop),
+            PB.add(def_id, "desk", crop, desk, seat_px, inst, role="desk", localOrder=30, bounds=b_crop,
+                   note="대표실 책상 상판+모니터."),
+        ]
+        slots = [{
+            "id": "seat_1", "groundLocal": {"x": 0, "y": 0}, "seatHeightPx": 28.0 / K,
+            "pxOffset": {"x": 0, "y": 0}, "entryLocal": {"x": 0, "y": -1.4}, "facing": "SW", "capacity": 1,
+        }]
+        defs.append({
+            "id": def_id, "name": f"대표실 데스크 {def_id[-1]}",
+            "variants": {"SW": {
+                "footprint": {"w": 2.1, "d": 1.4},
+                "colliders": [col, chair_col],
+                "noShadow": True,
+                "parts": parts,
+                "slots": slots,
+                "order": ["chair-back", "actor:seat_1", "chair-seat", "desk"],
+                "ao": {"legs": [], "bodyPool": False},
+            }},
+        })
+        instances.append({"id": f"ceo_desk_{def_id[-1]}", "defId": def_id, "x": inst[0], "y": inst[1],
+                          "facing": "SW", "rotation": 0, "zone": "boss"})
+        seats_meta.append({"seat": f"ceo_desk_{def_id[-1]}:seat_1", "defId": def_id, "x": inst[0], "y": inst[1]})
+
+    # ---------------- collab table (6 seats)
+    inst_t = tile_of(COLLAB_ANCHOR)
+    far_polys = [v[1] for v in COLLAB_CHAIRS_FAR.values()]
+    near_polys = [v[1] for v in COLLAB_CHAIRS_NEAR.values()]
+    far_mask = polys_mask(far_polys)
+    near_mask = polys_mask(near_polys)
+    table_mask = poly_mask(COLLAB_TABLE_POLY)
+    all_bbox = bbox_of_mask(far_mask | near_mask | table_mask, 2)
+    # 자르기: 파츠별 crop = 자기 마스크 bbox
+    cf = bbox_of_mask(far_mask, 2)
+    cn = bbox_of_mask(near_mask, 2)
+    ct = bbox_of_mask(table_mask, 2)
+    t_inst = inst_t
+    parts_t = [
+        PB.add("collab-table", "chairs-far", cf, _cropmask(far_mask, cf),
+               COLLAB_ANCHOR, t_inst, role="chair", localOrder=8, bounds=bounds_from_crop(cf, t_inst),
+               note="원거리 의자 3개(테이블 뒤)."),
+        PB.add("collab-table", "table", ct, _cropmask(table_mask, ct), COLLAB_ANCHOR, t_inst, role="desk", localOrder=30,
+               bounds=bounds_from_crop(ct, t_inst), note="6인 타원형 단체 테이블."),
+        PB.add("collab-table", "chairs-near", cn, _cropmask(near_mask, cn), COLLAB_ANCHOR, t_inst, role="chair",
+               localOrder=50, bounds=bounds_from_crop(cn, t_inst), note="근거리 의자 3개(테이블 앞)."),
+    ]
+    slots_t = []
+    order_t = ["chairs-far"]
+    for sid, (crop, poly, spx) in COLLAB_CHAIRS_FAR.items():
+        loc = r2((tile_from_v1(*spx)[0] - t_inst[0], tile_from_v1(*spx)[1] - t_inst[1]))
+        slots_t.append({"id": sid, "groundLocal": {"x": loc[0], "y": loc[1]}, "seatHeightPx": 27.5 / K,
+                        "pxOffset": {"x": 0, "y": 0}, "entryLocal": {"x": loc[0], "y": loc[1] - 1.3},
+                        "facing": "SW", "capacity": 1})
+        order_t.append("actor:" + sid)
+        seats_meta.append({"seat": "collab_table:" + sid, "defId": "collab-table",
+                           "x": tile_from_v1(*spx)[0], "y": tile_from_v1(*spx)[1]})
+    order_t.append("table")
+    for sid, (crop, poly, spx) in COLLAB_CHAIRS_NEAR.items():
+        loc = r2((tile_from_v1(*spx)[0] - t_inst[0], tile_from_v1(*spx)[1] - t_inst[1]))
+        slots_t.append({"id": sid, "groundLocal": {"x": loc[0], "y": loc[1]}, "seatHeightPx": 27.5 / K,
+                        "pxOffset": {"x": 0, "y": 0}, "entryLocal": {"x": loc[0] + 0.2, "y": loc[1] + 1.3},
+                        "facing": "SW", "capacity": 1})
+        order_t.append("actor:" + sid)
+        seats_meta.append({"seat": "collab_table:" + sid, "defId": "collab-table",
+                           "x": tile_from_v1(*spx)[0], "y": tile_from_v1(*spx)[1]})
+    order_t.append("chairs-near")
+    # table collider (ground footprint) : 테이블 상판 화면 타일 + 높이 보정(38px)
+    tt = [(551.4, 367.6), (607.4, 335.6), (666.4, 367.6), (608.4, 401.6)]
+    tc = [tile_from_v1(px, py + 38) for px, py in tt]
+    tus = [c[0] for c in tc]
+    tvs = [c[1] for c in tc]
+    tcol = {"x": round(min(tus) - t_inst[0], 2), "y": round(min(tvs) - t_inst[1], 2),
+            "w": round(max(tus) - min(tus), 2), "d": round(max(tvs) - min(tvs), 2)}
+    defs.append({
+        "id": "collab-table", "name": "6인 타원형 단체 테이블",
+        "variants": {"SW": {
+            "footprint": {"w": 3.4, "d": 2.2},
+            "colliders": [tcol],
+            "noShadow": True,
+            "parts": parts_t,
+            "slots": slots_t,
+            "order": order_t,
+            "ao": {"legs": [], "bodyPool": False},
+        }},
+    })
+    instances.append({"id": "collab_table", "defId": "collab-table", "x": t_inst[0], "y": t_inst[1],
+                      "facing": "SW", "rotation": 0, "zone": "ai"})
+
+    # ---------------- pantry bar + stools
+    bar_mask = poly_mask(BAR_POLY)
+    bb = bbox_of_mask(bar_mask, 2)
+    PB.add("pantry-bar", "bar", bb, _cropmask(bar_mask, bb), BAR_ANCHOR, tile_of(BAR_ANCHOR), role="desk", localOrder=24,
+           bounds=bounds_from_crop(bb, tile_of(BAR_ANCHOR)), note="탕비실 바테이블(꽃병 포함).")
+    # 바테이블 접지 footprint: 상판 네 모서리(px) + 높이 45px
+    bcorn = [tile_from_v1(px, py + 38) for px, py in [(238.4, 443.6), (281.4, 427.6), (328.4, 442.6), (286.4, 461.6)]]
+    bus = [c[0] for c in bcorn]; bvs = [c[1] for c in bcorn]
+    bar_inst = tile_of(BAR_ANCHOR)
+    bcol = {"x": round(min(bus) - bar_inst[0], 2), "y": round(min(bvs) - bar_inst[1], 2),
+            "w": round(max(bus) - min(bus), 2), "d": round(max(bvs) - min(bvs), 2)}
+    defs.append({
+        "id": "pantry-bar", "name": "탕비실 바테이블",
+        "variants": {"SW": {
+            "footprint": {"w": 2.4, "d": 0.9}, "colliders": [bcol], "noShadow": True,
+            "parts": [PB.parts["pantry-bar"]["bar"]], "slots": [], "order": ["bar"],
+            "ao": {"legs": [], "bodyPool": False},
+        }},
+    })
+    instances.append({"id": "pantry_bar", "defId": "pantry-bar", "x": bar_inst[0], "y": bar_inst[1],
+                      "facing": "SW", "rotation": 0, "zone": "pantry"})
+
+    for def_id, crop, spx in STOOLS:
+        x0, y0, x1, y1 = [int(round(v)) for v in crop]
+        cx, cy = (x0 + x1) / 2.0, (y0 + y1) / 2.0
+        m = np.zeros((H, W), np.uint8)
+        cv2.ellipse(m, (int(cx), int(y0 + 0.375 * (y1 - y0))), (int((x1 - x0) / 2), int(0.29 * (y1 - y0))), 0, 0, 360, 255, -1)
+        m2 = np.zeros((H, W), np.uint8)
+        cv2.rectangle(m2, (int(cx - (x1 - x0) * 0.22), int(y0 + 0.33 * (y1 - y0))), (int(cx + (x1 - x0) * 0.22), y1 - 2), 255, -1)
+        sm = np.maximum(m, m2)
+        inst = tile_of(spx)
+        PB.add(def_id, "stool", bbox_of_mask(sm, 2), _cropmask(sm, bbox_of_mask(sm, 2)), spx, inst, role="chair", localOrder=12,
+               bounds=bounds_from_crop(crop, inst), note="탕비실 스툴.")
+        defs.append({
+            "id": def_id, "name": "탕비실 스툴",
+            "variants": {"SW": {
+                "footprint": {"w": 0.8, "d": 0.8},
+                "colliders": [{"x": -0.3, "y": -0.3, "w": 0.6, "d": 0.6}], "noShadow": True,
+                "parts": [PB.parts[def_id]["stool"]],
+                "slots": [{"id": "seat_1", "groundLocal": {"x": 0, "y": 0}, "seatHeightPx": 20.0 / K,
+                           "pxOffset": {"x": 0, "y": 0}, "entryLocal": {"x": 0, "y": 1.3},
+                           "facing": "SW", "capacity": 1}],
+                "order": ["stool", "actor:seat_1"],
+                "ao": {"legs": [], "bodyPool": False},
+            }},
+        })
+        iid = def_id.replace("pantry-stool-", "pantry_stool_")
+        instances.append({"id": iid, "defId": def_id, "x": inst[0], "y": inst[1],
+                          "facing": "SW", "rotation": 0, "zone": "pantry"})
+        seats_meta.append({"seat": iid + ":seat_1", "defId": def_id, "x": inst[0], "y": inst[1]})
+
+    # ---------------- garden benches
+    for def_id, crop, spx in BENCHES:
+        x0, y0, x1, y1 = [int(round(v)) for v in crop]
+        ib = np.zeros((H, W), np.uint8)
+        ib[y0:y1, x0:x1] = 255
+        wood = ((R > 185) & (G > 85) & (G < 205) & (B < 120) & (R - G > 35)).astype(np.uint8) * 255
+        bm = cv2.bitwise_and(wood, ib)
+        bm = cv2.morphologyEx(bm, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+        bm = cv2.morphologyEx(bm, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        inst = tile_of(spx)
+        PB.add(def_id, "bench", bbox_of_mask(bm, 2), _cropmask(bm, bbox_of_mask(bm, 2)), spx, inst, role="chair", localOrder=14,
+               bounds=bounds_from_crop(crop, inst), note="정원 벤치.")
+        defs.append({
+            "id": def_id, "name": "정원 벤치",
+            "variants": {"SW": {
+                "footprint": {"w": 1.7, "d": 0.8},
+                "colliders": [{"x": -0.95, "y": -0.35, "w": 1.9, "d": 0.7}], "noShadow": True,
+                "parts": [PB.parts[def_id]["bench"]],
+                "slots": [{"id": "seat_1", "groundLocal": {"x": 0, "y": 0}, "seatHeightPx": 22.0 / K,
+                           "pxOffset": {"x": 0, "y": 0}, "entryLocal": {"x": 0, "y": 1.3},
+                           "facing": "SW", "capacity": 1}],
+                "order": ["bench", "actor:seat_1"],
+                "ao": {"legs": [], "bodyPool": False},
+            }},
+        })
+        iid = def_id.replace("garden-bench-", "garden_bench_")
+        instances.append({"id": iid, "defId": def_id, "x": inst[0], "y": inst[1],
+                          "facing": "SW", "rotation": 0, "zone": "garden"})
+        seats_meta.append({"seat": iid + ":seat_1", "defId": def_id, "x": inst[0], "y": inst[1]})
+
+    # ---------------- wall occluder strips (벽 상단 가림부) + doors
+    wallish = ((R > 232) & (G > 165) & (B > 55) & (B < 175) & (G > B + 38)).astype(np.uint8) * 255
+    wallish = cv2.morphologyEx(wallish, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    # 앞벽 밴드: 가로 조각으로 분할
+    fw = cv2.bitwise_and(wallish, poly_mask(FRONT_WALL_BAND))
+    # 문 영역(입구 아치·AI문)은 별도 파츠로
+    entrance_poly = [(442.4, 525.6), (442.4, 482.6), (453.4, 461.6), (468.4, 449.6), (484.4, 445.6), (502.4, 449.6), (516.4, 461.6), (525.4, 482.6), (525.4, 525.6)]
+    entrance_mask = poly_mask(entrance_poly)
+    door_ai_poly = [(474.4, 447.6), (474.4, 405.6), (482.4, 394.6), (493.4, 388.6), (504.4, 390.6), (513.4, 400.6), (518.4, 413.6), (518.4, 447.6)]
+    door_ai_mask = poly_mask(door_ai_poly)
+    fw = cv2.bitwise_and(fw, cv2.bitwise_not(entrance_mask))
+
+    def add_strip_def(def_id, name, mask, x_segments, y_band=None, order_local=60):
+        """가로 x 구간으로 벽 마스크를 잘라 조각 def 여러 개를 만든다."""
+        out = []
+        for i, (xa, xb) in enumerate(x_segments):
+            sub = np.zeros((H, W), np.uint8)
+            sub[:, xa:xb] = mask[:, xa:xb]
+            ys, xs = np.where(sub > 16)
+            if len(xs) < 120:
+                continue
+            crop = (max(0, int(xs.min()) - 1), max(0, int(ys.min()) - 1),
+                    min(W, int(xs.max()) + 2), min(H, int(ys.max()) + 2))
+            ax = float(xs.mean()); ay = float(ys.max())
+            did = f"{def_id}-{i + 1}"
+            inst = r2(tile_from_v1(ax, ay))
+            PB.add(did, "wall", crop, _cropmask(sub, crop), (ax, ay), inst, role="wall", localOrder=order_local,
+                   bounds=bounds_from_crop(crop, inst), note=name)
+            defs.append({
+                "id": did, "name": f"{name} {i + 1}",
+                "variants": {"SW": {
+                    "footprint": {"w": 1.0, "d": 0.4}, "colliders": [], "noShadow": True,
+                    "wallOccluder": True, "noCollider": True,
+                    "parts": [PB.parts[did]["wall"]],
+                    "slots": [], "order": ["wall"],
+                    "ao": {"legs": [], "bodyPool": False},
+                }},
+            })
+            instances.append({"id": did.replace("-", "_"), "defId": did, "x": inst[0], "y": inst[1],
+                              "facing": "SW", "rotation": 0, "zone": "wall"})
+            out.append(did)
+        return out
+
+    # 벽 bounds: 전역(월드 0..18)으로 두면 AABB 규칙에서 모호(ambiguous)가 되어
+    # groundScreenY(벽 바닥선) 순으로 정렬된다 — 벽 뒤 캐릭터는 벽에 가려지고 앞 캐릭터는 앞에 그려진다.
+    def widen_bounds(def_id):
+        inst = next(i for i in instances if i["defId"] == def_id)
+        ix, iy = inst["x"], inst["y"]
+        for d in defs:
+            if d["id"] == def_id:
+                for p in d["variants"]["SW"]["parts"]:
+                    p["bounds"] = {"minX": round(-ix, 2), "maxX": round(18 - ix, 2),
+                                   "minY": round(-iy, 2), "maxY": round(18 - iy, 2),
+                                   "minZ": 0, "maxZ": 2}
+
+    # 폭 60px 안팎 조각
+    fw_segs = [(x, min(956, x + 64)) for x in range(256, 956, 64)]
+    fw_ids = add_strip_def("wall-front", "앞벽 가림부", fw, fw_segs)
+    # 내부 벽: 타일 공간 조건(보스|AI 칸막이 + 복도 둘레 벽). 앞벽(u+v>21.3)은 제외
+    _ys, _xs = np.mgrid[0:H, 0:W]
+    _u1, _v1 = v1_tile(_xs.astype(float), _ys.astype(float))
+    _c = (CXY[1] - ORIGIN_Y) / 32.0
+    _U = (_u1 - _c) / K + _c
+    _V = (_v1 - _c) / K + _c
+    inner_cond = (((_U > 3.75) & (_U < 5.75) & (_V > 1.1) & (_V < 9.55)) |
+                  ((_U > 3.9) & (_U < 10.35) & (_V > 9.2) & (_V < 15.1) & ((_U + _V) <= 21.3)))
+    iw = cv2.bitwise_and(wallish, (inner_cond.astype(np.uint8) * 255))
+    iw = cv2.bitwise_and(iw, cv2.bitwise_not(entrance_mask))
+    iw = cv2.bitwise_and(iw, cv2.bitwise_not(door_ai_mask))
+    iw_segs = [(x, min(776, x + 56)) for x in range(386, 776, 56)]
+    iw_ids = add_strip_def("wall-inner", "내부 벽 가림부", iw, iw_segs)
+    for wid in fw_ids + iw_ids:
+        widen_bounds(wid)
+
+    # 문 파츠
+    for did, name, poly, m, inst_px, order_local in [
+        ("door-entrance", "현관 아치문", entrance_poly, entrance_mask, (505, 545), 66),
+        ("door-ai", "복도·AI 아치문", door_ai_poly, door_ai_mask, (503, 476), 66),
+    ]:
+        crop = bbox_of_mask(m, 2)
+        inst = r2(tile_from_v1(*inst_px))
+        PB.add(did, "door", crop, _cropmask(m, crop), inst_px, inst, role="door", localOrder=order_local,
+               bounds=bounds_from_crop(crop, inst), note=name)
+        defs.append({
+            "id": did, "name": name,
+            "variants": {"SW": {
+                "footprint": {"w": 1.0, "d": 0.5}, "colliders": [], "noShadow": True, "wallOccluder": True,
+                "noCollider": True,
+                "parts": [PB.parts[did]["door"]], "slots": [], "order": ["door"],
+                "ao": {"legs": [], "bodyPool": False},
+            }},
+        })
+        instances.append({"id": did.replace("-", "_"), "defId": did, "x": inst[0], "y": inst[1],
+                          "facing": "SW", "rotation": 0, "zone": "door"})
+        widen_bounds(did)
+
+    # ================================================================ walkable polygons (final tile coords)
+    def fp(p):  # v1 px polygon → final tile polygon
+        return [list(r2(tile_from_v1(x, y))) for x, y in p]
+
+    def ft(p):  # already tile polygon (final tile coords)
+        return [[round(float(u), 2), round(float(v), 2)] for u, v in p]
+
+    walk_polys = {
+        "boss": ft([(0.4, 2.2), (2.9, 2.2), (2.9, 10.25), (0.4, 10.25)]),
+        "arch_boss": ft([(2.85, 9.35), (4.3, 9.35), (4.3, 10.9), (2.85, 10.9)]),
+        "pantry": ft([(0.4, 11.35), (3.55, 11.35), (4.85, 12.65), (5.15, 14.1), (4.0, 15.05), (2.35, 15.35),
+                      (0.4, 13.8)]),
+        "corridor": ft([(3.8, 9.55), (4.7, 9.3), (5.8, 9.55), (7.9, 10.8), (9.0, 11.5), (9.55, 11.95),
+                        (9.5, 12.7), (8.7, 13.0), (7.1, 13.75), (5.7, 14.15), (4.8, 13.7), (3.8, 12.7),
+                        (3.7, 11.4)]),
+        "ai": ft([(5.3, 0.95), (13.97, 0.95), (14.9, 4.4), (8.77, 10.69), (5.3, 8.35)]),
+        "garden": ft([(16.3, 5.2), (17.8, 10.65), (10.9, 17.6), (5.3, 16.6)]),
+        # 문 통과 띠
+        "door_ai": ft([(5.5, 8.1), (7.8, 9.7), (8.0, 11.4), (5.5, 10.1)]),
+        "door_entrance": ft([(8.8, 11.75), (10.15, 11.75), (10.15, 12.75), (8.8, 12.75)]),
+    }
+
+    # ================================================================ zones, seats, spawns
+    zones = [
+        {"id": "boss", "label": "대표실", "color": "#B98A4E", "labelAt": {"x": 1.6, "y": 6.0}},
+        {"id": "pantry", "label": "탕비실", "color": "#7AA05B", "labelAt": {"x": 2.4, "y": 13.6}},
+        {"id": "corridor", "label": "중앙 복도", "color": "#C9A25E", "labelAt": {"x": 6.4, "y": 11.6}},
+        {"id": "ai", "label": "AI 사무실", "color": "#5B8AA6", "labelAt": {"x": 9.7, "y": 5.0}},
+        {"id": "garden", "label": "정원", "color": "#6FAF5F", "labelAt": {"x": 13.3, "y": 10.2}},
+    ]
+
+    assignments = {
+        "boss": "ceo_desk_1:seat_1",
+        "wife": "ceo_desk_2:seat_1",
+        "pickle": "ai_desk_1:seat_1",
+        "gpt": "ai_desk_2:seat_1",
+        "gemini": "ai_desk_3:seat_1",
+        "claude": "ai_desk_4:seat_1",
+        "grok": "ai_desk_5:seat_1",
+        "muse": "ai_desk_6:seat_1",
+    }
+    # 회의/협업(6인 단체 테이블) 좌석 연결
+    meeting = {
+        "table": "collab_table",
+        "seats": ["collab_table:seat_tl", "collab_table:seat_tr", "collab_table:seat_l",
+                  "collab_table:seat_r", "collab_table:seat_bl", "collab_table:seat_br"],
+        "assignments": {
+            "pickle": "collab_table:seat_tl", "gpt": "collab_table:seat_tr", "gemini": "collab_table:seat_l",
+            "claude": "collab_table:seat_r", "grok": "collab_table:seat_bl", "muse": "collab_table:seat_br",
+        },
+    }
+
+    # spawns (actorId -> 자유 타일)
+    spawns = [
+        {"actorId": "boss", "x": 0.75, "y": 3.75},
+        {"actorId": "wife", "x": 0.75, "y": 8.25},
+        {"actorId": "pickle", "x": 7.75, "y": 1.25},
+        {"actorId": "gpt", "x": 9.75, "y": 1.25},
+        {"actorId": "gemini", "x": 12.25, "y": 1.25},
+        {"actorId": "claude", "x": 10.25, "y": 6.25},
+        {"actorId": "grok", "x": 11.75, "y": 6.25},
+        {"actorId": "muse", "x": 12.75, "y": 1.25},
+    ]
+
+    # ---------------------------------------------------------------- auto entry / spawn snapping
+    def _pip(p, poly):
+        inside = False
+        n = len(poly)
+        j = n - 1
+        for i in range(n):
+            xi, yi = poly[i]; xj, yj = poly[j]
+            if ((yi > p[1]) != (yj > p[1])) and (p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi):
+                inside = not inside
+            j = i
+        return inside
+
+    RAD = 0.30 + 0.14
+    all_cols = []
+    for inst in instances:
+        de = next(d for d in defs if d["id"] == inst["defId"])
+        ve = de["variants"]["SW"]
+        if ve.get("noCollider"):
+            continue
+        cl = ve.get("colliders") or [{"x": 0, "y": 0, "w": ve["footprint"]["w"], "d": ve["footprint"]["d"]}]
+        for c in cl:
+            all_cols.append((inst["x"] + c["x"], inst["y"] + c["y"], inst["x"] + c["x"] + c["w"], inst["y"] + c["y"] + c["d"]))
+    poly_list = list(walk_polys.values())
+
+    def cell_free(cx, cy):
+        u = (cx + 0.5) * 0.5; vv = (cy + 0.5) * 0.5
+        if not (0 <= u <= 18 and 0 <= vv <= 18):
+            return False
+        if not any(_pip((u, vv), p) for p in poly_list):
+            return False
+        for (x0, y0, x1, y1) in all_cols:
+            if x0 - RAD < u < x1 + RAD and y0 - RAD < vv < y1 + RAD:
+                return False
+        return True
+
+    def nearest_free(u, vv, max_ring=14):
+        cx = int(min(35, max(0, math.floor(u / 0.5)))); cy = int(min(35, max(0, math.floor(vv / 0.5))))
+        best = None
+        for ring in range(0, max_ring + 1):
+            for dy in range(-ring, ring + 1):
+                for dx in range(-ring, ring + 1):
+                    if max(abs(dx), abs(dy)) != ring:
+                        continue
+                    nx, ny = cx + dx, cy + dy
+                    if 0 <= nx < 36 and 0 <= ny < 36 and cell_free(nx, ny):
+                        cu, cv = (nx + 0.5) * 0.5, (ny + 0.5) * 0.5
+                        d = math.hypot(cu - u, cv - vv)
+                        if best is None or d < best[0]:
+                            best = (d, cu, cv)
+            if best is not None and ring >= 1:
+                break
+        return None if best is None else (best[1], best[2])
+
+    # 4-이웃 연결 요소 중 가장 큰 요소(모든 구역이 이어진 본체) 안에서만 진입점을 고른다
+    from collections import deque
+    free_cells = [[cell_free(cx, cy) for cx in range(36)] for cy in range(36)]
+    comp_id = [[-1] * 36 for _ in range(36)]
+    best_comp = []
+    cid = 0
+    for cy0 in range(36):
+        for cx0 in range(36):
+            if not free_cells[cy0][cx0] or comp_id[cy0][cx0] >= 0:
+                continue
+            q = deque([(cx0, cy0)]); comp_id[cy0][cx0] = cid; cells = []
+            while q:
+                cx, cy = q.popleft(); cells.append((cx, cy))
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = cx + dx, cy + dy
+                    if 0 <= nx < 36 and 0 <= ny < 36 and free_cells[ny][nx] and comp_id[ny][nx] < 0:
+                        comp_id[ny][nx] = cid; q.append((nx, ny))
+            if len(cells) > len(best_comp):
+                best_comp = cells
+            cid += 1
+    hub_id = comp_id[best_comp[0][1]][best_comp[0][0]] if best_comp else -1
+    hub_cells = best_comp
+    print("free cells", sum(sum(1 for x in row if x) for row in free_cells), "largest component", len(hub_cells), "components", cid)
+
+    entry_report = []
+    used_entries = set()
+    for de in defs:
+        ve = de["variants"]["SW"]
+        if not ve.get("slots"):
+            continue
+        inst = next(i for i in instances if i["defId"] == de["id"])
+        for slot in ve["slots"]:
+            su = inst["x"] + slot["groundLocal"]["x"]; sv = inst["y"] + slot["groundLocal"]["y"]
+            cand = sorted(hub_cells, key=lambda c: math.hypot((c[0] + 0.5) * 0.5 - su, (c[1] + 0.5) * 0.5 - sv))
+            if not cand:
+                entry_report.append((de["id"], slot["id"], None)); continue
+            c0 = next((c for c in cand if c not in used_entries), cand[0])
+            used_entries.add(c0)
+            chosen = ((c0[0] + 0.5) * 0.5, (c0[1] + 0.5) * 0.5)
+            slot["entryLocal"] = {"x": round(chosen[0] - inst["x"], 2), "y": round(chosen[1] - inst["y"], 2)}
+            entry_report.append((de["id"], slot["id"], [chosen[0], chosen[1]]))
+
+    # spawn snap: 스폰도 자유 셀 중심으로
+    new_spawns = []
+    for sp in spawns:
+        c0 = sorted(hub_cells, key=lambda c: math.hypot((c[0] + 0.5) * 0.5 - sp["x"], (c[1] + 0.5) * 0.5 - sp["y"]))[0]
+        new_spawns.append({"actorId": sp["actorId"], "x": (c0[0] + 0.5) * 0.5, "y": (c0[1] + 0.5) * 0.5})
+    spawns = new_spawns
+
+    map_doc = {
+        "schemaVersion": 1,
+        "mapVersion": "v9-p2c-002",
+        "projection": {"tileW": 64, "tileH": 32, "originX": 600, "originY": 154,
+                       "heightPxPerUnit": 96, "cols": 18, "rows": 18, "measured": True},
+        "room": {"src": "assets/v9/room-base.png", "width": 1200, "height": 800,
+                 "floorCorners": [[24, 442], [600, 154], [1176, 442], [600, 730]]},
+        "zones": zones,
+        "fixedStructures": [],
+        "walkable": {
+            "polygon": walk_polys["ai"],     # 하위호환(기존 단일 polygon 키)
+            "polygons": walk_polys,
+        },
+        "furniture": instances,
+        "assignments": assignments,
+        "meeting": meeting,
+        "spawns": spawns,
+        "weatherAreas": [{
+            "id": "windows3",
+            "note": "아치 창 3개(대표실 1 + AI 사무실 위-오른쪽 2). 마스크는 1200x800 전면 캔버스.",
+            "polygon": [[0, 0], [1200, 0], [1200, 800], [0, 800]],
+            "mask": {"src": "assets/v9/window-glass-mask.png", "x": 0, "y": 0, "w": 1200, "h": 800},
+            "windows": win_boxes,
+            "glassPixels": int(sum(per.values())),
+        }],
+    }
+
+    catalog = {"schemaVersion": 1, "catalogVersion": "v9-catalog-004", "defs": defs}
+    with open(os.path.join(V91, "map.json"), "w", encoding="utf-8") as f:
+        json.dump(map_doc, f, ensure_ascii=False, indent=1)
+    with open(os.path.join(V91, "furniture-catalog.json"), "w", encoding="utf-8") as f:
+        json.dump(catalog, f, ensure_ascii=False, indent=1)
+
+    # actors.json: 스케일 조정(새 배경 가구 크기에 맞춤)
+    ap = os.path.join(V91, "actors.json")
+    actors = json.load(open(ap, encoding="utf-8"))
+    for a in actors["actors"]:
+        a["scale"] = 0.34
+    actors["actorsVersion"] = "v9-actors-003"
+    with open(ap, "w", encoding="utf-8") as f:
+        json.dump(actors, f, ensure_ascii=False, indent=1)
+
+    # geometry report
+    with open(os.path.join(ROOT, "docs/room-geometry.json"), "w", encoding="utf-8") as f:
+        json.dump({
+            "generatedFrom": "tools/make_room_v92.py",
+            "source": os.path.basename(SRC),
+            "sourceSize": [1536, 1024],
+            "method": "2:1 slope-fit affine(원본 iso 축 −0.5857/+0.5830 → ±0.500) + 18x18 격자 fit(등배 0.9→0.915) + 중앙 1/1.06 축소",
+            "homographySourceToV1": H_OPT.tolist(),
+            "scaleAbout600_400": 1.0 / K,
+            "output": "assets/v9/room-base.png", "outputSize": [1200, 800],
+            "axisSlopesV1": {"aiLeftBackWall": -0.503, "aiRightBackWall": 0.501, "sourceAiLeftBack": -0.5857, "sourceAiRightBack": 0.5830},
+            "note": "v1 좌표에서 AI 사무실 좌·우 뒷벽 바닥선 기울기 ±0.50 확인. 최종 room-base.png 는 균일 축소라 기울기 유지.",
+            "seats": seats_meta,
+        }, f, ensure_ascii=False, indent=2)
+
+    print("defs", len(defs), "instances", len(instances), "seats", len(seats_meta))
+    print("window px", int(sum(per.values())), per)
+    print("walk polys", list(walk_polys.keys()))
+
+
+def _cropmask(mask, crop):
+    x0, y0, x1, y1 = crop
+    out = np.zeros_like(mask)
+    out[y0:y1, x0:x1] = mask[y0:y1, x0:x1]
+    return out
+
+
+if __name__ == "__main__":
+    main()

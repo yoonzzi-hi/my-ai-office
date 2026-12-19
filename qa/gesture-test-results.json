@@ -1,6 +1,6 @@
 {
  "url": "http://127.0.0.1:8163/index.html",
- "checkedAt": "2026-12-18 09:37:15",
+ "checkedAt": "2026-12-19 15:18:15",
  "desktop": {
   "viewport": {
    "width": 1280,
@@ -10,7 +10,7 @@
   "mobile": false,
   "boot": {
    "actors": 8,
-   "seated": 8,
+   "seated": 7,
    "fps": 60
   },
   "initial": {
@@ -122,17 +122,17 @@
    "transform": "translate3d(0px, 0px, 0px) scale(1.6)"
   },
   "tapZoomed": {
-   "actor": "pickle",
+   "actor": "gpt",
    "point": [
-    686.7,
-    142.0
+    854.3,
+    134.3
    ],
-   "selected": "pickle",
-   "sheet": false,
+   "selected": "gpt",
+   "sheet": true,
    "pass": true
   },
   "dragNoSelect": {
-   "actor": "pickle",
+   "actor": "gpt",
    "selected": null,
    "sheet": false,
    "pass": true
@@ -270,19 +270,19 @@
      ],
      "px": [
       [
-       158,
-       151,
-       140
+       155,
+       119,
+       99
       ],
       [
-       157,
-       150,
-       139
+       154,
+       118,
+       98
       ],
       [
-       158,
-       150,
-       140
+       155,
+       118,
+       99
       ]
      ],
      "beige": [
@@ -297,8 +297,8 @@
    "tapAfterVerticalPan": {
     "actor": "pickle",
     "point": [
-     669.2,
-     278.1
+     721.8,
+     254.9
     ],
     "selected": "pickle",
     "pan": {
@@ -444,7 +444,7 @@
   "mobile": true,
   "boot": {
    "actors": 8,
-   "seated": 8,
+   "seated": 7,
    "fps": 60
   },
   "initial": {
@@ -541,32 +541,32 @@
    },
    "selected": null,
    "canvas": [
-    -221.8,
-    -103,
-    833.7,
-    556.3
+    -221.3,
+    -102.6,
+    832.5,
+    555.5
    ],
    "inner": [
-    -221.8,
-    -103,
-    833.7,
-    556.3
+    -221.3,
+    -102.6,
+    832.5,
+    555.5
    ],
    "sheet": false,
    "transform": "translate3d(0px, -12.64px, 0px) scale(1.6)"
   },
   "tapZoomed": {
-   "actor": "pickle",
+   "actor": "claude",
    "point": [
-    229.4,
-    100.0
+    168.4,
+    133.0
    ],
-   "selected": "pickle",
-   "sheet": false,
+   "selected": "claude",
+   "sheet": true,
    "pass": true
   },
   "dragNoSelect": {
-   "actor": "pickle",
+   "actor": "claude",
    "selected": null,
    "sheet": false,
    "pass": true
@@ -718,19 +718,19 @@
      ],
      "px": [
       [
-       157,
-       149,
-       139
+       154,
+       117,
+       98
       ],
       [
-       156,
-       149,
-       138
+       153,
+       117,
+       97
       ],
       [
-       156,
-       149,
-       138
+       153,
+       117,
+       97
       ]
      ],
      "beige": [
@@ -745,8 +745,8 @@
    "tapAfterVerticalPan": {
     "actor": "pickle",
     "point": [
-     216.5,
-     230.8
+     255.3,
+     213.7
     ],
     "selected": "pickle",
     "pan": {
