@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "actorsVersion": "v9-actors-004",
+ "actorsVersion": "v9-actors-005",
  "cell": [
   256,
   256
@@ -168,13 +168,13 @@
       ],
       "headAnchor": [
        128,
-       21
+       42
       ]
      }
     },
     "walk": {
      "SW": {
-      "src": "assets/v9/actors/pickle/walk.png",
+      "src": "assets/v9/actors/pickle/walk_sw.png",
       "frames": 4,
       "fps": 8,
       "cell": [
@@ -187,7 +187,61 @@
       ],
       "headAnchor": [
        128,
-       21
+       42
+      ],
+      "topShakePx": 0
+     },
+     "SE": {
+      "src": "assets/v9/actors/pickle/walk_se.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       42
+      ],
+      "topShakePx": 0
+     },
+     "NW": {
+      "src": "assets/v9/actors/pickle/walk_nw.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       38
+      ],
+      "topShakePx": 0
+     },
+     "NE": {
+      "src": "assets/v9/actors/pickle/walk_ne.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       41
       ],
       "topShakePx": 0
      }
@@ -207,10 +261,28 @@
       ],
       "headAnchor": [
        128,
-       7
+       28
       ],
       "anchorMeasured": true
      }
+    }
+   },
+   "v93": {
+    "source": "ChatGPT thread https://chatgpt.com/c/6b268ce9-af98-83ec-9d01-0c2586ec3f95 (에셋 제작 규격 합의) — 첨부 원본 attachments/2026-12-19/58588-ebacef635e974fec9ffedfcca04a5e39.jpg 기준, GPT 생성 raw + normalize_actor.py 정규화",
+    "normalizedAt": "2026-12-19",
+    "bbox": {
+     "idle": [
+      49,
+      40,
+      206,
+      245
+     ],
+     "sit": [
+      70,
+      26,
+      185,
+      191
+     ]
     }
    }
   },

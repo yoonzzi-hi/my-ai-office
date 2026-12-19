@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "build": "12e500b087",
+ "build": "b71755c321",
  "generatedFrom": "tools/build_cache_manifest.py",
  "files": [
   "index.html",
@@ -29,7 +29,10 @@
   "assets/v9/actors/gemini/walk.png",
   "assets/v9/actors/pickle/idle.png",
   "assets/v9/actors/pickle/sit.png",
-  "assets/v9/actors/pickle/walk.png",
+  "assets/v9/actors/pickle/walk_ne.png",
+  "assets/v9/actors/pickle/walk_nw.png",
+  "assets/v9/actors/pickle/walk_se.png",
+  "assets/v9/actors/pickle/walk_sw.png",
   "assets/v9/actors/claude/idle.png",
   "assets/v9/actors/claude/sit.png",
   "assets/v9/actors/claude/walk.png",
