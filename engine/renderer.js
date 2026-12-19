@@ -480,24 +480,6 @@ export class Renderer {
     ctx.globalAlpha = prev;
   }
 
-  drawZoneLabels(ctx) {
-    const zones = this.world.map.zones || [];
-    if (!zones.length) return;
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    for (const z of zones) {
-      if (!z.labelAt) continue;
-      const p = toScreen({ x: z.labelAt.x, y: z.labelAt.y }, this.proj);
-      ctx.font = '700 16px system-ui, sans-serif';
-      ctx.fillStyle = 'rgba(120, 88, 52, 0.30)';
-      ctx.fillText(z.label, p.x, p.y + 1.5);
-      ctx.fillStyle = 'rgba(255, 252, 244, 0.82)';
-      ctx.fillText(z.label, p.x, p.y);
-    }
-    ctx.restore();
-  }
-
   /** narrow canvases (mobile) cannot show a 10.5px pill: it lands under 5 CSS px */
   isCompactHud() {
     const w = this.canvas && this.canvas.clientWidth;
@@ -910,7 +892,6 @@ export class Renderer {
     const preset = (this.world.environments.presets || []).find(e => e.id === state.preset) || this.world.environments.presets[0];
 
     ctx.drawImage(this.world.images[this.world.map.room.src], 0, 0, W, H);
-    this.drawZoneLabels(ctx);
     const built = this.buildUnits(state);
     this.lastBuild = built;
 
