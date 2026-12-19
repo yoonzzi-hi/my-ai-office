@@ -1,0 +1,160 @@
+{
+ "generatedFrom": "tools/measure_ratio.py",
+ "source": {
+  "path": "downloads/햇살이 비추는 아치형 창의 AI 사무실.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "aspect": 1.5
+ },
+ "roomBase": {
+  "path": "assets/v9/room-base.png",
+  "size": [
+   1200,
+   800
+  ],
+  "aspect": 1.5
+ },
+ "appCanvas": {
+  "attr": [
+   1200,
+   800
+  ],
+  "cssAspectInLayout": "1536/1024 = 1.5 (app/office.js layout())"
+ },
+ "silhouette": {
+  "source": {
+   "x0": 24,
+   "x1": 1507,
+   "y0": 30,
+   "y1": 984,
+   "w": 1484,
+   "h": 955,
+   "aspectWperH": 1.5539
+  },
+  "roomBase": {
+   "x0": 46,
+   "x1": 1158,
+   "y0": 102,
+   "y1": 742,
+   "w": 1113,
+   "h": 641,
+   "aspectWperH": 1.7363
+  },
+  "aspectChangePct": 11.7,
+  "widthScale": 0.75,
+  "heightScale": 0.6712,
+  "heightVsWidthPct": -10.5
+ },
+ "isoAxisSlopes": {
+  "source": {
+   "aiLeftBack": -0.6059,
+   "aiRightBack": 0.5482
+  },
+  "roomBase": {
+   "aiLeftBack": -0.5007,
+   "aiRightBack": 0.503
+  },
+  "leftRatio": 0.8264,
+  "rightRatio": 0.9175,
+  "meanRatio": 0.872,
+  "meanSlopeReductionPct": 12.8
+ },
+ "homography": {
+  "K_zoomOut": 1.06,
+  "jacobianAt": {
+   "ceoRoom": {
+    "atSource": [
+     430,
+     330
+    ],
+    "xScale": 0.7296,
+    "yScale": 0.6302,
+    "yOverX": 0.8637,
+    "verticalSqueezePct": 13.6,
+    "jacobian": [
+     [
+      0.7295,
+      -0.0768
+     ],
+     [
+      0.0152,
+      0.6255
+     ]
+    ]
+   },
+   "center": {
+    "atSource": [
+     760,
+     500
+    ],
+    "xScale": 0.731,
+    "yScale": 0.6602,
+    "yOverX": 0.9031,
+    "verticalSqueezePct": 9.7,
+    "jacobian": [
+     [
+      0.7309,
+      -0.0315
+     ],
+     [
+      0.0098,
+      0.6594
+     ]
+    ]
+   },
+   "aiOffice": {
+    "atSource": [
+     1050,
+     500
+    ],
+    "xScale": 0.7103,
+    "yScale": 0.6507,
+    "yOverX": 0.916,
+    "verticalSqueezePct": 8.4,
+    "jacobian": [
+     [
+      0.7102,
+      0.0104
+     ],
+     [
+      0.0095,
+      0.6506
+     ]
+    ]
+   },
+   "garden": {
+    "atSource": [
+     770,
+     860
+    ],
+    "xScale": 0.7878,
+    "yScale": 0.7668,
+    "yOverX": 0.9734,
+    "verticalSqueezePct": 2.7,
+    "jacobian": [
+     [
+      0.7878,
+      -0.0349
+     ],
+     [
+      -0.0032,
+      0.766
+     ]
+    ]
+   }
+  },
+  "slopeMappingFromCenter": {
+   "src0.55": {
+    "+slope": 0.5219,
+    "-slope": -0.4715
+   },
+   "src0.605": {
+    "+slope": 0.5741,
+    "-slope": -0.5187
+   }
+  }
+ },
+ "evidenceImage": "qa/evidence/ratio-source-vs-roombase.png"
+}

@@ -152,7 +152,28 @@ export class OfficeView {
     const W = 1536, H = 1024;
     const ar = r.width / r.height;
     let w, h, dy = 0;
-    if (ar < 1.35) {                    // tall: fill the height, crop the sides
+    const office = $('office');
+    const drawer = document.querySelector('.drawer');
+    const imm = !!(office && (office.classList.contains('is-imm') || document.fullscreenElement));
+    const boardMin = !imm && !!(drawer && drawer.classList.contains('is-min'));
+    if (boardMin) {
+      // 업무 보드를 내린 상태: 가시 영역(상단 HUD 아래 ~ 얇아진 보드 요약 바 위)을
+      // 그림(3:2)이 빈틈없이 덮도록 맞추고, 그 가시 영역 가운데에 앉힌다.
+      let vTop = r.top, vBot = r.bottom;
+      const tb = $('topbar');
+      if (tb) {
+        const t = tb.getBoundingClientRect();
+        if (t.height > 1) vTop = Math.min(vBot, Math.max(vTop, t.bottom));
+      }
+      const d = drawer.getBoundingClientRect();
+      if (d.height > 1) vBot = Math.max(vTop, Math.min(vBot, d.top));
+      if (!(vBot - vTop > 60)) { vTop = r.top; vBot = r.bottom; }
+      const bandW = r.width, bandH = vBot - vTop;
+      h = Math.max(bandH, bandW * (H / W));
+      w = h * (W / H);
+      // flex 중앙 기준 오프셋(dy)으로 그림 중심을 가시 영역 중심(화면 중앙)에 맞춘다
+      dy = (vTop + vBot) / 2 - h / 2 - (r.top + (r.height - h) / 2);
+    } else if (ar < 1.35) {             // tall: fill the height, crop the sides
       h = r.height; w = h * (W / H);
       if (w < r.width) { w = r.width; h = w * (H / W); }
       dy = 8;                           // 말풍선이 상단 유리 바에 덜 가리게 살짝 내린다
@@ -162,7 +183,7 @@ export class OfficeView {
     }
     inner.style.width = Math.round(w) + 'px';
     inner.style.height = Math.round(h) + 'px';
-    inner.style.top = dy + 'px';
+    inner.style.top = Math.round(dy) + 'px';
     // 크기가 바뀌면 팬 한계도 바뀐다 — 처음 자리라면 빈틈 없는 자리로 다시 앉히고,
     // 사용자가 옮겨 둔 상태라면 그 자리를 유지한 채 한계 안으로만 당긴다.
     if (!this._userMoved && this.zoom <= this.ZOOM_MIN + 1e-6) this.homeView();
@@ -195,6 +216,11 @@ export class OfficeView {
     if (!g) return null;
     const r = g.r;
     let top = r.top, bottom = r.bottom;
+    // 몰입모드(전체화면)에서는 HUD·보드가 무대 뒤로 숨으므로 무대 전체가 보이는 창이다
+    const office = $('office');
+    if (office && (office.classList.contains('is-imm') || document.fullscreenElement)) {
+      return { left: r.left, right: r.right, top, bottom, w: r.width, h: r.height };
+    }
     const tb = $('topbar');
     if (tb) {
       const t = tb.getBoundingClientRect();
@@ -766,6 +792,17 @@ export class OfficeView {
     window.addEventListener('resize', relayout);
     window.addEventListener('orientationchange', relayout);
     document.addEventListener('fullscreenchange', relayout);
+    // 업무 보드 내리기/올리기처럼 창 크기와 무관하게 무대 상자가 바뀔 때도 다시 맞춘다
+    if (window.ResizeObserver) {
+      const st = $('office-stage');
+      if (st) {
+        this._stageRO = new ResizeObserver(() => {
+          if (this._layoutRaf) return;
+          this._layoutRaf = requestAnimationFrame(() => { this._layoutRaf = 0; this.layout(); });
+        });
+        this._stageRO.observe(st);
+      }
+    }
 
     document.addEventListener('visibilitychange', () => {
       this.paused = document.hidden;

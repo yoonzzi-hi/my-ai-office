@@ -165,6 +165,7 @@
   }
   .office{
     position:relative;flex:0 0 46%;min-height:200px;overflow:hidden;background:#F6E7CC;
+    transition:flex-basis .32s cubic-bezier(.22,.8,.28,1);
   }
   .office-stage{
     position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
@@ -233,6 +234,32 @@
     display:inline-flex;align-items:center;gap:4px;
   }
   @media (prefers-color-scheme:dark){ .more{background:#241F18} }
+
+  /* ---------- 업무 보드 내리기(접기) — 사무실 크게 보기 ---------- */
+  /* 드로어 상단 핸들(그랩+헤더)을 탭하거나 위아래로 밀면 접힘 ↔ 기본 */
+  .dhandle{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;flex:0 0 auto}
+  .dhandle:active{cursor:grabbing}
+  .dhead .board-toggle{
+    margin-left:auto;flex:0 0 auto;width:32px;height:32px;border-radius:10px;
+    border:1px solid var(--line);background:#FFF;color:var(--ink-2);
+    display:grid;place-items:center;padding:0;
+  }
+  .dhead .board-toggle:active{transform:scale(.94)}
+  .dhead .board-toggle svg{transition:transform .3s cubic-bezier(.22,.8,.28,1)}
+  @media (prefers-color-scheme:dark){ .dhead .board-toggle{background:#241F18} }
+  .dmini{
+    display:none;margin-left:auto;align-items:baseline;gap:5px;white-space:nowrap;
+    font-size:var(--t-meta);font-weight:var(--w-meta);color:var(--muted);
+  }
+  .dmini b{font-size:var(--t-action);font-weight:var(--w-action);color:var(--ink-2)}
+  .board-body{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+  .drawer.is-min .board-body{display:none}
+  .drawer.is-min .dmini{display:inline-flex}
+  .drawer.is-min .dhead .board-toggle{margin-left:8px}
+  .drawer.is-min .dhead .board-toggle svg{transform:rotate(180deg)}
+  .drawer.is-min{padding-bottom:7px}
+  #panel-dash.is-board-min .office{flex-basis:calc(100% - 40px)}
+  @media (prefers-reduced-motion:reduce){ .office,.dhead .board-toggle svg{transition:none} }
   .filters{display:flex;gap:5px;margin-top:8px;flex:0 0 auto}
   .f{
     height:31px;flex:1 1 0;border-radius:9px;border:0;background:#F3EFE4;color:#7A7264;
@@ -795,6 +822,8 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
   body.has-pending .toast{bottom:calc(var(--dock-h) + env(safe-area-inset-bottom) + 120px)}
+  /* 업무 보드를 내린 상태에서는 얇은 보드 요약 바를 가리지 않게 토스트를 띄운다 */
+  body.board-min .toast{bottom:calc(var(--dock-h) + env(safe-area-inset-bottom) + 70px)}
 
   /* ---------- 몰입모드 ---------- */
   .imm-exit{
@@ -906,38 +935,48 @@
       </div>
     </section>
 
-    <div class="drawer">
-      <div class="grab"></div>
-      <div class="dhead">
-        <h2>업무 보드</h2>
-        <span class="count" id="list-count">오늘 –</span>
+    <div class="drawer" id="board-drawer">
+      <div class="dhandle" id="board-handle">
+        <div class="grab" aria-hidden="true"></div>
+        <div class="dhead">
+          <h2>업무 보드</h2>
+          <span class="count" id="list-count">오늘 –</span>
+          <span class="dmini" id="board-mini">진행률 <b id="board-mini-prog">– / –</b></span>
+          <button class="board-toggle" id="board-toggle" type="button" aria-expanded="true"
+                  aria-controls="board-body" aria-label="업무 보드 내리기 (사무실 크게 보기)"
+                  title="업무 보드 내리기 (사무실 크게 보기)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg>
+          </button>
+        </div>
       </div>
-      <div class="filters" role="group" aria-label="업무 필터">
-        <button class="f" type="button" data-filter="전체" aria-pressed="true">전체</button>
-        <button class="f" type="button" data-filter="진행" aria-pressed="false">진행</button>
-        <button class="f" type="button" data-filter="대기" aria-pressed="false">대기</button>
-        <button class="f" type="button" data-filter="완료" aria-pressed="false">완료</button>
-        <button class="f assign" type="button" id="assign-btn" aria-expanded="false" aria-controls="assign-pop">
-          담당
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg>
-        </button>
-      </div>
+      <div class="board-body" id="board-body">
+        <div class="filters" role="group" aria-label="업무 필터">
+          <button class="f" type="button" data-filter="전체" aria-pressed="true">전체</button>
+          <button class="f" type="button" data-filter="진행" aria-pressed="false">진행</button>
+          <button class="f" type="button" data-filter="대기" aria-pressed="false">대기</button>
+          <button class="f" type="button" data-filter="완료" aria-pressed="false">완료</button>
+          <button class="f assign" type="button" id="assign-btn" aria-expanded="false" aria-controls="assign-pop">
+            담당
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg>
+          </button>
+        </div>
 
-      <div class="assign-pop" id="assign-pop" hidden>
-        <div class="pop-h">담당 AI</div>
-        <div class="chips" id="ai-chips" role="group" aria-label="담당 AI 필터"></div>
-        <div class="pop-h">세부 상태</div>
-        <div class="chips" id="status-chips" role="group" aria-label="상태 필터"></div>
-        <div class="pop-h">분야</div>
-        <div class="chips" id="field-chips" role="group" aria-label="분야 필터"></div>
-      </div>
+        <div class="assign-pop" id="assign-pop" hidden>
+          <div class="pop-h">담당 AI</div>
+          <div class="chips" id="ai-chips" role="group" aria-label="담당 AI 필터"></div>
+          <div class="pop-h">세부 상태</div>
+          <div class="chips" id="status-chips" role="group" aria-label="상태 필터"></div>
+          <div class="pop-h">분야</div>
+          <div class="chips" id="field-chips" role="group" aria-label="분야 필터"></div>
+        </div>
 
-      <div class="rows" id="task-list"></div>
+        <div class="rows" id="task-list"></div>
 
-      <div class="prog">
-        <span>진행률</span>
-        <div class="ptrack"><i id="prog-fill"></i></div>
-        <b id="prog-text">– / –</b>
+        <div class="prog">
+          <span>진행률</span>
+          <div class="ptrack"><i id="prog-fill"></i></div>
+          <b id="prog-text">– / –</b>
+        </div>
       </div>
     </div>
   </section>
@@ -1990,6 +2029,8 @@
     if (fill) fill.style.width = (unknown ? 0 : pct) + "%";
     var text = $("prog-text");
     if (text) text.textContent = unknown ? "– / –" : c.done + " / " + c.all;
+    var mini = $("board-mini-prog");
+    if (mini) mini.textContent = unknown ? "– / –" : c.done + " / " + c.all;
   }
 
   /* 책상에 앉아 있는 인원 — 부팅 직후 자리로 걸어가는 동안에도 실시간으로 센다 */
@@ -3055,6 +3096,94 @@
     renderTasks();
   }
 
+  /* ---------- 업무 보드 내리기(접기) — 사무실 크게 보기 ----------
+     탭 · 화살표 버튼 · 위아래 스와이프로 접힘(사무실 크게) ↔ 기본을 오간다.
+     접힌 상태(.drawer.is-min / #panel-dash.is-board-min)에서는 얇은 요약 바만
+     남고, 무대(.office)가 남은 높이를 모두 쓴다. office.js 의 layout() 이
+     ResizeObserver 로 무대 크기 변화를 받아 가시 영역에 맞춰 다시 잡는다. */
+  function setBoardMin(on, opts) {
+    on = !!on;
+    var drawer = $("board-drawer");
+    var dash = $("panel-dash");
+    var btn = $("board-toggle");
+    if (!drawer || !dash) return false;
+    var changed = drawer.classList.contains("is-min") !== on;
+    drawer.classList.toggle("is-min", on);
+    dash.classList.toggle("is-board-min", on);
+    document.body.classList.toggle("board-min", on);
+    if (btn) {
+      btn.setAttribute("aria-expanded", on ? "false" : "true");
+      btn.setAttribute("aria-label", on ? "업무 보드 올리기" : "업무 보드 내리기 (사무실 크게 보기)");
+      btn.title = on ? "업무 보드 올리기" : "업무 보드 내리기 (사무실 크게 보기)";
+    }
+    if (on) toggleAssign(false);
+    var v = offView();
+    if (v && v.ready && v.layout) {
+      v.layout();
+      setTimeout(function () { if (v.ready && v.layout) v.layout(); }, 340);
+    }
+    if (changed && !(opts && opts.silent) && typeof toast === "function") {
+      toast(on ? "업무 보드를 내렸어요 — 사무실을 크게 볼 수 있어요" : "업무 보드를 올렸어요");
+    }
+    return on;
+  }
+
+  function bindBoardCollapse() {
+    var drawer = $("board-drawer");
+    var handle = $("board-handle");
+    if (!drawer || !handle) return;
+    var swipe = null;
+    var draggedAt = 0;
+    handle.addEventListener("click", function (ev) {
+      if (Date.now() - draggedAt < 450) { ev.preventDefault(); ev.stopPropagation(); return; }
+      setBoardMin(!drawer.classList.contains("is-min"));
+    });
+    /* 접혀 있을 때는 얇은 요약 바 어디를 눌러도 다시 올라온다 */
+    drawer.addEventListener("click", function (ev) {
+      if (!drawer.classList.contains("is-min") || handle.contains(ev.target)) return;
+      setBoardMin(false);
+    });
+    handle.addEventListener("pointerdown", function (ev) {
+      if (ev.pointerType === "mouse" && ev.button !== 0) return;
+      swipe = { id: ev.pointerId, y0: ev.clientY, x0: ev.clientX, moved: false };
+      try { handle.setPointerCapture(ev.pointerId); } catch (e) {}
+    });
+    handle.addEventListener("pointermove", function (ev) {
+      if (!swipe || ev.pointerId !== swipe.id) return;
+      var dy = ev.clientY - swipe.y0, dx = ev.clientX - swipe.x0;
+      if (!swipe.moved) {
+        if (Math.abs(dy) < 8 || Math.abs(dy) <= Math.abs(dx)) return;
+        swipe.moved = true;
+      }
+      var min = drawer.classList.contains("is-min");
+      var pull = min ? Math.max(-36, Math.min(0, dy)) : Math.max(0, Math.min(36, dy));
+      drawer.style.transition = "none";
+      drawer.style.transform = "translateY(" + pull + "px)";
+      if (ev.cancelable) ev.preventDefault();
+    });
+    var endSwipe = function (ev) {
+      if (!swipe || ev.pointerId !== swipe.id) return;
+      var s = swipe;
+      swipe = null;
+      drawer.style.transition = "";
+      drawer.style.transform = "";
+      if (!s.moved) return;             // 탭은 click 이 처리한다
+      draggedAt = Date.now();
+      var dy = ev.clientY - s.y0;
+      var min = drawer.classList.contains("is-min");
+      if (!min && dy > 28) setBoardMin(true);
+      else if (min && dy < -28) setBoardMin(false);
+    };
+    handle.addEventListener("pointerup", endSwipe);
+    handle.addEventListener("pointercancel", function (ev) {
+      if (!swipe || ev.pointerId !== swipe.id) return;
+      swipe = null;
+      drawer.style.transition = "";
+      drawer.style.transform = "";
+    });
+    /* 키보드 접근성(핸들에 포커스가 오면 Enter/Space)은 화살표 버튼이 담당한다 */
+  }
+
   function bind() {
     var tabs = document.querySelectorAll(".tab");
     for (var i = 0; i < tabs.length; i++) {
@@ -3107,6 +3236,7 @@
     }
     var assignBtn = $("assign-btn");
     if (assignBtn) assignBtn.addEventListener("click", function () { toggleAssign(); });
+    bindBoardCollapse();
     var resRun = $("res-run");
     if (resRun) resRun.addEventListener("click", function () { setFilter(state.status === "진행" ? "전체" : "진행"); });
     var resDone = $("res-done");
