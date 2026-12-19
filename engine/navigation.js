@@ -1,9 +1,9 @@
 // MY AI OFFICE v9.0 — navigation.js
-// Grid occupancy + A* over the locked 18x18 map, with clearance from the
+// Grid occupancy + A* over the locked 20x20 map, with clearance from the
 // furniture colliders and seat/entry reservations.
 //
 // Rules (reconstruction-plan §2.6):
-//   - search on a 0.5-tile lattice (36x36), 4 directions, no corner cutting
+//   - search on a 0.5-tile lattice (40x40), 4 directions, no corner cutting
 //   - colliders are expanded by the actor radius; the walkable polygon clips
 //   - path is string-pulled (line of sight) so the actor does not zig-zag
 //   - a* runs only when a destination/reservation changes, never per frame

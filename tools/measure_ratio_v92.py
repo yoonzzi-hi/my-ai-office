@@ -28,7 +28,9 @@ H_OPT = np.array([
     [0.000764107635, 0.566005656, 75.9673347],
     [0.0, 0.0, 1.0],
 ], dtype=float)
-K = 1.06  # make_room_v91.py: v1 → final 중앙 1/1.06 축소
+# v9.3(20x20): v1 → final 은 중앙(600,400) 기준 S 배율 + (TX,TY) 이동 (v9.2 의 1/1.06 축소 대체)
+S = 1.0832791151594015
+TX, TY = 5.416395575796969, 39.53968770331812
 
 
 def load(p):
@@ -87,11 +89,11 @@ def weighted_slope(lines, top_n=4):
 
 
 def jacobian(px, py):
-    """원본 px → 최종(room-base) px 변환의 국소 야코비안(1/1.06 포함)."""
+    """원본 px → 최종(room-base) px 변환의 국소 야코비안."""
     def tf(x, y):
         v = H_OPT @ np.array([x, y, 1.0])
         v1 = v[:2] / v[2]
-        return (v1 - 600.0) / K + 600.0
+        return np.array([600.0 + (v1[0] - 600.0) * S + TX, 400.0 + (v1[1] - 400.0) * S + TY])
     eps = 1.0
     p0 = tf(px, py); pxx = tf(px + eps, py); pyy = tf(px, py + eps)
     J = np.column_stack([(pxx - p0) / eps, (pyy - p0) / eps])
@@ -109,7 +111,7 @@ def slope_map(slope):
         v = np.array([1.0, sgn * slope])
         def tf(x, y):
             vv = H_OPT @ np.array([x, y, 1.0]); v1 = vv[:2] / vv[2]
-            return (v1 - 600.0) / K + 600.0
+            return np.array([600.0 + (v1[0] - 600.0) * S + TX, 400.0 + (v1[1] - 400.0) * S + TY])
         p0 = tf(760, 500); p1 = tf(760 + v[0], 500 + v[1])
         w = p1 - p0
         out["+slope" if sgn > 0 else "-slope"] = round(float(w[1] / w[0]), 4)
@@ -144,8 +146,8 @@ def main():
             "aiRightBack": weighted_slope(hough_roi(src, (960, 250, 1470, 620), 0.3, 0.8)),
         },
         "roomBase": {
-            "aiLeftBack": weighted_slope(hough_roi(base, (520, 200, 780, 420), -0.8, -0.3)),
-            "aiRightBack": weighted_slope(hough_roi(base, (700, 190, 1060, 460), 0.3, 0.8)),
+            "aiLeftBack": weighted_slope(hough_roi(base, (513, 210, 812, 462), -0.8, -0.3)),
+            "aiRightBack": weighted_slope(hough_roi(base, (720, 198, 1134, 508), 0.3, 0.8)),
         },
     }
     axis["leftRatio"] = round(axis["roomBase"]["aiLeftBack"] / axis["source"]["aiLeftBack"], 4)
@@ -156,7 +158,8 @@ def main():
 
     # 3) 호모그래피 국소 배율 (원본 px → 최종 px)
     res["homography"] = {
-        "K_zoomOut": K,
+        "S_v1ToFinal": S,
+        "translateFinalPx": [TX, TY],
         "jacobianAt": {
             "ceoRoom": jacobian(430, 330),
             "center": jacobian(760, 500),

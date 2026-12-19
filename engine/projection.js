@@ -5,8 +5,8 @@
 // Pure coordinate math. No drawing, no state, no network.
 
 export const DEFAULT_PROJECTION = Object.freeze({
-  tileW: 64, tileH: 32, originX: 600, originY: 154,
-  cols: 18, rows: 18, heightPxPerUnit: 96,
+  tileW: 64, tileH: 32, originX: 600, originY: 174,
+  cols: 20, rows: 20, heightPxPerUnit: 96,
 });
 
 /** world {x, y, z?} -> logical screen {x, y} */
@@ -52,7 +52,7 @@ export function pointerToLogical(ev, canvas) {
   };
 }
 
-/** 324-cell round trip check (cols*rows) -> {pass, total, maxErrorPx} */
+/** cols*rows cell round trip check (20x20 = 400) -> {pass, total, maxErrorPx} */
 export function checkRoundTrip(g = DEFAULT_PROJECTION) {
   let maxErr = 0;
   let total = 0;

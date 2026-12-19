@@ -71,7 +71,7 @@ def main():
         "generatedAt": "2026-12-17",
         "generator": "tools/build_asset_manifest.py",
         "spec": {
-            "projection": "2:1 dimetric, 64x32 tiles, origin (600,154), 18x18, height 96px/unit",
+            "projection": "2:1 dimetric, 64x32 tiles, origin (600,174), 20x20, height 96px/unit",
             "actorCell": [256, 256],
             "footAnchor": [128, 243],
             "sitAnchor": [128, 190],

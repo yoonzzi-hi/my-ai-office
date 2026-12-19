@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19 15:21:25",
+ "generatedAt": "2026-12-19 22:21:46",
  "static": {
   "roomBase": {
    "size": [
@@ -13,18 +13,18 @@
     1200,
     800
    ],
-   "glassPx": 7988,
+   "glassPx": 10401,
    "bbox": [
-    378,
-    184,
-    986,
-    356
+    351,
+    192,
+    1049,
+    389
    ],
    "ok": true,
    "perWindow": {
-    "ceo": 3149,
-    "ai1": 2526,
-    "ai2": 2313
+    "ceo": 4111,
+    "ai1": 3271,
+    "ai2": 3019
    },
    "windows": 3
   },
@@ -46,8 +46,8 @@
    },
    "seats": 18,
    "actors": 8,
-   "mapVersion": "v9-p2c-002",
-   "catalogVersion": "v9-catalog-004",
+   "mapVersion": "v9-p2c-003",
+   "catalogVersion": "v9-catalog-005",
    "validation": {
     "ok": true,
     "errors": [],
@@ -65,7 +65,7 @@
    "order": 58,
    "cycles": [],
    "edges": 34,
-   "ambiguous": 55,
+   "ambiguous": 58,
    "frontParts": 50,
    "actors": 8
   },
@@ -244,7 +244,7 @@
    "detail": [
     {
      "ok": true,
-     "steps": 403,
+     "steps": 453,
      "actorId": "pickle",
      "seatId": "pantry_stool_1:seat_1",
      "floatingPx": 0,
@@ -259,7 +259,7 @@
     },
     {
      "ok": true,
-     "steps": 406,
+     "steps": 461,
      "actorId": "gpt",
      "seatId": "pantry_stool_2:seat_1",
      "floatingPx": 0,
@@ -274,7 +274,7 @@
     },
     {
      "ok": true,
-     "steps": 531,
+     "steps": 537,
      "actorId": "boss",
      "seatId": "garden_bench_1:seat_1",
      "floatingPx": 0,
@@ -289,7 +289,7 @@
     },
     {
      "ok": true,
-     "steps": 412,
+     "steps": 470,
      "actorId": "wife",
      "seatId": "garden_bench_2:seat_1",
      "floatingPx": 0,
@@ -304,7 +304,7 @@
     },
     {
      "ok": true,
-     "steps": 318,
+     "steps": 361,
      "actorId": "gemini",
      "seatId": "collab_table:seat_tl",
      "floatingPx": 0,
@@ -319,7 +319,7 @@
     },
     {
      "ok": true,
-     "steps": 276,
+     "steps": 103,
      "actorId": "claude",
      "seatId": "collab_table:seat_tr",
      "floatingPx": 0,
@@ -334,7 +334,7 @@
     },
     {
      "ok": true,
-     "steps": 172,
+     "steps": 247,
      "actorId": "grok",
      "seatId": "collab_table:seat_l",
      "floatingPx": 0,
@@ -349,7 +349,7 @@
     },
     {
      "ok": true,
-     "steps": 448,
+     "steps": 502,
      "actorId": "muse",
      "seatId": "collab_table:seat_bl",
      "floatingPx": 0,
@@ -367,7 +367,7 @@
   "backHome": [
    {
     "ok": true,
-    "steps": 69,
+    "steps": 52,
     "actorId": "boss",
     "seatId": "ceo_desk_1:seat_1",
     "floatingPx": 0,
@@ -382,7 +382,7 @@
    },
    {
     "ok": true,
-    "steps": 97,
+    "steps": 67,
     "actorId": "wife",
     "seatId": "ceo_desk_2:seat_1",
     "floatingPx": 0,
@@ -397,7 +397,7 @@
    },
    {
     "ok": true,
-    "steps": 80,
+    "steps": 86,
     "actorId": "pickle",
     "seatId": "ai_desk_1:seat_1",
     "floatingPx": 0,
@@ -412,7 +412,7 @@
    },
    {
     "ok": true,
-    "steps": 78,
+    "steps": 30,
     "actorId": "gpt",
     "seatId": "ai_desk_2:seat_1",
     "floatingPx": 0,
@@ -427,7 +427,7 @@
    },
    {
     "ok": true,
-    "steps": 38,
+    "steps": 79,
     "actorId": "gemini",
     "seatId": "ai_desk_3:seat_1",
     "floatingPx": 0,
@@ -442,7 +442,7 @@
    },
    {
     "ok": true,
-    "steps": 315,
+    "steps": 117,
     "actorId": "claude",
     "seatId": "ai_desk_4:seat_1",
     "floatingPx": 0,
@@ -457,7 +457,7 @@
    },
    {
     "ok": true,
-    "steps": 12,
+    "steps": 121,
     "actorId": "grok",
     "seatId": "ai_desk_5:seat_1",
     "floatingPx": 0,
@@ -472,7 +472,7 @@
    },
    {
     "ok": true,
-    "steps": 38,
+    "steps": 41,
     "actorId": "muse",
     "seatId": "ai_desk_6:seat_1",
     "floatingPx": 0,
@@ -500,29 +500,29 @@
   "weatherClip": {
    "rain": {
     "preset": "rain",
-    "changed": 1965,
+    "changed": 2244,
     "outsideMask": 0
    },
    "snow": {
     "preset": "snow",
-    "changed": 1473,
+    "changed": 1376,
     "outsideMask": 0
    }
   },
   "tint": {
-   "changedPixels": 7759,
+   "changedPixels": 9959,
    "changedOutsideMask": 0,
-   "lumaBefore": 97.6,
-   "lumaAfter": 63.6,
-   "ratio": 0.652,
-   "maskPx": 6720
+   "lumaBefore": 99.5,
+   "lumaAfter": 65,
+   "ratio": 0.653,
+   "maskPx": 8900
   },
   "luma": {
-   "am": 192.7,
-   "pm": 182.7,
-   "night": 121.5,
-   "rain": 175.6,
-   "snow": 197.1
+   "am": 185,
+   "pm": 175.5,
+   "night": 116.4,
+   "rain": 168.5,
+   "snow": 190.1
   },
   "shots": [
    "/workspace/work/v90/qa/p2c-new-office-desktop-am.png",
@@ -554,8 +554,8 @@
    },
    "seats": 18,
    "actors": 8,
-   "mapVersion": "v9-p2c-002",
-   "catalogVersion": "v9-catalog-004",
+   "mapVersion": "v9-p2c-003",
+   "catalogVersion": "v9-catalog-005",
    "validation": {
     "ok": true,
     "errors": [],
@@ -573,7 +573,7 @@
    "order": 58,
    "cycles": [],
    "edges": 34,
-   "ambiguous": 55,
+   "ambiguous": 58,
    "frontParts": 50,
    "actors": 8
   },
@@ -752,7 +752,7 @@
    "detail": [
     {
      "ok": true,
-     "steps": 403,
+     "steps": 453,
      "actorId": "pickle",
      "seatId": "pantry_stool_1:seat_1",
      "floatingPx": 0,
@@ -767,7 +767,7 @@
     },
     {
      "ok": true,
-     "steps": 406,
+     "steps": 461,
      "actorId": "gpt",
      "seatId": "pantry_stool_2:seat_1",
      "floatingPx": 0,
@@ -782,7 +782,7 @@
     },
     {
      "ok": true,
-     "steps": 531,
+     "steps": 537,
      "actorId": "boss",
      "seatId": "garden_bench_1:seat_1",
      "floatingPx": 0,
@@ -797,7 +797,7 @@
     },
     {
      "ok": true,
-     "steps": 412,
+     "steps": 470,
      "actorId": "wife",
      "seatId": "garden_bench_2:seat_1",
      "floatingPx": 0,
@@ -812,7 +812,7 @@
     },
     {
      "ok": true,
-     "steps": 318,
+     "steps": 361,
      "actorId": "gemini",
      "seatId": "collab_table:seat_tl",
      "floatingPx": 0,
@@ -827,7 +827,7 @@
     },
     {
      "ok": true,
-     "steps": 276,
+     "steps": 103,
      "actorId": "claude",
      "seatId": "collab_table:seat_tr",
      "floatingPx": 0,
@@ -842,7 +842,7 @@
     },
     {
      "ok": true,
-     "steps": 172,
+     "steps": 247,
      "actorId": "grok",
      "seatId": "collab_table:seat_l",
      "floatingPx": 0,
@@ -857,7 +857,7 @@
     },
     {
      "ok": true,
-     "steps": 448,
+     "steps": 502,
      "actorId": "muse",
      "seatId": "collab_table:seat_bl",
      "floatingPx": 0,
@@ -875,7 +875,7 @@
   "backHome": [
    {
     "ok": true,
-    "steps": 69,
+    "steps": 52,
     "actorId": "boss",
     "seatId": "ceo_desk_1:seat_1",
     "floatingPx": 0,
@@ -890,7 +890,7 @@
    },
    {
     "ok": true,
-    "steps": 97,
+    "steps": 67,
     "actorId": "wife",
     "seatId": "ceo_desk_2:seat_1",
     "floatingPx": 0,
@@ -905,7 +905,7 @@
    },
    {
     "ok": true,
-    "steps": 80,
+    "steps": 86,
     "actorId": "pickle",
     "seatId": "ai_desk_1:seat_1",
     "floatingPx": 0,
@@ -920,7 +920,7 @@
    },
    {
     "ok": true,
-    "steps": 78,
+    "steps": 30,
     "actorId": "gpt",
     "seatId": "ai_desk_2:seat_1",
     "floatingPx": 0,
@@ -935,7 +935,7 @@
    },
    {
     "ok": true,
-    "steps": 38,
+    "steps": 79,
     "actorId": "gemini",
     "seatId": "ai_desk_3:seat_1",
     "floatingPx": 0,
@@ -950,7 +950,7 @@
    },
    {
     "ok": true,
-    "steps": 315,
+    "steps": 117,
     "actorId": "claude",
     "seatId": "ai_desk_4:seat_1",
     "floatingPx": 0,
@@ -965,7 +965,7 @@
    },
    {
     "ok": true,
-    "steps": 12,
+    "steps": 121,
     "actorId": "grok",
     "seatId": "ai_desk_5:seat_1",
     "floatingPx": 0,
@@ -980,7 +980,7 @@
    },
    {
     "ok": true,
-    "steps": 38,
+    "steps": 41,
     "actorId": "muse",
     "seatId": "ai_desk_6:seat_1",
     "floatingPx": 0,
@@ -1008,29 +1008,29 @@
   "weatherClip": {
    "rain": {
     "preset": "rain",
-    "changed": 2106,
+    "changed": 2490,
     "outsideMask": 0
    },
    "snow": {
     "preset": "snow",
-    "changed": 1554,
+    "changed": 1445,
     "outsideMask": 0
    }
   },
   "tint": {
-   "changedPixels": 7464,
+   "changedPixels": 9739,
    "changedOutsideMask": 0,
-   "lumaBefore": 111.2,
-   "lumaAfter": 73.4,
-   "ratio": 0.66,
-   "maskPx": 6720
+   "lumaBefore": 109.9,
+   "lumaAfter": 71.9,
+   "ratio": 0.654,
+   "maskPx": 8900
   },
   "luma": {
-   "am": 193.3,
-   "pm": 183.2,
-   "night": 121.7,
-   "rain": 176.2,
-   "snow": 197.7
+   "am": 185.6,
+   "pm": 176.1,
+   "night": 116.7,
+   "rain": 169,
+   "snow": 190.8
   },
   "gesture": {
    "home": {

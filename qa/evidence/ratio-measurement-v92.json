@@ -34,17 +34,17 @@
    "aspectWperH": 1.5334
   },
   "roomBase": {
-   "x0": 138,
-   "x1": 1053,
-   "y0": 110,
-   "y1": 620,
-   "w": 916,
-   "h": 511,
-   "aspectWperH": 1.7926
+   "x0": 74,
+   "x1": 1126,
+   "y0": 107,
+   "y1": 693,
+   "w": 1053,
+   "h": 587,
+   "aspectWperH": 1.7939
   },
-  "aspectChangePct": 16.9,
-  "widthScale": 0.6236,
-  "heightScale": 0.5334,
+  "aspectChangePct": 17.0,
+  "widthScale": 0.7168,
+  "heightScale": 0.6127,
   "heightVsWidthPct": -14.5
  },
  "isoAxisSlopes": {
@@ -53,34 +53,38 @@
    "aiRightBack": 0.583
   },
   "roomBase": {
-   "aiLeftBack": -0.5057,
-   "aiRightBack": 0.5005
+   "aiLeftBack": -0.5075,
+   "aiRightBack": 0.5017
   },
-  "leftRatio": 0.8634,
-  "rightRatio": 0.8585,
-  "meanRatio": 0.8609,
-  "meanSlopeReductionPct": 13.9
+  "leftRatio": 0.8665,
+  "rightRatio": 0.8605,
+  "meanRatio": 0.8635,
+  "meanSlopeReductionPct": 13.6
  },
  "homography": {
-  "K_zoomOut": 1.06,
+  "S_v1ToFinal": 1.0832791151594015,
+  "translateFinalPx": [
+   5.416395575796969,
+   39.53968770331812
+  ],
   "jacobianAt": {
    "ceoRoom": {
     "atSource": [
      430,
      330
     ],
-    "xScale": 0.624,
-    "yScale": 0.534,
+    "xScale": 0.7166,
+    "yScale": 0.6131,
     "yOverX": 0.8557,
     "verticalSqueezePct": 14.4,
     "jacobian": [
      [
-      0.624,
+      0.7166,
       0.0
      ],
      [
-      0.0007,
-      0.534
+      0.0008,
+      0.6131
      ]
     ]
    },
@@ -89,18 +93,18 @@
      760,
      500
     ],
-    "xScale": 0.624,
-    "yScale": 0.534,
+    "xScale": 0.7166,
+    "yScale": 0.6131,
     "yOverX": 0.8557,
     "verticalSqueezePct": 14.4,
     "jacobian": [
      [
-      0.624,
+      0.7166,
       0.0
      ],
      [
-      0.0007,
-      0.534
+      0.0008,
+      0.6131
      ]
     ]
    },
@@ -109,18 +113,18 @@
      1050,
      500
     ],
-    "xScale": 0.624,
-    "yScale": 0.534,
+    "xScale": 0.7166,
+    "yScale": 0.6131,
     "yOverX": 0.8557,
     "verticalSqueezePct": 14.4,
     "jacobian": [
      [
-      0.624,
+      0.7166,
       0.0
      ],
      [
-      0.0007,
-      0.534
+      0.0008,
+      0.6131
      ]
     ]
    },
@@ -129,18 +133,18 @@
      770,
      860
     ],
-    "xScale": 0.624,
-    "yScale": 0.534,
+    "xScale": 0.7166,
+    "yScale": 0.6131,
     "yOverX": 0.8557,
     "verticalSqueezePct": 14.4,
     "jacobian": [
      [
-      0.624,
+      0.7166,
       0.0
      ],
      [
-      0.0007,
-      0.534
+      0.0008,
+      0.6131
      ]
     ]
    }

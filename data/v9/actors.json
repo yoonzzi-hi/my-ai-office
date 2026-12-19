@@ -1,18 +1,18 @@
 {
  "schemaVersion": 1,
- "actorsVersion": "v9-actors-003",
+ "actorsVersion": "v9-actors-004",
  "cell": [
   256,
   256
  ],
- "scaleNote": "0.55 logical px per source px (256 cell ≈ 141 px sprite)",
+ "scaleNote": "0.39 logical px per source px (256 cell ≈ 100 px sprite) — 20x20 1차 생성본 가구 비율",
  "actors": [
   {
    "id": "boss",
    "displayName": "윤찌",
    "role": "대표",
    "portrait": "assets/v9/actors/boss/idle.png",
-   "scale": 0.34,
+   "scale": 0.39,
    "mirrorPolicy": "explicit",
    "poses": {
     "idle": {
@@ -81,7 +81,7 @@
    "displayName": "은진",
    "role": "와이프",
    "portrait": "assets/v9/actors/wife/idle.png",
-   "scale": 0.34,
+   "scale": 0.39,
    "mirrorPolicy": "explicit",
    "poses": {
     "idle": {
@@ -150,7 +150,7 @@
    "displayName": "피클",
    "role": "비서 · 총괄",
    "portrait": "assets/v9/actors/pickle/idle.png",
-   "scale": 0.34,
+   "scale": 0.39,
    "mirrorPolicy": "explicit",
    "poses": {
     "idle": {
@@ -219,7 +219,7 @@
    "displayName": "GPT",
    "role": "기획·글쓰기",
    "portrait": "assets/v9/actors/gpt/idle.png",
-   "scale": 0.34,
+   "scale": 0.39,
    "mirrorPolicy": "explicit",
    "poses": {
     "idle": {
@@ -288,7 +288,7 @@
    "displayName": "제미나이",
    "role": "조사·요약",
    "portrait": "assets/v9/actors/gemini/idle.png",
-   "scale": 0.34,
+   "scale": 0.39,
    "mirrorPolicy": "explicit",
    "poses": {
     "idle": {
@@ -357,7 +357,7 @@
    "displayName": "클로드",
    "role": "검토·구조화",
    "portrait": "assets/v9/actors/claude/idle.png",
-   "scale": 0.34,
+   "scale": 0.39,
    "mirrorPolicy": "explicit",
    "poses": {
     "idle": {
@@ -426,7 +426,7 @@
    "displayName": "그록",
    "role": "정보·분석",
    "portrait": "assets/v9/actors/grok/idle.png",
-   "scale": 0.34,
+   "scale": 0.39,
    "mirrorPolicy": "explicit",
    "poses": {
     "idle": {
@@ -495,7 +495,7 @@
    "displayName": "뮤즈",
    "role": "부총괄",
    "portrait": "assets/v9/actors/muse/idle.png",
-   "scale": 0.34,
+   "scale": 0.39,
    "mirrorPolicy": "explicit",
    "poses": {
     "idle": {

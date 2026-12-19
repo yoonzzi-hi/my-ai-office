@@ -49,6 +49,10 @@ export function validateWorld(map, catalog, actors, env, imgInfo) {
   const warnings = [];
   const need = (cond, msg) => { if (!cond) errors.push(msg); };
 
+  // 격자 크기는 map.json 이 기준(gridCols/gridRows · projection.cols/rows — 20x20 확장)
+  const GRID_COLS = 20, GRID_ROWS = 20;
+  const GRID_ORIGIN = [600, 174];
+
   need(map.schemaVersion === 1, 'map.schemaVersion must be 1');
   need(catalog.schemaVersion === 1, 'catalog.schemaVersion must be 1');
   need(actors.schemaVersion === 1, 'actors.schemaVersion must be 1');
@@ -56,8 +60,11 @@ export function validateWorld(map, catalog, actors, env, imgInfo) {
 
   const p = map.projection || {};
   need(p.tileW === 64 && p.tileH === 32, 'projection tile must be 64x32');
-  need(p.originX === 600 && p.originY === 154, 'projection origin must be (600,154)');
-  need(p.cols === 18 && p.rows === 18, 'projection grid must be 18x18');
+  need(p.originX === GRID_ORIGIN[0] && p.originY === GRID_ORIGIN[1], `projection origin must be (${GRID_ORIGIN[0]},${GRID_ORIGIN[1]})`);
+  need(p.cols === GRID_COLS && p.rows === GRID_ROWS, `projection grid must be ${GRID_COLS}x${GRID_ROWS}`);
+  if (map.gridCols != null || map.gridRows != null) {
+    need(map.gridCols === p.cols && map.gridRows === p.rows, 'map.gridCols/gridRows must match projection cols/rows');
+  }
   need(p.heightPxPerUnit === 96, 'heightPxPerUnit must be 96');
 
   const defIds = new Set();

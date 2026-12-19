@@ -1,6 +1,6 @@
 {
  "url": "http://127.0.0.1:8163/index.html",
- "checkedAt": "2026-12-19 15:18:15",
+ "checkedAt": "2026-12-19 22:22:29",
  "desktop": {
   "viewport": {
    "width": 1280,
@@ -10,7 +10,7 @@
   "mobile": false,
   "boot": {
    "actors": 8,
-   "seated": 7,
+   "seated": 6,
    "fps": 60
   },
   "initial": {
@@ -86,8 +86,8 @@
    "gap": {
     "top": 0,
     "bottom": 0,
-    "left": 45.4,
-    "right": 45.4
+    "left": 42.5,
+    "right": 42.5
    },
    "stage": [
     90,
@@ -107,32 +107,32 @@
    },
    "selected": null,
    "canvas": [
-    74.5,
-    -133.9,
-    1131,
-    754.5
+    64.8,
+    -140.4,
+    1150.4,
+    767.5
    ],
    "inner": [
-    74.5,
-    -133.9,
-    1131,
-    754.5
+    64.8,
+    -140.4,
+    1150.4,
+    767.5
    ],
    "sheet": false,
    "transform": "translate3d(0px, 0px, 0px) scale(1.6)"
   },
   "tapZoomed": {
-   "actor": "gpt",
+   "actor": "pickle",
    "point": [
-    854.3,
-    134.3
+    795.4,
+    123.0
    ],
-   "selected": "gpt",
-   "sheet": true,
+   "selected": "pickle",
+   "sheet": false,
    "pass": true
   },
   "dragNoSelect": {
-   "actor": "gpt",
+   "actor": "pickle",
    "selected": null,
    "sheet": false,
    "pass": true
@@ -270,19 +270,19 @@
      ],
      "px": [
       [
-       155,
-       119,
-       99
+       79,
+       70,
+       78
       ],
       [
-       154,
-       118,
-       98
+       77,
+       68,
+       77
       ],
       [
-       155,
-       118,
-       99
+       78,
+       68,
+       78
       ]
      ],
      "beige": [
@@ -297,8 +297,8 @@
    "tapAfterVerticalPan": {
     "actor": "pickle",
     "point": [
-     721.8,
-     254.9
+     737.1,
+     266.3
     ],
     "selected": "pickle",
     "pan": {
@@ -407,7 +407,7 @@
    },
    "gridRoundTrip": {
     "pass": true,
-    "total": 324,
+    "total": 400,
     "maxErrorPx": 0
    },
    "occupancy": {
@@ -444,7 +444,7 @@
   "mobile": true,
   "boot": {
    "actors": 8,
-   "seated": 7,
+   "seated": 6,
    "fps": 60
   },
   "initial": {
@@ -541,16 +541,16 @@
    },
    "selected": null,
    "canvas": [
-    -221.3,
-    -102.6,
-    832.5,
-    555.5
+    -229.2,
+    -108.1,
+    848.3,
+    566.1
    ],
    "inner": [
-    -221.3,
-    -102.6,
-    832.5,
-    555.5
+    -229.2,
+    -108.1,
+    848.3,
+    566.1
    ],
    "sheet": false,
    "transform": "translate3d(0px, -12.64px, 0px) scale(1.6)"
@@ -558,8 +558,8 @@
   "tapZoomed": {
    "actor": "claude",
    "point": [
-    168.4,
-    133.0
+    325.2,
+    144.6
    ],
    "selected": "claude",
    "sheet": true,
@@ -634,11 +634,7 @@
    "coversOut": true,
    "zoomIn": 1,
    "coversIn": true,
-   "tapAfterPinch": {
-    "actor": "claude",
-    "selected": "claude",
-    "pass": true
-   },
+   "tapAfterPinch": null,
    "pass": true
   },
   "resetAfterPinch": 1,
@@ -718,19 +714,19 @@
      ],
      "px": [
       [
-       154,
-       117,
-       98
+       78,
+       68,
+       77
       ],
       [
-       153,
-       117,
-       97
+       77,
+       68,
+       76
       ],
       [
-       153,
-       117,
-       97
+       77,
+       68,
+       76
       ]
      ],
      "beige": [
@@ -745,8 +741,8 @@
    "tapAfterVerticalPan": {
     "actor": "pickle",
     "point": [
-     255.3,
-     213.7
+     266.6,
+     222.0
     ],
     "selected": "pickle",
     "pan": {
@@ -855,7 +851,7 @@
    },
    "gridRoundTrip": {
     "pass": true,
-    "total": 324,
+    "total": 400,
     "maxErrorPx": 0
    },
    "occupancy": {

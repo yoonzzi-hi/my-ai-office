@@ -5,7 +5,7 @@
     1536,
     1024
   ],
-  "method": "2:1 slope-fit affine(원본 iso 축 −0.5857/+0.5830 → ±0.500) + 18x18 격자 fit(등배 0.9→0.915) + 중앙 1/1.06 축소",
+  "method": "2:1 slope-fit affine(원본 iso 축 −0.5857/+0.5830 → ±0.500) + 20x20 격자 fit(v1 중앙 기준 S=1.0833 확대 + (5.42,39.54) 이동) + 원점 (600,154)→(600,174)",
   "homographySourceToV1": [
     [
       0.66149081,
@@ -23,7 +23,23 @@
       1.0
     ]
   ],
-  "scaleAbout600_400": 0.9433962264150942,
+  "scaleAbout600_400": 1.0832791151594015,
+  "translateFinalPx": [
+    5.416395575796969,
+    39.53968770331812
+  ],
+  "grid": {
+    "cols": 20,
+    "rows": 20,
+    "origin": [
+      600,
+      174
+    ],
+    "tile": [
+      64,
+      32
+    ]
+  },
   "output": "assets/v9/room-base.png",
   "outputSize": [
     1200,
@@ -35,13 +51,13 @@
     "sourceAiLeftBack": -0.5857,
     "sourceAiRightBack": 0.583
   },
-  "note": "v1 좌표에서 AI 사무실 좌·우 뒷벽 바닥선 기울기 ±0.50 확인. 최종 room-base.png 는 균일 축소라 기울기 유지.",
+  "note": "v1 좌표에서 AI 사무실 좌·우 뒷벽 바닥선 기울기 ±0.50 확인. 최종 room-base.png 는 균일 확대(S)+이동이라 기울기 유지(최종 실측 −0.5075 / +0.5017).",
   "seats": [
     {
       "seat": "ai_desk_1:seat_1",
       "defId": "desk-ai-1",
-      "x": 7.03,
-      "y": 2.83,
+      "x": 7.63,
+      "y": 2.64,
       "anchorPx": [
         742.4,
         306.6
@@ -50,8 +66,8 @@
     {
       "seat": "ai_desk_2:seat_1",
       "defId": "desk-ai-2",
-      "x": 9.2,
-      "y": 2.32,
+      "x": 10.12,
+      "y": 2.05,
       "anchorPx": [
         833.4,
         334.6
@@ -60,8 +76,8 @@
     {
       "seat": "ai_desk_3:seat_1",
       "defId": "desk-ai-3",
-      "x": 11.43,
-      "y": 2.27,
+      "x": 12.68,
+      "y": 2.0,
       "anchorPx": [
         910.4,
         371.6
@@ -70,8 +86,8 @@
     {
       "seat": "ai_desk_4:seat_1",
       "defId": "desk-ai-4",
-      "x": 9.45,
-      "y": 4.66,
+      "x": 10.41,
+      "y": 4.74,
       "anchorPx": [
         762.4,
         378.6
@@ -80,8 +96,8 @@
     {
       "seat": "ai_desk_5:seat_1",
       "defId": "desk-ai-5",
-      "x": 11.54,
-      "y": 4.34,
+      "x": 12.81,
+      "y": 4.37,
       "anchorPx": [
         844.4,
         408.6
@@ -90,8 +106,8 @@
     {
       "seat": "ai_desk_6:seat_1",
       "defId": "desk-ai-6",
-      "x": 13.75,
-      "y": 2.42,
+      "x": 15.35,
+      "y": 2.17,
       "anchorPx": [
         984.4,
         413.6
@@ -100,74 +116,74 @@
     {
       "seat": "ceo_desk_1:seat_1",
       "defId": "desk-ceo-1",
-      "x": 2.49,
-      "y": 3.54
+      "x": 2.42,
+      "y": 3.45
     },
     {
       "seat": "ceo_desk_2:seat_1",
       "defId": "desk-ceo-2",
-      "x": 2.2,
-      "y": 7.08
+      "x": 2.08,
+      "y": 7.52
     },
     {
       "seat": "collab_table:seat_tl",
       "defId": "collab-table",
-      "x": 5.883254716981132,
-      "y": 7.345518867924529
+      "x": 6.310975113858163,
+      "y": 7.820795380611582
     },
     {
       "seat": "collab_table:seat_tr",
       "defId": "collab-table",
-      "x": 7.121462264150944,
-      "y": 6.461084905660378
+      "x": 7.73277895250488,
+      "y": 6.805221210149643
     },
     {
       "seat": "collab_table:seat_l",
       "defId": "collab-table",
-      "x": 7.150943396226415,
-      "y": 8.554245283018869
+      "x": 7.76663142485361,
+      "y": 9.208746746909565
     },
     {
       "seat": "collab_table:seat_r",
       "defId": "collab-table",
-      "x": 8.418632075471699,
-      "y": 6.461084905660378
+      "x": 9.222287735849054,
+      "y": 6.805221210149643
     },
     {
       "seat": "collab_table:seat_bl",
       "defId": "collab-table",
-      "x": 8.507075471698114,
-      "y": 8.495283018867925
+      "x": 9.32384515289525,
+      "y": 9.141041802212102
     },
     {
       "seat": "collab_table:seat_br",
       "defId": "collab-table",
-      "x": 9.47995283018868,
-      "y": 7.758254716981133
+      "x": 10.440976740403382,
+      "y": 8.29472999349382
     },
     {
       "seat": "pantry_stool_1:seat_1",
       "defId": "pantry-stool-1",
-      "x": 5.15,
-      "y": 14.75
+      "x": 5.46,
+      "y": 16.32
     },
     {
       "seat": "pantry_stool_2:seat_1",
       "defId": "pantry-stool-2",
-      "x": 5.68,
-      "y": 14.21
+      "x": 6.07,
+      "y": 15.71
     },
     {
       "seat": "garden_bench_1:seat_1",
       "defId": "garden-bench-1",
-      "x": 10.22,
-      "y": 15.39
+      "x": 11.29,
+      "y": 17.06
     },
     {
       "seat": "garden_bench_2:seat_1",
       "defId": "garden-bench-2",
-      "x": 14.26,
-      "y": 11.35
+      "x": 15.93,
+      "y": 12.42
     }
   ]
 }
