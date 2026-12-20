@@ -1,11 +1,11 @@
 {
  "mode": "live",
- "build": "6cf835d034",
- "ts": "2026-12-20 21:54:42",
+ "build": "b0bd09a723",
+ "ts": "2026-12-20 22:53:20",
  "http": {
-  "manifestBuild": "6cf835d034",
+  "manifestBuild": "b0bd09a723",
   "manifestFiles": 119,
-  "swBuild": "6cf835d034",
+  "swBuild": "b0bd09a723",
   "buildMatch": true,
   "catalogVersion": "v9-catalog-010",
   "rendererRule": true
@@ -22,7 +22,7 @@
   "info": {
    "catalogVersion": "v9-catalog-010",
    "mapVersion": "v9-p2c-003",
-   "actorsVersion": "v9-actors-012",
+   "actorsVersion": "v9-actors-013",
    "validationOK": true
   },
   "modesDesks": {
@@ -235,8 +235,8 @@
    "frame": 0
   },
   "served": {
-   "build": "6cf835d034",
-   "manifestBuild": "6cf835d034",
+   "build": "b0bd09a723",
+   "manifestBuild": "b0bd09a723",
    "manifestFiles": 119,
    "catalogVersion": "v9-catalog-010",
    "deskOrder": [
@@ -268,7 +268,7 @@
    "rendererRule": true,
    "officeChairCover": true,
    "cacheKeys": [
-    "my-ai-office-pwa-v9-6cf835d034"
+    "my-ai-office-pwa-v9-b0bd09a723"
    ]
   },
   "modesMeeting": {
@@ -541,11 +541,11 @@
    "height": 844
   },
   "dpr": 2,
-  "autoSteps": 292,
+  "autoSteps": 291,
   "info": {
    "catalogVersion": "v9-catalog-010",
    "mapVersion": "v9-p2c-003",
-   "actorsVersion": "v9-actors-012",
+   "actorsVersion": "v9-actors-013",
    "validationOK": true
   },
   "modesDesks": {
@@ -758,8 +758,8 @@
    "frame": 0
   },
   "served": {
-   "build": "6cf835d034",
-   "manifestBuild": "6cf835d034",
+   "build": "b0bd09a723",
+   "manifestBuild": "b0bd09a723",
    "manifestFiles": 119,
    "catalogVersion": "v9-catalog-010",
    "deskOrder": [
@@ -791,7 +791,7 @@
    "rendererRule": true,
    "officeChairCover": true,
    "cacheKeys": [
-    "my-ai-office-pwa-v9-6cf835d034"
+    "my-ai-office-pwa-v9-b0bd09a723"
    ]
   },
   "modesMeeting": {
