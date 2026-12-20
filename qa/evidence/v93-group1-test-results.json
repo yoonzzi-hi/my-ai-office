@@ -1,10 +1,10 @@
 {
  "mode": "local",
- "build": "6cf835d034",
- "ts": "2026-12-20 21:45:16",
+ "build": "b0bd09a723",
+ "ts": "2026-12-20 22:42:01",
  "static": {
   "actors": {
-   "version": "v9-actors-012",
+   "version": "v9-actors-013",
    "gpt": {
     "idle": {
      "src": "assets/v9/actors/gpt/idle.png",
@@ -1359,8 +1359,8 @@
    }
   },
   "sw": {
-   "build": "6cf835d034",
-   "manifestBuild": "6cf835d034",
+   "build": "b0bd09a723",
+   "manifestBuild": "b0bd09a723",
    "match": true,
    "fileCount": 119,
    "hasAllGroup": true,
@@ -1390,14 +1390,14 @@
    },
    "seats": 18,
    "actors": 8,
-   "actorsVersion": "v9-actors-012",
+   "actorsVersion": "v9-actors-013",
    "validation": {
     "ok": true,
     "errors": [],
     "warnings": []
    }
   },
-  "autoSteps": 270,
+  "autoSteps": 271,
   "seated": 8,
   "seatChecks4": {
    "pickle": {
@@ -1871,43 +1871,43 @@
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.11,
-      "clock": 5.017,
+      "t": 0.09,
+      "clock": 5,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.31,
-      "clock": 5.217,
+      "t": 0.29,
+      "clock": 5.2,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.49,
-      "clock": 5.4,
+      "t": 0.51,
+      "clock": 5.417,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.71,
-      "clock": 5.617,
+      "t": 0.69,
+      "clock": 5.6,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.91,
-      "clock": 5.817,
+      "t": 0.89,
+      "clock": 5.8,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.11,
-      "clock": 6.017,
+      "t": 1.09,
+      "clock": 6,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/pickle/sit.png"
@@ -2010,7 +2010,7 @@
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 0.7,
+      "t": 0.69,
       "clock": 8.017,
       "frame": 0,
       "want": 0,
@@ -2018,7 +2018,7 @@
      },
      {
       "t": 0.9,
-      "clock": 8.216,
+      "clock": 8.217,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gpt/sit.png"
@@ -2032,28 +2032,28 @@
      },
      {
       "t": 1.3,
-      "clock": 8.616,
+      "clock": 8.617,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
       "t": 1.5,
-      "clock": 8.816,
+      "clock": 8.817,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
       "t": 1.7,
-      "clock": 9.017,
+      "clock": 9.016,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
       "t": 1.9,
-      "clock": 9.216,
+      "clock": 9.217,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gpt/sit.png"
@@ -2115,7 +2115,7 @@
      },
      {
       "t": 0.28,
-      "clock": 10.016,
+      "clock": 10.017,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gemini/sit.png"
@@ -2129,7 +2129,7 @@
      },
      {
       "t": 0.68,
-      "clock": 10.416,
+      "clock": 10.417,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/gemini/sit.png"
@@ -2316,7 +2316,7 @@
      2,
      3
     ],
-    "seconds": 2.41
+    "seconds": 2.42
    }
   },
   "leaveAll": {
@@ -3442,14 +3442,14 @@
    },
    "seats": 18,
    "actors": 8,
-   "actorsVersion": "v9-actors-012",
+   "actorsVersion": "v9-actors-013",
    "validation": {
     "ok": true,
     "errors": [],
     "warnings": []
    }
   },
-  "autoSteps": 272,
+  "autoSteps": 268,
   "seated": 8,
   "seatChecks4": {
    "pickle": {
@@ -3916,91 +3916,91 @@
     ],
     "changes": [
      {
-      "t": 0,
+      "t": 0.01,
       "clock": 4.917,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.08,
+      "t": 0.09,
       "clock": 5,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.28,
+      "t": 0.29,
       "clock": 5.2,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.48,
+      "t": 0.49,
       "clock": 5.4,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.7,
-      "clock": 5.617,
+      "t": 0.69,
+      "clock": 5.6,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.9,
-      "clock": 5.817,
+      "t": 0.89,
+      "clock": 5.8,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.08,
-      "clock": 6,
+      "t": 1.11,
+      "clock": 6.017,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.3,
+      "t": 1.31,
       "clock": 6.217,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.5,
-      "clock": 6.417,
+      "t": 1.49,
+      "clock": 6.4,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.7,
-      "clock": 6.617,
+      "t": 1.69,
+      "clock": 6.6,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.9,
+      "t": 1.91,
       "clock": 6.817,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 2.1,
+      "t": 2.11,
       "clock": 7.017,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 2.3,
+      "t": 2.31,
       "clock": 7.217,
       "frame": 0,
       "want": 0,
@@ -4014,7 +4014,7 @@
      2,
      3
     ],
-    "seconds": 2.4
+    "seconds": 2.41
    },
    "gpt": {
     "seq": [
@@ -4119,7 +4119,7 @@
      },
      {
       "t": 2.3,
-      "clock": 9.617,
+      "clock": 9.616,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/gpt/sit.png"
@@ -4167,7 +4167,7 @@
      },
      {
       "t": 0.28,
-      "clock": 10.017,
+      "clock": 10.016,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gemini/sit.png"
