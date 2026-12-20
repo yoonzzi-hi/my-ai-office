@@ -1,0 +1,138 @@
+{
+ "generatedFrom": "tools/verify_desk_armrest.py",
+ "build": "c05651059e",
+ "manifestBuild": "c05651059e",
+ "manifestFiles": 97,
+ "swMatch": true,
+ "desks": {
+  "desk-ai-1": {
+   "defId": "desk-ai-1",
+   "size": [
+    92,
+    85
+   ],
+   "hookZonePx": 48,
+   "hookFgPx": 33,
+   "deskArmLeakPx": 0,
+   "chairBackHookPx": 48,
+   "deskComponents": [
+    3742
+   ],
+   "smallStrays": 0,
+   "pass": true
+  },
+  "desk-ai-2": {
+   "defId": "desk-ai-2",
+   "size": [
+    92,
+    84
+   ],
+   "hookZonePx": 46,
+   "hookFgPx": 37,
+   "deskArmLeakPx": 0,
+   "chairBackHookPx": 46,
+   "deskComponents": [
+    3726
+   ],
+   "smallStrays": 0,
+   "pass": true
+  },
+  "desk-ai-3": {
+   "defId": "desk-ai-3",
+   "size": [
+    92,
+    82
+   ],
+   "hookZonePx": 36,
+   "hookFgPx": 29,
+   "deskArmLeakPx": 0,
+   "chairBackHookPx": 36,
+   "deskComponents": [
+    3884
+   ],
+   "smallStrays": 0,
+   "pass": true
+  },
+  "desk-ai-4": {
+   "defId": "desk-ai-4",
+   "size": [
+    91,
+    87
+   ],
+   "hookZonePx": 35,
+   "hookFgPx": 32,
+   "deskArmLeakPx": 0,
+   "chairBackHookPx": 35,
+   "deskComponents": [
+    3837
+   ],
+   "smallStrays": 0,
+   "pass": true
+  },
+  "desk-ai-5": {
+   "defId": "desk-ai-5",
+   "size": [
+    95,
+    90
+   ],
+   "hookZonePx": 99,
+   "hookFgPx": 94,
+   "deskArmLeakPx": 0,
+   "chairBackHookPx": 99,
+   "deskComponents": [
+    4036
+   ],
+   "smallStrays": 0,
+   "pass": true
+  },
+  "desk-ai-6": {
+   "defId": "desk-ai-6",
+   "size": [
+    92,
+    87
+   ],
+   "hookZonePx": 39,
+   "hookFgPx": 36,
+   "deskArmLeakPx": 0,
+   "chairBackHookPx": 39,
+   "deskComponents": [
+    3970
+   ],
+   "smallStrays": 0,
+   "pass": true
+  },
+  "desk-ceo-1": {
+   "defId": "desk-ceo-1",
+   "size": [
+    152,
+    102
+   ],
+   "hookZonePx": 139,
+   "hookFgPx": 139,
+   "deskArmLeakPx": 0,
+   "chairBackHookPx": 139,
+   "deskComponents": [
+    8414
+   ],
+   "smallStrays": 0,
+   "pass": true
+  },
+  "desk-ceo-2": {
+   "defId": "desk-ceo-2",
+   "size": [
+    149,
+    101
+   ],
+   "hookZonePx": 109,
+   "hookFgPx": 109,
+   "deskArmLeakPx": 0,
+   "chairBackHookPx": 109,
+   "deskComponents": [
+    7606
+   ],
+   "smallStrays": 0,
+   "pass": true
+  }
+ },
+ "ok": true
+}

@@ -139,7 +139,7 @@ class PartBuilder:
         self.parts = {}
 
     def add(self, def_id, part_id, crop_v1, mask_v1, anchor_v1, inst_xy, role=None, localOrder=30, bounds=None,
-            emissive=None, note=None, coversSlots=None):
+            emissive=None, note=None, coversSlots=None, crop_add=None, crop_remove=None):
         x0, y0, x1, y1 = crop_v1
         fx0, fy0 = v1_to_final_xy(x0, y0)
         fx1, fy1 = v1_to_final_xy(x1, y1)
@@ -154,6 +154,11 @@ class PartBuilder:
         sy = (fy1 - fy0) / float(y1 - y0)
         M = np.array([[sx, 0, -x0 * sx], [0, sy, -y0 * sy]], dtype=float)
         mask = cv2.warpAffine(mask_v1, M, (w, h), flags=cv2.INTER_LINEAR)
+        # (2026-12-20) crop(final px) 좌표 픽셀 단위 보정 — 의자 팔걸이 훅을 의자 파츠로 / desk 파츠에서 제거
+        if crop_add is not None:
+            mask = cv2.bitwise_or(mask, crop_add)
+        if crop_remove is not None:
+            mask = cv2.bitwise_and(mask, cv2.bitwise_not(crop_remove))
         rgba = cv2.cvtColor(crop, cv2.COLOR_RGB2RGBA)
         rgba[..., 3] = mask
         d = os.path.join(FURN, def_id)
@@ -203,17 +208,72 @@ def color_masks(v1):
     return im, R, G, B, green
 
 
+def crop_final_box(crop_v1):
+    x0, y0, x1, y1 = crop_v1
+    fx0, fy0 = v1_to_final_xy(x0, y0)
+    fx1, fy1 = v1_to_final_xy(x1, y1)
+    fx0, fy0, fx1, fy1 = int(math.floor(fx0)), int(math.floor(fy0)), int(math.ceil(fx1)), int(math.ceil(fy1))
+    fx0, fy0 = max(0, fx0), max(0, fy0)
+    fx1, fy1 = min(W, fx1), min(H, fy1)
+    return fx0, fy0, fx1, fy1
+
+
+def arm_spans_crop_mask(crop_v1, spans):
+    """(2026-12-20) 의자 왼쪽 팔걸이 훅 픽셀 마스크 (파츠 crop 의 final px 기준, spans = (y, x0, x1) 포함 범위).
+
+    AI·대표실 책상의 의자 팔걸이 훅은 chair_poly 밖(= 왼쪽)으로 튀어나와 있어 desk 파츠에 섞였고,
+    desk 파츠는 착석 배우보다 뒤(나중)에 그려지므로 팔걸이 조각이 캐릭터 손·팔 위로 보였다.
+    이 픽셀들은 desk 에서 빼고 chair 파츠(등받이 — 배우 뒤 레이어)로 귀속시킨다.
+    """
+    fx0, fy0, fx1, fy1 = crop_final_box(crop_v1)
+    w, h = fx1 - fx0, fy1 - fy0
+    m = np.zeros((h, w), np.uint8)
+    for (yy, xa, xb) in spans:
+        if 0 <= yy < h:
+            m[yy, max(0, xa):min(w, xb + 1)] = 255
+    return m
+
+
+def drop_small_components(mask, min_area=400):
+    """desk 마스크에서 본체와 떨어진 작은 잔여 조각(이웃 가구·바닥 반점)을 제거한다."""
+    n, lab, stats, _ = cv2.connectedComponentsWithStats((mask > 16).astype(np.uint8), 8)
+    out = np.zeros_like(mask)
+    for i in range(1, n):
+        if stats[i, cv2.CC_STAT_AREA] >= min_area:
+            out[lab == i] = mask[lab == i]
+    return out
+
+
 # ======================================================================
 #  LAYOUT  (all distances in v1 px unless noted)
 # ======================================================================
 
 # --- AI 책상 6세트: (defId, crop bbox, (cx,cy) 좌석 바닥 기준 px)
 AI_DESKS = [('desk-ai-1', (679.4, 266.6, 763.4, 344.6), (742.4, 306.6)), ('desk-ai-2', (769.4, 294.6, 853.4, 371.6), (833.4, 334.6)), ('desk-ai-3', (849.4, 331.6, 933.4, 406.6), (910.4, 371.6)), ('desk-ai-4', (700.4, 339.6, 783.4, 419.6), (762.4, 378.6)), ('desk-ai-5', (783.4, 368.6, 870.4, 450.6), (844.4, 408.6)), ('desk-ai-6', (919.4, 373.6, 1003.4, 452.6), (984.4, 413.6))]
+# (2026-12-20) 의자 왼쪽 팔걸이 훅 — 파츠 crop(final px) 기준 (y, x0, x1) 포함 범위.
+#  chair_poly 왼쪽 밖으로 튀어나와 desk 파츠에 섞이던 픽셀을 chair-back(배우 뒤)으로 옮긴다.
+AI_DESK_ARM_SPANS = {
+    'desk-ai-1': [(16, 44, 52), (17, 43, 52), (18, 43, 52), (19, 43, 52), (20, 44, 52)],
+    'desk-ai-2': [(16, 48, 53), (17, 45, 53), (18, 43, 53), (19, 44, 53), (20, 44, 53)],
+    'desk-ai-3': [(15, 47, 52), (16, 44, 52), (17, 42, 52), (18, 43, 52)],
+    'desk-ai-4': [(18, 46, 50), (19, 43, 50), (20, 41, 50), (21, 41, 50), (22, 41, 42)],
+    'desk-ai-5': [(12, 52, 52), (13, 52, 52), (14, 51, 52), (15, 50, 52), (16, 50, 52), (17, 49, 52),
+                  (18, 44, 52), (19, 41, 52), (20, 40, 52), (21, 40, 52), (22, 40, 52), (23, 48, 52),
+                  (24, 48, 52), (25, 48, 52), (26, 49, 52), (27, 49, 52), (28, 51, 52)],
+    'desk-ai-6': [(19, 46, 52), (20, 45, 52), (21, 43, 52), (22, 43, 52), (23, 44, 47)],
+}
 # chair poly relative to bbox (w,h): (rx0,ry0,rx1,ry1) in fraction of w for x, px for y
 CHAIR_REL = {"fx0": 0.56, "fx1": 0.92, "y1": 46, "seatLine": 32}
 
 # --- 대표실 책상 2세트
 CEO_DESKS = [('desk-ceo-1', (458.4, 189.6, 598.4, 282.6), (564.4, 241.6), [(70, 2), (132, 2), (136, 28), (131, 56), (104, 56), (93, 40), (70, 28)], 36), ('desk-ceo-2', (336.4, 249.6, 472.4, 341.6), (434.4, 296.6), [(90, 3), (132, 3), (136, 30), (130, 56), (102, 56), (92, 40), (90, 28)], 38)]
+# (2026-12-20) 대표실 의자 왼쪽 팔걸이 훅 — AI 책상과 같은 누수. 파츠 crop(final px) 기준 (y, x0, x1).
+CEO_DESK_ARM_SPANS = {
+    'desk-ceo-1': [(22, 83, 89), (23, 82, 91), (24, 80, 91), (25, 78, 91), (26, 76, 91), (27, 74, 91),
+                   (28, 73, 91), (29, 73, 91), (30, 74, 79), (31, 74, 79), (32, 74, 79), (33, 74, 79)],
+    'desk-ceo-2': [(23, 91, 101), (24, 89, 99), (25, 88, 98), (26, 86, 98), (27, 85, 98), (28, 84, 96),
+                   (29, 84, 95), (30, 84, 92), (31, 84, 91), (32, 84, 90)],
+}
 
 # --- 6인 타원형 단체 테이블
 COLLAB_ANCHOR = (607.4, 368.6)
@@ -325,6 +385,16 @@ def main():
         back = np.where(ygrid < seat_line, chair, 0).astype(np.uint8)
         seatp = np.where(ygrid >= seat_line, chair, 0).astype(np.uint8)
         desk = cv2.bitwise_and(fg, cv2.bitwise_not(cm))
+        # (2026-12-20) 의자 팔걸이 훅은 desk 파츠에서 제거하고 chair 파츠(배우 뒤)로 옮긴다.
+        #  본체와 떨어진 작은 잔여 조각(이웃 책상·바닥 반점)도 desk 에서 뺀다.
+        desk = drop_small_components(desk, 400)
+        arm_rm = arm_spans_crop_mask(crop, AI_DESK_ARM_SPANS.get(def_id, []))
+        arm_add = arm_rm
+        _fx0, _fy0, _fx1, _fy1 = crop_final_box(crop)
+        sl_local = v1_to_final_xy(crop[0], seat_line)[1] - _fy0
+        _yg = np.arange(_fy1 - _fy0)[:, None]
+        arm_add_back = np.where(_yg < sl_local, arm_add, 0).astype(np.uint8)
+        arm_add_seat = np.where(_yg >= sl_local, arm_add, 0).astype(np.uint8)
         inst = tile_of(seat_px)
         anchor = seat_px
         b_crop = bounds_from_crop(crop, inst)
@@ -346,11 +416,11 @@ def main():
         emis = {"cx": round(mon_f[0] - fx0, 1), "cy": round(mon_f[1] - fy0 + 6 * S, 1), "radiusPx": round(34 * sc * S, 1)}
         parts = [
             PB.add(def_id, "chair-back", crop, back, anchor, inst, role="chair", localOrder=10, bounds=b_crop,
-                   coversSlots=["seat_1"]),
+                   coversSlots=["seat_1"], crop_add=arm_add_back),
             PB.add(def_id, "chair-seat", crop, seatp, anchor, inst, role="chair", localOrder=22, bounds=b_crop,
-                   coversSlots=["seat_1"]),
+                   coversSlots=["seat_1"], crop_add=arm_add_seat),
             PB.add(def_id, "desk", crop, desk, anchor, inst, role="desk", localOrder=30, bounds=b_crop, emissive=emis,
-                   note="책상 상판+모니터(합성)."),
+                   note="책상 상판+모니터(합성).", crop_remove=arm_rm),
         ]
         slots = [{
             "id": "seat_1", "groundLocal": {"x": 0, "y": 0}, "seatHeightPx": 27.5 * S,
@@ -391,6 +461,15 @@ def main():
         back = np.where(ygrid < sl, chair, 0).astype(np.uint8)
         seatp = np.where(ygrid >= sl, chair, 0).astype(np.uint8)
         desk = cv2.bitwise_and(fg, cv2.bitwise_not(cm))
+        # (2026-12-20) 의자 팔걸이 훅 → chair 파츠, desk 의 잔여 조각 제거 (AI 책상과 같은 처리)
+        desk = drop_small_components(desk, 400)
+        arm_rm = arm_spans_crop_mask(crop, CEO_DESK_ARM_SPANS.get(def_id, []))
+        arm_add = arm_rm
+        _fx0, _fy0, _fx1, _fy1 = crop_final_box(crop)
+        sl_local = v1_to_final_xy(crop[0], sl)[1] - _fy0
+        _yg = np.arange(_fy1 - _fy0)[:, None]
+        arm_add_back = np.where(_yg < sl_local, arm_add, 0).astype(np.uint8)
+        arm_add_seat = np.where(_yg >= sl_local, arm_add, 0).astype(np.uint8)
         inst = tile_of(seat_px)
         b_crop = bounds_from_crop(crop, inst)
         # footprint from top-face px corners + height correction
@@ -408,11 +487,11 @@ def main():
         chair_col = {"x": -0.34, "y": -0.34, "w": 0.68, "d": 0.68}
         parts = [
             PB.add(def_id, "chair-back", crop, back, seat_px, inst, role="chair", localOrder=10, bounds=b_crop,
-                   coversSlots=["seat_1"]),
+                   coversSlots=["seat_1"], crop_add=arm_add_back),
             PB.add(def_id, "chair-seat", crop, seatp, seat_px, inst, role="chair", localOrder=22, bounds=b_crop,
-                   coversSlots=["seat_1"]),
+                   coversSlots=["seat_1"], crop_add=arm_add_seat),
             PB.add(def_id, "desk", crop, desk, seat_px, inst, role="desk", localOrder=30, bounds=b_crop,
-                   note="대표실 책상 상판+모니터."),
+                   note="대표실 책상 상판+모니터.", crop_remove=arm_rm),
         ]
         slots = [{
             "id": "seat_1", "groundLocal": {"x": 0, "y": 0}, "seatHeightPx": 28.0 * S,
