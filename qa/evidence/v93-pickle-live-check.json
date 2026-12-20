@@ -1,12 +1,12 @@
 {
  "mode": "live",
- "build": "8c80280fee",
- "ts": "2026-12-20 13:38:46",
+ "build": "c05651059e",
+ "ts": "2026-12-20 16:14:52",
  "http": {
   "swStatus": 200,
-  "swBuild": "8c80280fee",
+  "swBuild": "c05651059e",
   "manifestStatus": 200,
-  "manifestBuild": "8c80280fee",
+  "manifestBuild": "c05651059e",
   "manifestFileCount": 97,
   "manifestHasPickle": [
    "assets/v9/actors/pickle/idle.png",
@@ -70,19 +70,24 @@
   "dpr": 1,
   "bootWalk": {
    "facings": {
+    "SW": 1,
     "NW": 2
    },
    "srcs": {
+    "SW": "assets/v9/actors/pickle/walk_sw.png",
     "NW": "assets/v9/actors/pickle/walk_nw.png"
    },
    "framesByFacing": {
+    "SW": {
+     "0": 1
+    },
     "NW": {
      "0": 1,
-     "1": 1
+     "2": 1
     }
    },
    "mismatches": [],
-   "samples": 2
+   "samples": 3
   },
   "boot": {
    "err": null,
@@ -579,8 +584,8 @@
    }
   },
   "served": {
-   "build": "8c80280fee",
-   "manifestBuild": "8c80280fee",
+   "build": "c05651059e",
+   "manifestBuild": "c05651059e",
    "manifestFiles": 97,
    "manifestHasPickle": [
     "assets/v9/actors/pickle/idle.png",
@@ -617,10 +622,10 @@
     }
    },
    "cacheKeys": [
-    "my-ai-office-pwa-v9-8c80280fee"
+    "my-ai-office-pwa-v9-c05651059e"
    ]
   },
-  "autoSteps": 178,
+  "autoSteps": 176,
   "modesAfterAuto": {
    "boss": "seated",
    "wife": "seated",
@@ -1605,8 +1610,8 @@
    }
   },
   "served": {
-   "build": "8c80280fee",
-   "manifestBuild": "8c80280fee",
+   "build": "c05651059e",
+   "manifestBuild": "c05651059e",
    "manifestFiles": 97,
    "manifestHasPickle": [
     "assets/v9/actors/pickle/idle.png",
@@ -1643,10 +1648,10 @@
     }
    },
    "cacheKeys": [
-    "my-ai-office-pwa-v9-8c80280fee"
+    "my-ai-office-pwa-v9-c05651059e"
    ]
   },
-  "autoSteps": 178,
+  "autoSteps": 176,
   "modesAfterAuto": {
    "boss": "seated",
    "wife": "seated",

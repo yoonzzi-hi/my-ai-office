@@ -1,7 +1,7 @@
 {
  "mode": "local",
- "build": "8c80280fee",
- "ts": "2026-12-20 13:28:08",
+ "build": "c05651059e",
+ "ts": "2026-12-20 16:10:23",
  "static": {
   "catalogVersion": "v9-catalog-006",
   "desk": {
@@ -212,8 +212,8 @@
   "rendererRule": true,
   "officeChairCover": true,
   "sw": {
-   "build": "8c80280fee",
-   "manifestBuild": "8c80280fee",
+   "build": "c05651059e",
+   "manifestBuild": "c05651059e",
    "match": true,
    "files": 97
   }
@@ -700,7 +700,7 @@
    "height": 844
   },
   "dpr": 2,
-  "autoSteps": 292,
+  "autoSteps": 291,
   "info": {
    "catalogVersion": "v9-catalog-006",
    "mapVersion": "v9-p2c-003",

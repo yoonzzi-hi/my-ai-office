@@ -1,11 +1,11 @@
 {
  "mode": "live",
- "build": "8c80280fee",
- "ts": "2026-12-20 13:36:56",
+ "build": "c05651059e",
+ "ts": "2026-12-20 16:13:06",
  "http": {
-  "manifestBuild": "8c80280fee",
+  "manifestBuild": "c05651059e",
   "manifestFiles": 97,
-  "swBuild": "8c80280fee",
+  "swBuild": "c05651059e",
   "buildMatch": true,
   "actorsVersion": "v9-actors-009",
   "pickleSitAnchor": [
@@ -22,7 +22,7 @@
    "height": 1000
   },
   "dpr": 1,
-  "autoSteps": 290,
+  "autoSteps": 289,
   "seated": 8,
   "info": {
    "actorsVersion": "v9-actors-009",
@@ -331,8 +331,8 @@
    "maxShiftY": 16
   },
   "served": {
-   "build": "8c80280fee",
-   "manifestBuild": "8c80280fee",
+   "build": "c05651059e",
+   "manifestBuild": "c05651059e",
    "manifestFiles": 97,
    "actorsVersion": "v9-actors-009",
    "pickleSitAnchor": [
@@ -367,7 +367,7 @@
     }
    },
    "cacheKeys": [
-    "my-ai-office-pwa-v9-8c80280fee"
+    "my-ai-office-pwa-v9-c05651059e"
    ]
   },
   "bubbleIds": [
@@ -1928,8 +1928,8 @@
    "maxShiftY": 0
   },
   "served": {
-   "build": "8c80280fee",
-   "manifestBuild": "8c80280fee",
+   "build": "c05651059e",
+   "manifestBuild": "c05651059e",
    "manifestFiles": 97,
    "actorsVersion": "v9-actors-009",
    "pickleSitAnchor": [
@@ -1964,7 +1964,7 @@
     }
    },
    "cacheKeys": [
-    "my-ai-office-pwa-v9-8c80280fee"
+    "my-ai-office-pwa-v9-c05651059e"
    ]
   },
   "bubbleIds": [

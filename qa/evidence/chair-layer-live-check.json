@@ -1,11 +1,11 @@
 {
  "mode": "live",
- "build": "8c80280fee",
- "ts": "2026-12-20 13:36:31",
+ "build": "c05651059e",
+ "ts": "2026-12-20 16:12:37",
  "http": {
-  "manifestBuild": "8c80280fee",
+  "manifestBuild": "c05651059e",
   "manifestFiles": 97,
-  "swBuild": "8c80280fee",
+  "swBuild": "c05651059e",
   "buildMatch": true,
   "catalogVersion": "v9-catalog-006",
   "rendererRule": true
@@ -223,8 +223,8 @@
    "frame": 0
   },
   "served": {
-   "build": "8c80280fee",
-   "manifestBuild": "8c80280fee",
+   "build": "c05651059e",
+   "manifestBuild": "c05651059e",
    "manifestFiles": 97,
    "catalogVersion": "v9-catalog-006",
    "deskOrder": [
@@ -255,7 +255,7 @@
    "rendererRule": true,
    "officeChairCover": true,
    "cacheKeys": [
-    "my-ai-office-pwa-v9-8c80280fee"
+    "my-ai-office-pwa-v9-c05651059e"
    ]
   },
   "modesMeeting": {
@@ -733,8 +733,8 @@
    "frame": 0
   },
   "served": {
-   "build": "8c80280fee",
-   "manifestBuild": "8c80280fee",
+   "build": "c05651059e",
+   "manifestBuild": "c05651059e",
    "manifestFiles": 97,
    "catalogVersion": "v9-catalog-006",
    "deskOrder": [
@@ -765,7 +765,7 @@
    "rendererRule": true,
    "officeChairCover": true,
    "cacheKeys": [
-    "my-ai-office-pwa-v9-8c80280fee"
+    "my-ai-office-pwa-v9-c05651059e"
    ]
   },
   "modesMeeting": {
