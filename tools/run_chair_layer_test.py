@@ -8,7 +8,7 @@
           책상 8종(AI 6 + 대표실 2) order = chair-back → chair-seat → actor:seat_1 → desk ·
           collab-table order = chairs-far → 원거리 3인 → table → chairs-near → 근거리 3인 ·
           의자 파츠 coversSlots(스툴·벤치 포함) · engine/renderer.js normalizeSeatGroupOrder ·
-          app/office.js seatChecks chairCoverPx · sw.js BUILD == cache-manifest build · 106 files
+          app/office.js seatChecks chairCoverPx · sw.js BUILD == cache-manifest build · 118 files
   실시간: ① 책상 8인 착석 — seatChecks 8/8 pass · chairCoverPx 0 · orderOK · cycles 0 · footExposurePx 0
           ② 단체 회의 6인(collab_table) 착석 — 6/6 pass · chairCoverPx 0 · orderOK · cycles 0 · footExposurePx 0
           ③ 탕비실 스툴 2 + 정원 벤치 2 — 4/4 pass · chairCoverPx 0 · orderOK · cycles 0 · footExposurePx 0
@@ -304,7 +304,7 @@ def summarize(res, mode):
         checks["static_catalogRule"] = st.get("catalogRuleOK") is True
         checks["static_rendererRule"] = st.get("rendererRule") is True
         checks["static_officeChairCover"] = st.get("officeChairCover") is True
-        checks["static_swBuildMatchesManifest"] = st.get("sw", {}).get("match") is True and st.get("sw", {}).get("files") == 106
+        checks["static_swBuildMatchesManifest"] = st.get("sw", {}).get("match") is True and st.get("sw", {}).get("files") == 118
     for label in ("desktop", "mobile"):
         r = res[label]
         pre = f"{label}_"

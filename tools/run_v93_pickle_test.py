@@ -513,11 +513,15 @@ def static_checks():
     pk = next(x for x in a["actors"] if x["id"] == "pickle")
     st["actors"]["pickle"] = {pid: {d: {"src": v["src"], "frames": v["frames"], "fps": v["fps"]} for d, v in dirs.items()}
                               for pid, dirs in pk["poses"].items()}
-    st["actors"]["othersUnchanged"] = all(
+    st["actors"]["othersV93"] = all(
         set(x["poses"].keys()) == {"idle", "walk", "sit"} and
-        all(list(dirs.keys()) == ["SW"] and all(v["src"].startswith(f"assets/v9/actors/{x['id']}/") for v in dirs.values())
-            for dirs in x["poses"].values())
-        for x in a["actors"] if x["id"] in OTHER_ACTORS)
+        set(x["poses"]["walk"].keys()) == {"SW", "SE", "NW", "NE"} and
+        all(v["frames"] == 4 and v["fps"] == 8 and v["src"].endswith(f"walk_{d.lower()}.png")
+            for d, v in x["poses"]["walk"].items()) and
+        x["poses"]["sit"]["SW"]["frames"] == 4 and x["poses"]["sit"]["SW"]["fps"] == 5 and
+        x["poses"]["sit"]["SW"]["anchor"] == [128, 172] and
+        x["poses"]["idle"]["SW"]["src"].endswith("idle.png")
+        for x in a["actors"] if x["id"] != "pickle")
     man = json.load(open(os.path.join(ROOT, "data/v9/cache-manifest.json"), encoding="utf-8"))
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
     sw_build = re.search(r"const BUILD = '([0-9a-f]+)'", sw).group(1)
@@ -569,7 +573,7 @@ def summarize(res, mode):
         r = res[label]
         poses = r["poses"]
         checks[f"{label}_boot"] = (r["boot"]["err"] is None and r["boot"]["validation"]["ok"]
-                                   and r["boot"]["actorsVersion"] == "v9-actors-011")
+                                   and r["boot"]["actorsVersion"] == "v9-actors-012")
         checks[f"{label}_images"] = all(v and v["complete"] for v in poses["images"].values()) and \
             poses["images"]["assets/v9/actors/pickle/idle.png"]["w"] == 256 and \
             poses["images"]["assets/v9/actors/pickle/sit.png"]["w"] == 1024 and \
@@ -585,11 +589,18 @@ def summarize(res, mode):
             all(b["maxX"] > b["minX"] + 40 and b["maxY"] > b["minY"] + 40 for b in fr[f"assets/v9/actors/pickle/walk_{d}.png"])
             and len({(b["minX"], b["minY"], b["maxX"], b["maxY"]) for b in fr[f"assets/v9/actors/pickle/walk_{d}.png"]}) >= 2
             for d in ("sw", "se", "nw", "ne"))
-        checks[f"{label}_othersUnchanged"] = all(
-            all(list(dirs.keys()) == ["SW"] for dirs in poses["others"][a].values()) for a in OTHER_ACTORS) and len(poses["others"]) == 7
+        checks[f"{label}_othersV93All"] = all(
+            set(poses["others"][a]["walk"].keys()) == {"SW", "SE", "NW", "NE"}
+            and all(poses["others"][a]["walk"][d]["src"].endswith(f"actors/{a}/walk_{d.lower()}.png") for d in ("SW", "SE", "NW", "NE"))
+            and poses["others"][a]["sit"]["SW"]["frames"] == 4
+            and poses["others"][a]["sit"]["SW"]["src"].endswith(f"actors/{a}/sit.png")
+            for a in OTHER_ACTORS + GROUP1_V93) and len(poses["others"]) == 7
         checks[f"{label}_group1Walk4dirs"] = all(
             set(poses["others"][a]["walk"].keys()) == {"SW", "SE", "NW", "NE"} and poses["others"][a]["sit"]["SW"]["frames"] == 4
             for a in GROUP1_V93)
+        checks[f"{label}_group2Walk4dirs"] = all(
+            set(poses["others"][a]["walk"].keys()) == {"SW", "SE", "NW", "NE"} and poses["others"][a]["sit"]["SW"]["frames"] == 4
+            for a in OTHER_ACTORS)
         checks[f"{label}_reach"] = r["reach"]["disconnected"] == 0 and r["reach"]["total"] == 144
         checks[f"{label}_seated8"] = r["seated"] == 8
         ps = r["pickleSeated"]

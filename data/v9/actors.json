@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "actorsVersion": "v9-actors-011",
+ "actorsVersion": "v9-actors-012",
  "cell": [
   256,
   256
@@ -30,13 +30,13 @@
       ],
       "headAnchor": [
        128,
-       43
+       42
       ]
      }
     },
     "walk": {
      "SW": {
-      "src": "assets/v9/actors/boss/walk.png",
+      "src": "assets/v9/actors/boss/walk_sw.png",
       "frames": 4,
       "fps": 8,
       "cell": [
@@ -49,7 +49,61 @@
       ],
       "headAnchor": [
        128,
-       43
+       41
+      ],
+      "topShakePx": 0
+     },
+     "SE": {
+      "src": "assets/v9/actors/boss/walk_se.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       40
+      ],
+      "topShakePx": 0
+     },
+     "NW": {
+      "src": "assets/v9/actors/boss/walk_nw.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       41
+      ],
+      "topShakePx": 0
+     },
+     "NE": {
+      "src": "assets/v9/actors/boss/walk_ne.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       41
       ],
       "topShakePx": 0
      }
@@ -57,8 +111,8 @@
     "sit": {
      "SW": {
       "src": "assets/v9/actors/boss/sit.png",
-      "frames": 1,
-      "fps": 0,
+      "frames": 4,
+      "fps": 5,
       "cell": [
        256,
        256
@@ -69,11 +123,63 @@
       ],
       "headAnchor": [
        128,
-       29
+       39
       ],
-      "anchorMeasured": true,
-      "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지."
+      "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지. | 이전 메모: 2026-12-20 — v93 2그룹 치이카와풍 통일 재제작(원본 참고 이미지 attachments/2026-12-19/58623-960fa666452d49ff95a9bc89a5e2a4e4.jpg · 스타일 참조 1그룹 v93 IDLE 4명): IDLE·WALK 4방향·SIT 타이핑 4프레임(소품 제거·빈손 타이핑). 머리 폭 158 = IDLE 157의 101%, 실루엣 하단 y=249."
      }
+    }
+   },
+   "v93": {
+    "source": "ChatGPT thread https://chatgpt.com/c/6b268ce9-af98-83ec-9d01-0c2586ec3f95 (에셋 제작 규격 합의) — 첨부 원본 attachments/2026-12-19/58623-960fa666452d49ff95a9bc89a5e2a4e4.jpg 기준(치이카와풍 3D 스타일 통일 재제작, 스타일 참조 1그룹 v93 IDLE 4명), GPT 생성 raw + work/v90/actors-v93/normalize_v93.py 정규화",
+    "normalizedAt": "2026-12-20",
+    "bbox": {
+     "idle": [
+      48,
+      40,
+      206,
+      245
+     ],
+     "sit": [
+      49,
+      37,
+      206,
+      249
+     ]
+    },
+    "idle": {
+     "size": [
+      159,
+      206
+     ],
+     "headWidth": 157,
+     "scale": 0.1698
+    },
+    "walk": {
+     "dirs": [
+      "SW",
+      "SE",
+      "NW",
+      "NE"
+     ],
+     "scale": {
+      "SW": 0.3157,
+      "SE": 0.3027,
+      "NW": 0.3105,
+      "NE": 0.3072
+     },
+     "height": [
+      202,
+      208
+     ]
+    },
+    "sitTyping": {
+     "raw": "work/v90/actors-v93/boss/raw/sit_boss_v1.png (2172×724, 4프레임, 투명 PNG)",
+     "normalized": "work/v90/actors-v93/boss/normalized/sit.png (1024×256, 4프레임)",
+     "scale": 0.3115,
+     "height": 212,
+     "bottom": 250,
+     "headWidth": 158,
+     "fps": 5
     }
    }
   },
@@ -100,13 +206,13 @@
       ],
       "headAnchor": [
        128,
-       41
+       42
       ]
      }
     },
     "walk": {
      "SW": {
-      "src": "assets/v9/actors/wife/walk.png",
+      "src": "assets/v9/actors/wife/walk_sw.png",
       "frames": 4,
       "fps": 8,
       "cell": [
@@ -119,7 +225,61 @@
       ],
       "headAnchor": [
        128,
-       41
+       38
+      ],
+      "topShakePx": 0
+     },
+     "SE": {
+      "src": "assets/v9/actors/wife/walk_se.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       39
+      ],
+      "topShakePx": 0
+     },
+     "NW": {
+      "src": "assets/v9/actors/wife/walk_nw.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       40
+      ],
+      "topShakePx": 0
+     },
+     "NE": {
+      "src": "assets/v9/actors/wife/walk_ne.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       42
       ],
       "topShakePx": 0
      }
@@ -127,8 +287,8 @@
     "sit": {
      "SW": {
       "src": "assets/v9/actors/wife/sit.png",
-      "frames": 1,
-      "fps": 0,
+      "frames": 4,
+      "fps": 5,
       "cell": [
        256,
        256
@@ -139,11 +299,63 @@
       ],
       "headAnchor": [
        128,
-       27
+       21
       ],
-      "anchorMeasured": true,
-      "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지."
+      "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지. | 이전 메모: 2026-12-20 — v93 2그룹 치이카와풍 통일 재제작(원본 참고 이미지 attachments/2026-12-19/58622-4a376c1cf6fe4b66a18d9060da2b2484.jpg · 스타일 참조 1그룹 v93 IDLE 4명): IDLE·WALK 4방향·SIT 타이핑 4프레임(소품 제거·빈손 타이핑). 머리 폭 185 = IDLE 185의 100%, 실루엣 하단 y=249."
      }
+    }
+   },
+   "v93": {
+    "source": "ChatGPT thread https://chatgpt.com/c/6b268ce9-af98-83ec-9d01-0c2586ec3f95 (에셋 제작 규격 합의) — 첨부 원본 attachments/2026-12-19/58622-4a376c1cf6fe4b66a18d9060da2b2484.jpg 기준(치이카와풍 3D 스타일 통일 재제작, 스타일 참조 1그룹 v93 IDLE 4명), GPT 생성 raw + work/v90/actors-v93/normalize_v93.py 정규화",
+    "normalizedAt": "2026-12-20",
+    "bbox": {
+     "idle": [
+      36,
+      40,
+      220,
+      245
+     ],
+     "sit": [
+      34,
+      19,
+      221,
+      249
+     ]
+    },
+    "idle": {
+     "size": [
+      185,
+      206
+     ],
+     "headWidth": 185,
+     "scale": 0.1744
+    },
+    "walk": {
+     "dirs": [
+      "SW",
+      "SE",
+      "NW",
+      "NE"
+     ],
+     "scale": {
+      "SW": 0.3262,
+      "SE": 0.3124,
+      "NW": 0.3252,
+      "NE": 0.3278
+     },
+     "height": [
+      203,
+      210
+     ]
+    },
+    "sitTyping": {
+     "raw": "work/v90/actors-v93/wife/raw/sit_wife_v1.png (2172×724, 4프레임, 투명 PNG)",
+     "normalized": "work/v90/actors-v93/wife/normalized/sit.png (1024×256, 4프레임)",
+     "scale": 0.3398,
+     "height": 230,
+     "bottom": 250,
+     "headWidth": 185,
+     "fps": 5
     }
    }
   },
@@ -795,13 +1007,31 @@
       ],
       "headAnchor": [
        128,
-       41
+       42
       ]
      }
     },
     "walk": {
      "SW": {
-      "src": "assets/v9/actors/grok/walk.png",
+      "src": "assets/v9/actors/grok/walk_sw.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       38
+      ],
+      "topShakePx": 0
+     },
+     "SE": {
+      "src": "assets/v9/actors/grok/walk_se.png",
       "frames": 4,
       "fps": 8,
       "cell": [
@@ -817,13 +1047,49 @@
        41
       ],
       "topShakePx": 0
+     },
+     "NW": {
+      "src": "assets/v9/actors/grok/walk_nw.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       40
+      ],
+      "topShakePx": 0
+     },
+     "NE": {
+      "src": "assets/v9/actors/grok/walk_ne.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       42
+      ],
+      "topShakePx": 0
      }
     },
     "sit": {
      "SW": {
       "src": "assets/v9/actors/grok/sit.png",
-      "frames": 1,
-      "fps": 0,
+      "frames": 4,
+      "fps": 5,
       "cell": [
        256,
        256
@@ -834,11 +1100,63 @@
       ],
       "headAnchor": [
        128,
-       27
+       36
       ],
-      "anchorMeasured": true,
-      "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지."
+      "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지. | 이전 메모: 2026-12-20 — v93 2그룹 치이카와풍 통일 재제작(원본 참고 이미지 attachments/2026-12-19/59778-20341c569f7447c185815b7b8adda8f5.jpg · 스타일 참조 1그룹 v93 IDLE 4명): IDLE·WALK 4방향·SIT 타이핑 4프레임(소품 제거·빈손 타이핑). 머리 폭 160 = IDLE 159의 101%, 실루엣 하단 y=249."
      }
+    }
+   },
+   "v93": {
+    "source": "ChatGPT thread https://chatgpt.com/c/6b268ce9-af98-83ec-9d01-0c2586ec3f95 (에셋 제작 규격 합의) — 첨부 원본 attachments/2026-12-19/59778-20341c569f7447c185815b7b8adda8f5.jpg 기준(치이카와풍 3D 스타일 통일 재제작, 스타일 참조 1그룹 v93 IDLE 4명), GPT 생성 raw + work/v90/actors-v93/normalize_v93.py 정규화",
+    "normalizedAt": "2026-12-20",
+    "bbox": {
+     "idle": [
+      42,
+      40,
+      212,
+      245
+     ],
+     "sit": [
+      48,
+      34,
+      208,
+      249
+     ]
+    },
+    "idle": {
+     "size": [
+      171,
+      206
+     ],
+     "headWidth": 159,
+     "scale": 0.1718
+    },
+    "walk": {
+     "dirs": [
+      "SW",
+      "SE",
+      "NW",
+      "NE"
+     ],
+     "scale": {
+      "SW": 0.3445,
+      "SE": 0.3453,
+      "NW": 0.3669,
+      "NE": 0.3643
+     },
+     "height": [
+      200,
+      210
+     ]
+    },
+    "sitTyping": {
+     "raw": "work/v90/actors-v93/grok/raw/sit_grok_v1.png (2172×724, 4프레임, 투명 PNG)",
+     "normalized": "work/v90/actors-v93/grok/normalized/sit.png (1024×256, 4프레임)",
+     "scale": 0.3685,
+     "height": 216,
+     "bottom": 250,
+     "headWidth": 160,
+     "fps": 5
     }
    }
   },
@@ -865,13 +1183,13 @@
       ],
       "headAnchor": [
        128,
-       33
+       42
       ]
      }
     },
     "walk": {
      "SW": {
-      "src": "assets/v9/actors/muse/walk.png",
+      "src": "assets/v9/actors/muse/walk_sw.png",
       "frames": 4,
       "fps": 8,
       "cell": [
@@ -884,7 +1202,61 @@
       ],
       "headAnchor": [
        128,
-       33
+       41
+      ],
+      "topShakePx": 0
+     },
+     "SE": {
+      "src": "assets/v9/actors/muse/walk_se.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       42
+      ],
+      "topShakePx": 0
+     },
+     "NW": {
+      "src": "assets/v9/actors/muse/walk_nw.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       40
+      ],
+      "topShakePx": 0
+     },
+     "NE": {
+      "src": "assets/v9/actors/muse/walk_ne.png",
+      "frames": 4,
+      "fps": 8,
+      "cell": [
+       256,
+       256
+      ],
+      "anchor": [
+       128,
+       243
+      ],
+      "headAnchor": [
+       128,
+       41
       ],
       "topShakePx": 0
      }
@@ -892,8 +1264,8 @@
     "sit": {
      "SW": {
       "src": "assets/v9/actors/muse/sit.png",
-      "frames": 1,
-      "fps": 0,
+      "frames": 4,
+      "fps": 5,
       "cell": [
        256,
        256
@@ -904,14 +1276,66 @@
       ],
       "headAnchor": [
        128,
-       19
+       54
       ],
-      "anchorMeasured": true,
-      "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지."
+      "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지. | 이전 메모: 2026-12-20 — v93 2그룹 치이카와풍 통일 재제작(원본 참고 이미지 attachments/2026-12-19/59354-851438f6861b44c0a4defaa37792e347.jpg · 스타일 참조 1그룹 v93 IDLE 4명): IDLE·WALK 4방향·SIT 타이핑 4프레임(소품 제거·빈손 타이핑). 머리 폭 148 = IDLE 147의 101%, 실루엣 하단 y=249."
      }
+    }
+   },
+   "v93": {
+    "source": "ChatGPT thread https://chatgpt.com/c/6b268ce9-af98-83ec-9d01-0c2586ec3f95 (에셋 제작 규격 합의) — 첨부 원본 attachments/2026-12-19/59354-851438f6861b44c0a4defaa37792e347.jpg 기준(치이카와풍 3D 스타일 통일 재제작, 스타일 참조 1그룹 v93 IDLE 4명), GPT 생성 raw + work/v90/actors-v93/normalize_v93.py 정규화",
+    "normalizedAt": "2026-12-20",
+    "bbox": {
+     "idle": [
+      54,
+      40,
+      200,
+      245
+     ],
+     "sit": [
+      52,
+      52,
+      204,
+      249
+     ]
+    },
+    "idle": {
+     "size": [
+      147,
+      206
+     ],
+     "headWidth": 147,
+     "scale": 0.2064
+    },
+    "walk": {
+     "dirs": [
+      "SW",
+      "SE",
+      "NW",
+      "NE"
+     ],
+     "scale": {
+      "SW": 0.3428,
+      "SE": 0.3355,
+      "NW": 0.3477,
+      "NE": 0.3465
+     },
+     "height": [
+      204,
+      208
+     ]
+    },
+    "sitTyping": {
+     "raw": "work/v90/actors-v93/muse/raw/sit_muse_v1.png (2172×724, 4프레임, 투명 PNG)",
+     "normalized": "work/v90/actors-v93/muse/normalized/sit.png (1024×256, 4프레임)",
+     "scale": 0.3056,
+     "height": 197,
+     "bottom": 250,
+     "headWidth": 148,
+     "fps": 5
     }
    }
   }
  ],
- "sitAnchorNote": "표준 sit 앵커 [128,172] (2026-12-20, v9-actors-011) — 190 대비 화면 −7.02px 하향. 2그룹(윤찌·은진·그록·뮤즈) v93 교체 때도 sit 하단 y=250 · 머리 폭=idle · anchor [128,172] 로 맞춘다."
+ "sitAnchorNote": "표준 sit 앵커 [128,172] (2026-12-20, v9-actors-011) — 190 대비 화면 −7.02px 하향. 2그룹(윤찌·은진·그록·뮤즈)도 v93 교체 완료(2026-12-20, v9-actors-012) — 8명 전원 sit 하단 y=250 · 머리 폭=idle · anchor [128,172]."
 }
