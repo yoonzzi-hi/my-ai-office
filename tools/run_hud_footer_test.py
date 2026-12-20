@@ -3,7 +3,7 @@
 
 검증 항목
   정적  : data/v9/actors.json actorsVersion v9-actors-012 · pickle sit anchor [128,172] ·
-          나머지 7명 sit anchor [128,172] 불변 · sw.js BUILD == cache-manifest build · 프리캐시 118 files ·
+          나머지 7명 sit anchor [128,172] 불변 · sw.js BUILD == cache-manifest build · 프리캐시 119 files ·
           renderer.js 하단 HUD(HUD_FOOT_GAP/HUD_FOOT_OFFSETS/groundScreenY) 포함
   좌석  : 피클 착석 — seatChecks pass · floating 0 · sitSinkPx 30.42 · footExposure 0 · orderOK · 8인 모두 pass
   하단  : 8인 착석 시 이름·상태 표시창이 모두 발끝/좌석 바닥선 아래(below) · 서로 겹침 0 · 캔버스 밖 0 ·
@@ -324,7 +324,7 @@ def summarize(res, mode):
         checks["static_othersAnchor172"] = st.get("othersAnchor172") is True
         checks["static_actorsVersion012"] = st.get("actorsVersion") == "v9-actors-012"
         checks["static_swBuildMatchesManifest"] = st.get("sw", {}).get("match") is True and st.get("sw", {}).get("hasPickle") is True \
-            and st.get("sw", {}).get("files") == 118
+            and st.get("sw", {}).get("files") == 119
         checks["static_rendererFooterHud"] = all(st.get("renderer", {}).values())
     for label in ("desktop", "mobile"):
         r = res[label]
@@ -374,8 +374,10 @@ def summarize(res, mode):
             and r.get("hudBackHome", {}).get("allBelow") is True and r.get("hudBackHome", {}).get("overlap") == 0
         if label == "mobile":
             hc = r.get("hudCollapsed", {})
-            checks[pre + "boardMinPills"] = r.get("mobileCollapsedInfo", {}).get("canvasClientW", 0) >= 600 and hc.get("compact") is False \
-                and len(hc.get("footers", [])) == 8 and all(f.get("w", 0) > 17 for f in hc.get("footers", [])) \
+            # (2026-12-20 3사 취합안) 카메라가 콘텐츠 fit(home) 으로 바뀌어 모바일 보드 접힘에서도 캔버스가 커지지 않는다
+            #  → 390px 폭에서는 접힘·펼침 모두 컴팩트 점(17px) 표시가 맞다.
+            checks[pre + "boardMinDots"] = r.get("mobileCollapsedInfo", {}).get("canvasClientW", 0) >= 560 and hc.get("compact") is True \
+                and len(hc.get("footers", [])) == 8 and all(f.get("w", 0) == 17 and f.get("h", 0) == 17 for f in hc.get("footers", [])) \
                 and hc.get("allBelow") is True and hc.get("overlap") == 0 and hc.get("outside") == 0 and len(hc.get("actorHits", [])) == 0
         checks[pre + "errors0"] = all(c == 0 for c in r.get("errorCount", {}).values())
         if mode == "live":

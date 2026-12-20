@@ -583,6 +583,41 @@ def main():
                           "facing": "SW", "rotation": 0, "zone": "boss"})
         seats_meta.append({"seat": f"ceo_desk_{def_id[-1]}:seat_1", "defId": def_id, "x": inst[0], "y": inst[1]})
 
+    # ---------------- (2026-12-20 3사 취합안) 8개 책상 키보드 파츠 — 8석 공용 keyboard-sw.png
+    #  desk PNG 좌상단 기준 keyboardMountPx 위치에 keyboard 파츠(role keyboard, localOrder desk+1)를 둔다.
+    #  8개 책상의 order 는 chair-back → chair-seat → actor:seat_1 → desk → keyboard.
+    KB_MOUNT_PX = {
+        "desk-ai-1": (46, 43), "desk-ai-2": (46, 43), "desk-ai-3": (46, 43),
+        "desk-ai-4": (46, 43), "desk-ai-5": (46, 43), "desk-ai-6": (46, 43),
+        "desk-ceo-1": (104, 46), "desk-ceo-2": (100, 48),
+    }
+    for d in defs:
+        did = d["id"]
+        if did not in KB_MOUNT_PX:
+            continue
+        v = d["variants"]["SW"]
+        v["parts"] = [p for p in v["parts"] if p["id"] != "keyboard"]
+        parts = {p["id"]: p for p in v["parts"]}
+        desk = parts["desk"]
+        inst = next(i for i in instances if i["defId"] == did)
+        aS = to_screen(inst["x"] + desk["local"]["x"], inst["y"] + desk["local"]["y"])
+        drect = (aS[0] - desk["anchorPx"]["x"], aS[1] - desk["anchorPx"]["y"])
+        mx, my = KB_MOUNT_PX[did]
+        kx, ky = tile_of_final_px(drect[0] + mx + 16, drect[1] + my + 9)
+        local = {"x": round(kx - inst["x"], 4), "y": round(ky - inst["y"], 4), "z": 0}
+        kb = {
+            "id": "keyboard", "src": "assets/v9/furniture/keyboard-sw.png",
+            "size": {"w": 32, "h": 20}, "anchorPx": {"x": 16, "y": 9}, "local": local,
+            "role": "keyboard", "localOrder": (desk.get("localOrder", 30) + 1),
+            "bounds": {"minX": round(kx - inst["x"] - 0.35, 2), "maxX": round(kx - inst["x"] + 0.35, 2),
+                       "minY": round(ky - inst["y"] - 0.25, 2), "maxY": round(ky - inst["y"] + 0.25, 2),
+                       "minZ": 0.0, "maxZ": 1.35},
+            "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어.",
+        }
+        v["parts"].append(kb)
+        v["order"] = ["chair-back", "chair-seat", "actor:seat_1", "desk", "keyboard"]
+        v["keyboardMountPx"] = [mx, my]
+
     # ---------------- collab table (6 seats)
     inst_t = tile_of(COLLAB_ANCHOR)
     far_polys = [v[1] for v in COLLAB_CHAIRS_FAR.values()]
@@ -773,17 +808,47 @@ def main():
             out.append(did)
         return out
 
-    # 벽 bounds: 전역(월드 0..GRID)으로 두면 AABB 규칙에서 모호(ambiguous)가 되어
-    # groundScreenY(벽 바닥선) 순으로 정렬된다 — 벽 뒤 캐릭터는 벽에 가려지고 앞 캐릭터는 앞에 그려진다.
+    # (2026-12-20 3사 취합안) 벽·문 가림 파츠의 월드 기하 메타 + 실제 footprint bounds.
+    # 월드 전역 bounds 확장(0..GRID)은 폐기 — 알파 마스크의 밑변(벽 바닥선)에서
+    # 벽선(axis·line·s0·s1)을 읽어 variant.wall 로 기록하고, bounds 는 그 footprint 로 둔다.
+    # 문 아치 2종은 variant.portal(출입구 통과 범위)도 함께 기록한다.
+    WALL_THICKNESS = 0.25
+    DOOR_PORTAL = {"door-entrance", "door-ai"}
+
     def widen_bounds(def_id):
         inst = next(i for i in instances if i["defId"] == def_id)
+        d = next(x for x in defs if x["id"] == def_id)
+        v = d["variants"]["SW"]
+        part = v["parts"][0]
+        arr = np.array(Image.open(os.path.join(ROOT, part["src"])).convert("RGBA"))[:, :, 3]
+        ax, ay = to_screen(inst["x"] + part["local"]["x"], inst["y"] + part["local"]["y"])
+        dx = ax - part["anchorPx"]["x"]
+        dy = ay - part["anchorPx"]["y"]
+        pts = []
+        for xx in range(arr.shape[1]):
+            col = np.where(arr[:, xx] > 16)[0]
+            if len(col):
+                pts.append(tile_of_final_px(dx + xx, dy + col.max()))
+        us = np.array([p[0] for p in pts])
+        vs = np.array([p[1] for p in pts])
+        axis = "x" if np.std(vs) < np.std(us) else "y"
+        if axis == "x":
+            line, s0, s1 = float(np.median(vs)), float(us.min()), float(us.max())
+        else:
+            line, s0, s1 = float(np.median(us)), float(vs.min()), float(vs.max())
+        v["wall"] = {"axis": axis, "line": round(line, 2), "s0": round(s0, 2), "s1": round(s1, 2),
+                     "thickness": WALL_THICKNESS}
+        if def_id in DOOR_PORTAL:
+            v["portal"] = {"half": 0.5, "alongPad": 0.5}
         ix, iy = inst["x"], inst["y"]
-        for d in defs:
-            if d["id"] == def_id:
-                for p in d["variants"]["SW"]["parts"]:
-                    p["bounds"] = {"minX": round(-ix, 2), "maxX": round(GRID_COLS - ix, 2),
-                                   "minY": round(-iy, 2), "maxY": round(GRID_ROWS - iy, 2),
-                                   "minZ": 0, "maxZ": 2}
+        if axis == "x":
+            bx0, bx1 = s0 - ix, s1 - ix
+            by0, by1 = line - iy - WALL_THICKNESS, line - iy + WALL_THICKNESS
+        else:
+            by0, by1 = s0 - iy, s1 - iy
+            bx0, bx1 = line - ix - WALL_THICKNESS, line - ix + WALL_THICKNESS
+        part["bounds"] = {"minX": round(bx0, 2), "maxX": round(bx1, 2), "minY": round(by0, 2),
+                          "maxY": round(by1, 2), "minZ": 0.0, "maxZ": 2.0}
 
     # 폭 60px 안팎 조각
     fw_segs = [(x, min(956, x + 64)) for x in range(256, 956, 64)]
@@ -1031,7 +1096,7 @@ def main():
         }],
     }
 
-    catalog = {"schemaVersion": 1, "catalogVersion": "v9-catalog-008", "defs": defs}
+    catalog = {"schemaVersion": 1, "catalogVersion": "v9-catalog-009", "defs": defs}
     with open(os.path.join(V91, "map.json"), "w", encoding="utf-8") as f:
         json.dump(map_doc, f, ensure_ascii=False, indent=1)
     with open(os.path.join(V91, "furniture-catalog.json"), "w", encoding="utf-8") as f:

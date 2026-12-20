@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "v9-catalog-008",
+ "catalogVersion": "v9-catalog-010",
  "defs": [
   {
    "id": "desk-ai-1",
@@ -119,6 +119,34 @@
         "radiusPx": 31.9
        },
        "note": "책상 상판+모니터(합성)."
+      },
+      {
+       "id": "keyboard",
+       "src": "assets/v9/furniture/keyboard-sw.png",
+       "size": {
+        "w": 32,
+        "h": 20
+       },
+       "anchorPx": {
+        "x": 16,
+        "y": 9
+       },
+       "local": {
+        "x": 0.1668,
+        "y": 0.3758,
+        "z": 0
+       },
+       "role": "keyboard",
+       "localOrder": 31,
+       "bounds": {
+        "minX": -0.18,
+        "maxX": 0.52,
+        "minY": 0.13,
+        "maxY": 0.63,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어."
       }
      ],
      "slots": [
@@ -145,13 +173,18 @@
       "chair-back",
       "chair-seat",
       "actor:seat_1",
-      "desk"
+      "desk",
+      "keyboard"
      ],
      "ao": {
       "note": "접지 그림자는 배경 그림에 포함(noShadow).",
       "legs": [],
       "bodyPool": false
-     }
+     },
+     "keyboardMountPx": [
+      46,
+      43
+     ]
     }
    }
   },
@@ -272,6 +305,34 @@
         "radiusPx": 31.9
        },
        "note": "책상 상판+모니터(합성)."
+      },
+      {
+       "id": "keyboard",
+       "src": "assets/v9/furniture/keyboard-sw.png",
+       "size": {
+        "w": 32,
+        "h": 20
+       },
+       "anchorPx": {
+        "x": 16,
+        "y": 9
+       },
+       "local": {
+        "x": 0.1302,
+        "y": 0.3875,
+        "z": 0
+       },
+       "role": "keyboard",
+       "localOrder": 31,
+       "bounds": {
+        "minX": -0.22,
+        "maxX": 0.48,
+        "minY": 0.14,
+        "maxY": 0.64,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어."
       }
      ],
      "slots": [
@@ -298,13 +359,18 @@
       "chair-back",
       "chair-seat",
       "actor:seat_1",
-      "desk"
+      "desk",
+      "keyboard"
      ],
      "ao": {
       "note": "접지 그림자는 배경 그림에 포함(noShadow).",
       "legs": [],
       "bodyPool": false
-     }
+     },
+     "keyboardMountPx": [
+      46,
+      43
+     ]
     }
    }
   },
@@ -425,6 +491,34 @@
         "radiusPx": 31.9
        },
        "note": "책상 상판+모니터(합성)."
+      },
+      {
+       "id": "keyboard",
+       "src": "assets/v9/furniture/keyboard-sw.png",
+       "size": {
+        "w": 32,
+        "h": 20
+       },
+       "anchorPx": {
+        "x": 16,
+        "y": 9
+       },
+       "local": {
+        "x": 0.1794,
+        "y": 0.3284,
+        "z": 0
+       },
+       "role": "keyboard",
+       "localOrder": 31,
+       "bounds": {
+        "minX": -0.17,
+        "maxX": 0.53,
+        "minY": 0.08,
+        "maxY": 0.58,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어."
       }
      ],
      "slots": [
@@ -451,13 +545,18 @@
       "chair-back",
       "chair-seat",
       "actor:seat_1",
-      "desk"
+      "desk",
+      "keyboard"
      ],
      "ao": {
       "note": "접지 그림자는 배경 그림에 포함(noShadow).",
       "legs": [],
       "bodyPool": false
-     }
+     },
+     "keyboardMountPx": [
+      46,
+      43
+     ]
     }
    }
   },
@@ -578,6 +677,34 @@
         "radiusPx": 31.5
        },
        "note": "책상 상판+모니터(합성)."
+      },
+      {
+       "id": "keyboard",
+       "src": "assets/v9/furniture/keyboard-sw.png",
+       "size": {
+        "w": 32,
+        "h": 20
+       },
+       "anchorPx": {
+        "x": 16,
+        "y": 9
+       },
+       "local": {
+        "x": 0.2149,
+        "y": 0.3849,
+        "z": 0
+       },
+       "role": "keyboard",
+       "localOrder": 31,
+       "bounds": {
+        "minX": -0.14,
+        "maxX": 0.56,
+        "minY": 0.13,
+        "maxY": 0.63,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어."
       }
      ],
      "slots": [
@@ -604,13 +731,18 @@
       "chair-back",
       "chair-seat",
       "actor:seat_1",
-      "desk"
+      "desk",
+      "keyboard"
      ],
      "ao": {
       "note": "접지 그림자는 배경 그림에 포함(noShadow).",
       "legs": [],
       "bodyPool": false
-     }
+     },
+     "keyboardMountPx": [
+      46,
+      43
+     ]
     }
    }
   },
@@ -731,6 +863,34 @@
         "radiusPx": 33.0
        },
        "note": "책상 상판+모니터(합성)."
+      },
+      {
+       "id": "keyboard",
+       "src": "assets/v9/furniture/keyboard-sw.png",
+       "size": {
+        "w": 32,
+        "h": 20
+       },
+       "anchorPx": {
+        "x": 16,
+        "y": 9
+       },
+       "local": {
+        "x": 0.1898,
+        "y": 0.3173,
+        "z": 0
+       },
+       "role": "keyboard",
+       "localOrder": 31,
+       "bounds": {
+        "minX": -0.16,
+        "maxX": 0.54,
+        "minY": 0.07,
+        "maxY": 0.57,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어."
       }
      ],
      "slots": [
@@ -757,13 +917,18 @@
       "chair-back",
       "chair-seat",
       "actor:seat_1",
-      "desk"
+      "desk",
+      "keyboard"
      ],
      "ao": {
       "note": "접지 그림자는 배경 그림에 포함(noShadow).",
       "legs": [],
       "bodyPool": false
-     }
+     },
+     "keyboardMountPx": [
+      46,
+      43
+     ]
     }
    }
   },
@@ -884,6 +1049,34 @@
         "radiusPx": 31.9
        },
        "note": "책상 상판+모니터(합성)."
+      },
+      {
+       "id": "keyboard",
+       "src": "assets/v9/furniture/keyboard-sw.png",
+       "size": {
+        "w": 32,
+        "h": 20
+       },
+       "anchorPx": {
+        "x": 16,
+        "y": 9
+       },
+       "local": {
+        "x": 0.1032,
+        "y": 0.3769,
+        "z": 0
+       },
+       "role": "keyboard",
+       "localOrder": 31,
+       "bounds": {
+        "minX": -0.25,
+        "maxX": 0.45,
+        "minY": 0.13,
+        "maxY": 0.63,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어."
       }
      ],
      "slots": [
@@ -910,13 +1103,18 @@
       "chair-back",
       "chair-seat",
       "actor:seat_1",
-      "desk"
+      "desk",
+      "keyboard"
      ],
      "ao": {
       "note": "접지 그림자는 배경 그림에 포함(noShadow).",
       "legs": [],
       "bodyPool": false
-     }
+     },
+     "keyboardMountPx": [
+      46,
+      43
+     ]
     }
    }
   },
@@ -1032,6 +1230,34 @@
         "maxZ": 1.35
        },
        "note": "대표실 책상 상판+모니터."
+      },
+      {
+       "id": "keyboard",
+       "src": "assets/v9/furniture/keyboard-sw.png",
+       "size": {
+        "w": 32,
+        "h": 20
+       },
+       "anchorPx": {
+        "x": 16,
+        "y": 9
+       },
+       "local": {
+        "x": 0.0174,
+        "y": -0.1376,
+        "z": 0
+       },
+       "role": "keyboard",
+       "localOrder": 31,
+       "bounds": {
+        "minX": -0.33,
+        "maxX": 0.37,
+        "minY": -0.39,
+        "maxY": 0.11,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어."
       }
      ],
      "slots": [
@@ -1058,12 +1284,17 @@
       "chair-back",
       "chair-seat",
       "actor:seat_1",
-      "desk"
+      "desk",
+      "keyboard"
      ],
      "ao": {
       "legs": [],
       "bodyPool": false
-     }
+     },
+     "keyboardMountPx": [
+      104,
+      46
+     ]
     }
    }
   },
@@ -1179,6 +1410,34 @@
         "maxZ": 1.35
        },
        "note": "대표실 책상 상판+모니터."
+      },
+      {
+       "id": "keyboard",
+       "src": "assets/v9/furniture/keyboard-sw.png",
+       "size": {
+        "w": 32,
+        "h": 20
+       },
+       "anchorPx": {
+        "x": 16,
+        "y": 9
+       },
+       "local": {
+        "x": 0.3105,
+        "y": 0.0269,
+        "z": 0
+       },
+       "role": "keyboard",
+       "localOrder": 31,
+       "bounds": {
+        "minX": -0.04,
+        "maxX": 0.66,
+        "minY": -0.22,
+        "maxY": 0.28,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어."
       }
      ],
      "slots": [
@@ -1205,12 +1464,17 @@
       "chair-back",
       "chair-seat",
       "actor:seat_1",
-      "desk"
+      "desk",
+      "keyboard"
      ],
      "ao": {
       "legs": [],
       "bodyPool": false
-     }
+     },
+     "keyboardMountPx": [
+      100,
+      48
+     ]
     }
    }
   },
@@ -1876,12 +2140,12 @@
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -7.16,
-        "maxX": 12.84,
-        "minY": -17.7,
-        "maxY": 2.3,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -0.5,
+        "maxX": -0.0,
+        "minY": -1.45,
+        "maxY": 0.28,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "앞벽 가림부"
       }
@@ -1893,6 +2157,13 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "y",
+      "line": 6.91,
+      "s0": 16.25,
+      "s1": 17.98,
+      "thickness": 0.25
      }
     }
    }
@@ -1930,12 +2201,12 @@
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -8.43,
-        "maxX": 11.57,
-        "minY": -16.43,
-        "maxY": 3.57,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -1.68,
+        "maxX": -0.13,
+        "minY": -1.04,
+        "maxY": -0.54,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "앞벽 가림부"
       }
@@ -1947,6 +2218,13 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "x",
+      "line": 15.64,
+      "s0": 6.75,
+      "s1": 8.3,
+      "thickness": 0.25
      }
     }
    }
@@ -1984,12 +2262,12 @@
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -8.83,
-        "maxX": 11.17,
-        "minY": -15.01,
-        "maxY": 4.99,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -0.24,
+        "maxX": 0.26,
+        "minY": -0.54,
+        "maxY": 0.44,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "앞벽 가림부"
       }
@@ -2001,6 +2279,13 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "y",
+      "line": 8.84,
+      "s0": 14.47,
+      "s1": 15.45,
+      "thickness": 0.25
      }
     }
    }
@@ -2038,12 +2323,12 @@
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -11.17,
-        "maxX": 8.83,
-        "minY": -12.67,
-        "maxY": 7.33,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -0.23,
+        "maxX": 0.27,
+        "minY": -0.4,
+        "maxY": 0.44,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "앞벽 가림부"
       }
@@ -2055,6 +2340,13 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "y",
+      "line": 11.19,
+      "s0": 12.27,
+      "s1": 13.11,
+      "thickness": 0.25
      }
     }
    }
@@ -2092,12 +2384,12 @@
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -12.13,
-        "maxX": 7.87,
-        "minY": -11.71,
-        "maxY": 8.29,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -0.23,
+        "maxX": 0.27,
+        "minY": -0.52,
+        "maxY": 0.56,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "앞벽 가림부"
       }
@@ -2109,6 +2401,13 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "y",
+      "line": 12.15,
+      "s0": 11.19,
+      "s1": 12.27,
+      "thickness": 0.25
      }
     }
    }
@@ -2146,12 +2445,12 @@
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -13.22,
-        "maxX": 6.78,
-        "minY": -10.63,
-        "maxY": 9.37,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -0.24,
+        "maxX": 0.26,
+        "minY": -0.54,
+        "maxY": 0.56,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "앞벽 가림부"
       }
@@ -2163,6 +2462,13 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "y",
+      "line": 13.23,
+      "s0": 10.09,
+      "s1": 11.19,
+      "thickness": 0.25
      }
     }
    }
@@ -2200,12 +2506,12 @@
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -14.3,
-        "maxX": 5.7,
-        "minY": -9.54,
-        "maxY": 10.46,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -0.24,
+        "maxX": 0.26,
+        "minY": -0.52,
+        "maxY": 0.57,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "앞벽 가림부"
       }
@@ -2217,6 +2523,13 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "y",
+      "line": 14.31,
+      "s0": 9.02,
+      "s1": 10.11,
+      "thickness": 0.25
      }
     }
    }
@@ -2254,12 +2567,12 @@
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -15.9,
-        "maxX": 4.1,
-        "minY": -8.96,
-        "maxY": 11.04,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -1.04,
+        "maxX": 0.54,
+        "minY": -0.5,
+        "maxY": 0.0,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "앞벽 가림부"
       }
@@ -2271,6 +2584,13 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "x",
+      "line": 8.71,
+      "s0": 14.86,
+      "s1": 16.44,
+      "thickness": 0.25
      }
     }
    }
@@ -2308,12 +2628,12 @@
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -16.8,
-        "maxX": 3.2,
-        "minY": -8.05,
-        "maxY": 11.95,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -0.8,
+        "maxX": -0.3,
+        "minY": -1.83,
+        "maxY": 0.39,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "앞벽 가림부"
       }
@@ -2325,6 +2645,13 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "y",
+      "line": 16.25,
+      "s0": 6.22,
+      "s1": 8.44,
+      "thickness": 0.25
      }
     }
    }
@@ -2362,12 +2689,12 @@
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -18.07,
-        "maxX": 1.93,
-        "minY": -6.79,
-        "maxY": 13.21,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -1.3,
+        "maxX": 0.48,
+        "minY": -0.6,
+        "maxY": -0.1,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "앞벽 가림부"
       }
@@ -2379,6 +2706,13 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "x",
+      "line": 6.44,
+      "s0": 16.77,
+      "s1": 18.55,
+      "thickness": 0.25
      }
     }
    }
@@ -2416,12 +2750,12 @@
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -8.72,
-        "maxX": 11.28,
-        "minY": -14.65,
-        "maxY": 5.35,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -0.32,
+        "maxX": 0.18,
+        "minY": -0.34,
+        "maxY": 0.62,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "내부 벽 가림부"
       }
@@ -2433,6 +2767,13 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "y",
+      "line": 8.65,
+      "s0": 14.31,
+      "s1": 15.27,
+      "thickness": 0.25
      }
     }
    }
@@ -2470,12 +2811,12 @@
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -6.99,
-        "maxX": 13.01,
-        "minY": -11.3,
-        "maxY": 8.7,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -1.03,
+        "maxX": -0.53,
+        "minY": -2.78,
+        "maxY": -0.08,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "내부 벽 가림부"
       }
@@ -2487,6 +2828,13 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "y",
+      "line": 6.21,
+      "s0": 8.52,
+      "s1": 11.22,
+      "thickness": 0.25
      }
     }
    }
@@ -2524,12 +2872,12 @@
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -10.6,
-        "maxX": 9.4,
-        "minY": -12.77,
-        "maxY": 7.23,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -6.02,
+        "maxX": 0.42,
+        "minY": -0.59,
+        "maxY": -0.09,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "내부 벽 가림부"
       }
@@ -2541,6 +2889,13 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "x",
+      "line": 12.43,
+      "s0": 4.58,
+      "s1": 11.02,
+      "thickness": 0.25
      }
     }
    }
@@ -2578,12 +2933,12 @@
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -11.41,
-        "maxX": 8.59,
-        "minY": -11.96,
-        "maxY": 8.04,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -0.25,
+        "maxX": 0.25,
+        "minY": -7.18,
+        "maxY": 0.46,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "내부 벽 가림부"
       }
@@ -2595,6 +2950,13 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "y",
+      "line": 11.41,
+      "s0": 4.78,
+      "s1": 12.42,
+      "thickness": 0.25
      }
     }
    }
@@ -2632,12 +2994,12 @@
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -5.73,
-        "maxX": 14.27,
-        "minY": -4.3,
-        "maxY": 15.7,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -0.7,
+        "maxX": -0.2,
+        "minY": -1.39,
+        "maxY": 0.48,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "내부 벽 가림부"
       }
@@ -2649,6 +3011,13 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "y",
+      "line": 5.28,
+      "s0": 2.91,
+      "s1": 4.78,
+      "thickness": 0.25
      }
     }
    }
@@ -2686,12 +3055,12 @@
        "role": "wall",
        "localOrder": 60,
        "bounds": {
-        "minX": -6.24,
-        "maxX": 13.76,
-        "minY": -3.11,
-        "maxY": 16.89,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -1.21,
+        "maxX": -0.71,
+        "minY": -2.13,
+        "maxY": 0.12,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "내부 벽 가림부"
       }
@@ -2703,6 +3072,13 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "y",
+      "line": 5.28,
+      "s0": 0.98,
+      "s1": 3.23,
+      "thickness": 0.25
      }
     }
    }
@@ -2740,12 +3116,12 @@
        "role": "door",
        "localOrder": 66,
        "bounds": {
-        "minX": -11.68,
-        "maxX": 8.32,
-        "minY": -14.73,
-        "maxY": 5.27,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -1.25,
+        "maxX": -0.75,
+        "minY": -1.0,
+        "maxY": 0.43,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "현관 아치문"
       }
@@ -2757,6 +3133,17 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "y",
+      "line": 10.68,
+      "s0": 13.73,
+      "s1": 15.16,
+      "thickness": 0.25
+     },
+     "portal": {
+      "half": 0.5,
+      "alongPad": 0.5
      }
     }
    }
@@ -2794,12 +3181,12 @@
        "role": "door",
        "localOrder": 66,
        "bounds": {
-        "minX": -9.31,
-        "maxX": 10.69,
-        "minY": -12.43,
-        "maxY": 7.57,
-        "minZ": 0,
-        "maxZ": 2
+        "minX": -1.33,
+        "maxX": -0.83,
+        "minY": -1.23,
+        "maxY": -0.46,
+        "minZ": 0.0,
+        "maxZ": 2.0
        },
        "note": "복도·AI 아치문"
       }
@@ -2811,6 +3198,17 @@
      "ao": {
       "legs": [],
       "bodyPool": false
+     },
+     "wall": {
+      "axis": "y",
+      "line": 8.23,
+      "s0": 11.2,
+      "s1": 11.97,
+      "thickness": 0.25
+     },
+     "portal": {
+      "half": 0.5,
+      "alongPad": 0.5
      }
     }
    }

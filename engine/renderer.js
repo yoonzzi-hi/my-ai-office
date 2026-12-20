@@ -77,6 +77,38 @@ function intersects(a, b) {
   return !(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y);
 }
 
+/** (2026-12-20 3사 취합안) 바닥의 걸을 수 있는 통행 구역(폴리곤) 안인가 — 벽·문 가시성 판정의
+ *  '가시 통행 타일' 규칙(②)에 쓴다. 배우가 실제로 설 수 있는 곳이면 벽에 덮이지 않는다. */
+export function isWalkableFloor(map, x, y) {
+  const w = (map && map.walkable) || {};
+  let polys = [];
+  if (Array.isArray(w.polygons)) polys = w.polygons;
+  else if (w.polygons && typeof w.polygons === 'object') polys = Object.values(w.polygons);
+  if (!polys.length && w.polygon) polys = [w.polygon];
+  const inPoly = (poly) => {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+  };
+  // 통행 폴리곤 경계의 아주 큰 여유(0.15타일)는 안쪽으로 보고 판정한다(경계 바로 위 정지도 가시)
+  for (const poly of polys) {
+    if (inPoly(poly)) return true;
+    // 경계 근사: 정점까지 거리가 0.2타일 이내인 점도 통행 경계 위로 간주
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const x1 = poly[j][0], y1 = poly[j][1], x2 = poly[i][0], y2 = poly[i][1];
+      const dx = x2 - x1, dy = y2 - y1;
+      const l2 = dx * dx + dy * dy || 1e-9;
+      let t = ((x - x1) * dx + (y - y1) * dy) / l2;
+      t = Math.max(0, Math.min(1, t));
+      if (Math.hypot(x - (x1 + dx * t), y - (y1 + dy * t)) <= 0.2) return true;
+    }
+  }
+  return false;
+}
+
 function wrapText(ctx, text, maxWidth, maxLines = 2) {
   const words = String(text).split(/\s+/).filter(Boolean);
   const lines = [];
@@ -185,6 +217,12 @@ export class Renderer {
           groundScreenY: toScreen({ x: inst.x + part.local.x, y: inst.y + part.local.y }, proj).y,
           localOrder: part.localOrder ?? 0,
           groupId: `seatGroup:${inst.id}`,
+          // (2026-12-20 3사 취합안) 벽·문 가림 파츠는 전용 월드 기하(벽선·구간·출입구)를 함께 싣는다
+          wallOccluder: !!variant.wallOccluder,
+          wallMeta: variant.wallOccluder && variant.wall
+            ? { axis: variant.wall.axis, line: variant.wall.line, s0: variant.wall.s0, s1: variant.wall.s1,
+                thickness: variant.wall.thickness, portal: variant.portal || null }
+            : null,
         });
       }
       // seat group order template (resolved against present units below)
@@ -228,6 +266,8 @@ export class Renderer {
           localOrder: 20,
           groupId: `seatGroup:${seat.furnitureId}`,
           seatId: seat.id,
+          ground: { x: seat.ground.x, y: seat.ground.y },
+          onWalkable: true,       // 착석 좌석은 통행 가능 구역으로 본다(가시 통행 타일)
         });
       } else {
         const poseId = actor.pose === 'walk' ? 'walk' : 'idle';
@@ -255,6 +295,8 @@ export class Renderer {
           groundScreenY: g.y,
           localOrder: 20,
           groupId: null,
+          ground: { x: actor.x, y: actor.y },
+          onWalkable: isWalkableFloor(this.world.map, actor.x, actor.y),
         });
       }
     }

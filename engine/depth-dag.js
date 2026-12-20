@@ -9,6 +9,30 @@
 
 const EPS = 1e-6;
 
+/** 벽·문 가림 파츠와 배우의 쌍 전용 판정 (2026-12-20 3사 취합안).
+ *  반환 'actorAfter' = 배우가 벽보다 뒤(먼저 그려야 벽이 덮지 않는다) / 'wallAfter' = 벽이 덮는다.
+ *  우선순위: ① 출입구 통과 범위 ② 가시 통행 타일(걸을 수 있는 바닥·좌석) ③ 벽선 기준 카메라 쪽
+ *            ④ 실제 벽 뒤 비가시 영역만 정상 가림 허용. */
+export function wallVsActor(w, act) {
+  const m = w && w.wallMeta;
+  const g = act && act.ground;
+  if (!m || !g) return 'actorAfter';
+  const along = m.axis === 'y' ? g.y : g.x;
+  const d = m.axis === 'y' ? g.x - m.line : g.y - m.line;   // +면 카메라 쪽
+  // ① 출입구 통과 범위(문 중심 ±half, 좌우 폭 포함)
+  if (m.portal) {
+    const half = m.portal.half != null ? m.portal.half : 0.5;
+    const pad = m.portal.alongPad != null ? m.portal.alongPad : 0.5;
+    if (Math.abs(d) <= half && along >= m.s0 - pad && along <= m.s1 + pad) return 'actorAfter';
+  }
+  // ② 가시 통행 타일 위의 배우(정상 이동·정지 구역은 항상 보인다)
+  if (act.onWalkable !== false) return 'actorAfter';
+  // ③ 벽선 기준 카메라 쪽(벽면 접근 허용 0.12타일)
+  if (d > -0.12) return 'actorAfter';
+  // ④ 실제 벽 뒤의 비가시 영역만 벽이 덮는다
+  return 'wallAfter';
+}
+
 export function overlapScreen(a, b) {
   return !(a.screen.x + a.screen.w <= b.screen.x + EPS ||
            b.screen.x + b.screen.w <= a.screen.x + EPS ||
@@ -66,11 +90,24 @@ export function orderRenderUnits(units, opts = {}) {
 
   // ---- 2. world AABB separation for screen-overlapping pairs ----
   const ambiguous = [];
+  const isWallUnit = (u) => !!(u && (u.wallMeta || u.wallOccluder));
   for (let i = 0; i < units.length; i++) {
     for (let j = i + 1; j < units.length; j++) {
       const a = units[i], b = units[j];
       if (a.groupId && a.groupId === b.groupId) continue; // internal order is group-defined
       if (!overlapScreen(a, b)) continue;
+      // ---- 2a. 벽·문 파츠 ↔ 배우: 전용 가시성 규칙(기존 AABB 간선 중복 금지) ----
+      if (isWallUnit(a) || isWallUnit(b)) {
+        const w = isWallUnit(a) ? a : b;
+        const other = isWallUnit(a) ? b : a;
+        if (other.kind === 'actor' && isWallUnit(a) !== isWallUnit(b)) {
+          const res = wallVsActor(w, other);
+          if (res === 'actorAfter') addEdge(w.id, other.id);
+          else addEdge(other.id, w.id);
+        }
+        // 벽↔벽 · 벽↔가구 쌍은 예전처럼 AABB 규칙을 적용하지 않는다(안정 키 정렬 유지)
+        continue;
+      }
       const ab = aBehind(a, b);
       const ba = aBehind(b, a);
       if (ab && !ba) addEdge(a.id, b.id);

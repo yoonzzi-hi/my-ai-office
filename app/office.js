@@ -14,8 +14,7 @@ import { loadWorld } from '../engine/loader.js';
 import { SeatController } from '../engine/seat.js';
 import { NavigationGrid } from '../engine/navigation.js';
 import { Renderer } from '../engine/renderer.js';
-import { pointerToLogical } from '../engine/projection.js';
-import { checkRoundTrip } from '../engine/projection.js';
+import { pointerToLogical, checkRoundTrip, toScreen } from '../engine/projection.js';
 
 const BADGE = {
   working: { key: 'working', label: '작업중', color: '#3B7DD8' },
@@ -141,6 +140,10 @@ export class OfficeView {
     this._tapTimer = null;
     this._lastTap = null;
     this._userMoved = false;     // 사용자가 직접 확대·이동했는지(탭 지연 판단)
+    // (2026-12-20 3사 취합안) 기본 카메라 모드 — home(윤찌·은진+AI 6) · ceo · ai · full(정원 포함) · manual(자유)
+    this.camMode = 'home';
+    this._fitScale = 1;          // home fit: CSS px / 캔버스 px
+    this._contentCache = {};     // 모드별 콘텐츠 범위(기본 좌석 고정 — 매 프레임 재계산 금지)
     this._fillTicks = 0;         // 부팅 직후 몇 프레임은 여백 색을 다시 잡는다(그림이 늦게 완성되는 경우)
   }
 
@@ -175,59 +178,157 @@ export class OfficeView {
     try { window.dispatchEvent(new CustomEvent('v9:ready')); } catch (e) {}
   }
 
-  // Stage fitting (B안): the canvas keeps its 3:2 drawing surface; the stage box
-  // decides how much of it is visible. Tall boxes (phone) are covered so the eight
-  // characters stay large, wide boxes (desktop) are contained so nothing is cut.
+  // Stage fitting (2026-12-20 3사 취합안): 기본 카메라는 cover-fit 이 아니라
+  //   콘텐츠(기본 좌석 8명의 착석 스프라이트 + 책상 파츠)가 안전 영역(HUD 아래 ~
+  //   업무 보드 위, 좌우 12px 여백) 안에 모두 들어오도록 맞춘다. 그래서 모바일
+  //   보드 접힘/펼침 어느 상태에서도 윤찌·은진과 AI 6명이 잘리지 않는다.
+  //   카메라 모드: home(8명) · ceo(윤찌·은진) · ai(AI 6명) · full(정원 포함 전체) · manual(자유 확대·이동)
   layout() {
     const stage = $('office-stage');
     const inner = $('office-inner');
     if (!stage || !inner) return;
     const r = stage.getBoundingClientRect();
     if (r.width < 2 || r.height < 2) return;
-    const W = 1536, H = 1024;
-    const ar = r.width / r.height;
-    let w, h, dy = 0;
     const office = $('office');
     const drawer = document.querySelector('.drawer');
     const imm = !!(office && (office.classList.contains('is-imm') || document.fullscreenElement));
     const boardMin = !imm && !!(drawer && drawer.classList.contains('is-min'));
-    // 보드를 내리거나 올리는 순간 — 확대 전(zoom 1)이라면 사용자가 접힌 상태에서 옮겨 둔
-    // 자리까지 포함해 가시 영역 중앙(홈)으로 다시 앉힌다. 확대 상태면 그 자리를 유지한다.
+    // 보드를 내리거나 올리면 사용자가 확대해 둔 상태여도 기본 시야(home)로 다시 맞춘다
     const modeChanged = this._lastBoardMin !== undefined && this._lastBoardMin !== boardMin;
     this._lastBoardMin = boardMin;
-    if (modeChanged && this.zoom <= this.ZOOM_MIN + 1e-6) this._userMoved = false;
-    if (boardMin) {
-      // 업무 보드를 내린 상태: 가시 영역(상단 HUD 아래 ~ 얇아진 보드 요약 바 위)을
-      // 그림(3:2)이 빈틈없이 덮도록 맞추고, 그 가시 영역 가운데에 앉힌다.
-      let vTop = r.top, vBot = r.bottom;
+    if (modeChanged) { this.camMode = 'home'; this.zoom = this.ZOOM_MIN; this._userMoved = false; }
+    const sr = this._safeRect(r, imm);
+    const margin = 12;
+    const fitMode = this.camMode === 'manual' ? 'home' : this.camMode;
+    const content = this._cameraContent(fitMode);
+    const s = Math.max(0.05, Math.min((sr.w - margin * 2) / content.width, (sr.h - margin * 2) / content.height));
+    const w = Math.round(1200 * s), h = Math.round(800 * s);
+    inner.style.width = w + 'px';
+    inner.style.height = h + 'px';
+    inner.style.top = '0px';
+    this._fitScale = s;
+    if (this.camMode !== 'manual') {
+      this.zoom = this.ZOOM_MIN;
+      this._userMoved = false;
+      // 무대 중심(flex 중앙) 기준 translate: 콘텐츠 중심을 안전 영역 중심에 앉힌다
+      const gx0 = r.left + r.width / 2, gy0 = r.top + r.height / 2;
+      let px = sr.cx - gx0 - (content.cx - 600) * s;
+      let py = sr.cy - gy0 - (content.cy - 400) * s;
+      // 콘텐츠가 안전 영역(+margin) 밖으로 나가지 않게 클램프
+      const x0 = sr.left + margin - gx0 - (content.left - 600) * s;
+      const x1 = sr.right - margin - gx0 - (content.right - 600) * s;
+      const y0 = sr.top + margin - gy0 - (content.top - 400) * s;
+      const y1 = sr.bottom - margin - gy0 - (content.bottom - 400) * s;
+      px = x0 > x1 ? (x0 + x1) / 2 : Math.min(x1, Math.max(x0, px));
+      py = y0 > y1 ? (y0 + y1) / 2 : Math.min(y1, Math.max(y0, py));
+      this.pan.x = Number.isFinite(px) ? px : 0;
+      this.pan.y = Number.isFinite(py) ? py : 0;
+    }
+    this.applyStage();
+  }
+
+  /** 안전 영역 — 상단 HUD(실측) 아래 ~ 업무 보드(실측) 위, 무대 좌우 끝. 몰입모드는 무대 전체. */
+  _safeRect(r, imm) {
+    let top = r.top, bottom = r.bottom;
+    const left = r.left, right = r.right;
+    if (!imm) {
       const tb = $('topbar');
       if (tb) {
         const t = tb.getBoundingClientRect();
-        if (t.height > 1) vTop = Math.min(vBot, Math.max(vTop, t.bottom));
+        if (t.height > 1) top = Math.min(bottom, Math.max(top, t.bottom));
       }
-      const d = drawer.getBoundingClientRect();
-      if (d.height > 1) vBot = Math.max(vTop, Math.min(vBot, d.top));
-      if (!(vBot - vTop > 60)) { vTop = r.top; vBot = r.bottom; }
-      const bandW = r.width, bandH = vBot - vTop;
-      h = Math.max(bandH, bandW * (H / W));
-      w = h * (W / H);
-      // flex 중앙 기준 오프셋(dy)으로 그림 중심을 가시 영역 중심(화면 중앙)에 맞춘다
-      dy = (vTop + vBot) / 2 - h / 2 - (r.top + (r.height - h) / 2);
-    } else if (ar < 1.35) {             // tall: fill the height, crop the sides
-      h = r.height; w = h * (W / H);
-      if (w < r.width) { w = r.width; h = w * (H / W); }
-      dy = 8;                           // 말풍선이 상단 유리 바에 덜 가리게 살짝 내린다
-    } else {                            // wide: fill the width, letterbox the sides
-      w = r.width; h = w * (H / W);
-      if (h > r.height) { h = r.height; w = h * (W / H); }
+      const dr = document.querySelector('.drawer');
+      if (dr) {
+        const d = dr.getBoundingClientRect();
+        if (d.height > 1) bottom = Math.max(top, Math.min(bottom, d.top));
+      }
+      if (!(bottom - top > 40)) { top = r.top; bottom = r.bottom; }
     }
-    inner.style.width = Math.round(w) + 'px';
-    inner.style.height = Math.round(h) + 'px';
-    inner.style.top = Math.round(dy) + 'px';
-    // 크기가 바뀌면 팬 한계도 바뀐다 — 처음 자리라면 빈틈 없는 자리로 다시 앉히고,
-    // 사용자가 옮겨 둔 상태라면 그 자리를 유지한 채 한계 안으로만 당긴다.
-    if (!this._userMoved && this.zoom <= this.ZOOM_MIN + 1e-6) this.homeView();
-    else this.applyStage();
+    const w = right - left, h = bottom - top;
+    return { left, right, top, bottom, w, h, cx: (left + right) / 2, cy: (top + bottom) / 2 };
+  }
+
+  /** 카메라 모드별 콘텐츠 범위(캔버스 1200×800 px). 기본 좌석은 고정이라 한 번만 잰다. */
+  _cameraContent(mode) {
+    const HOME8 = ['boss', 'wife', 'pickle', 'gpt', 'gemini', 'claude', 'grok', 'muse'];
+    const AI6 = ['pickle', 'gpt', 'gemini', 'claude', 'grok', 'muse'];
+    const key = mode === 'ceo' ? 'ceo' : mode === 'ai' ? 'ai' : mode === 'full' ? 'full' : 'home';
+    if (this._contentCache[key]) return this._contentCache[key];
+    let rect;
+    if (key === 'full') {
+      rect = { left: 0, top: 0, right: 1200, bottom: 800, width: 1200, height: 800, cx: 600, cy: 400 };
+    } else {
+      const ids = key === 'ceo' ? ['boss', 'wife'] : key === 'ai' ? AI6 : HOME8;
+      rect = this._seatedContentRect(ids, HOME8);
+    }
+    this._contentCache[key] = rect;
+    return rect;
+  }
+
+  /** 배우들의 기본(좌석 배정) 착석 스프라이트 + 책상·의자 파츠 화면 범위의 합집합 */
+  _seatedContentRect(ids, homeIds) {
+    const proj = this.world.map.projection;
+    let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+    const grow = (x0, y0, x1, y1) => {
+      if (x0 < minX) minX = x0;
+      if (y0 < minY) minY = y0;
+      if (x1 > maxX) maxX = x1;
+      if (y1 > maxY) maxY = y1;
+    };
+    const seen = new Set();
+    for (const aid of ids) {
+      const seatId = this.world.map.assignments[aid];
+      const seat = this.seatCtl.seats.get(seatId);
+      const def = this.world.actors.actors.find(a => a.id === aid);
+      if (!seat || !def) continue;
+      const dirs = def.poses.sit || {};
+      const pose = dirs[seat.facing] || dirs.SW || Object.values(dirs)[0] || def.poses.idle.SW;
+      const sc = def.scale || 0.39;
+      const drx = seat.contact.x - pose.anchor[0] * sc;
+      const dry = seat.contact.y - pose.anchor[1] * sc;
+      let bx0 = 0, by0 = 0, bx1 = 256, by1 = 256;
+      try {
+        const fb = this.renderer.getFrameBounds(pose.src, 0);
+        if (fb && fb.maxX >= fb.minX) {
+          bx0 = Math.max(0, fb.minX - 2); by0 = Math.max(0, fb.minY - 2);
+          bx1 = Math.min(256, fb.maxX + 3); by1 = Math.min(256, fb.maxY + 3);
+        }
+      } catch (e) {}
+      grow(drx + bx0 * sc, dry + by0 * sc, drx + bx1 * sc, dry + by1 * sc);
+      const instId = seat.furnitureId;
+      if (!seen.has(instId)) {
+        seen.add(instId);
+        const inst = (this.world.map.furniture || []).find(f => f.id === instId);
+        const fdef = inst && this.world.catalog.defs.find(d => d.id === inst.defId);
+        const variant = fdef && fdef.variants[inst.facing];
+        for (const part of (variant ? variant.parts : [])) {
+          if (part.role !== 'desk' && part.role !== 'chair') continue;
+          const a = toScreen({ x: inst.x + part.local.x, y: inst.y + part.local.y, z: part.local.z }, proj);
+          const x = a.x - part.anchorPx.x, y = a.y - part.anchorPx.y;
+          // chair 파츠는 같은 셀이 겹쳐 있어도 무방 — union 이라 중복은 무해
+          grow(x, y, x + part.size.w, y + part.size.h);
+        }
+      }
+    }
+    if (!Number.isFinite(minX)) return { left: 320, top: 170, right: 1060, bottom: 500, width: 740, height: 330, cx: 690, cy: 335 };
+    const left = Math.floor(minX), top = Math.floor(minY), right = Math.ceil(maxX), bottom = Math.ceil(maxY);
+    return { left, top, right, bottom, width: right - left, height: bottom - top,
+             cx: (left + right) / 2, cy: (top + bottom) / 2 };
+  }
+
+  /** 카메라 모드 전환(공개 API — 테스트·UI 공용) */
+  setCamera(mode) {
+    if (!['home', 'ceo', 'ai', 'full', 'manual'].includes(mode)) return this.zoomState();
+    if (mode === 'manual') {
+      this.camMode = 'manual';
+      this._userMoved = true;
+    } else {
+      this.camMode = mode;
+      this.zoom = this.ZOOM_MIN;
+      this._userMoved = false;
+    }
+    this.layout();
+    return this.zoomState();
   }
 
   // ------------------------------------------------ 무대 보기: 줌 · 팬 (D6)
@@ -309,7 +410,8 @@ export class OfficeView {
   applyStage() {
     const inner = $('office-inner');
     if (!inner) return;
-    this.clampPan();
+    // 콘텐츠 fit 모드(home·ceo·ai·full)는 layout()이 계산한 팬을 그대로 쓴다(덮기 클램프 금지)
+    if (this.camMode === 'manual') this.clampPan();
     inner.style.transform = 'translate3d(' + this.pan.x.toFixed(2) + 'px, ' + this.pan.y.toFixed(2) + 'px, 0) scale(' + this.zoom + ')';
     this._syncBleed();
   }
@@ -378,6 +480,7 @@ export class OfficeView {
     this.pan.y = a.y - g.cy - k * (a.y - g.cy - this.pan.y);
     this.zoom = nz;
     this._userMoved = this._userMoved || nz > this.ZOOM_MIN + 1e-6;
+    if (nz > this.ZOOM_MIN + 1e-6) this.camMode = 'manual';
     this.applyStage();
     return this.zoom;
   }
@@ -386,8 +489,8 @@ export class OfficeView {
     const before = { x: this.pan.x, y: this.pan.y };
     this.pan.x += dx;
     this.pan.y += dy;
+    if (Math.abs(dx) + Math.abs(dy) > 0.25) { this.camMode = 'manual'; this._userMoved = true; }
     this.applyStage();
-    if (Math.abs(this.pan.x - before.x) + Math.abs(this.pan.y - before.y) > 0.25) this._userMoved = true;
     return { zoom: this.zoom, pan: { ...this.pan } };
   }
 
@@ -408,20 +511,20 @@ export class OfficeView {
     return this.state.preset;
   }
 
-  /** 두 번 탭 / 축소 버튼의 종착점 — 확대·이동을 처음 상태로 되돌린다 */
+  /** 두 번 탭 / 축소 버튼의 종착점 — 기본 카메라(home)로 되돌린다 */
   resetView() {
     this.zoom = this.ZOOM_MIN;
     this._userMoved = false;
+    this.camMode = 'home';
     return this.homeView();
   }
 
-  /** 처음 자리 — 그림이 무대를 빈틈없이 덮는 가장 가까운 위치(모바일 크롭은 중앙).
-   *  팬 한계는 HUD·드로어가 덮은 띠까지 허용하므로, 처음에는 스스로 그 자리에 앉힌다. */
+  /** 처음 자리 — 콘텐츠 fit(home)으로 다시 앉힌다. */
   homeView() {
-    this.pan.x = 0;
-    this.pan.y = 0;
-    this.clampPan(true);     // base=true → 무대 전체를 덮는 한계
-    this.applyStage();
+    this.camMode = 'home';
+    this.zoom = this.ZOOM_MIN;
+    this._userMoved = false;
+    this.layout();
     return this.zoomState();
   }
 
@@ -434,7 +537,7 @@ export class OfficeView {
       const ir = $('office-inner').getBoundingClientRect();
       const e = 0.6;   // 서브픽셀 반올림 여유
       // 축마다: 그림이 무대보다 크면 빈틈없이 덮여야 하고,
-      //          작으면(데스크톱 레터박스) 디자인대로 중앙에 있어야 한다
+      //          작으면(콘텐츠 fit·레터박스) 디자인대로 중앙에 있어야 한다
       const axisOk = (a0, a1, s0, s1) => {
         if (a1 - a0 >= (s1 - s0) - e) return a0 <= s0 + e && a1 >= s1 - e;
         return Math.abs((a0 + a1) / 2 - (s0 + s1) / 2) <= 1.2;
@@ -443,11 +546,17 @@ export class OfficeView {
       // '눈에 보이는 창' 기준 — 상하 드래그로 HUD·드로어 띠까지 쓰더라도 여기는 항상 덮인다
       if (v) visibleCovered = axisOk(ir.left, ir.right, g.r.left, g.r.right) && axisOk(ir.top, ir.bottom, v.top, v.bottom);
     }
+    const sr = this._safeRect(g ? g.r : { top: 0, bottom: 0, left: 0, right: 0 }, false);
     return {
       zoom: +this.zoom.toFixed(3),
       pan: { x: +this.pan.x.toFixed(2), y: +this.pan.y.toFixed(2) },
       min: this.ZOOM_MIN, max: this.ZOOM_MAX,
       moved: this._userMoved,
+      mode: this.camMode,
+      fitScale: +(+this._fitScale || 0).toFixed(4),
+      safe: g ? { left: +sr.left.toFixed(1), top: +sr.top.toFixed(1), right: +sr.right.toFixed(1), bottom: +sr.bottom.toFixed(1) } : null,
+      content: (() => { try { const c = this._cameraContent(this.camMode === 'manual' ? 'home' : this.camMode);
+        return { left: c.left, top: c.top, right: c.right, bottom: c.bottom }; } catch (e) { return null; } })(),
       covers,
       visibleCovered,
       visible: v ? { top: +v.top.toFixed(1), bottom: +v.bottom.toFixed(1), h: +v.h.toFixed(1) } : null,
@@ -1059,6 +1168,7 @@ export class OfficeView {
         this.zoom = z;
         this.pan.x = mid.x - g.c.x - z * relX;
         this.pan.y = mid.y - g.c.y - z * relY;
+        this.camMode = 'manual';
         this._userMoved = true;
         this.scheduleStage();
         if (ev.cancelable) ev.preventDefault();
@@ -1077,6 +1187,7 @@ export class OfficeView {
         g.ly = ev.clientY;
         this.pan.x += mx;
         this.pan.y += my;
+        this.camMode = 'manual';
         this._userMoved = true;
         this.scheduleStage();
         if (ev.cancelable) ev.preventDefault();
@@ -1117,7 +1228,7 @@ export class OfficeView {
    *  상세 시트를 열어버리면 두 번 탭이 그 위에 겹치기 때문). */
   _onStageTap(ev, dblMs = 340, dblPx = 32) {
     const now = performance.now();
-    const zoomed = this.zoom > this.ZOOM_MIN + 1e-6 || this._userMoved;
+    const zoomed = this.zoom > this.ZOOM_MIN + 1e-6 || this._userMoved || this.camMode === 'manual';
     const last = this._lastTap;
     const isDouble = !!(last && now - last.t < dblMs &&
                         Math.hypot(ev.clientX - last.x, ev.clientY - last.y) < dblPx);

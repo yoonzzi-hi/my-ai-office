@@ -3,7 +3,7 @@
 
 검증 항목
   정적  : data/v9/actors.json pickle sit anchor (128,172) · actorsVersion v9-actors-012 ·
-          8명 모두 sit anchor [128,172] · sw.js BUILD == cache-manifest build · 프리캐시 118 files
+          8명 모두 sit anchor [128,172] · sw.js BUILD == cache-manifest build · 프리캐시 119 files
   좌석  : 피클이 의자에 들어가 앉음 — seatChecks(pickle) pass · floating 0 · orderOK ·
           sitSinkPx 30.42(좌석 안으로 들어간 몫) · footExposure 0 · 8인 seatChecks 모두 pass
   버튼  : 상단 ... 메뉴(더보기 시트)의 '산책·모션 확인' 버튼 → 시트 닫힘 · 피클 strolling 시작

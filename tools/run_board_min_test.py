@@ -52,6 +52,17 @@ GEOM = r"""() => {
     miniVisible: getComputedStyle(q('#board-mini')).display !== 'none',
     countText: q('#list-count').textContent, miniText: q('#board-mini').textContent.trim(),
     zoomState: st, visibleRect: v ? v._visibleRect() : null,
+    contentBox: (st && st.content && ir) ? { l: +(ir.x + st.content.left / 1200 * ir.w).toFixed(1), r: +(ir.x + st.content.right / 1200 * ir.w).toFixed(1),
+                                             t: +(ir.y + st.content.top / 800 * ir.h).toFixed(1), b: +(ir.y + st.content.bottom / 800 * ir.h).toFixed(1) } : null,
+    homeFitsVisible: (() => {
+      if (!st || !v || !ir) return false;
+      if (st.mode !== 'home' || st.zoom !== 1 || st.moved) return false;
+      const vr = v._visibleRect(); if (!vr || !st.content) return false;
+      const cx0 = ir.x + st.content.left / 1200 * ir.w, cx1 = ir.x + st.content.right / 1200 * ir.w;
+      const cy0 = ir.y + st.content.top / 800 * ir.h, cy1 = ir.y + st.content.bottom / 800 * ir.h;
+      const e = 1.5;
+      return cx0 >= vr.left - e && cx1 <= vr.right + e && cy0 >= vr.top - e && cy1 <= vr.bottom + e;
+    })(),
     centered: (st && v) ? (() => { const r = q('#office-inner').getBoundingClientRect();
       const vr = v._visibleRect(); if (!vr) return null;
       return { dx: +(((r.left + r.right) / 2) - ((vr.left + vr.right) / 2)).toFixed(2),
@@ -163,7 +174,7 @@ def run_session(p, label, vp, dpr=1, mobile=False):
     pg.wait_for_timeout(80)
     pg.mouse.click(sc["x"], sc["y"])
     pg.wait_for_timeout(450)
-    out["collapsedDoubleTapReset"] = pg.evaluate("() => { const s = window.OfficeView.zoomState(); return { zoom: s.zoom, pan: s.pan, moved: s.moved, visibleCovered: s.visibleCovered }; }")
+    out["collapsedDoubleTapReset"] = pg.evaluate("() => { const s = window.OfficeView.zoomState(); return { zoom: s.zoom, pan: s.pan, moved: s.moved, visibleCovered: s.visibleCovered, mode: s.mode }; }")
 
     # C. 화살표 버튼 → 기본 복귀
     pg.click("#board-toggle")
@@ -244,27 +255,28 @@ def main():
         for stn in ("default", "collapsed"):
             g = r[stn]
             checks[f"{nm}_{stn}_uniformScale"] = (abs(g["cssScaleX"] / g["cssScaleY"] - 1) < 0.005 and abs(g["innerRatio"] - 1.5) < 0.01)
-        checks[f"{nm}_defaultCovers"] = (d["zoomState"]["covers"] is True and d["zoomState"]["visibleCovered"] is True
-                                        and d["zoomState"]["zoom"] == 1)
+        # (2026-12-20 3사 취합안) 카메라가 콘텐츠 fit(home) 기반으로 바뀌었다 —
+        #   보드 접힘/펼침 모두에서 윤찌·은진+AI 6명(콘텐츠 박스)이 가시 영역 안에 들어와야 한다.
+        checks[f"{nm}_defaultHomeFit"] = (d["zoomState"]["mode"] == "home" and d["zoomState"]["zoom"] == 1
+                                          and d["homeFitsVisible"] is True and d["zoomState"]["visibleCovered"] is True)
         checks[f"{nm}_collapsedThinBar"] = (c["isMin"] and c["dashMin"] and c["bodyHidden"] and c["miniVisible"]
                                            and c["drawer"]["h"] <= 64 and c["toggleExpanded"] == "false")
         checks[f"{nm}_collapsedSummary"] = ("진행률" in c["miniText"] and "3" in c["countText"] and "1 / 3" in c["miniText"])
         checks[f"{nm}_collapsedOfficeBigger"] = (c["stage"]["h"] > d["stage"]["h"] * 1.5
-                                                and c["visibleRect"]["h"] > d["visibleRect"]["h"] * 1.5
-                                                and c["inner"]["h"] / d["inner"]["h"] > 1.5)
-        checks[f"{nm}_collapsedCoversBand"] = (c["zoomState"]["visibleCovered"] is True and c["zoomState"]["zoom"] == 1
-                                              and abs(c["centered"]["dx"]) <= 1.5 and abs(c["centered"]["dy"]) <= 1.5)
+                                                and c["visibleRect"]["h"] > d["visibleRect"]["h"] * 1.5)
+        checks[f"{nm}_collapsedHomeFit"] = (c["zoomState"]["mode"] == "home" and c["zoomState"]["zoom"] == 1
+                                            and c["homeFitsVisible"] is True)
         checks[f"{nm}_collapsedPan"] = (abs(r["collapsedPan"]["zoomState"]["pan"]["x"]) > 20
-                                       and r["collapsedPan"]["zoomState"]["visibleCovered"] is True
+                                       and r["collapsedPan"]["zoomState"]["mode"] == "manual"
                                        and r["panReach"]["left"]["x"] < -10 and r["panReach"]["right"]["x"] > 10)
-        checks[f"{nm}_collapsedZoomReset"] = (abs(r["collapsedZoom"]["zoom"] - 1.8) < 1e-6 and r["collapsedZoom"]["visibleCovered"] is True
+        checks[f"{nm}_collapsedZoomReset"] = (abs(r["collapsedZoom"]["zoom"] - 1.8) < 1e-6
                                              and abs(r["collapsedDoubleTapReset"]["zoom"] - 1.0) < 1e-6
                                              and r["collapsedDoubleTapReset"]["moved"] is False
-                                             and r["collapsedDoubleTapReset"]["visibleCovered"] is True)
+                                             and r["collapsedDoubleTapReset"]["mode"] == "home")
         checks[f"{nm}_expandedRestore"] = (not e["isMin"] and not e["dashMin"] and not e["bodyHidden"]
                                           and abs(e["stage"]["h"] - d["stage"]["h"]) < 0.5
                                           and abs(e["inner"]["h"] - d["inner"]["h"]) < 0.5
-                                          and e["zoomState"]["covers"] is True and e["zoomState"]["visibleCovered"] is True
+                                          and e["zoomState"]["mode"] == "home" and e["homeFitsVisible"] is True
                                           and e["toggleExpanded"] == "true")
         checks[f"{nm}_swipe"] = (r["swipeDown"]["isMin"] is True and r["swipeUp"]["isMin"] is False
                                 and abs(r["swipeUp"]["stage"]["h"] - d["stage"]["h"]) < 0.5)
@@ -272,16 +284,15 @@ def main():
         checks[f"{nm}_filter"] = (r["filterRun"]["pressed"] == "true" and r["filterRun"]["rows"] == 2)
         checks[f"{nm}_tabRoundTrip"] = (r["tabRoundTrip"]["orderShown"] is True
                                        and abs(r["tabRoundTrip"]["back"]["stage"]["h"] - d["stage"]["h"]) < 0.5
-                                       and r["tabRoundTrip"]["back"]["zoomState"]["covers"] is True)
+                                       and r["tabRoundTrip"]["back"]["homeFitsVisible"] is True)
         checks[f"{nm}_sheet"] = (r["sheetOpen"] is True)
         checks[f"{nm}_collapsedTabBack"] = (r["collapsedTabBack"]["isMin"] is True
-                                            and r["collapsedTabBack"]["zoomState"]["visibleCovered"] is True
-                                            and abs(r["collapsedTabBack"]["centered"]["dy"]) <= 1.5)
+                                            and r["collapsedTabBack"]["homeFitsVisible"] is True)
         pe = r["panThenExpand"]
         checks[f"{nm}_panThenExpandHomes"] = (abs(pe["pannedX"]) > 20 and pe["after"]["isMin"] is False
                                                and abs(pe["after"]["zoomState"]["pan"]["x"] - d["zoomState"]["pan"]["x"]) < 0.5
                                                and abs(pe["after"]["zoomState"]["pan"]["y"] - d["zoomState"]["pan"]["y"]) < 0.5
-                                               and pe["after"]["zoomState"]["covers"] is True)
+                                               and pe["after"]["homeFitsVisible"] is True)
         checks[f"{nm}_errors"] = all(v == 0 for v in r["errorCount"].values())
 
     result = {"generatedAt": time.strftime("%Y-%m-%d %H:%M:%S"), "desktop": desktop, "mobile": mobile,
