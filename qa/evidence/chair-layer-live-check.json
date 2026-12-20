@@ -1,11 +1,11 @@
 {
  "mode": "live",
- "build": "b64c28bc1a",
- "ts": "2026-12-20 19:09:27",
+ "build": "3c52cf70dd",
+ "ts": "2026-12-20 19:54:07",
  "http": {
-  "manifestBuild": "b64c28bc1a",
-  "manifestFiles": 106,
-  "swBuild": "b64c28bc1a",
+  "manifestBuild": "3c52cf70dd",
+  "manifestFiles": 118,
+  "swBuild": "3c52cf70dd",
   "buildMatch": true,
   "catalogVersion": "v9-catalog-008",
   "rendererRule": true
@@ -22,7 +22,7 @@
   "info": {
    "catalogVersion": "v9-catalog-008",
    "mapVersion": "v9-p2c-003",
-   "actorsVersion": "v9-actors-011",
+   "actorsVersion": "v9-actors-012",
    "validationOK": true
   },
   "modesDesks": {
@@ -46,7 +46,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      0,
      1,
@@ -64,7 +64,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      5,
      6,
@@ -154,7 +154,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      29,
      30,
@@ -172,7 +172,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      33,
      34,
@@ -223,9 +223,9 @@
    "frame": 0
   },
   "served": {
-   "build": "b64c28bc1a",
-   "manifestBuild": "b64c28bc1a",
-   "manifestFiles": 106,
+   "build": "3c52cf70dd",
+   "manifestBuild": "3c52cf70dd",
+   "manifestFiles": 118,
    "catalogVersion": "v9-catalog-008",
    "deskOrder": [
     "chair-back",
@@ -255,7 +255,7 @@
    "rendererRule": true,
    "officeChairCover": true,
    "cacheKeys": [
-    "my-ai-office-pwa-v9-b64c28bc1a"
+    "my-ai-office-pwa-v9-3c52cf70dd"
    ]
   },
   "modesMeeting": {
@@ -351,7 +351,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      16,
      26,
@@ -369,7 +369,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      16,
      26,
@@ -456,7 +456,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      54,
      56
@@ -472,7 +472,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      55,
      57
@@ -528,11 +528,11 @@
    "height": 844
   },
   "dpr": 2,
-  "autoSteps": 291,
+  "autoSteps": 289,
   "info": {
    "catalogVersion": "v9-catalog-008",
    "mapVersion": "v9-p2c-003",
-   "actorsVersion": "v9-actors-011",
+   "actorsVersion": "v9-actors-012",
    "validationOK": true
   },
   "modesDesks": {
@@ -556,7 +556,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      0,
      1,
@@ -574,7 +574,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      5,
      6,
@@ -664,7 +664,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      29,
      30,
@@ -682,7 +682,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      33,
      34,
@@ -733,9 +733,9 @@
    "frame": 0
   },
   "served": {
-   "build": "b64c28bc1a",
-   "manifestBuild": "b64c28bc1a",
-   "manifestFiles": 106,
+   "build": "3c52cf70dd",
+   "manifestBuild": "3c52cf70dd",
+   "manifestFiles": 118,
    "catalogVersion": "v9-catalog-008",
    "deskOrder": [
     "chair-back",
@@ -765,7 +765,7 @@
    "rendererRule": true,
    "officeChairCover": true,
    "cacheKeys": [
-    "my-ai-office-pwa-v9-b64c28bc1a"
+    "my-ai-office-pwa-v9-3c52cf70dd"
    ]
   },
   "modesMeeting": {
@@ -861,7 +861,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      16,
      26,
@@ -879,7 +879,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      16,
      26,
@@ -966,7 +966,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      54,
      56
@@ -982,7 +982,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      55,
      57
