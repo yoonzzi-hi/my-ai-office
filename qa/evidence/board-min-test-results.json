@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19 22:22:28",
+ "generatedAt": "2026-12-20 21:49:43",
  "desktop": {
   "label": "desktop",
   "viewport": {
@@ -49,33 +49,33 @@
     "right": 1190
    },
    "inner": {
-    "x": 275,
-    "y": -0.1,
-    "w": 730,
-    "h": 487,
-    "top": -0.1,
-    "bottom": 486.9,
-    "left": 275,
-    "right": 1005
+    "x": -116.9,
+    "y": -93,
+    "w": 1325,
+    "h": 883,
+    "top": -93,
+    "bottom": 790,
+    "left": -116.9,
+    "right": 1208.1
    },
    "canvasCss": {
-    "x": 275,
-    "y": -0.1,
-    "w": 730,
-    "h": 487,
-    "top": -0.1,
-    "bottom": 486.9,
-    "left": 275,
-    "right": 1005
+    "x": -116.9,
+    "y": -93,
+    "w": 1325,
+    "h": 883,
+    "top": -93,
+    "bottom": 790,
+    "left": -116.9,
+    "right": 1208.1
    },
    "canvasAttr": {
     "w": 1200,
     "h": 800
    },
-   "innerRatio": 1.499,
-   "canvasCssRatio": 1.499,
-   "cssScaleX": 0.60833,
-   "cssScaleY": 0.60875,
+   "innerRatio": 1.5006,
+   "canvasCssRatio": 1.5006,
+   "cssScaleX": 1.10417,
+   "cssScaleY": 1.10375,
    "isMin": false,
    "dashMin": false,
    "bodyMin": false,
@@ -87,12 +87,26 @@
    "zoomState": {
     "zoom": 1,
     "pan": {
-     "x": 0,
-     "y": 0
+     "x": -94.41,
+     "y": 105.15
     },
     "min": 1,
     "max": 2.4,
     "moved": false,
+    "mode": "home",
+    "fitScale": 1.1042,
+    "safe": {
+     "left": 90,
+     "top": 98,
+     "right": 1190,
+     "bottom": 468.7
+    },
+    "content": {
+     "left": 318,
+     "top": 184,
+     "right": 1053,
+     "bottom": 498
+    },
     "covers": true,
     "visibleCovered": true,
     "visible": {
@@ -103,24 +117,24 @@
     "gap": {
      "top": 0,
      "bottom": 0,
-     "left": 185,
-     "right": 185
+     "left": 0,
+     "right": 0
     },
     "stage": {
      "w": 1100,
      "h": 486.7,
-     "innerW": 730,
-     "innerH": 487
+     "innerW": 1325,
+     "innerH": 883
     },
     "limits": {
-     "xMin": 185,
-     "xMax": -185,
-     "yMin": -18.14,
-     "yMax": 98.14
+     "xMin": -112.5,
+     "xMax": 112.5,
+     "yMin": -216.14,
+     "yMax": 296.14
     },
     "baseLimits": {
-     "yMin": -0.14,
-     "yMax": 0.14
+     "yMin": -198.14,
+     "yMax": 198.14
     }
    },
    "visibleRect": {
@@ -131,9 +145,16 @@
     "w": 1100,
     "h": 370.71875
    },
+   "contentBox": {
+    "l": 234.2,
+    "r": 1045.8,
+    "t": 110.1,
+    "b": 456.7
+   },
+   "homeFitsVisible": true,
    "centered": {
-    "dx": 0,
-    "dy": -40
+    "dx": -94.41,
+    "dy": 65.15
    },
    "seated": 8
   },
@@ -180,33 +201,33 @@
     "right": 1190
    },
    "inner": {
-    "x": 275,
-    "y": -0.1,
-    "w": 730,
-    "h": 487,
-    "top": -0.1,
-    "bottom": 486.9,
-    "left": 275,
-    "right": 1005
+    "x": -116.9,
+    "y": -93,
+    "w": 1325,
+    "h": 883,
+    "top": -93,
+    "bottom": 790,
+    "left": -116.9,
+    "right": 1208.1
    },
    "canvasCss": {
-    "x": 275,
-    "y": -0.1,
-    "w": 730,
-    "h": 487,
-    "top": -0.1,
-    "bottom": 486.9,
-    "left": 275,
-    "right": 1005
+    "x": -116.9,
+    "y": -93,
+    "w": 1325,
+    "h": 883,
+    "top": -93,
+    "bottom": 790,
+    "left": -116.9,
+    "right": 1208.1
    },
    "canvasAttr": {
     "w": 1200,
     "h": 800
    },
-   "innerRatio": 1.499,
-   "canvasCssRatio": 1.499,
-   "cssScaleX": 0.60833,
-   "cssScaleY": 0.60875,
+   "innerRatio": 1.5006,
+   "canvasCssRatio": 1.5006,
+   "cssScaleX": 1.10417,
+   "cssScaleY": 1.10375,
    "isMin": false,
    "dashMin": false,
    "bodyMin": false,
@@ -218,12 +239,26 @@
    "zoomState": {
     "zoom": 1,
     "pan": {
-     "x": 0,
-     "y": 0
+     "x": -94.41,
+     "y": 105.15
     },
     "min": 1,
     "max": 2.4,
     "moved": false,
+    "mode": "home",
+    "fitScale": 1.1042,
+    "safe": {
+     "left": 90,
+     "top": 98,
+     "right": 1190,
+     "bottom": 468.7
+    },
+    "content": {
+     "left": 318,
+     "top": 184,
+     "right": 1053,
+     "bottom": 498
+    },
     "covers": true,
     "visibleCovered": true,
     "visible": {
@@ -234,24 +269,24 @@
     "gap": {
      "top": 0,
      "bottom": 0,
-     "left": 185,
-     "right": 185
+     "left": 0,
+     "right": 0
     },
     "stage": {
      "w": 1100,
      "h": 486.7,
-     "innerW": 730,
-     "innerH": 487
+     "innerW": 1325,
+     "innerH": 883
     },
     "limits": {
-     "xMin": 185,
-     "xMax": -185,
-     "yMin": -18.14,
-     "yMax": 98.14
+     "xMin": -112.5,
+     "xMax": 112.5,
+     "yMin": -216.14,
+     "yMax": 296.14
     },
     "baseLimits": {
-     "yMin": -0.14,
-     "yMax": 0.14
+     "yMin": -198.14,
+     "yMax": 198.14
     }
    },
    "visibleRect": {
@@ -262,9 +297,16 @@
     "w": 1100,
     "h": 370.71875
    },
+   "contentBox": {
+    "l": 234.2,
+    "r": 1045.8,
+    "t": 110.1,
+    "b": 456.7
+   },
+   "homeFitsVisible": true,
    "centered": {
-    "dx": 0,
-    "dy": -40
+    "dx": -94.41,
+    "dy": 65.15
    },
    "seated": 8
   },
@@ -315,33 +357,33 @@
     "right": 1190
    },
    "inner": {
-    "x": 55,
-    "y": 98,
-    "w": 1170,
-    "h": 780,
-    "top": 98,
-    "bottom": 878,
-    "left": 55,
-    "right": 1225
+    "x": -363.7,
+    "y": -11.1,
+    "w": 1757,
+    "h": 1171,
+    "top": -11.1,
+    "bottom": 1159.9,
+    "left": -363.7,
+    "right": 1393.3
    },
    "canvasCss": {
-    "x": 55,
-    "y": 98,
-    "w": 1170,
-    "h": 780,
-    "top": 98,
-    "bottom": 878,
-    "left": 55,
-    "right": 1225
+    "x": -363.7,
+    "y": -11.1,
+    "w": 1757,
+    "h": 1171,
+    "top": -11.1,
+    "bottom": 1159.9,
+    "left": -363.7,
+    "right": 1393.3
    },
    "canvasAttr": {
     "w": 1200,
     "h": 800
    },
-   "innerRatio": 1.5,
-   "canvasCssRatio": 1.5,
-   "cssScaleX": 0.975,
-   "cssScaleY": 0.975,
+   "innerRatio": 1.5004,
+   "canvasCssRatio": 1.5004,
+   "cssScaleX": 1.46417,
+   "cssScaleY": 1.46375,
    "isMin": true,
    "dashMin": true,
    "bodyMin": true,
@@ -353,13 +395,27 @@
    "zoomState": {
     "zoom": 1,
     "pan": {
-     "x": 0,
-     "y": 0
+     "x": -125.17,
+     "y": 126.37
     },
     "min": 1,
     "max": 2.4,
     "moved": false,
-    "covers": false,
+    "mode": "home",
+    "fitScale": 1.4639,
+    "safe": {
+     "left": 90,
+     "top": 98,
+     "right": 1190,
+     "bottom": 878
+    },
+    "content": {
+     "left": 318,
+     "top": 184,
+     "right": 1053,
+     "bottom": 498
+    },
+    "covers": true,
     "visibleCovered": true,
     "visible": {
      "top": 98,
@@ -367,26 +423,26 @@
      "h": 780
     },
     "gap": {
-     "top": 98,
-     "bottom": 18,
+     "top": 0,
+     "bottom": 0,
      "left": 0,
      "right": 0
     },
     "stage": {
      "w": 1100,
      "h": 896,
-     "innerW": 1170,
-     "innerH": 780
+     "innerW": 1757,
+     "innerH": 1171
     },
     "limits": {
-     "xMin": -35,
-     "xMax": 35,
-     "yMin": 0,
-     "yMax": 0
+     "xMin": -328.5,
+     "xMax": 328.5,
+     "yMin": -155.5,
+     "yMax": 235.5
     },
     "baseLimits": {
-     "yMin": 18,
-     "yMax": -98
+     "yMin": -137.5,
+     "yMax": 137.5
     }
    },
    "visibleRect": {
@@ -397,9 +453,16 @@
     "w": 1100,
     "h": 780
    },
+   "contentBox": {
+    "l": 101.9,
+    "r": 1178.1,
+    "t": 258.2,
+    "b": 717.8
+   },
+   "homeFitsVisible": true,
    "centered": {
-    "dx": 0,
-    "dy": 0
+    "dx": -125.17,
+    "dy": 86.37
    },
    "seated": 8
   },
@@ -447,33 +510,33 @@
     "right": 1190
    },
    "inner": {
-    "x": 20,
-    "y": 98,
-    "w": 1170,
-    "h": 780,
-    "top": 98,
-    "bottom": 878,
-    "left": 20,
-    "right": 1190
+    "x": -442.4,
+    "y": -11.1,
+    "w": 1757,
+    "h": 1171,
+    "top": -11.1,
+    "bottom": 1159.9,
+    "left": -442.4,
+    "right": 1314.6
    },
    "canvasCss": {
-    "x": 20,
-    "y": 98,
-    "w": 1170,
-    "h": 780,
-    "top": 98,
-    "bottom": 878,
-    "left": 20,
-    "right": 1190
+    "x": -442.4,
+    "y": -11.1,
+    "w": 1757,
+    "h": 1171,
+    "top": -11.1,
+    "bottom": 1159.9,
+    "left": -442.4,
+    "right": 1314.6
    },
    "canvasAttr": {
     "w": 1200,
     "h": 800
    },
-   "innerRatio": 1.5,
-   "canvasCssRatio": 1.5,
-   "cssScaleX": 0.975,
-   "cssScaleY": 0.975,
+   "innerRatio": 1.5004,
+   "canvasCssRatio": 1.5004,
+   "cssScaleX": 1.46417,
+   "cssScaleY": 1.46375,
    "isMin": true,
    "dashMin": true,
    "bodyMin": true,
@@ -485,13 +548,27 @@
    "zoomState": {
     "zoom": 1,
     "pan": {
-     "x": -35,
-     "y": 0
+     "x": -203.92,
+     "y": 126.37
     },
     "min": 1,
     "max": 2.4,
     "moved": true,
-    "covers": false,
+    "mode": "manual",
+    "fitScale": 1.4639,
+    "safe": {
+     "left": 90,
+     "top": 98,
+     "right": 1190,
+     "bottom": 878
+    },
+    "content": {
+     "left": 318,
+     "top": 184,
+     "right": 1053,
+     "bottom": 498
+    },
+    "covers": true,
     "visibleCovered": true,
     "visible": {
      "top": 98,
@@ -499,26 +576,26 @@
      "h": 780
     },
     "gap": {
-     "top": 98,
-     "bottom": 18,
+     "top": 0,
+     "bottom": 0,
      "left": 0,
      "right": 0
     },
     "stage": {
      "w": 1100,
      "h": 896,
-     "innerW": 1170,
-     "innerH": 780
+     "innerW": 1757,
+     "innerH": 1171
     },
     "limits": {
-     "xMin": -35,
-     "xMax": 35,
-     "yMin": 0,
-     "yMax": 0
+     "xMin": -328.5,
+     "xMax": 328.5,
+     "yMin": -155.5,
+     "yMax": 235.5
     },
     "baseLimits": {
-     "yMin": 18,
-     "yMax": -98
+     "yMin": -137.5,
+     "yMax": 137.5
     }
    },
    "visibleRect": {
@@ -529,46 +606,54 @@
     "w": 1100,
     "h": 780
    },
+   "contentBox": {
+    "l": 23.2,
+    "r": 1099.4,
+    "t": 258.2,
+    "b": 717.8
+   },
+   "homeFitsVisible": false,
    "centered": {
-    "dx": -35,
-    "dy": 0
+    "dx": -203.92,
+    "dy": 86.37
    },
    "seated": 8
   },
   "shotCollapsedPan": "qa/evidence/board-desktop-collapsed-pan.png",
   "panReach": {
    "left": {
-    "x": -35,
-    "y": 0
+    "x": -328.5,
+    "y": 126.37
    },
    "right": {
-    "x": 35,
-    "y": 0
+    "x": 328.5,
+    "y": 126.37
    },
    "limits": {
-    "xMin": -35,
-    "xMax": 35,
-    "yMin": 0,
-    "yMax": 0
+    "xMin": -328.5,
+    "xMax": 328.5,
+    "yMin": -155.5,
+    "yMax": 235.5
    }
   },
   "collapsedZoom": {
    "zoom": 1.8,
    "pan": {
-    "x": 30,
-    "y": 20
+    "x": -195.3,
+    "y": 247.47
    },
    "visibleCovered": true,
-   "covers": false
+   "covers": true
   },
   "collapsedDoubleTapReset": {
    "zoom": 1,
    "pan": {
-    "x": 0,
-    "y": 0
+    "x": -125.17,
+    "y": 126.37
    },
    "moved": false,
-   "visibleCovered": true
+   "visibleCovered": true,
+   "mode": "home"
   },
   "expanded": {
    "stage": {
@@ -612,33 +697,33 @@
     "right": 1190
    },
    "inner": {
-    "x": 275,
-    "y": -0.1,
-    "w": 730,
-    "h": 487,
-    "top": -0.1,
-    "bottom": 486.9,
-    "left": 275,
-    "right": 1005
+    "x": -116.9,
+    "y": -93,
+    "w": 1325,
+    "h": 883,
+    "top": -93,
+    "bottom": 790,
+    "left": -116.9,
+    "right": 1208.1
    },
    "canvasCss": {
-    "x": 275,
-    "y": -0.1,
-    "w": 730,
-    "h": 487,
-    "top": -0.1,
-    "bottom": 486.9,
-    "left": 275,
-    "right": 1005
+    "x": -116.9,
+    "y": -93,
+    "w": 1325,
+    "h": 883,
+    "top": -93,
+    "bottom": 790,
+    "left": -116.9,
+    "right": 1208.1
    },
    "canvasAttr": {
     "w": 1200,
     "h": 800
    },
-   "innerRatio": 1.499,
-   "canvasCssRatio": 1.499,
-   "cssScaleX": 0.60833,
-   "cssScaleY": 0.60875,
+   "innerRatio": 1.5006,
+   "canvasCssRatio": 1.5006,
+   "cssScaleX": 1.10417,
+   "cssScaleY": 1.10375,
    "isMin": false,
    "dashMin": false,
    "bodyMin": false,
@@ -650,12 +735,26 @@
    "zoomState": {
     "zoom": 1,
     "pan": {
-     "x": 0,
-     "y": 0
+     "x": -94.41,
+     "y": 105.15
     },
     "min": 1,
     "max": 2.4,
     "moved": false,
+    "mode": "home",
+    "fitScale": 1.1042,
+    "safe": {
+     "left": 90,
+     "top": 98,
+     "right": 1190,
+     "bottom": 468.7
+    },
+    "content": {
+     "left": 318,
+     "top": 184,
+     "right": 1053,
+     "bottom": 498
+    },
     "covers": true,
     "visibleCovered": true,
     "visible": {
@@ -666,24 +765,24 @@
     "gap": {
      "top": 0,
      "bottom": 0,
-     "left": 185,
-     "right": 185
+     "left": 0,
+     "right": 0
     },
     "stage": {
      "w": 1100,
      "h": 486.7,
-     "innerW": 730,
-     "innerH": 487
+     "innerW": 1325,
+     "innerH": 883
     },
     "limits": {
-     "xMin": 185,
-     "xMax": -185,
-     "yMin": -18.14,
-     "yMax": 98.14
+     "xMin": -112.5,
+     "xMax": 112.5,
+     "yMin": -216.14,
+     "yMax": 296.14
     },
     "baseLimits": {
-     "yMin": -0.14,
-     "yMax": 0.14
+     "yMin": -198.14,
+     "yMax": 198.14
     }
    },
    "visibleRect": {
@@ -694,9 +793,16 @@
     "w": 1100,
     "h": 370.71875
    },
+   "contentBox": {
+    "l": 234.2,
+    "r": 1045.8,
+    "t": 110.1,
+    "b": 456.7
+   },
+   "homeFitsVisible": true,
    "centered": {
-    "dx": 0,
-    "dy": -40
+    "dx": -94.41,
+    "dy": 65.15
    },
    "seated": 8
   },
@@ -742,33 +848,33 @@
     "right": 1190
    },
    "inner": {
-    "x": 55,
-    "y": 98,
-    "w": 1170,
-    "h": 780,
-    "top": 98,
-    "bottom": 878,
-    "left": 55,
-    "right": 1225
+    "x": -363.7,
+    "y": -11.1,
+    "w": 1757,
+    "h": 1171,
+    "top": -11.1,
+    "bottom": 1159.9,
+    "left": -363.7,
+    "right": 1393.3
    },
    "canvasCss": {
-    "x": 55,
-    "y": 98,
-    "w": 1170,
-    "h": 780,
-    "top": 98,
-    "bottom": 878,
-    "left": 55,
-    "right": 1225
+    "x": -363.7,
+    "y": -11.1,
+    "w": 1757,
+    "h": 1171,
+    "top": -11.1,
+    "bottom": 1159.9,
+    "left": -363.7,
+    "right": 1393.3
    },
    "canvasAttr": {
     "w": 1200,
     "h": 800
    },
-   "innerRatio": 1.5,
-   "canvasCssRatio": 1.5,
-   "cssScaleX": 0.975,
-   "cssScaleY": 0.975,
+   "innerRatio": 1.5004,
+   "canvasCssRatio": 1.5004,
+   "cssScaleX": 1.46417,
+   "cssScaleY": 1.46375,
    "isMin": true,
    "dashMin": true,
    "bodyMin": true,
@@ -780,13 +886,27 @@
    "zoomState": {
     "zoom": 1,
     "pan": {
-     "x": 0,
-     "y": 0
+     "x": -125.17,
+     "y": 126.37
     },
     "min": 1,
     "max": 2.4,
     "moved": false,
-    "covers": false,
+    "mode": "home",
+    "fitScale": 1.4639,
+    "safe": {
+     "left": 90,
+     "top": 98,
+     "right": 1190,
+     "bottom": 878
+    },
+    "content": {
+     "left": 318,
+     "top": 184,
+     "right": 1053,
+     "bottom": 498
+    },
+    "covers": true,
     "visibleCovered": true,
     "visible": {
      "top": 98,
@@ -794,26 +914,26 @@
      "h": 780
     },
     "gap": {
-     "top": 98,
-     "bottom": 18,
+     "top": 0,
+     "bottom": 0,
      "left": 0,
      "right": 0
     },
     "stage": {
      "w": 1100,
      "h": 896,
-     "innerW": 1170,
-     "innerH": 780
+     "innerW": 1757,
+     "innerH": 1171
     },
     "limits": {
-     "xMin": -35,
-     "xMax": 35,
-     "yMin": 0,
-     "yMax": 0
+     "xMin": -328.5,
+     "xMax": 328.5,
+     "yMin": -155.5,
+     "yMax": 235.5
     },
     "baseLimits": {
-     "yMin": 18,
-     "yMax": -98
+     "yMin": -137.5,
+     "yMax": 137.5
     }
    },
    "visibleRect": {
@@ -824,9 +944,16 @@
     "w": 1100,
     "h": 780
    },
+   "contentBox": {
+    "l": 101.9,
+    "r": 1178.1,
+    "t": 258.2,
+    "b": 717.8
+   },
+   "homeFitsVisible": true,
    "centered": {
-    "dx": 0,
-    "dy": 0
+    "dx": -125.17,
+    "dy": 86.37
    },
    "seated": 8
   },
@@ -872,33 +999,33 @@
     "right": 1190
    },
    "inner": {
-    "x": 275,
-    "y": -0.1,
-    "w": 730,
-    "h": 487,
-    "top": -0.1,
-    "bottom": 486.9,
-    "left": 275,
-    "right": 1005
+    "x": -116.9,
+    "y": -93,
+    "w": 1325,
+    "h": 883,
+    "top": -93,
+    "bottom": 790,
+    "left": -116.9,
+    "right": 1208.1
    },
    "canvasCss": {
-    "x": 275,
-    "y": -0.1,
-    "w": 730,
-    "h": 487,
-    "top": -0.1,
-    "bottom": 486.9,
-    "left": 275,
-    "right": 1005
+    "x": -116.9,
+    "y": -93,
+    "w": 1325,
+    "h": 883,
+    "top": -93,
+    "bottom": 790,
+    "left": -116.9,
+    "right": 1208.1
    },
    "canvasAttr": {
     "w": 1200,
     "h": 800
    },
-   "innerRatio": 1.499,
-   "canvasCssRatio": 1.499,
-   "cssScaleX": 0.60833,
-   "cssScaleY": 0.60875,
+   "innerRatio": 1.5006,
+   "canvasCssRatio": 1.5006,
+   "cssScaleX": 1.10417,
+   "cssScaleY": 1.10375,
    "isMin": false,
    "dashMin": false,
    "bodyMin": false,
@@ -910,12 +1037,26 @@
    "zoomState": {
     "zoom": 1,
     "pan": {
-     "x": 0,
-     "y": 0
+     "x": -94.41,
+     "y": 105.15
     },
     "min": 1,
     "max": 2.4,
     "moved": false,
+    "mode": "home",
+    "fitScale": 1.1042,
+    "safe": {
+     "left": 90,
+     "top": 98,
+     "right": 1190,
+     "bottom": 468.7
+    },
+    "content": {
+     "left": 318,
+     "top": 184,
+     "right": 1053,
+     "bottom": 498
+    },
     "covers": true,
     "visibleCovered": true,
     "visible": {
@@ -926,24 +1067,24 @@
     "gap": {
      "top": 0,
      "bottom": 0,
-     "left": 185,
-     "right": 185
+     "left": 0,
+     "right": 0
     },
     "stage": {
      "w": 1100,
      "h": 486.7,
-     "innerW": 730,
-     "innerH": 487
+     "innerW": 1325,
+     "innerH": 883
     },
     "limits": {
-     "xMin": 185,
-     "xMax": -185,
-     "yMin": -18.14,
-     "yMax": 98.14
+     "xMin": -112.5,
+     "xMax": 112.5,
+     "yMin": -216.14,
+     "yMax": 296.14
     },
     "baseLimits": {
-     "yMin": -0.14,
-     "yMax": 0.14
+     "yMin": -198.14,
+     "yMax": 198.14
     }
    },
    "visibleRect": {
@@ -954,9 +1095,16 @@
     "w": 1100,
     "h": 370.71875
    },
+   "contentBox": {
+    "l": 234.2,
+    "r": 1045.8,
+    "t": 110.1,
+    "b": 456.7
+   },
+   "homeFitsVisible": true,
    "centered": {
-    "dx": 0,
-    "dy": -40
+    "dx": -94.41,
+    "dy": 65.15
    },
    "seated": 8
   },
@@ -1022,33 +1170,33 @@
      "right": 1190
     },
     "inner": {
-     "x": 275,
-     "y": -0.1,
-     "w": 730,
-     "h": 487,
-     "top": -0.1,
-     "bottom": 486.9,
-     "left": 275,
-     "right": 1005
+     "x": -116.9,
+     "y": -93,
+     "w": 1325,
+     "h": 883,
+     "top": -93,
+     "bottom": 790,
+     "left": -116.9,
+     "right": 1208.1
     },
     "canvasCss": {
-     "x": 275,
-     "y": -0.1,
-     "w": 730,
-     "h": 487,
-     "top": -0.1,
-     "bottom": 486.9,
-     "left": 275,
-     "right": 1005
+     "x": -116.9,
+     "y": -93,
+     "w": 1325,
+     "h": 883,
+     "top": -93,
+     "bottom": 790,
+     "left": -116.9,
+     "right": 1208.1
     },
     "canvasAttr": {
      "w": 1200,
      "h": 800
     },
-    "innerRatio": 1.499,
-    "canvasCssRatio": 1.499,
-    "cssScaleX": 0.60833,
-    "cssScaleY": 0.60875,
+    "innerRatio": 1.5006,
+    "canvasCssRatio": 1.5006,
+    "cssScaleX": 1.10417,
+    "cssScaleY": 1.10375,
     "isMin": false,
     "dashMin": false,
     "bodyMin": false,
@@ -1060,12 +1208,26 @@
     "zoomState": {
      "zoom": 1,
      "pan": {
-      "x": 0,
-      "y": 0
+      "x": -94.41,
+      "y": 105.15
      },
      "min": 1,
      "max": 2.4,
      "moved": false,
+     "mode": "home",
+     "fitScale": 1.1042,
+     "safe": {
+      "left": 90,
+      "top": 98,
+      "right": 1190,
+      "bottom": 468.7
+     },
+     "content": {
+      "left": 318,
+      "top": 184,
+      "right": 1053,
+      "bottom": 498
+     },
      "covers": true,
      "visibleCovered": true,
      "visible": {
@@ -1076,24 +1238,24 @@
      "gap": {
       "top": 0,
       "bottom": 0,
-      "left": 185,
-      "right": 185
+      "left": 0,
+      "right": 0
      },
      "stage": {
       "w": 1100,
       "h": 486.7,
-      "innerW": 730,
-      "innerH": 487
+      "innerW": 1325,
+      "innerH": 883
      },
      "limits": {
-      "xMin": 185,
-      "xMax": -185,
-      "yMin": -18.14,
-      "yMax": 98.14
+      "xMin": -112.5,
+      "xMax": 112.5,
+      "yMin": -216.14,
+      "yMax": 296.14
      },
      "baseLimits": {
-      "yMin": -0.14,
-      "yMax": 0.14
+      "yMin": -198.14,
+      "yMax": 198.14
      }
     },
     "visibleRect": {
@@ -1104,9 +1266,16 @@
      "w": 1100,
      "h": 370.71875
     },
+    "contentBox": {
+     "l": 234.2,
+     "r": 1045.8,
+     "t": 110.1,
+     "b": 456.7
+    },
+    "homeFitsVisible": true,
     "centered": {
-     "dx": 0,
-     "dy": -40
+     "dx": -94.41,
+     "dy": 65.15
     },
     "seated": 8
    }
@@ -1154,33 +1323,33 @@
     "right": 1190
    },
    "inner": {
-    "x": 55,
-    "y": 98,
-    "w": 1170,
-    "h": 780,
-    "top": 98,
-    "bottom": 878,
-    "left": 55,
-    "right": 1225
+    "x": -363.7,
+    "y": -11.1,
+    "w": 1757,
+    "h": 1171,
+    "top": -11.1,
+    "bottom": 1159.9,
+    "left": -363.7,
+    "right": 1393.3
    },
    "canvasCss": {
-    "x": 55,
-    "y": 98,
-    "w": 1170,
-    "h": 780,
-    "top": 98,
-    "bottom": 878,
-    "left": 55,
-    "right": 1225
+    "x": -363.7,
+    "y": -11.1,
+    "w": 1757,
+    "h": 1171,
+    "top": -11.1,
+    "bottom": 1159.9,
+    "left": -363.7,
+    "right": 1393.3
    },
    "canvasAttr": {
     "w": 1200,
     "h": 800
    },
-   "innerRatio": 1.5,
-   "canvasCssRatio": 1.5,
-   "cssScaleX": 0.975,
-   "cssScaleY": 0.975,
+   "innerRatio": 1.5004,
+   "canvasCssRatio": 1.5004,
+   "cssScaleX": 1.46417,
+   "cssScaleY": 1.46375,
    "isMin": true,
    "dashMin": true,
    "bodyMin": true,
@@ -1192,13 +1361,27 @@
    "zoomState": {
     "zoom": 1,
     "pan": {
-     "x": 0,
-     "y": 0
+     "x": -125.17,
+     "y": 126.37
     },
     "min": 1,
     "max": 2.4,
     "moved": false,
-    "covers": false,
+    "mode": "home",
+    "fitScale": 1.4639,
+    "safe": {
+     "left": 90,
+     "top": 98,
+     "right": 1190,
+     "bottom": 878
+    },
+    "content": {
+     "left": 318,
+     "top": 184,
+     "right": 1053,
+     "bottom": 498
+    },
+    "covers": true,
     "visibleCovered": true,
     "visible": {
      "top": 98,
@@ -1206,26 +1389,26 @@
      "h": 780
     },
     "gap": {
-     "top": 98,
-     "bottom": 18,
+     "top": 0,
+     "bottom": 0,
      "left": 0,
      "right": 0
     },
     "stage": {
      "w": 1100,
      "h": 896,
-     "innerW": 1170,
-     "innerH": 780
+     "innerW": 1757,
+     "innerH": 1171
     },
     "limits": {
-     "xMin": -35,
-     "xMax": 35,
-     "yMin": 0,
-     "yMax": 0
+     "xMin": -328.5,
+     "xMax": 328.5,
+     "yMin": -155.5,
+     "yMax": 235.5
     },
     "baseLimits": {
-     "yMin": 18,
-     "yMax": -98
+     "yMin": -137.5,
+     "yMax": 137.5
     }
    },
    "visibleRect": {
@@ -1236,14 +1419,21 @@
     "w": 1100,
     "h": 780
    },
+   "contentBox": {
+    "l": 101.9,
+    "r": 1178.1,
+    "t": 258.2,
+    "b": 717.8
+   },
+   "homeFitsVisible": true,
    "centered": {
-    "dx": 0,
-    "dy": 0
+    "dx": -125.17,
+    "dy": 86.37
    },
    "seated": 8
   },
   "panThenExpand": {
-   "pannedX": -35,
+   "pannedX": -203.92,
    "after": {
     "stage": {
      "x": 90,
@@ -1286,33 +1476,33 @@
      "right": 1190
     },
     "inner": {
-     "x": 275,
-     "y": -0.1,
-     "w": 730,
-     "h": 487,
-     "top": -0.1,
-     "bottom": 486.9,
-     "left": 275,
-     "right": 1005
+     "x": -116.9,
+     "y": -93,
+     "w": 1325,
+     "h": 883,
+     "top": -93,
+     "bottom": 790,
+     "left": -116.9,
+     "right": 1208.1
     },
     "canvasCss": {
-     "x": 275,
-     "y": -0.1,
-     "w": 730,
-     "h": 487,
-     "top": -0.1,
-     "bottom": 486.9,
-     "left": 275,
-     "right": 1005
+     "x": -116.9,
+     "y": -93,
+     "w": 1325,
+     "h": 883,
+     "top": -93,
+     "bottom": 790,
+     "left": -116.9,
+     "right": 1208.1
     },
     "canvasAttr": {
      "w": 1200,
      "h": 800
     },
-    "innerRatio": 1.499,
-    "canvasCssRatio": 1.499,
-    "cssScaleX": 0.60833,
-    "cssScaleY": 0.60875,
+    "innerRatio": 1.5006,
+    "canvasCssRatio": 1.5006,
+    "cssScaleX": 1.10417,
+    "cssScaleY": 1.10375,
     "isMin": false,
     "dashMin": false,
     "bodyMin": false,
@@ -1324,12 +1514,26 @@
     "zoomState": {
      "zoom": 1,
      "pan": {
-      "x": 0,
-      "y": 0
+      "x": -94.41,
+      "y": 105.15
      },
      "min": 1,
      "max": 2.4,
      "moved": false,
+     "mode": "home",
+     "fitScale": 1.1042,
+     "safe": {
+      "left": 90,
+      "top": 98,
+      "right": 1190,
+      "bottom": 468.7
+     },
+     "content": {
+      "left": 318,
+      "top": 184,
+      "right": 1053,
+      "bottom": 498
+     },
      "covers": true,
      "visibleCovered": true,
      "visible": {
@@ -1340,24 +1544,24 @@
      "gap": {
       "top": 0,
       "bottom": 0,
-      "left": 185,
-      "right": 185
+      "left": 0,
+      "right": 14.6
      },
      "stage": {
       "w": 1100,
       "h": 486.7,
-      "innerW": 730,
-      "innerH": 487
+      "innerW": 1325,
+      "innerH": 883
      },
      "limits": {
-      "xMin": 185,
-      "xMax": -185,
-      "yMin": -18.14,
-      "yMax": 98.14
+      "xMin": -112.5,
+      "xMax": 112.5,
+      "yMin": -216.14,
+      "yMax": 296.14
      },
      "baseLimits": {
-      "yMin": -0.14,
-      "yMax": 0.14
+      "yMin": -198.14,
+      "yMax": 198.14
      }
     },
     "visibleRect": {
@@ -1368,9 +1572,16 @@
      "w": 1100,
      "h": 370.71875
     },
+    "contentBox": {
+     "l": 234.2,
+     "r": 1045.8,
+     "t": 110.1,
+     "b": 456.7
+    },
+    "homeFitsVisible": true,
     "centered": {
-     "dx": 0,
-     "dy": -40
+     "dx": -94.41,
+     "dy": 65.15
     },
     "seated": 8
    }
@@ -1435,33 +1646,33 @@
     "right": 390
    },
    "inner": {
-    "x": -74,
-    "y": 0,
-    "w": 538,
-    "h": 359,
-    "top": 0,
-    "bottom": 359,
-    "left": -74,
-    "right": 464
+    "x": -146.6,
+    "y": 49.8,
+    "w": 598,
+    "h": 398,
+    "top": 49.8,
+    "bottom": 447.8,
+    "left": -146.6,
+    "right": 451.4
    },
    "canvasCss": {
-    "x": -74,
-    "y": 0,
-    "w": 538,
-    "h": 359,
-    "top": 0,
-    "bottom": 359,
-    "left": -74,
-    "right": 464
+    "x": -146.6,
+    "y": 49.8,
+    "w": 598,
+    "h": 398,
+    "top": 49.8,
+    "bottom": 447.8,
+    "left": -146.6,
+    "right": 451.4
    },
    "canvasAttr": {
     "w": 1200,
     "h": 800
    },
-   "innerRatio": 1.4986,
-   "canvasCssRatio": 1.4986,
-   "cssScaleX": 0.44833,
-   "cssScaleY": 0.44875,
+   "innerRatio": 1.5025,
+   "canvasCssRatio": 1.5025,
+   "cssScaleX": 0.49833,
+   "cssScaleY": 0.4975,
    "isMin": false,
    "dashMin": false,
    "bodyMin": false,
@@ -1473,13 +1684,27 @@
    "zoomState": {
     "zoom": 1,
     "pan": {
-     "x": 0,
-     "y": -7.9
+     "x": -42.58,
+     "y": 69.38
     },
     "min": 1,
     "max": 2.4,
     "moved": false,
-    "covers": true,
+    "mode": "home",
+    "fitScale": 0.498,
+    "safe": {
+     "left": 0,
+     "top": 98,
+     "right": 390,
+     "bottom": 340.8
+    },
+    "content": {
+     "left": 318,
+     "top": 184,
+     "right": 1053,
+     "bottom": 498
+    },
+    "covers": false,
     "visibleCovered": true,
     "visible": {
      "top": 98,
@@ -1487,7 +1712,7 @@
      "h": 242.8
     },
     "gap": {
-     "top": 0,
+     "top": 49.78,
      "bottom": 0,
      "left": 0,
      "right": 0
@@ -1495,18 +1720,18 @@
     "stage": {
      "w": 390,
      "h": 358.8,
-     "innerW": 538,
-     "innerH": 359
+     "innerW": 598,
+     "innerH": 398
     },
     "limits": {
-     "xMin": -74,
-     "xMax": 74,
-     "yMin": -26.1,
-     "yMax": 90.1
+     "xMin": -104,
+     "xMax": 104,
+     "yMin": -37.6,
+     "yMax": 117.6
     },
     "baseLimits": {
-     "yMin": -8.1,
-     "yMax": -7.9
+     "yMin": -19.6,
+     "yMax": 19.6
     }
    },
    "visibleRect": {
@@ -1517,9 +1742,16 @@
     "w": 390,
     "h": 242.796875
    },
+   "contentBox": {
+    "l": 11.9,
+    "r": 378.1,
+    "t": 141.3,
+    "b": 297.6
+   },
+   "homeFitsVisible": true,
    "centered": {
-    "dx": 0,
-    "dy": -39.89
+    "dx": -42.58,
+    "dy": 29.39
    },
    "seated": 8
   },
@@ -1566,33 +1798,33 @@
     "right": 390
    },
    "inner": {
-    "x": -74,
-    "y": 0,
-    "w": 538,
-    "h": 359,
-    "top": 0,
-    "bottom": 359,
-    "left": -74,
-    "right": 464
+    "x": -146.6,
+    "y": 49.8,
+    "w": 598,
+    "h": 398,
+    "top": 49.8,
+    "bottom": 447.8,
+    "left": -146.6,
+    "right": 451.4
    },
    "canvasCss": {
-    "x": -74,
-    "y": 0,
-    "w": 538,
-    "h": 359,
-    "top": 0,
-    "bottom": 359,
-    "left": -74,
-    "right": 464
+    "x": -146.6,
+    "y": 49.8,
+    "w": 598,
+    "h": 398,
+    "top": 49.8,
+    "bottom": 447.8,
+    "left": -146.6,
+    "right": 451.4
    },
    "canvasAttr": {
     "w": 1200,
     "h": 800
    },
-   "innerRatio": 1.4986,
-   "canvasCssRatio": 1.4986,
-   "cssScaleX": 0.44833,
-   "cssScaleY": 0.44875,
+   "innerRatio": 1.5025,
+   "canvasCssRatio": 1.5025,
+   "cssScaleX": 0.49833,
+   "cssScaleY": 0.4975,
    "isMin": false,
    "dashMin": false,
    "bodyMin": false,
@@ -1604,13 +1836,27 @@
    "zoomState": {
     "zoom": 1,
     "pan": {
-     "x": 0,
-     "y": -7.9
+     "x": -42.58,
+     "y": 69.38
     },
     "min": 1,
     "max": 2.4,
     "moved": false,
-    "covers": true,
+    "mode": "home",
+    "fitScale": 0.498,
+    "safe": {
+     "left": 0,
+     "top": 98,
+     "right": 390,
+     "bottom": 340.8
+    },
+    "content": {
+     "left": 318,
+     "top": 184,
+     "right": 1053,
+     "bottom": 498
+    },
+    "covers": false,
     "visibleCovered": true,
     "visible": {
      "top": 98,
@@ -1618,7 +1864,7 @@
      "h": 242.8
     },
     "gap": {
-     "top": 0,
+     "top": 49.78,
      "bottom": 0,
      "left": 0,
      "right": 0
@@ -1626,18 +1872,18 @@
     "stage": {
      "w": 390,
      "h": 358.8,
-     "innerW": 538,
-     "innerH": 359
+     "innerW": 598,
+     "innerH": 398
     },
     "limits": {
-     "xMin": -74,
-     "xMax": 74,
-     "yMin": -26.1,
-     "yMax": 90.1
+     "xMin": -104,
+     "xMax": 104,
+     "yMin": -37.6,
+     "yMax": 117.6
     },
     "baseLimits": {
-     "yMin": -8.1,
-     "yMax": -7.9
+     "yMin": -19.6,
+     "yMax": 19.6
     }
    },
    "visibleRect": {
@@ -1648,9 +1894,16 @@
     "w": 390,
     "h": 242.796875
    },
+   "contentBox": {
+    "l": 11.9,
+    "r": 378.1,
+    "t": 141.3,
+    "b": 297.6
+   },
+   "homeFitsVisible": true,
    "centered": {
-    "dx": 0,
-    "dy": -39.89
+    "dx": -42.58,
+    "dy": 29.39
    },
    "seated": 8
   },
@@ -1701,33 +1954,33 @@
     "right": 390
    },
    "inner": {
-    "x": -273,
-    "y": 98,
-    "w": 936,
-    "h": 624,
-    "top": 98,
-    "bottom": 722,
-    "left": -273,
-    "right": 663
+    "x": -146.6,
+    "y": 240.4,
+    "w": 598,
+    "h": 398,
+    "top": 240.4,
+    "bottom": 638.4,
+    "left": -146.6,
+    "right": 451.4
    },
    "canvasCss": {
-    "x": -273,
-    "y": 98,
-    "w": 936,
-    "h": 624,
-    "top": 98,
-    "bottom": 722,
-    "left": -273,
-    "right": 663
+    "x": -146.6,
+    "y": 240.4,
+    "w": 598,
+    "h": 398,
+    "top": 240.4,
+    "bottom": 638.4,
+    "left": -146.6,
+    "right": 451.4
    },
    "canvasAttr": {
     "w": 1200,
     "h": 800
    },
-   "innerRatio": 1.5,
-   "canvasCssRatio": 1.5,
-   "cssScaleX": 0.78,
-   "cssScaleY": 0.78,
+   "innerRatio": 1.5025,
+   "canvasCssRatio": 1.5025,
+   "cssScaleX": 0.49833,
+   "cssScaleY": 0.4975,
    "isMin": true,
    "dashMin": true,
    "bodyMin": true,
@@ -1739,40 +1992,54 @@
    "zoomState": {
     "zoom": 1,
     "pan": {
-     "x": 0,
-     "y": 0
+     "x": -42.58,
+     "y": 69.38
     },
     "min": 1,
     "max": 2.4,
     "moved": false,
+    "mode": "home",
+    "fitScale": 0.498,
+    "safe": {
+     "left": 0,
+     "top": 98,
+     "right": 390,
+     "bottom": 722
+    },
+    "content": {
+     "left": 318,
+     "top": 184,
+     "right": 1053,
+     "bottom": 498
+    },
     "covers": false,
-    "visibleCovered": true,
+    "visibleCovered": false,
     "visible": {
      "top": 98,
      "bottom": 722,
      "h": 624
     },
     "gap": {
-     "top": 98,
-     "bottom": 18,
+     "top": 240.38,
+     "bottom": 101.62,
      "left": 0,
      "right": 0
     },
     "stage": {
      "w": 390,
      "h": 740,
-     "innerW": 936,
-     "innerH": 624
+     "innerW": 598,
+     "innerH": 398
     },
     "limits": {
-     "xMin": -273,
-     "xMax": 273,
-     "yMin": 0,
-     "yMax": 0
+     "xMin": -104,
+     "xMax": 104,
+     "yMin": 153,
+     "yMax": -73
     },
     "baseLimits": {
-     "yMin": 18,
-     "yMax": -98
+     "yMin": 171,
+     "yMax": -171
     }
    },
    "visibleRect": {
@@ -1783,9 +2050,16 @@
     "w": 390,
     "h": 624
    },
+   "contentBox": {
+    "l": 11.9,
+    "r": 378.1,
+    "t": 331.9,
+    "b": 488.2
+   },
+   "homeFitsVisible": true,
    "centered": {
-    "dx": 0,
-    "dy": 0
+    "dx": -42.58,
+    "dy": 29.38
    },
    "seated": 8
   },
@@ -1833,33 +2107,33 @@
     "right": 390
    },
    "inner": {
-    "x": -351.8,
-    "y": 98,
-    "w": 936,
-    "h": 624,
-    "top": 98,
-    "bottom": 722,
-    "left": -351.8,
-    "right": 584.3
+    "x": -208,
+    "y": 171,
+    "w": 598,
+    "h": 398,
+    "top": 171,
+    "bottom": 569,
+    "left": -208,
+    "right": 390
    },
    "canvasCss": {
-    "x": -351.8,
-    "y": 98,
-    "w": 936,
-    "h": 624,
-    "top": 98,
-    "bottom": 722,
-    "left": -351.8,
-    "right": 584.3
+    "x": -208,
+    "y": 171,
+    "w": 598,
+    "h": 398,
+    "top": 171,
+    "bottom": 569,
+    "left": -208,
+    "right": 390
    },
    "canvasAttr": {
     "w": 1200,
     "h": 800
    },
-   "innerRatio": 1.5,
-   "canvasCssRatio": 1.5,
-   "cssScaleX": 0.78,
-   "cssScaleY": 0.78,
+   "innerRatio": 1.5025,
+   "canvasCssRatio": 1.5025,
+   "cssScaleX": 0.49833,
+   "cssScaleY": 0.4975,
    "isMin": true,
    "dashMin": true,
    "bodyMin": true,
@@ -1871,40 +2145,54 @@
    "zoomState": {
     "zoom": 1,
     "pan": {
-     "x": -78.75,
+     "x": -104,
      "y": 0
     },
     "min": 1,
     "max": 2.4,
     "moved": true,
-    "covers": false,
-    "visibleCovered": true,
+    "mode": "manual",
+    "fitScale": 0.498,
+    "safe": {
+     "left": 0,
+     "top": 98,
+     "right": 390,
+     "bottom": 722
+    },
+    "content": {
+     "left": 318,
+     "top": 184,
+     "right": 1053,
+     "bottom": 498
+    },
+    "covers": true,
+    "visibleCovered": false,
     "visible": {
      "top": 98,
      "bottom": 722,
      "h": 624
     },
     "gap": {
-     "top": 98,
-     "bottom": 18,
+     "top": 171,
+     "bottom": 171,
      "left": 0,
      "right": 0
     },
     "stage": {
      "w": 390,
      "h": 740,
-     "innerW": 936,
-     "innerH": 624
+     "innerW": 598,
+     "innerH": 398
     },
     "limits": {
-     "xMin": -273,
-     "xMax": 273,
-     "yMin": 0,
-     "yMax": 0
+     "xMin": -104,
+     "xMax": 104,
+     "yMin": 153,
+     "yMax": -73
     },
     "baseLimits": {
-     "yMin": 18,
-     "yMax": -98
+     "yMin": 171,
+     "yMax": -171
     }
    },
    "visibleRect": {
@@ -1915,46 +2203,54 @@
     "w": 390,
     "h": 624
    },
+   "contentBox": {
+    "l": -49.5,
+    "r": 316.7,
+    "t": 262.5,
+    "b": 418.8
+   },
+   "homeFitsVisible": false,
    "centered": {
-    "dx": -78.75,
-    "dy": 0
+    "dx": -104,
+    "dy": -40
    },
    "seated": 8
   },
   "shotCollapsedPan": "qa/evidence/board-mobile-collapsed-pan.png",
   "panReach": {
    "left": {
-    "x": -273,
+    "x": -104,
     "y": 0
    },
    "right": {
-    "x": 273,
+    "x": 104,
     "y": 0
    },
    "limits": {
-    "xMin": -273,
-    "xMax": 273,
-    "yMin": 0,
-    "yMax": 0
+    "xMin": -104,
+    "xMax": 104,
+    "yMin": 153,
+    "yMax": -73
    }
   },
   "collapsedZoom": {
    "zoom": 1.8,
    "pan": {
-    "x": 30,
-    "y": 20
+    "x": -46.64,
+    "y": 86.2
    },
-   "visibleCovered": true,
-   "covers": false
+   "visibleCovered": false,
+   "covers": true
   },
   "collapsedDoubleTapReset": {
    "zoom": 1,
    "pan": {
-    "x": 0,
-    "y": 0
+    "x": -42.58,
+    "y": 69.38
    },
    "moved": false,
-   "visibleCovered": true
+   "visibleCovered": false,
+   "mode": "home"
   },
   "expanded": {
    "stage": {
@@ -1998,33 +2294,33 @@
     "right": 390
    },
    "inner": {
-    "x": -74,
-    "y": 0,
-    "w": 538,
-    "h": 359,
-    "top": 0,
-    "bottom": 359,
-    "left": -74,
-    "right": 464
+    "x": -146.6,
+    "y": 49.8,
+    "w": 598,
+    "h": 398,
+    "top": 49.8,
+    "bottom": 447.8,
+    "left": -146.6,
+    "right": 451.4
    },
    "canvasCss": {
-    "x": -74,
-    "y": 0,
-    "w": 538,
-    "h": 359,
-    "top": 0,
-    "bottom": 359,
-    "left": -74,
-    "right": 464
+    "x": -146.6,
+    "y": 49.8,
+    "w": 598,
+    "h": 398,
+    "top": 49.8,
+    "bottom": 447.8,
+    "left": -146.6,
+    "right": 451.4
    },
    "canvasAttr": {
     "w": 1200,
     "h": 800
    },
-   "innerRatio": 1.4986,
-   "canvasCssRatio": 1.4986,
-   "cssScaleX": 0.44833,
-   "cssScaleY": 0.44875,
+   "innerRatio": 1.5025,
+   "canvasCssRatio": 1.5025,
+   "cssScaleX": 0.49833,
+   "cssScaleY": 0.4975,
    "isMin": false,
    "dashMin": false,
    "bodyMin": false,
@@ -2036,13 +2332,27 @@
    "zoomState": {
     "zoom": 1,
     "pan": {
-     "x": 0,
-     "y": -7.9
+     "x": -42.58,
+     "y": 69.38
     },
     "min": 1,
     "max": 2.4,
     "moved": false,
-    "covers": true,
+    "mode": "home",
+    "fitScale": 0.498,
+    "safe": {
+     "left": 0,
+     "top": 98,
+     "right": 390,
+     "bottom": 340.8
+    },
+    "content": {
+     "left": 318,
+     "top": 184,
+     "right": 1053,
+     "bottom": 498
+    },
+    "covers": false,
     "visibleCovered": true,
     "visible": {
      "top": 98,
@@ -2050,7 +2360,7 @@
      "h": 242.8
     },
     "gap": {
-     "top": 0,
+     "top": 49.78,
      "bottom": 0,
      "left": 0,
      "right": 0
@@ -2058,18 +2368,18 @@
     "stage": {
      "w": 390,
      "h": 358.8,
-     "innerW": 538,
-     "innerH": 359
+     "innerW": 598,
+     "innerH": 398
     },
     "limits": {
-     "xMin": -74,
-     "xMax": 74,
-     "yMin": -26.1,
-     "yMax": 90.1
+     "xMin": -104,
+     "xMax": 104,
+     "yMin": -37.6,
+     "yMax": 117.6
     },
     "baseLimits": {
-     "yMin": -8.1,
-     "yMax": -7.9
+     "yMin": -19.6,
+     "yMax": 19.6
     }
    },
    "visibleRect": {
@@ -2080,9 +2390,16 @@
     "w": 390,
     "h": 242.796875
    },
+   "contentBox": {
+    "l": 11.9,
+    "r": 378.1,
+    "t": 141.3,
+    "b": 297.6
+   },
+   "homeFitsVisible": true,
    "centered": {
-    "dx": 0,
-    "dy": -39.89
+    "dx": -42.58,
+    "dy": 29.39
    },
    "seated": 8
   },
@@ -2128,33 +2445,33 @@
     "right": 390
    },
    "inner": {
-    "x": -273,
-    "y": 98,
-    "w": 936,
-    "h": 624,
-    "top": 98,
-    "bottom": 722,
-    "left": -273,
-    "right": 663
+    "x": -146.6,
+    "y": 240.4,
+    "w": 598,
+    "h": 398,
+    "top": 240.4,
+    "bottom": 638.4,
+    "left": -146.6,
+    "right": 451.4
    },
    "canvasCss": {
-    "x": -273,
-    "y": 98,
-    "w": 936,
-    "h": 624,
-    "top": 98,
-    "bottom": 722,
-    "left": -273,
-    "right": 663
+    "x": -146.6,
+    "y": 240.4,
+    "w": 598,
+    "h": 398,
+    "top": 240.4,
+    "bottom": 638.4,
+    "left": -146.6,
+    "right": 451.4
    },
    "canvasAttr": {
     "w": 1200,
     "h": 800
    },
-   "innerRatio": 1.5,
-   "canvasCssRatio": 1.5,
-   "cssScaleX": 0.78,
-   "cssScaleY": 0.78,
+   "innerRatio": 1.5025,
+   "canvasCssRatio": 1.5025,
+   "cssScaleX": 0.49833,
+   "cssScaleY": 0.4975,
    "isMin": true,
    "dashMin": true,
    "bodyMin": true,
@@ -2166,40 +2483,54 @@
    "zoomState": {
     "zoom": 1,
     "pan": {
-     "x": 0,
-     "y": 0
+     "x": -42.58,
+     "y": 69.38
     },
     "min": 1,
     "max": 2.4,
     "moved": false,
+    "mode": "home",
+    "fitScale": 0.498,
+    "safe": {
+     "left": 0,
+     "top": 98,
+     "right": 390,
+     "bottom": 722
+    },
+    "content": {
+     "left": 318,
+     "top": 184,
+     "right": 1053,
+     "bottom": 498
+    },
     "covers": false,
-    "visibleCovered": true,
+    "visibleCovered": false,
     "visible": {
      "top": 98,
      "bottom": 722,
      "h": 624
     },
     "gap": {
-     "top": 98,
-     "bottom": 18,
+     "top": 240.38,
+     "bottom": 101.62,
      "left": 0,
      "right": 0
     },
     "stage": {
      "w": 390,
      "h": 740,
-     "innerW": 936,
-     "innerH": 624
+     "innerW": 598,
+     "innerH": 398
     },
     "limits": {
-     "xMin": -273,
-     "xMax": 273,
-     "yMin": 0,
-     "yMax": 0
+     "xMin": -104,
+     "xMax": 104,
+     "yMin": 153,
+     "yMax": -73
     },
     "baseLimits": {
-     "yMin": 18,
-     "yMax": -98
+     "yMin": 171,
+     "yMax": -171
     }
    },
    "visibleRect": {
@@ -2210,9 +2541,16 @@
     "w": 390,
     "h": 624
    },
+   "contentBox": {
+    "l": 11.9,
+    "r": 378.1,
+    "t": 331.9,
+    "b": 488.2
+   },
+   "homeFitsVisible": true,
    "centered": {
-    "dx": 0,
-    "dy": 0
+    "dx": -42.58,
+    "dy": 29.38
    },
    "seated": 8
   },
@@ -2258,33 +2596,33 @@
     "right": 390
    },
    "inner": {
-    "x": -74,
-    "y": 0,
-    "w": 538,
-    "h": 359,
-    "top": 0,
-    "bottom": 359,
-    "left": -74,
-    "right": 464
+    "x": -146.6,
+    "y": 49.8,
+    "w": 598,
+    "h": 398,
+    "top": 49.8,
+    "bottom": 447.8,
+    "left": -146.6,
+    "right": 451.4
    },
    "canvasCss": {
-    "x": -74,
-    "y": 0,
-    "w": 538,
-    "h": 359,
-    "top": 0,
-    "bottom": 359,
-    "left": -74,
-    "right": 464
+    "x": -146.6,
+    "y": 49.8,
+    "w": 598,
+    "h": 398,
+    "top": 49.8,
+    "bottom": 447.8,
+    "left": -146.6,
+    "right": 451.4
    },
    "canvasAttr": {
     "w": 1200,
     "h": 800
    },
-   "innerRatio": 1.4986,
-   "canvasCssRatio": 1.4986,
-   "cssScaleX": 0.44833,
-   "cssScaleY": 0.44875,
+   "innerRatio": 1.5025,
+   "canvasCssRatio": 1.5025,
+   "cssScaleX": 0.49833,
+   "cssScaleY": 0.4975,
    "isMin": false,
    "dashMin": false,
    "bodyMin": false,
@@ -2296,13 +2634,27 @@
    "zoomState": {
     "zoom": 1,
     "pan": {
-     "x": 0,
-     "y": -7.9
+     "x": -42.58,
+     "y": 69.38
     },
     "min": 1,
     "max": 2.4,
     "moved": false,
-    "covers": true,
+    "mode": "home",
+    "fitScale": 0.498,
+    "safe": {
+     "left": 0,
+     "top": 98,
+     "right": 390,
+     "bottom": 340.8
+    },
+    "content": {
+     "left": 318,
+     "top": 184,
+     "right": 1053,
+     "bottom": 498
+    },
+    "covers": false,
     "visibleCovered": true,
     "visible": {
      "top": 98,
@@ -2310,7 +2662,7 @@
      "h": 242.8
     },
     "gap": {
-     "top": 0,
+     "top": 49.78,
      "bottom": 0,
      "left": 0,
      "right": 0
@@ -2318,18 +2670,18 @@
     "stage": {
      "w": 390,
      "h": 358.8,
-     "innerW": 538,
-     "innerH": 359
+     "innerW": 598,
+     "innerH": 398
     },
     "limits": {
-     "xMin": -74,
-     "xMax": 74,
-     "yMin": -26.1,
-     "yMax": 90.1
+     "xMin": -104,
+     "xMax": 104,
+     "yMin": -37.6,
+     "yMax": 117.6
     },
     "baseLimits": {
-     "yMin": -8.1,
-     "yMax": -7.9
+     "yMin": -19.6,
+     "yMax": 19.6
     }
    },
    "visibleRect": {
@@ -2340,9 +2692,16 @@
     "w": 390,
     "h": 242.796875
    },
+   "contentBox": {
+    "l": 11.9,
+    "r": 378.1,
+    "t": 141.3,
+    "b": 297.6
+   },
+   "homeFitsVisible": true,
    "centered": {
-    "dx": 0,
-    "dy": -39.89
+    "dx": -42.58,
+    "dy": 29.39
    },
    "seated": 8
   },
@@ -2408,33 +2767,33 @@
      "right": 390
     },
     "inner": {
-     "x": -74,
-     "y": 0,
-     "w": 538,
-     "h": 359,
-     "top": 0,
-     "bottom": 359,
-     "left": -74,
-     "right": 464
+     "x": -146.6,
+     "y": 49.8,
+     "w": 598,
+     "h": 398,
+     "top": 49.8,
+     "bottom": 447.8,
+     "left": -146.6,
+     "right": 451.4
     },
     "canvasCss": {
-     "x": -74,
-     "y": 0,
-     "w": 538,
-     "h": 359,
-     "top": 0,
-     "bottom": 359,
-     "left": -74,
-     "right": 464
+     "x": -146.6,
+     "y": 49.8,
+     "w": 598,
+     "h": 398,
+     "top": 49.8,
+     "bottom": 447.8,
+     "left": -146.6,
+     "right": 451.4
     },
     "canvasAttr": {
      "w": 1200,
      "h": 800
     },
-    "innerRatio": 1.4986,
-    "canvasCssRatio": 1.4986,
-    "cssScaleX": 0.44833,
-    "cssScaleY": 0.44875,
+    "innerRatio": 1.5025,
+    "canvasCssRatio": 1.5025,
+    "cssScaleX": 0.49833,
+    "cssScaleY": 0.4975,
     "isMin": false,
     "dashMin": false,
     "bodyMin": false,
@@ -2446,13 +2805,27 @@
     "zoomState": {
      "zoom": 1,
      "pan": {
-      "x": 0,
-      "y": -7.9
+      "x": -42.58,
+      "y": 69.38
      },
      "min": 1,
      "max": 2.4,
      "moved": false,
-     "covers": true,
+     "mode": "home",
+     "fitScale": 0.498,
+     "safe": {
+      "left": 0,
+      "top": 98,
+      "right": 390,
+      "bottom": 340.8
+     },
+     "content": {
+      "left": 318,
+      "top": 184,
+      "right": 1053,
+      "bottom": 498
+     },
+     "covers": false,
      "visibleCovered": true,
      "visible": {
       "top": 98,
@@ -2460,7 +2833,7 @@
       "h": 242.8
      },
      "gap": {
-      "top": 0,
+      "top": 49.78,
       "bottom": 0,
       "left": 0,
       "right": 0
@@ -2468,18 +2841,18 @@
      "stage": {
       "w": 390,
       "h": 358.8,
-      "innerW": 538,
-      "innerH": 359
+      "innerW": 598,
+      "innerH": 398
      },
      "limits": {
-      "xMin": -74,
-      "xMax": 74,
-      "yMin": -26.1,
-      "yMax": 90.1
+      "xMin": -104,
+      "xMax": 104,
+      "yMin": -37.6,
+      "yMax": 117.6
      },
      "baseLimits": {
-      "yMin": -8.1,
-      "yMax": -7.9
+      "yMin": -19.6,
+      "yMax": 19.6
      }
     },
     "visibleRect": {
@@ -2490,9 +2863,16 @@
      "w": 390,
      "h": 242.796875
     },
+    "contentBox": {
+     "l": 11.9,
+     "r": 378.1,
+     "t": 141.3,
+     "b": 297.6
+    },
+    "homeFitsVisible": true,
     "centered": {
-     "dx": 0,
-     "dy": -39.89
+     "dx": -42.58,
+     "dy": 29.39
     },
     "seated": 8
    }
@@ -2540,33 +2920,33 @@
     "right": 390
    },
    "inner": {
-    "x": -273,
-    "y": 98,
-    "w": 936,
-    "h": 624,
-    "top": 98,
-    "bottom": 722,
-    "left": -273,
-    "right": 663
+    "x": -146.6,
+    "y": 240.4,
+    "w": 598,
+    "h": 398,
+    "top": 240.4,
+    "bottom": 638.4,
+    "left": -146.6,
+    "right": 451.4
    },
    "canvasCss": {
-    "x": -273,
-    "y": 98,
-    "w": 936,
-    "h": 624,
-    "top": 98,
-    "bottom": 722,
-    "left": -273,
-    "right": 663
+    "x": -146.6,
+    "y": 240.4,
+    "w": 598,
+    "h": 398,
+    "top": 240.4,
+    "bottom": 638.4,
+    "left": -146.6,
+    "right": 451.4
    },
    "canvasAttr": {
     "w": 1200,
     "h": 800
    },
-   "innerRatio": 1.5,
-   "canvasCssRatio": 1.5,
-   "cssScaleX": 0.78,
-   "cssScaleY": 0.78,
+   "innerRatio": 1.5025,
+   "canvasCssRatio": 1.5025,
+   "cssScaleX": 0.49833,
+   "cssScaleY": 0.4975,
    "isMin": true,
    "dashMin": true,
    "bodyMin": true,
@@ -2578,40 +2958,54 @@
    "zoomState": {
     "zoom": 1,
     "pan": {
-     "x": 0,
-     "y": 0
+     "x": -42.58,
+     "y": 69.38
     },
     "min": 1,
     "max": 2.4,
     "moved": false,
+    "mode": "home",
+    "fitScale": 0.498,
+    "safe": {
+     "left": 0,
+     "top": 98,
+     "right": 390,
+     "bottom": 722
+    },
+    "content": {
+     "left": 318,
+     "top": 184,
+     "right": 1053,
+     "bottom": 498
+    },
     "covers": false,
-    "visibleCovered": true,
+    "visibleCovered": false,
     "visible": {
      "top": 98,
      "bottom": 722,
      "h": 624
     },
     "gap": {
-     "top": 98,
-     "bottom": 18,
+     "top": 240.38,
+     "bottom": 101.62,
      "left": 0,
      "right": 0
     },
     "stage": {
      "w": 390,
      "h": 740,
-     "innerW": 936,
-     "innerH": 624
+     "innerW": 598,
+     "innerH": 398
     },
     "limits": {
-     "xMin": -273,
-     "xMax": 273,
-     "yMin": 0,
-     "yMax": 0
+     "xMin": -104,
+     "xMax": 104,
+     "yMin": 153,
+     "yMax": -73
     },
     "baseLimits": {
-     "yMin": 18,
-     "yMax": -98
+     "yMin": 171,
+     "yMax": -171
     }
    },
    "visibleRect": {
@@ -2622,14 +3016,21 @@
     "w": 390,
     "h": 624
    },
+   "contentBox": {
+    "l": 11.9,
+    "r": 378.1,
+    "t": 331.9,
+    "b": 488.2
+   },
+   "homeFitsVisible": true,
    "centered": {
-    "dx": 0,
-    "dy": 0
+    "dx": -42.58,
+    "dy": 29.38
    },
    "seated": 8
   },
   "panThenExpand": {
-   "pannedX": -78.75,
+   "pannedX": -104,
    "after": {
     "stage": {
      "x": 0,
@@ -2672,33 +3073,33 @@
      "right": 390
     },
     "inner": {
-     "x": -74,
-     "y": 0,
-     "w": 538,
-     "h": 359,
-     "top": 0,
-     "bottom": 359,
-     "left": -74,
-     "right": 464
+     "x": -146.6,
+     "y": 49.8,
+     "w": 598,
+     "h": 398,
+     "top": 49.8,
+     "bottom": 447.8,
+     "left": -146.6,
+     "right": 451.4
     },
     "canvasCss": {
-     "x": -74,
-     "y": 0,
-     "w": 538,
-     "h": 359,
-     "top": 0,
-     "bottom": 359,
-     "left": -74,
-     "right": 464
+     "x": -146.6,
+     "y": 49.8,
+     "w": 598,
+     "h": 398,
+     "top": 49.8,
+     "bottom": 447.8,
+     "left": -146.6,
+     "right": 451.4
     },
     "canvasAttr": {
      "w": 1200,
      "h": 800
     },
-    "innerRatio": 1.4986,
-    "canvasCssRatio": 1.4986,
-    "cssScaleX": 0.44833,
-    "cssScaleY": 0.44875,
+    "innerRatio": 1.5025,
+    "canvasCssRatio": 1.5025,
+    "cssScaleX": 0.49833,
+    "cssScaleY": 0.4975,
     "isMin": false,
     "dashMin": false,
     "bodyMin": false,
@@ -2710,13 +3111,27 @@
     "zoomState": {
      "zoom": 1,
      "pan": {
-      "x": 0,
-      "y": -7.9
+      "x": -42.58,
+      "y": 69.38
      },
      "min": 1,
      "max": 2.4,
      "moved": false,
-     "covers": true,
+     "mode": "home",
+     "fitScale": 0.498,
+     "safe": {
+      "left": 0,
+      "top": 98,
+      "right": 390,
+      "bottom": 340.8
+     },
+     "content": {
+      "left": 318,
+      "top": 184,
+      "right": 1053,
+      "bottom": 498
+     },
+     "covers": false,
      "visibleCovered": true,
      "visible": {
       "top": 98,
@@ -2724,7 +3139,7 @@
       "h": 242.8
      },
      "gap": {
-      "top": 0,
+      "top": 49.78,
       "bottom": 0,
       "left": 0,
       "right": 0
@@ -2732,18 +3147,18 @@
      "stage": {
       "w": 390,
       "h": 358.8,
-      "innerW": 538,
-      "innerH": 359
+      "innerW": 598,
+      "innerH": 398
      },
      "limits": {
-      "xMin": -74,
-      "xMax": 74,
-      "yMin": -26.1,
-      "yMax": 90.1
+      "xMin": -104,
+      "xMax": 104,
+      "yMin": -37.6,
+      "yMax": 117.6
      },
      "baseLimits": {
-      "yMin": -8.1,
-      "yMax": -7.9
+      "yMin": -19.6,
+      "yMax": 19.6
      }
     },
     "visibleRect": {
@@ -2754,9 +3169,16 @@
      "w": 390,
      "h": 242.796875
     },
+    "contentBox": {
+     "l": 11.9,
+     "r": 378.1,
+     "t": 141.3,
+     "b": 297.6
+    },
+    "homeFitsVisible": true,
     "centered": {
-     "dx": 0,
-     "dy": -39.89
+     "dx": -42.58,
+     "dy": 29.39
     },
     "seated": 8
    }
@@ -2776,11 +3198,11 @@
   "desktop_seated8": true,
   "desktop_default_uniformScale": true,
   "desktop_collapsed_uniformScale": true,
-  "desktop_defaultCovers": true,
+  "desktop_defaultHomeFit": true,
   "desktop_collapsedThinBar": true,
   "desktop_collapsedSummary": true,
   "desktop_collapsedOfficeBigger": true,
-  "desktop_collapsedCoversBand": true,
+  "desktop_collapsedHomeFit": true,
   "desktop_collapsedPan": true,
   "desktop_collapsedZoomReset": true,
   "desktop_expandedRestore": true,
@@ -2795,11 +3217,11 @@
   "mobile_seated8": true,
   "mobile_default_uniformScale": true,
   "mobile_collapsed_uniformScale": true,
-  "mobile_defaultCovers": true,
+  "mobile_defaultHomeFit": true,
   "mobile_collapsedThinBar": true,
   "mobile_collapsedSummary": true,
   "mobile_collapsedOfficeBigger": true,
-  "mobile_collapsedCoversBand": true,
+  "mobile_collapsedHomeFit": true,
   "mobile_collapsedPan": true,
   "mobile_collapsedZoomReset": true,
   "mobile_expandedRestore": true,

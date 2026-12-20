@@ -1,7 +1,7 @@
 {
  "mode": "local",
- "build": "3c52cf70dd",
- "ts": "2026-12-20 19:48:43",
+ "build": "6cf835d034",
+ "ts": "2026-12-20 21:46:48",
  "static": {
   "files": {
    "idle.png": {
@@ -148,10 +148,10 @@
    "othersV93": true
   },
   "sw": {
-   "build": "3c52cf70dd",
-   "manifestBuild": "3c52cf70dd",
+   "build": "6cf835d034",
+   "manifestBuild": "6cf835d034",
    "match": true,
-   "fileCount": 118,
+   "fileCount": 119,
    "pickleFiles": [
     "assets/v9/actors/pickle/idle.png",
     "assets/v9/actors/pickle/sit.png",
@@ -201,7 +201,7 @@
    "seats": 18,
    "actors": 8,
    "mapVersion": "v9-p2c-003",
-   "catalogVersion": "v9-catalog-008",
+   "catalogVersion": "v9-catalog-010",
    "actorsVersion": "v9-actors-012",
    "validation": {
     "ok": true,
@@ -1206,7 +1206,7 @@
    "seats": 18,
    "actors": 8,
    "mapVersion": "v9-p2c-003",
-   "catalogVersion": "v9-catalog-008",
+   "catalogVersion": "v9-catalog-010",
    "actorsVersion": "v9-actors-012",
    "validation": {
     "ok": true,
@@ -1244,15 +1244,19 @@
   "dpr": 2,
   "bootWalk": {
    "facings": {
-    "NW": 3
+    "SW": 1,
+    "NW": 2
    },
    "srcs": {
+    "SW": "assets/v9/actors/pickle/walk_sw.png",
     "NW": "assets/v9/actors/pickle/walk_nw.png"
    },
    "framesByFacing": {
+    "SW": {
+     "0": 1
+    },
     "NW": {
      "0": 1,
-     "1": 1,
      "2": 1
     }
    },
@@ -1262,14 +1266,15 @@
   "boot": {
    "err": null,
    "modes": {
-    "seated": 2,
+    "seated": 1,
+    "settling": 1,
     "toEntry": 2,
     "idle": 4
    },
    "seats": 18,
    "actors": 8,
    "mapVersion": "v9-p2c-003",
-   "catalogVersion": "v9-catalog-008",
+   "catalogVersion": "v9-catalog-010",
    "actorsVersion": "v9-actors-012",
    "validation": {
     "ok": true,
@@ -1836,7 +1841,7 @@
     }
    }
   },
-  "autoSteps": 178,
+  "autoSteps": 179,
   "modesAfterAuto": {
    "boss": "seated",
    "wife": "seated",
@@ -2274,7 +2279,7 @@
    "seats": 18,
    "actors": 8,
    "mapVersion": "v9-p2c-003",
-   "catalogVersion": "v9-catalog-008",
+   "catalogVersion": "v9-catalog-010",
    "actorsVersion": "v9-actors-012",
    "validation": {
     "ok": true,
