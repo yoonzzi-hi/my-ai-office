@@ -1,9 +1,9 @@
 {
  "mode": "local",
- "build": "b64c28bc1a",
- "ts": "2026-12-20 19:05:42",
+ "build": "3c52cf70dd",
+ "ts": "2026-12-20 19:46:34",
  "static": {
-  "actorsVersion": "v9-actors-011",
+  "actorsVersion": "v9-actors-012",
   "anchors": {
    "boss": [
     128,
@@ -63,10 +63,10 @@
    ]
   },
   "sw": {
-   "build": "b64c28bc1a",
-   "manifestBuild": "b64c28bc1a",
+   "build": "3c52cf70dd",
+   "manifestBuild": "3c52cf70dd",
    "match": true,
-   "files": 106,
+   "files": 118,
    "hasPickle": true
   },
   "renderer": {
@@ -89,7 +89,7 @@
   "autoSteps": 291,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-011",
+   "actorsVersion": "v9-actors-012",
    "anchors": {
     "boss": [
      128,
@@ -141,7 +141,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02
+    "sitSinkPx": 30.42
    },
    "wife": {
     "pass": true,
@@ -152,7 +152,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02
+    "sitSinkPx": 30.42
    },
    "pickle": {
     "pass": true,
@@ -207,7 +207,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02
+    "sitSinkPx": 30.42
    },
    "muse": {
     "pass": true,
@@ -218,7 +218,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02
+    "sitSinkPx": 30.42
    }
   },
   "hudSeated": {
@@ -242,7 +242,7 @@
      ],
      "bubble": null,
      "groundY": 267.9,
-     "headY": 181.8,
+     "headY": 185.7,
      "anchorX": 567,
      "poseId": "sit",
      "below": true,
@@ -262,7 +262,7 @@
      ],
      "bubble": null,
      "groundY": 327.6,
-     "headY": 240.7,
+     "headY": 238.4,
      "anchorX": 425.9,
      "poseId": "sit",
      "below": true,
@@ -290,12 +290,12 @@
     },
     {
      "id": "gpt",
-     "x": 824,
-     "y": 429,
+     "x": 768,
+     "y": 421,
      "w": 69,
      "h": 16,
-     "dx": 0,
-     "dy": 56,
+     "dx": -56,
+     "dy": 48,
      "base": [
       824,
       373
@@ -306,16 +306,16 @@
      "anchorX": 858.2,
      "poseId": "sit",
      "below": true,
-     "centerDx": 0.3
+     "centerDx": -55.7
     },
     {
      "id": "gemini",
-     "x": 901,
-     "y": 413,
+     "x": 897,
+     "y": 453,
      "w": 89,
      "h": 16,
-     "dx": 4,
-     "dy": 0,
+     "dx": 0,
+     "dy": 40,
      "base": [
       897,
       413
@@ -326,16 +326,16 @@
      "anchorX": 941.8,
      "poseId": "sit",
      "below": true,
-     "centerDx": 3.7
+     "centerDx": -0.3
     },
     {
      "id": "claude",
      "x": 742,
-     "y": 420,
+     "y": 440,
      "w": 79,
      "h": 16,
      "dx": 0,
-     "dy": 0,
+     "dy": 20,
      "base": [
       742,
       420
@@ -350,11 +350,11 @@
     },
     {
      "id": "grok",
-     "x": 836,
+     "x": 828,
      "y": 453,
      "w": 68,
      "h": 16,
-     "dx": 0,
+     "dx": -8,
      "dy": 0,
      "base": [
       836,
@@ -362,11 +362,11 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 362.5,
+     "headY": 366,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
-     "centerDx": -0.1
+     "centerDx": -8.1
     },
     {
      "id": "muse",
@@ -382,7 +382,7 @@
      ],
      "bubble": null,
      "groundY": 454.3,
-     "headY": 364.9,
+     "headY": 378.5,
      "anchorX": 1021.8,
      "poseId": "sit",
      "below": true,
@@ -391,8 +391,8 @@
    ],
    "bubbles": [],
    "allBelow": true,
-   "maxShiftX": 52,
-   "maxShiftY": 56
+   "maxShiftX": 56,
+   "maxShiftY": 48
   },
   "bubbleIds": [
    "pickle",
@@ -429,7 +429,7 @@
     ],
     [
      931,
-     336,
+     350,
      182,
      25,
      "gemini"
@@ -450,7 +450,7 @@
      ],
      "bubble": null,
      "groundY": 267.9,
-     "headY": 181.8,
+     "headY": 185.7,
      "anchorX": 567,
      "poseId": "sit",
      "below": true,
@@ -470,7 +470,7 @@
      ],
      "bubble": null,
      "groundY": 327.6,
-     "headY": 240.7,
+     "headY": 238.4,
      "anchorX": 425.9,
      "poseId": "sit",
      "below": true,
@@ -489,10 +489,10 @@
       342
      ],
      "bubble": {
-      "x": 681,
-      "y": 209,
-      "w": 158,
-      "h": 38
+      "x": 670,
+      "y": 222,
+      "w": 179,
+      "h": 25
      },
      "groundY": 338.3,
      "headY": 251.2,
@@ -503,12 +503,12 @@
     },
     {
      "id": "gpt",
-     "x": 824,
-     "y": 429,
+     "x": 768,
+     "y": 421,
      "w": 69,
      "h": 16,
-     "dx": 0,
-     "dy": 56,
+     "dx": -56,
+     "dy": 48,
      "base": [
       824,
       373
@@ -524,16 +524,16 @@
      "anchorX": 858.2,
      "poseId": "sit",
      "below": true,
-     "centerDx": 0.3
+     "centerDx": -55.7
     },
     {
      "id": "gemini",
-     "x": 901,
-     "y": 413,
+     "x": 897,
+     "y": 453,
      "w": 89,
      "h": 16,
-     "dx": 4,
-     "dy": 0,
+     "dx": 0,
+     "dy": 40,
      "base": [
       897,
       413
@@ -544,16 +544,16 @@
      "anchorX": 941.8,
      "poseId": "sit",
      "below": true,
-     "centerDx": 3.7
+     "centerDx": -0.3
     },
     {
      "id": "claude",
      "x": 742,
-     "y": 420,
+     "y": 440,
      "w": 79,
      "h": 16,
      "dx": 0,
-     "dy": 0,
+     "dy": 20,
      "base": [
       742,
       420
@@ -573,11 +573,11 @@
     },
     {
      "id": "grok",
-     "x": 836,
+     "x": 828,
      "y": 453,
      "w": 68,
      "h": 16,
-     "dx": 0,
+     "dx": -8,
      "dy": 0,
      "base": [
       836,
@@ -585,11 +585,11 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 362.5,
+     "headY": 366,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
-     "centerDx": -0.1
+     "centerDx": -8.1
     },
     {
      "id": "muse",
@@ -605,12 +605,12 @@
      ],
      "bubble": {
       "x": 931,
-      "y": 336,
+      "y": 350,
       "w": 182,
       "h": 25
      },
      "groundY": 454.3,
-     "headY": 364.9,
+     "headY": 378.5,
      "anchorX": 1021.8,
      "poseId": "sit",
      "below": true,
@@ -620,10 +620,10 @@
    "bubbles": [
     {
      "id": "pickle",
-     "x": 681,
-     "y": 209,
-     "w": 158,
-     "h": 38,
+     "x": 670,
+     "y": 222,
+     "w": 179,
+     "h": 25,
      "headY": 251.2,
      "aboveHead": true
     },
@@ -648,16 +648,16 @@
     {
      "id": "muse",
      "x": 931,
-     "y": 336,
+     "y": 350,
      "w": 182,
      "h": 25,
-     "headY": 364.9,
+     "headY": 378.5,
      "aboveHead": true
     }
    ],
    "allBelow": true,
-   "maxShiftX": 52,
-   "maxShiftY": 56
+   "maxShiftX": 56,
+   "maxShiftY": 48
   },
   "walkState": {
    "mode": "strolling",
@@ -692,7 +692,7 @@
      ],
      "bubble": null,
      "groundY": 267.9,
-     "headY": 181.8,
+     "headY": 185.7,
      "anchorX": 567,
      "poseId": "sit",
      "below": true,
@@ -712,7 +712,7 @@
      ],
      "bubble": null,
      "groundY": 327.6,
-     "headY": 240.7,
+     "headY": 238.4,
      "anchorX": 425.9,
      "poseId": "sit",
      "below": true,
@@ -720,12 +720,12 @@
     },
     {
      "id": "gpt",
-     "x": 824,
-     "y": 429,
+     "x": 768,
+     "y": 421,
      "w": 69,
      "h": 16,
-     "dx": 0,
-     "dy": 56,
+     "dx": -56,
+     "dy": 48,
      "base": [
       824,
       373
@@ -736,16 +736,16 @@
      "anchorX": 858.2,
      "poseId": "sit",
      "below": true,
-     "centerDx": 0.3
+     "centerDx": -55.7
     },
     {
      "id": "gemini",
-     "x": 901,
-     "y": 413,
+     "x": 897,
+     "y": 453,
      "w": 89,
      "h": 16,
-     "dx": 4,
-     "dy": 0,
+     "dx": 0,
+     "dy": 40,
      "base": [
       897,
       413
@@ -756,16 +756,16 @@
      "anchorX": 941.8,
      "poseId": "sit",
      "below": true,
-     "centerDx": 3.7
+     "centerDx": -0.3
     },
     {
      "id": "claude",
      "x": 742,
-     "y": 420,
+     "y": 440,
      "w": 79,
      "h": 16,
      "dx": 0,
-     "dy": 0,
+     "dy": 20,
      "base": [
       742,
       420
@@ -805,11 +805,11 @@
     },
     {
      "id": "grok",
-     "x": 836,
+     "x": 828,
      "y": 453,
      "w": 68,
      "h": 16,
-     "dx": 0,
+     "dx": -8,
      "dy": 0,
      "base": [
       836,
@@ -817,11 +817,11 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 362.5,
+     "headY": 366,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
-     "centerDx": -0.1
+     "centerDx": -8.1
     },
     {
      "id": "muse",
@@ -837,7 +837,7 @@
      ],
      "bubble": null,
      "groundY": 454.3,
-     "headY": 364.9,
+     "headY": 378.5,
      "anchorX": 1021.8,
      "poseId": "sit",
      "below": true,
@@ -856,8 +856,8 @@
     }
    ],
    "allBelow": true,
-   "maxShiftX": 4,
-   "maxShiftY": 56
+   "maxShiftX": 56,
+   "maxShiftY": 48
   },
   "standState": {
    "mode": "strolling",
@@ -892,7 +892,7 @@
      ],
      "bubble": null,
      "groundY": 267.9,
-     "headY": 181.8,
+     "headY": 185.7,
      "anchorX": 567,
      "poseId": "sit",
      "below": true,
@@ -912,7 +912,7 @@
      ],
      "bubble": null,
      "groundY": 327.6,
-     "headY": 240.7,
+     "headY": 238.4,
      "anchorX": 425.9,
      "poseId": "sit",
      "below": true,
@@ -920,12 +920,12 @@
     },
     {
      "id": "gpt",
-     "x": 824,
-     "y": 429,
+     "x": 768,
+     "y": 421,
      "w": 69,
      "h": 16,
-     "dx": 0,
-     "dy": 56,
+     "dx": -56,
+     "dy": 48,
      "base": [
       824,
       373
@@ -936,16 +936,16 @@
      "anchorX": 858.2,
      "poseId": "sit",
      "below": true,
-     "centerDx": 0.3
+     "centerDx": -55.7
     },
     {
      "id": "gemini",
-     "x": 901,
-     "y": 413,
+     "x": 897,
+     "y": 453,
      "w": 89,
      "h": 16,
-     "dx": 4,
-     "dy": 0,
+     "dx": 0,
+     "dy": 40,
      "base": [
       897,
       413
@@ -956,16 +956,16 @@
      "anchorX": 941.8,
      "poseId": "sit",
      "below": true,
-     "centerDx": 3.7
+     "centerDx": -0.3
     },
     {
      "id": "claude",
      "x": 742,
-     "y": 420,
+     "y": 440,
      "w": 79,
      "h": 16,
      "dx": 0,
-     "dy": 0,
+     "dy": 20,
      "base": [
       742,
       420
@@ -980,11 +980,11 @@
     },
     {
      "id": "grok",
-     "x": 836,
+     "x": 828,
      "y": 453,
      "w": 68,
      "h": 16,
-     "dx": 0,
+     "dx": -8,
      "dy": 0,
      "base": [
       836,
@@ -992,11 +992,11 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 362.5,
+     "headY": 366,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
-     "centerDx": -0.1
+     "centerDx": -8.1
     },
     {
      "id": "muse",
@@ -1012,7 +1012,7 @@
      ],
      "bubble": null,
      "groundY": 454.3,
-     "headY": 364.9,
+     "headY": 378.5,
      "anchorX": 1021.8,
      "poseId": "sit",
      "below": true,
@@ -1056,8 +1056,8 @@
     }
    ],
    "allBelow": true,
-   "maxShiftX": 4,
-   "maxShiftY": 56
+   "maxShiftX": 56,
+   "maxShiftY": 48
   },
   "reseatedState": {
    "mode": "seated",
@@ -1092,7 +1092,7 @@
      ],
      "bubble": null,
      "groundY": 267.9,
-     "headY": 181.8,
+     "headY": 185.7,
      "anchorX": 567,
      "poseId": "sit",
      "below": true,
@@ -1112,7 +1112,7 @@
      ],
      "bubble": null,
      "groundY": 327.6,
-     "headY": 240.7,
+     "headY": 238.4,
      "anchorX": 425.9,
      "poseId": "sit",
      "below": true,
@@ -1145,12 +1145,12 @@
     },
     {
      "id": "gpt",
-     "x": 824,
-     "y": 429,
+     "x": 768,
+     "y": 421,
      "w": 69,
      "h": 16,
-     "dx": 0,
-     "dy": 56,
+     "dx": -56,
+     "dy": 48,
      "base": [
       824,
       373
@@ -1161,16 +1161,16 @@
      "anchorX": 858.2,
      "poseId": "sit",
      "below": true,
-     "centerDx": 0.3
+     "centerDx": -55.7
     },
     {
      "id": "gemini",
-     "x": 901,
-     "y": 413,
+     "x": 897,
+     "y": 453,
      "w": 89,
      "h": 16,
-     "dx": 4,
-     "dy": 0,
+     "dx": 0,
+     "dy": 40,
      "base": [
       897,
       413
@@ -1181,16 +1181,16 @@
      "anchorX": 941.8,
      "poseId": "sit",
      "below": true,
-     "centerDx": 3.7
+     "centerDx": -0.3
     },
     {
      "id": "claude",
      "x": 742,
-     "y": 420,
+     "y": 440,
      "w": 79,
      "h": 16,
      "dx": 0,
-     "dy": 0,
+     "dy": 20,
      "base": [
       742,
       420
@@ -1205,11 +1205,11 @@
     },
     {
      "id": "grok",
-     "x": 836,
+     "x": 828,
      "y": 453,
      "w": 68,
      "h": 16,
-     "dx": 0,
+     "dx": -8,
      "dy": 0,
      "base": [
       836,
@@ -1217,11 +1217,11 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 362.5,
+     "headY": 366,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
-     "centerDx": -0.1
+     "centerDx": -8.1
     },
     {
      "id": "muse",
@@ -1237,7 +1237,7 @@
      ],
      "bubble": null,
      "groundY": 454.3,
-     "headY": 364.9,
+     "headY": 378.5,
      "anchorX": 1021.8,
      "poseId": "sit",
      "below": true,
@@ -1256,8 +1256,8 @@
     }
    ],
    "allBelow": true,
-   "maxShiftX": 52,
-   "maxShiftY": 56
+   "maxShiftX": 56,
+   "maxShiftY": 48
   },
   "meetingModes": {
    "boss": "seated",
@@ -1290,7 +1290,7 @@
      ],
      "bubble": null,
      "groundY": 267.9,
-     "headY": 181.8,
+     "headY": 185.7,
      "anchorX": 567,
      "poseId": "sit",
      "below": true,
@@ -1310,7 +1310,7 @@
      ],
      "bubble": null,
      "groundY": 327.6,
-     "headY": 240.7,
+     "headY": 238.4,
      "anchorX": 425.9,
      "poseId": "sit",
      "below": true,
@@ -1339,11 +1339,11 @@
     {
      "id": "gpt",
      "x": 595,
-     "y": 451,
+     "y": 475,
      "w": 69,
      "h": 16,
      "dx": 0,
-     "dy": 40,
+     "dy": 64,
      "base": [
       595,
       411
@@ -1378,11 +1378,11 @@
     },
     {
      "id": "gemini",
-     "x": 505,
+     "x": 485,
      "y": 450,
      "w": 89,
      "h": 16,
-     "dx": -4,
+     "dx": -24,
      "dy": 0,
      "base": [
       509,
@@ -1394,23 +1394,23 @@
      "anchorX": 553.9,
      "poseId": "sit",
      "below": true,
-     "centerDx": -4.4
+     "centerDx": -24.4
     },
     {
      "id": "grok",
      "x": 572,
-     "y": 473,
+     "y": 493,
      "w": 68,
      "h": 16,
      "dx": 0,
-     "dy": 0,
+     "dy": 20,
      "base": [
       572,
       473
      ],
      "bubble": null,
      "groundY": 469.4,
-     "headY": 383,
+     "headY": 386.5,
      "anchorX": 605.8,
      "poseId": "sit",
      "below": true,
@@ -1418,11 +1418,11 @@
     },
     {
      "id": "muse",
-     "x": 643,
+     "x": 667,
      "y": 478,
      "w": 68,
      "h": 16,
-     "dx": 8,
+     "dx": 32,
      "dy": 0,
      "base": [
       635,
@@ -1430,17 +1430,17 @@
      ],
      "bubble": null,
      "groundY": 473.7,
-     "headY": 384.2,
+     "headY": 397.9,
      "anchorX": 668.8,
      "poseId": "sit",
      "below": true,
-     "centerDx": 8.2
+     "centerDx": 32.2
     }
    ],
    "bubbles": [],
    "allBelow": true,
    "maxShiftX": 68,
-   "maxShiftY": 40
+   "maxShiftY": 64
   },
   "hudBackHome": {
    "compact": false,
@@ -1463,7 +1463,7 @@
      ],
      "bubble": null,
      "groundY": 267.9,
-     "headY": 181.8,
+     "headY": 185.7,
      "anchorX": 567,
      "poseId": "sit",
      "below": true,
@@ -1483,7 +1483,7 @@
      ],
      "bubble": null,
      "groundY": 327.6,
-     "headY": 240.7,
+     "headY": 238.4,
      "anchorX": 425.9,
      "poseId": "sit",
      "below": true,
@@ -1511,12 +1511,12 @@
     },
     {
      "id": "gpt",
-     "x": 824,
-     "y": 429,
+     "x": 768,
+     "y": 421,
      "w": 69,
      "h": 16,
-     "dx": 0,
-     "dy": 56,
+     "dx": -56,
+     "dy": 48,
      "base": [
       824,
       373
@@ -1527,16 +1527,16 @@
      "anchorX": 858.2,
      "poseId": "sit",
      "below": true,
-     "centerDx": 0.3
+     "centerDx": -55.7
     },
     {
      "id": "gemini",
-     "x": 901,
-     "y": 413,
+     "x": 897,
+     "y": 453,
      "w": 89,
      "h": 16,
-     "dx": 4,
-     "dy": 0,
+     "dx": 0,
+     "dy": 40,
      "base": [
       897,
       413
@@ -1547,16 +1547,16 @@
      "anchorX": 941.8,
      "poseId": "sit",
      "below": true,
-     "centerDx": 3.7
+     "centerDx": -0.3
     },
     {
      "id": "claude",
      "x": 742,
-     "y": 420,
+     "y": 440,
      "w": 79,
      "h": 16,
      "dx": 0,
-     "dy": 0,
+     "dy": 20,
      "base": [
       742,
       420
@@ -1571,11 +1571,11 @@
     },
     {
      "id": "grok",
-     "x": 836,
+     "x": 828,
      "y": 453,
      "w": 68,
      "h": 16,
-     "dx": 0,
+     "dx": -8,
      "dy": 0,
      "base": [
       836,
@@ -1583,11 +1583,11 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 362.5,
+     "headY": 366,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
-     "centerDx": -0.1
+     "centerDx": -8.1
     },
     {
      "id": "muse",
@@ -1603,7 +1603,7 @@
      ],
      "bubble": null,
      "groundY": 454.3,
-     "headY": 364.9,
+     "headY": 378.5,
      "anchorX": 1021.8,
      "poseId": "sit",
      "below": true,
@@ -1612,8 +1612,8 @@
    ],
    "bubbles": [],
    "allBelow": true,
-   "maxShiftX": 52,
-   "maxShiftY": 56
+   "maxShiftX": 56,
+   "maxShiftY": 48
   },
   "shots": [
    "qa/evidence/hud-footer-local-desktop-canvas-seated.png",
@@ -1646,7 +1646,7 @@
   "autoSteps": 289,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-011",
+   "actorsVersion": "v9-actors-012",
    "anchors": {
     "boss": [
      128,
@@ -1698,7 +1698,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02
+    "sitSinkPx": 30.42
    },
    "wife": {
     "pass": true,
@@ -1709,7 +1709,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02
+    "sitSinkPx": 30.42
    },
    "pickle": {
     "pass": true,
@@ -1764,7 +1764,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02
+    "sitSinkPx": 30.42
    },
    "muse": {
     "pass": true,
@@ -1775,7 +1775,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02
+    "sitSinkPx": 30.42
    }
   },
   "hudSeated": {
@@ -1799,7 +1799,7 @@
      ],
      "bubble": null,
      "groundY": 267.9,
-     "headY": 181.8,
+     "headY": 185.7,
      "anchorX": 567,
      "poseId": "sit",
      "below": true,
@@ -1819,7 +1819,7 @@
      ],
      "bubble": null,
      "groundY": 327.6,
-     "headY": 240.7,
+     "headY": 238.4,
      "anchorX": 425.9,
      "poseId": "sit",
      "below": true,
@@ -1847,12 +1847,12 @@
     },
     {
      "id": "gpt",
-     "x": 822,
-     "y": 373,
+     "x": 818,
+     "y": 421,
      "w": 17,
      "h": 17,
-     "dx": -28,
-     "dy": 0,
+     "dx": -32,
+     "dy": 48,
      "base": [
       850,
       373
@@ -1863,7 +1863,7 @@
      "anchorX": 858.2,
      "poseId": "sit",
      "below": true,
-     "centerDx": -27.7
+     "centerDx": -31.7
     },
     {
      "id": "gemini",
@@ -1919,7 +1919,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 362.5,
+     "headY": 366,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -1939,7 +1939,7 @@
      ],
      "bubble": null,
      "groundY": 454.3,
-     "headY": 364.9,
+     "headY": 378.5,
      "anchorX": 1021.8,
      "poseId": "sit",
      "below": true,
@@ -1948,8 +1948,8 @@
    ],
    "bubbles": [],
    "allBelow": true,
-   "maxShiftX": 28,
-   "maxShiftY": 0
+   "maxShiftX": 32,
+   "maxShiftY": 48
   },
   "bubbleIds": [
    "pickle",
@@ -1986,7 +1986,7 @@
     ],
     [
      934,
-     336,
+     350,
      176,
      25,
      "gemini"
@@ -2007,7 +2007,7 @@
      ],
      "bubble": null,
      "groundY": 267.9,
-     "headY": 181.8,
+     "headY": 185.7,
      "anchorX": 567,
      "poseId": "sit",
      "below": true,
@@ -2027,7 +2027,7 @@
      ],
      "bubble": null,
      "groundY": 327.6,
-     "headY": 240.7,
+     "headY": 238.4,
      "anchorX": 425.9,
      "poseId": "sit",
      "below": true,
@@ -2060,12 +2060,12 @@
     },
     {
      "id": "gpt",
-     "x": 822,
-     "y": 373,
+     "x": 818,
+     "y": 421,
      "w": 17,
      "h": 17,
-     "dx": -28,
-     "dy": 0,
+     "dx": -32,
+     "dy": 48,
      "base": [
       850,
       373
@@ -2081,7 +2081,7 @@
      "anchorX": 858.2,
      "poseId": "sit",
      "below": true,
-     "centerDx": -27.7
+     "centerDx": -31.7
     },
     {
      "id": "gemini",
@@ -2142,7 +2142,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 362.5,
+     "headY": 366,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -2162,12 +2162,12 @@
      ],
      "bubble": {
       "x": 934,
-      "y": 336,
+      "y": 350,
       "w": 176,
       "h": 25
      },
      "groundY": 454.3,
-     "headY": 364.9,
+     "headY": 378.5,
      "anchorX": 1021.8,
      "poseId": "sit",
      "below": true,
@@ -2205,16 +2205,16 @@
     {
      "id": "muse",
      "x": 934,
-     "y": 336,
+     "y": 350,
      "w": 176,
      "h": 25,
-     "headY": 364.9,
+     "headY": 378.5,
      "aboveHead": true
     }
    ],
    "allBelow": true,
-   "maxShiftX": 28,
-   "maxShiftY": 0
+   "maxShiftX": 32,
+   "maxShiftY": 48
   },
   "walkState": {
    "mode": "strolling",
@@ -2249,7 +2249,7 @@
      ],
      "bubble": null,
      "groundY": 267.9,
-     "headY": 181.8,
+     "headY": 185.7,
      "anchorX": 567,
      "poseId": "sit",
      "below": true,
@@ -2269,7 +2269,7 @@
      ],
      "bubble": null,
      "groundY": 327.6,
-     "headY": 240.7,
+     "headY": 238.4,
      "anchorX": 425.9,
      "poseId": "sit",
      "below": true,
@@ -2277,12 +2277,12 @@
     },
     {
      "id": "gpt",
-     "x": 822,
-     "y": 373,
+     "x": 818,
+     "y": 421,
      "w": 17,
      "h": 17,
-     "dx": -28,
-     "dy": 0,
+     "dx": -32,
+     "dy": 48,
      "base": [
       850,
       373
@@ -2293,7 +2293,7 @@
      "anchorX": 858.2,
      "poseId": "sit",
      "below": true,
-     "centerDx": -27.7
+     "centerDx": -31.7
     },
     {
      "id": "gemini",
@@ -2374,7 +2374,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 362.5,
+     "headY": 366,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -2394,7 +2394,7 @@
      ],
      "bubble": null,
      "groundY": 454.3,
-     "headY": 364.9,
+     "headY": 378.5,
      "anchorX": 1021.8,
      "poseId": "sit",
      "below": true,
@@ -2413,8 +2413,8 @@
     }
    ],
    "allBelow": true,
-   "maxShiftX": 28,
-   "maxShiftY": 0
+   "maxShiftX": 32,
+   "maxShiftY": 48
   },
   "standState": {
    "mode": "strolling",
@@ -2449,7 +2449,7 @@
      ],
      "bubble": null,
      "groundY": 267.9,
-     "headY": 181.8,
+     "headY": 185.7,
      "anchorX": 567,
      "poseId": "sit",
      "below": true,
@@ -2469,7 +2469,7 @@
      ],
      "bubble": null,
      "groundY": 327.6,
-     "headY": 240.7,
+     "headY": 238.4,
      "anchorX": 425.9,
      "poseId": "sit",
      "below": true,
@@ -2477,12 +2477,12 @@
     },
     {
      "id": "gpt",
-     "x": 822,
-     "y": 373,
+     "x": 818,
+     "y": 421,
      "w": 17,
      "h": 17,
-     "dx": -28,
-     "dy": 0,
+     "dx": -32,
+     "dy": 48,
      "base": [
       850,
       373
@@ -2493,7 +2493,7 @@
      "anchorX": 858.2,
      "poseId": "sit",
      "below": true,
-     "centerDx": -27.7
+     "centerDx": -31.7
     },
     {
      "id": "gemini",
@@ -2549,7 +2549,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 362.5,
+     "headY": 366,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -2569,7 +2569,7 @@
      ],
      "bubble": null,
      "groundY": 454.3,
-     "headY": 364.9,
+     "headY": 378.5,
      "anchorX": 1021.8,
      "poseId": "sit",
      "below": true,
@@ -2613,8 +2613,8 @@
     }
    ],
    "allBelow": true,
-   "maxShiftX": 28,
-   "maxShiftY": 0
+   "maxShiftX": 32,
+   "maxShiftY": 48
   },
   "reseatedState": {
    "mode": "seated",
@@ -2649,7 +2649,7 @@
      ],
      "bubble": null,
      "groundY": 267.9,
-     "headY": 181.8,
+     "headY": 185.7,
      "anchorX": 567,
      "poseId": "sit",
      "below": true,
@@ -2669,7 +2669,7 @@
      ],
      "bubble": null,
      "groundY": 327.6,
-     "headY": 240.7,
+     "headY": 238.4,
      "anchorX": 425.9,
      "poseId": "sit",
      "below": true,
@@ -2702,12 +2702,12 @@
     },
     {
      "id": "gpt",
-     "x": 822,
-     "y": 373,
+     "x": 818,
+     "y": 421,
      "w": 17,
      "h": 17,
-     "dx": -28,
-     "dy": 0,
+     "dx": -32,
+     "dy": 48,
      "base": [
       850,
       373
@@ -2718,7 +2718,7 @@
      "anchorX": 858.2,
      "poseId": "sit",
      "below": true,
-     "centerDx": -27.7
+     "centerDx": -31.7
     },
     {
      "id": "gemini",
@@ -2774,7 +2774,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 362.5,
+     "headY": 366,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -2794,7 +2794,7 @@
      ],
      "bubble": null,
      "groundY": 454.3,
-     "headY": 364.9,
+     "headY": 378.5,
      "anchorX": 1021.8,
      "poseId": "sit",
      "below": true,
@@ -2813,8 +2813,8 @@
     }
    ],
    "allBelow": true,
-   "maxShiftX": 28,
-   "maxShiftY": 0
+   "maxShiftX": 32,
+   "maxShiftY": 48
   },
   "meetingModes": {
    "boss": "seated",
@@ -2847,7 +2847,7 @@
      ],
      "bubble": null,
      "groundY": 267.9,
-     "headY": 181.8,
+     "headY": 185.7,
      "anchorX": 567,
      "poseId": "sit",
      "below": true,
@@ -2867,7 +2867,7 @@
      ],
      "bubble": null,
      "groundY": 327.6,
-     "headY": 240.7,
+     "headY": 238.4,
      "anchorX": 425.9,
      "poseId": "sit",
      "below": true,
@@ -2895,12 +2895,12 @@
     },
     {
      "id": "gpt",
-     "x": 617,
-     "y": 447,
+     "x": 717,
+     "y": 411,
      "w": 17,
      "h": 17,
-     "dx": -4,
-     "dy": 36,
+     "dx": 96,
+     "dy": 0,
      "base": [
       621,
       411
@@ -2911,7 +2911,7 @@
      "anchorX": 629.4,
      "poseId": "sit",
      "below": true,
-     "centerDx": -3.9
+     "centerDx": 96.1
     },
     {
      "id": "claude",
@@ -2967,7 +2967,7 @@
      ],
      "bubble": null,
      "groundY": 469.4,
-     "headY": 383,
+     "headY": 386.5,
      "anchorX": 605.8,
      "poseId": "sit",
      "below": true,
@@ -2987,7 +2987,7 @@
      ],
      "bubble": null,
      "groundY": 473.7,
-     "headY": 384.2,
+     "headY": 397.9,
      "anchorX": 668.8,
      "poseId": "sit",
      "below": true,
@@ -2996,8 +2996,8 @@
    ],
    "bubbles": [],
    "allBelow": true,
-   "maxShiftX": 44,
-   "maxShiftY": 36
+   "maxShiftX": 96,
+   "maxShiftY": 0
   },
   "hudBackHome": {
    "compact": true,
@@ -3020,7 +3020,7 @@
      ],
      "bubble": null,
      "groundY": 267.9,
-     "headY": 181.8,
+     "headY": 185.7,
      "anchorX": 567,
      "poseId": "sit",
      "below": true,
@@ -3040,7 +3040,7 @@
      ],
      "bubble": null,
      "groundY": 327.6,
-     "headY": 240.7,
+     "headY": 238.4,
      "anchorX": 425.9,
      "poseId": "sit",
      "below": true,
@@ -3068,12 +3068,12 @@
     },
     {
      "id": "gpt",
-     "x": 822,
-     "y": 373,
+     "x": 818,
+     "y": 421,
      "w": 17,
      "h": 17,
-     "dx": -28,
-     "dy": 0,
+     "dx": -32,
+     "dy": 48,
      "base": [
       850,
       373
@@ -3084,7 +3084,7 @@
      "anchorX": 858.2,
      "poseId": "sit",
      "below": true,
-     "centerDx": -27.7
+     "centerDx": -31.7
     },
     {
      "id": "gemini",
@@ -3140,7 +3140,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 362.5,
+     "headY": 366,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -3160,7 +3160,7 @@
      ],
      "bubble": null,
      "groundY": 454.3,
-     "headY": 364.9,
+     "headY": 378.5,
      "anchorX": 1021.8,
      "poseId": "sit",
      "below": true,
@@ -3169,11 +3169,11 @@
    ],
    "bubbles": [],
    "allBelow": true,
-   "maxShiftX": 28,
-   "maxShiftY": 0
+   "maxShiftX": 32,
+   "maxShiftY": 48
   },
   "mobileDefaultInfo": {
-   "actorsVersion": "v9-actors-011",
+   "actorsVersion": "v9-actors-012",
    "anchors": {
     "boss": [
      128,
@@ -3216,7 +3216,7 @@
    "canvasClientW": 538
   },
   "mobileCollapsedInfo": {
-   "actorsVersion": "v9-actors-011",
+   "actorsVersion": "v9-actors-012",
    "anchors": {
     "boss": [
      128,
@@ -3279,7 +3279,7 @@
      ],
      "bubble": null,
      "groundY": 267.9,
-     "headY": 181.8,
+     "headY": 185.7,
      "anchorX": 567,
      "poseId": "sit",
      "below": true,
@@ -3299,7 +3299,7 @@
      ],
      "bubble": null,
      "groundY": 327.6,
-     "headY": 240.7,
+     "headY": 238.4,
      "anchorX": 425.9,
      "poseId": "sit",
      "below": true,
@@ -3327,12 +3327,12 @@
     },
     {
      "id": "gpt",
-     "x": 825,
-     "y": 429,
+     "x": 769,
+     "y": 421,
      "w": 67,
      "h": 16,
-     "dx": 0,
-     "dy": 56,
+     "dx": -56,
+     "dy": 48,
      "base": [
       825,
       373
@@ -3343,16 +3343,16 @@
      "anchorX": 858.2,
      "poseId": "sit",
      "below": true,
-     "centerDx": 0.3
+     "centerDx": -55.7
     },
     {
      "id": "gemini",
-     "x": 901,
-     "y": 413,
+     "x": 897,
+     "y": 453,
      "w": 89,
      "h": 16,
-     "dx": 4,
-     "dy": 0,
+     "dx": 0,
+     "dy": 40,
      "base": [
       897,
       413
@@ -3363,16 +3363,16 @@
      "anchorX": 941.8,
      "poseId": "sit",
      "below": true,
-     "centerDx": 3.7
+     "centerDx": -0.3
     },
     {
      "id": "claude",
      "x": 742,
-     "y": 420,
+     "y": 440,
      "w": 79,
      "h": 16,
      "dx": 0,
-     "dy": 0,
+     "dy": 20,
      "base": [
       742,
       420
@@ -3387,11 +3387,11 @@
     },
     {
      "id": "grok",
-     "x": 836,
+     "x": 828,
      "y": 453,
      "w": 68,
      "h": 16,
-     "dx": 0,
+     "dx": -8,
      "dy": 0,
      "base": [
       836,
@@ -3399,11 +3399,11 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 362.5,
+     "headY": 366,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
-     "centerDx": -0.1
+     "centerDx": -8.1
     },
     {
      "id": "muse",
@@ -3419,7 +3419,7 @@
      ],
      "bubble": null,
      "groundY": 454.3,
-     "headY": 364.9,
+     "headY": 378.5,
      "anchorX": 1021.8,
      "poseId": "sit",
      "below": true,
@@ -3428,8 +3428,8 @@
    ],
    "bubbles": [],
    "allBelow": true,
-   "maxShiftX": 52,
-   "maxShiftY": 56
+   "maxShiftX": 56,
+   "maxShiftY": 48
   },
   "shots": [
    "qa/evidence/hud-footer-local-mobile-canvas-seated.png",
@@ -3456,14 +3456,14 @@
  "checks": {
   "static_pickleAnchor172": true,
   "static_othersAnchor172": true,
-  "static_actorsVersion011": true,
+  "static_actorsVersion012": true,
   "static_swBuildMatchesManifest": true,
   "static_rendererFooterHud": true,
   "desktop_seated8": true,
   "desktop_pickleSeatPass": true,
   "desktop_pickleSink30_4": true,
   "desktop_all8SeatPass": true,
-  "desktop_actorsVersion011": true,
+  "desktop_actorsVersion012": true,
   "desktop_hudSeatedBelow": true,
   "desktop_hudSeatedNoOverlap": true,
   "desktop_hudSeatedNoActorCover": true,
@@ -3482,7 +3482,7 @@
   "mobile_pickleSeatPass": true,
   "mobile_pickleSink30_4": true,
   "mobile_all8SeatPass": true,
-  "mobile_actorsVersion011": true,
+  "mobile_actorsVersion012": true,
   "mobile_hudSeatedBelow": true,
   "mobile_hudSeatedNoOverlap": true,
   "mobile_hudSeatedNoActorCover": true,
