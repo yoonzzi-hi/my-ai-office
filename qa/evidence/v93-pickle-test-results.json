@@ -1,7 +1,7 @@
 {
  "mode": "local",
- "build": "b64c28bc1a",
- "ts": "2026-12-20 19:05:23",
+ "build": "3c52cf70dd",
+ "ts": "2026-12-20 19:48:43",
  "static": {
   "files": {
    "idle.png": {
@@ -96,7 +96,7 @@
    }
   },
   "actors": {
-   "version": "v9-actors-011",
+   "version": "v9-actors-012",
    "ids": [
     "boss",
     "wife",
@@ -145,13 +145,13 @@
      }
     }
    },
-   "othersUnchanged": true
+   "othersV93": true
   },
   "sw": {
-   "build": "b64c28bc1a",
-   "manifestBuild": "b64c28bc1a",
+   "build": "3c52cf70dd",
+   "manifestBuild": "3c52cf70dd",
    "match": true,
-   "fileCount": 106,
+   "fileCount": 118,
    "pickleFiles": [
     "assets/v9/actors/pickle/idle.png",
     "assets/v9/actors/pickle/sit.png",
@@ -175,7 +175,7 @@
   "dpr": 1,
   "bootWalk": {
    "facings": {
-    "NW": 2
+    "NW": 3
    },
    "srcs": {
     "NW": "assets/v9/actors/pickle/walk_nw.png"
@@ -183,25 +183,26 @@
    "framesByFacing": {
     "NW": {
      "0": 1,
-     "1": 1
+     "1": 1,
+     "2": 1
     }
    },
    "mismatches": [],
-   "samples": 2
+   "samples": 3
   },
   "boot": {
    "err": null,
    "modes": {
-    "seated": 1,
+    "seated": 2,
+    "toEntry": 1,
     "settling": 1,
-    "toEntry": 2,
     "idle": 4
    },
    "seats": 18,
    "actors": 8,
    "mapVersion": "v9-p2c-003",
    "catalogVersion": "v9-catalog-008",
-   "actorsVersion": "v9-actors-011",
+   "actorsVersion": "v9-actors-012",
    "validation": {
     "ok": true,
     "errors": [],
@@ -550,14 +551,26 @@
      },
      "walk": {
       "SW": {
-       "src": "assets/v9/actors/boss/walk.png",
+       "src": "assets/v9/actors/boss/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/boss/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/boss/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/boss/walk_ne.png",
        "frames": 4
       }
      },
      "sit": {
       "SW": {
        "src": "assets/v9/actors/boss/sit.png",
-       "frames": 1
+       "frames": 4
       }
      }
     },
@@ -570,14 +583,26 @@
      },
      "walk": {
       "SW": {
-       "src": "assets/v9/actors/wife/walk.png",
+       "src": "assets/v9/actors/wife/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/wife/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/wife/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/wife/walk_ne.png",
        "frames": 4
       }
      },
      "sit": {
       "SW": {
        "src": "assets/v9/actors/wife/sit.png",
-       "frames": 1
+       "frames": 4
       }
      }
     },
@@ -686,14 +711,26 @@
      },
      "walk": {
       "SW": {
-       "src": "assets/v9/actors/grok/walk.png",
+       "src": "assets/v9/actors/grok/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/grok/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/grok/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/grok/walk_ne.png",
        "frames": 4
       }
      },
      "sit": {
       "SW": {
        "src": "assets/v9/actors/grok/sit.png",
-       "frames": 1
+       "frames": 4
       }
      }
     },
@@ -706,20 +743,32 @@
      },
      "walk": {
       "SW": {
-       "src": "assets/v9/actors/muse/walk.png",
+       "src": "assets/v9/actors/muse/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/muse/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/muse/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/muse/walk_ne.png",
        "frames": 4
       }
      },
      "sit": {
       "SW": {
        "src": "assets/v9/actors/muse/sit.png",
-       "frames": 1
+       "frames": 4
       }
      }
     }
    }
   },
-  "autoSteps": 179,
+  "autoSteps": 175,
   "modesAfterAuto": {
    "boss": "seated",
    "wife": "seated",
@@ -1158,7 +1207,7 @@
    "actors": 8,
    "mapVersion": "v9-p2c-003",
    "catalogVersion": "v9-catalog-008",
-   "actorsVersion": "v9-actors-011",
+   "actorsVersion": "v9-actors-012",
    "validation": {
     "ok": true,
     "errors": [],
@@ -1195,18 +1244,14 @@
   "dpr": 2,
   "bootWalk": {
    "facings": {
-    "SW": 1,
-    "NW": 2
+    "NW": 3
    },
    "srcs": {
-    "SW": "assets/v9/actors/pickle/walk_sw.png",
     "NW": "assets/v9/actors/pickle/walk_nw.png"
    },
    "framesByFacing": {
-    "SW": {
-     "0": 1
-    },
     "NW": {
+     "0": 1,
      "1": 1,
      "2": 1
     }
@@ -1217,8 +1262,7 @@
   "boot": {
    "err": null,
    "modes": {
-    "seated": 1,
-    "settling": 1,
+    "seated": 2,
     "toEntry": 2,
     "idle": 4
    },
@@ -1226,7 +1270,7 @@
    "actors": 8,
    "mapVersion": "v9-p2c-003",
    "catalogVersion": "v9-catalog-008",
-   "actorsVersion": "v9-actors-011",
+   "actorsVersion": "v9-actors-012",
    "validation": {
     "ok": true,
     "errors": [],
@@ -1575,14 +1619,26 @@
      },
      "walk": {
       "SW": {
-       "src": "assets/v9/actors/boss/walk.png",
+       "src": "assets/v9/actors/boss/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/boss/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/boss/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/boss/walk_ne.png",
        "frames": 4
       }
      },
      "sit": {
       "SW": {
        "src": "assets/v9/actors/boss/sit.png",
-       "frames": 1
+       "frames": 4
       }
      }
     },
@@ -1595,14 +1651,26 @@
      },
      "walk": {
       "SW": {
-       "src": "assets/v9/actors/wife/walk.png",
+       "src": "assets/v9/actors/wife/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/wife/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/wife/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/wife/walk_ne.png",
        "frames": 4
       }
      },
      "sit": {
       "SW": {
        "src": "assets/v9/actors/wife/sit.png",
-       "frames": 1
+       "frames": 4
       }
      }
     },
@@ -1711,14 +1779,26 @@
      },
      "walk": {
       "SW": {
-       "src": "assets/v9/actors/grok/walk.png",
+       "src": "assets/v9/actors/grok/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/grok/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/grok/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/grok/walk_ne.png",
        "frames": 4
       }
      },
      "sit": {
       "SW": {
        "src": "assets/v9/actors/grok/sit.png",
-       "frames": 1
+       "frames": 4
       }
      }
     },
@@ -1731,20 +1811,32 @@
      },
      "walk": {
       "SW": {
-       "src": "assets/v9/actors/muse/walk.png",
+       "src": "assets/v9/actors/muse/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/muse/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/muse/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/muse/walk_ne.png",
        "frames": 4
       }
      },
      "sit": {
       "SW": {
        "src": "assets/v9/actors/muse/sit.png",
-       "frames": 1
+       "frames": 4
       }
      }
     }
    }
   },
-  "autoSteps": 179,
+  "autoSteps": 178,
   "modesAfterAuto": {
    "boss": "seated",
    "wife": "seated",
@@ -2183,7 +2275,7 @@
    "actors": 8,
    "mapVersion": "v9-p2c-003",
    "catalogVersion": "v9-catalog-008",
-   "actorsVersion": "v9-actors-011",
+   "actorsVersion": "v9-actors-012",
    "validation": {
     "ok": true,
     "errors": [],
@@ -2215,8 +2307,9 @@
   "desktop_images": true,
   "desktop_poseDirs": true,
   "desktop_sheets4frames": true,
-  "desktop_othersUnchanged": true,
+  "desktop_othersV93All": true,
   "desktop_group1Walk4dirs": true,
+  "desktop_group2Walk4dirs": true,
   "desktop_reach": true,
   "desktop_seated8": true,
   "desktop_pickleSit": true,
@@ -2230,8 +2323,9 @@
   "mobile_images": true,
   "mobile_poseDirs": true,
   "mobile_sheets4frames": true,
-  "mobile_othersUnchanged": true,
+  "mobile_othersV93All": true,
   "mobile_group1Walk4dirs": true,
+  "mobile_group2Walk4dirs": true,
   "mobile_reach": true,
   "mobile_seated8": true,
   "mobile_pickleSit": true,
