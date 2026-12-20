@@ -618,7 +618,7 @@ def main():
                 "footprint": {"w": 0.8, "d": 0.8},
                 "colliders": [{"x": -0.3, "y": -0.3, "w": 0.6, "d": 0.6}], "noShadow": True,
                 "parts": [PB.parts[def_id]["stool"]],
-                "slots": [{"id": "seat_1", "groundLocal": {"x": 0, "y": 0}, "seatHeightPx": 20.0 * S,
+                "slots": [{"id": "seat_1", "groundLocal": {"x": 0, "y": 0}, "seatHeightPx": 21.6 * S,  # v93 sit 하단(힙 앵커 아래 23.4px = 21.6*S)이 바닥선에 닿도록
                            "pxOffset": {"x": 0, "y": 0}, "entryLocal": {"x": 0, "y": 1.3},
                            "facing": "SW", "capacity": 1}],
                 "order": ["stool", "actor:seat_1"],
@@ -961,7 +961,7 @@ def main():
         }],
     }
 
-    catalog = {"schemaVersion": 1, "catalogVersion": "v9-catalog-006", "defs": defs}
+    catalog = {"schemaVersion": 1, "catalogVersion": "v9-catalog-007", "defs": defs}
     with open(os.path.join(V91, "map.json"), "w", encoding="utf-8") as f:
         json.dump(map_doc, f, ensure_ascii=False, indent=1)
     with open(os.path.join(V91, "furniture-catalog.json"), "w", encoding="utf-8") as f:

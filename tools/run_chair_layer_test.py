@@ -4,11 +4,11 @@
 사용자 피드백: "속도 괜찮는디 의자 팔걸이가 케릭터 위로 표시돼 그부분만 체크해줘"
 
 검증 항목
-  정적  : data/v9/furniture-catalog.json catalogVersion v9-catalog-006 ·
+  정적  : data/v9/furniture-catalog.json catalogVersion v9-catalog-007 ·
           책상 8종(AI 6 + 대표실 2) order = chair-back → chair-seat → actor:seat_1 → desk ·
           collab-table order = chairs-far → 원거리 3인 → table → chairs-near → 근거리 3인 ·
           의자 파츠 coversSlots(스툴·벤치 포함) · engine/renderer.js normalizeSeatGroupOrder ·
-          app/office.js seatChecks chairCoverPx · sw.js BUILD == cache-manifest build · 97 files
+          app/office.js seatChecks chairCoverPx · sw.js BUILD == cache-manifest build · 106 files
   실시간: ① 책상 8인 착석 — seatChecks 8/8 pass · chairCoverPx 0 · orderOK · cycles 0 · footExposurePx 0
           ② 단체 회의 6인(collab_table) 착석 — 6/6 pass · chairCoverPx 0 · orderOK · cycles 0 · footExposurePx 0
           ③ 탕비실 스툴 2 + 정원 벤치 2 — 4/4 pass · chairCoverPx 0 · orderOK · cycles 0 · footExposurePx 0
@@ -295,7 +295,7 @@ def summarize(res, mode):
     checks = {}
     st = res.get("static") or {}
     if mode == "local":
-        checks["static_catalog006"] = st.get("catalogVersion") == "v9-catalog-006"
+        checks["static_catalog006"] = st.get("catalogVersion") == "v9-catalog-007"
         checks["static_deskOrder"] = st.get("deskOrderOK") is True
         checks["static_deskCovers"] = st.get("deskCoversOK") is True
         checks["static_collabOrder"] = st.get("collabOrderOK") is True
@@ -304,12 +304,12 @@ def summarize(res, mode):
         checks["static_catalogRule"] = st.get("catalogRuleOK") is True
         checks["static_rendererRule"] = st.get("rendererRule") is True
         checks["static_officeChairCover"] = st.get("officeChairCover") is True
-        checks["static_swBuildMatchesManifest"] = st.get("sw", {}).get("match") is True and st.get("sw", {}).get("files") == 97
+        checks["static_swBuildMatchesManifest"] = st.get("sw", {}).get("match") is True and st.get("sw", {}).get("files") == 106
     for label in ("desktop", "mobile"):
         r = res[label]
         pre = f"{label}_"
         inf = r.get("info", {})
-        checks[pre + "catalog006"] = inf.get("catalogVersion") == "v9-catalog-006" and inf.get("validationOK") is True
+        checks[pre + "catalog006"] = inf.get("catalogVersion") == "v9-catalog-007" and inf.get("validationOK") is True
 
         def seat_group_ok(d):
             return (len(d) > 0 and all(v.get("pass") and v.get("pose") == "sit" and v.get("chairCoverPx") == 0
@@ -351,7 +351,7 @@ def summarize(res, mode):
             sv = r.get("served", {})
             checks[pre + "liveBuild"] = sv.get("build") == sv.get("manifestBuild") == res["http"]["manifestBuild"] \
                 and sv.get("manifestFiles") == res["http"]["manifestFiles"]
-            checks[pre + "liveCatalog006"] = sv.get("catalogVersion") == "v9-catalog-006" == res["http"]["catalogVersion"]
+            checks[pre + "liveCatalog006"] = sv.get("catalogVersion") == "v9-catalog-007" == res["http"]["catalogVersion"]
             checks[pre + "liveOrders"] = sv.get("deskOrder") == DESK_ORDER and sv.get("collabOrder") == COLLAB_ORDER \
                 and sv.get("deskCovers") == [["seat_1"], ["seat_1"]]
             checks[pre + "liveCode"] = sv.get("rendererRule") is True and sv.get("officeChairCover") is True \

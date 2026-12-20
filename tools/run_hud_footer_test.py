@@ -2,8 +2,8 @@
 """MY AI OFFICE v9.0 — 피클 sit anchor [128,130] + 이름·상태 표시창 하단 이동 검증 (2026-12-20).
 
 검증 항목
-  정적  : data/v9/actors.json actorsVersion v9-actors-009 · pickle sit anchor [128,190] ·
-          나머지 7명 sit anchor [128,190] 불변 · sw.js BUILD == cache-manifest build · 프리캐시 97 files ·
+  정적  : data/v9/actors.json actorsVersion v9-actors-010 · pickle sit anchor [128,190] ·
+          나머지 7명 sit anchor [128,190] 불변 · sw.js BUILD == cache-manifest build · 프리캐시 106 files ·
           renderer.js 하단 HUD(HUD_FOOT_GAP/HUD_FOOT_OFFSETS/groundScreenY) 포함
   좌석  : 피클 착석 — seatChecks pass · floating 0 · sitSinkPx 23.4 · footExposure 0 · orderOK · 8인 모두 pass
   하단  : 8인 착석 시 이름·상태 표시창이 모두 발끝/좌석 바닥선 아래(below) · 서로 겹침 0 · 캔버스 밖 0 ·
@@ -322,9 +322,9 @@ def summarize(res, mode):
     if mode == "local":
         checks["static_pickleAnchor190"] = st.get("pickleAnchor") is True
         checks["static_othersAnchor190"] = st.get("othersAnchor190") is True
-        checks["static_actorsVersion009"] = st.get("actorsVersion") == "v9-actors-009"
+        checks["static_actorsVersion009"] = st.get("actorsVersion") == "v9-actors-010"
         checks["static_swBuildMatchesManifest"] = st.get("sw", {}).get("match") is True and st.get("sw", {}).get("hasPickle") is True \
-            and st.get("sw", {}).get("files") == 97
+            and st.get("sw", {}).get("files") == 106
         checks["static_rendererFooterHud"] = all(st.get("renderer", {}).values())
     for label in ("desktop", "mobile"):
         r = res[label]
@@ -336,7 +336,7 @@ def summarize(res, mode):
             and pk.get("floatingPx", 9) <= 2.0 and pk.get("footExposurePx") == 0 and pk.get("orderOK") is True
         checks[pre + "pickleSink23_4"] = abs(float(pk.get("sitSinkPx", 0)) - 23.4) <= 0.3
         checks[pre + "all8SeatPass"] = all(v.get("pass") for v in sc.values()) and len(sc) == 8
-        checks[pre + "actorsVersion009"] = r.get("info", {}).get("actorsVersion") == "v9-actors-009"
+        checks[pre + "actorsVersion009"] = r.get("info", {}).get("actorsVersion") == "v9-actors-010"
 
         hs = r.get("hudSeated", {})
         checks[pre + "hudSeatedBelow"] = hs.get("allBelow") is True and len(hs.get("footers", [])) == 8
@@ -382,7 +382,7 @@ def summarize(res, mode):
             sv = r.get("served", {})
             checks[pre + "liveBuild"] = sv.get("build") == sv.get("manifestBuild") == res["http"]["manifestBuild"] \
                 and sv.get("manifestFiles") == res["http"]["manifestFiles"]
-            checks[pre + "liveActors009"] = sv.get("actorsVersion") == "v9-actors-009" and sv.get("pickleSitAnchor") == [128, 190] \
+            checks[pre + "liveActors009"] = sv.get("actorsVersion") == "v9-actors-010" and sv.get("pickleSitAnchor") == [128, 190] \
                 and sv.get("rendererFooterHud") is True
             checks[pre + "liveAssets"] = all(v.get("status") == 200 and v.get("bytes", 0) > 10000 for v in sv.get("fetches", {}).values())
             checks[pre + "swCache"] = f"my-ai-office-pwa-v9-{sv.get('manifestBuild')}" in sv.get("cacheKeys", [])

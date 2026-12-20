@@ -1305,8 +1305,13 @@ export class OfficeView {
     // 그려져 배우의 불투명 픽셀을 덮은 수. 0 이어야 팔걸이·좌판이 캐릭터 위로 뜨지 않는다.
     // (이웃 스툴처럼 다른 가구와의 깊이 겹침은 일반 깊이 정렬 결과라 여기서 세지 않는다)
     const ca = built.orderIndex.get('actor:' + actorId);
+    // (2026-12-20) renderer.normalizeSeatGroupOrder 와 같은 규칙으로 센다 — 이 배우의 좌석을 감싸는(coversSlots)
+    // chair 파츠만 '가림'으로 본다. 다른 좌석을 감싸는 의자(단체 테이블 근거리 의자 등)가 원거리 배우와 겹치는 것은
+    // 일반 깊이 정렬 결과다(아래 이웃 스툴 주석과 같은 이유).
+    const seatSlotIds = (variant?.slots || []).map(s => s.id);
+    const chairCovers = (pd) => (pd && (pd.coversSlots || (seatSlotIds.length === 1 ? seatSlotIds : []))) || [];
     const ch = this.renderer.renderLayerCanvas(this.state, x => x.kind === 'part' && x.role === 'chair' &&
-      x.groupId === u.groupId && built.orderIndex.get(x.id) > ca);
+      x.groupId === u.groupId && built.orderIndex.get(x.id) > ca && chairCovers(x.part).includes(seat.slotId));
     const C = ch.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, 1200, 800).data;
     let chairCover = 0;
     for (let i = 0; i < A.length; i += 4) if (A[i + 3] > 40 && C[i + 3] > 40) chairCover++;

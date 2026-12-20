@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "v9-catalog-006",
+ "catalogVersion": "v9-catalog-007",
  "defs": [
   {
    "id": "desk-ai-1",
@@ -1573,7 +1573,7 @@
         "x": 0,
         "y": 0
        },
-       "seatHeightPx": 21.665582303188028,
+       "seatHeightPx": 23.398828887443074,
        "pxOffset": {
         "x": 0,
         "y": 0
@@ -1655,7 +1655,7 @@
         "x": 0,
         "y": 0
        },
-       "seatHeightPx": 21.665582303188028,
+       "seatHeightPx": 23.398828887443074,
        "pxOffset": {
         "x": 0,
         "y": 0

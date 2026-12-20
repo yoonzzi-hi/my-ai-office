@@ -33,7 +33,8 @@ PORT = 8188
 BASE = f"http://127.0.0.1:{PORT}"
 LIVE_URL = "https://yoonzzi-hi.github.io/my-ai-office/"
 PICKLE_FILES = ["idle.png", "sit.png", "walk_sw.png", "walk_se.png", "walk_nw.png", "walk_ne.png"]
-OTHER_ACTORS = ["boss", "wife", "gpt", "gemini", "claude", "grok", "muse"]
+OTHER_ACTORS = ["boss", "wife", "grok", "muse"]
+GROUP1_V93 = ["gpt", "gemini", "claude"]
 
 HELPERS = r"""
 window.__v93 = {
@@ -568,7 +569,7 @@ def summarize(res, mode):
         r = res[label]
         poses = r["poses"]
         checks[f"{label}_boot"] = (r["boot"]["err"] is None and r["boot"]["validation"]["ok"]
-                                   and r["boot"]["actorsVersion"] == "v9-actors-009")
+                                   and r["boot"]["actorsVersion"] == "v9-actors-010")
         checks[f"{label}_images"] = all(v and v["complete"] for v in poses["images"].values()) and \
             poses["images"]["assets/v9/actors/pickle/idle.png"]["w"] == 256 and \
             poses["images"]["assets/v9/actors/pickle/sit.png"]["w"] == 1024 and \
@@ -585,7 +586,10 @@ def summarize(res, mode):
             and len({(b["minX"], b["minY"], b["maxX"], b["maxY"]) for b in fr[f"assets/v9/actors/pickle/walk_{d}.png"]}) >= 2
             for d in ("sw", "se", "nw", "ne"))
         checks[f"{label}_othersUnchanged"] = all(
-            all(list(dirs.keys()) == ["SW"] for dirs in o.values()) for o in poses["others"].values()) and len(poses["others"]) == 7
+            all(list(dirs.keys()) == ["SW"] for dirs in poses["others"][a].values()) for a in OTHER_ACTORS) and len(poses["others"]) == 7
+        checks[f"{label}_group1Walk4dirs"] = all(
+            set(poses["others"][a]["walk"].keys()) == {"SW", "SE", "NW", "NE"} and poses["others"][a]["sit"]["SW"]["frames"] == 4
+            for a in GROUP1_V93)
         checks[f"{label}_reach"] = r["reach"]["disconnected"] == 0 and r["reach"]["total"] == 144
         checks[f"{label}_seated8"] = r["seated"] == 8
         ps = r["pickleSeated"]
