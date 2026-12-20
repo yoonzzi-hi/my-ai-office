@@ -1,13 +1,13 @@
 {
  "mode": "live",
- "build": "8afd575dfb",
- "ts": "2026-12-20 18:04:28",
+ "build": "b64c28bc1a",
+ "ts": "2026-12-20 19:09:27",
  "http": {
-  "manifestBuild": "8afd575dfb",
+  "manifestBuild": "b64c28bc1a",
   "manifestFiles": 106,
-  "swBuild": "8afd575dfb",
+  "swBuild": "b64c28bc1a",
   "buildMatch": true,
-  "catalogVersion": "v9-catalog-007",
+  "catalogVersion": "v9-catalog-008",
   "rendererRule": true
  },
  "desktop": {
@@ -20,9 +20,9 @@
   "dpr": 1,
   "autoSteps": 291,
   "info": {
-   "catalogVersion": "v9-catalog-007",
+   "catalogVersion": "v9-catalog-008",
    "mapVersion": "v9-p2c-003",
-   "actorsVersion": "v9-actors-010",
+   "actorsVersion": "v9-actors-011",
    "validationOK": true
   },
   "modesDesks": {
@@ -46,7 +46,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "order": [
      0,
      1,
@@ -64,7 +64,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "order": [
      5,
      6,
@@ -82,7 +82,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      10,
      11,
@@ -100,7 +100,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      14,
      15,
@@ -118,7 +118,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      21,
      22,
@@ -136,7 +136,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      25,
      26,
@@ -154,7 +154,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "order": [
      29,
      30,
@@ -172,7 +172,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "order": [
      33,
      34,
@@ -214,7 +214,7 @@
   "pickleUnit": {
    "screen": {
     "x": 729.2600000000001,
-    "y": 243.3998243331164,
+    "y": 250.41982433311645,
     "w": 60.45,
     "h": 88.53
    },
@@ -223,10 +223,10 @@
    "frame": 0
   },
   "served": {
-   "build": "8afd575dfb",
-   "manifestBuild": "8afd575dfb",
+   "build": "b64c28bc1a",
+   "manifestBuild": "b64c28bc1a",
    "manifestFiles": 106,
-   "catalogVersion": "v9-catalog-007",
+   "catalogVersion": "v9-catalog-008",
    "deskOrder": [
     "chair-back",
     "chair-seat",
@@ -255,7 +255,7 @@
    "rendererRule": true,
    "officeChairCover": true,
    "cacheKeys": [
-    "my-ai-office-pwa-v9-8afd575dfb"
+    "my-ai-office-pwa-v9-b64c28bc1a"
    ]
   },
   "modesMeeting": {
@@ -279,7 +279,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      16,
      17,
@@ -297,7 +297,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      16,
      18,
@@ -315,7 +315,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      16,
      25,
@@ -333,7 +333,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      16,
      26,
@@ -351,7 +351,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "order": [
      16,
      26,
@@ -369,7 +369,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "order": [
      16,
      26,
@@ -424,7 +424,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      38,
      39
@@ -440,7 +440,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      36,
      37
@@ -456,7 +456,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "order": [
      54,
      56
@@ -472,7 +472,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "order": [
      55,
      57
@@ -528,11 +528,11 @@
    "height": 844
   },
   "dpr": 2,
-  "autoSteps": 286,
+  "autoSteps": 291,
   "info": {
-   "catalogVersion": "v9-catalog-007",
+   "catalogVersion": "v9-catalog-008",
    "mapVersion": "v9-p2c-003",
-   "actorsVersion": "v9-actors-010",
+   "actorsVersion": "v9-actors-011",
    "validationOK": true
   },
   "modesDesks": {
@@ -556,7 +556,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "order": [
      0,
      1,
@@ -574,7 +574,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "order": [
      5,
      6,
@@ -592,7 +592,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      10,
      11,
@@ -610,7 +610,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      14,
      15,
@@ -628,7 +628,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      21,
      22,
@@ -646,7 +646,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      25,
      26,
@@ -664,7 +664,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "order": [
      29,
      30,
@@ -682,7 +682,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "order": [
      33,
      34,
@@ -724,7 +724,7 @@
   "pickleUnit": {
    "screen": {
     "x": 729.2600000000001,
-    "y": 243.3998243331164,
+    "y": 250.41982433311645,
     "w": 60.45,
     "h": 88.53
    },
@@ -733,10 +733,10 @@
    "frame": 0
   },
   "served": {
-   "build": "8afd575dfb",
-   "manifestBuild": "8afd575dfb",
+   "build": "b64c28bc1a",
+   "manifestBuild": "b64c28bc1a",
    "manifestFiles": 106,
-   "catalogVersion": "v9-catalog-007",
+   "catalogVersion": "v9-catalog-008",
    "deskOrder": [
     "chair-back",
     "chair-seat",
@@ -765,7 +765,7 @@
    "rendererRule": true,
    "officeChairCover": true,
    "cacheKeys": [
-    "my-ai-office-pwa-v9-8afd575dfb"
+    "my-ai-office-pwa-v9-b64c28bc1a"
    ]
   },
   "modesMeeting": {
@@ -789,7 +789,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      16,
      17,
@@ -807,7 +807,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      16,
      18,
@@ -825,7 +825,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      16,
      25,
@@ -843,7 +843,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      16,
      26,
@@ -861,7 +861,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "order": [
      16,
      26,
@@ -879,7 +879,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "order": [
      16,
      26,
@@ -934,7 +934,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      38,
      39
@@ -950,7 +950,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "order": [
      36,
      37
@@ -966,7 +966,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "order": [
      54,
      56
@@ -982,7 +982,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "order": [
      55,
      57
