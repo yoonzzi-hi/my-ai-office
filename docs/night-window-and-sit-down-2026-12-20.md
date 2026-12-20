@@ -56,13 +56,32 @@
 
 | 스크립트 | 로컬 | 라이브 |
 |---|---|---|
-| `run_chair_layer_test.py` | **32 / 32** | 대기 |
-| `run_v93_group1_test.py` | **29 / 29** | 대기 |
-| `run_v93_pickle_test.py` | **30 / 30** | 대기 |
-| `run_hud_footer_test.py` | **44 / 44** | 대기 |
-| `run_pickle_sit_stroll_test.py` | **37 / 37** | 대기 |
-| `run_pickle_sit_typing_test.py` | **30 / 30** | 대기 |
+| `run_chair_layer_test.py` | **32 / 32** | **32 / 32** |
+| `run_v93_group1_test.py` | **29 / 29** | **31 / 31** |
+| `run_v93_pickle_test.py` | **30 / 30** | **36 / 36** |
+| `run_hud_footer_test.py` | **44 / 44** | **47 / 47** |
+| `run_pickle_sit_stroll_test.py` | **37 / 37** | **40 / 40** |
+| `run_pickle_sit_typing_test.py` | **30 / 30** | **30 / 30** |
 
 - 18석 전수(데스크 8 · 회의 6 · 스툴 2 · 벤치 2): 전원 `seatChecks.pass` · `chairCoverPx 0` · `footExposurePx 0` · `floatingPx 0` · `orderOK true`.
 - 콘솔 0 · 페이지 오류 0 · 요청 실패 0 · HTTP 4xx/5xx 0 (데스크톱 1280×1000 · 모바일 390×844 DPR2).
-- 캐시 빌드 `b64c28bc1a` == manifest · 106 files.
+- 캐시 빌드 `b64c28bc1a` == manifest · 106 files · 라이브 캐시 `my-ai-office-pwa-v9-b64c28bc1a` 생성 확인.
+
+### 밤 창문 라이브 실측 (`qa/evidence/night-window-live-check.json`)
+
+- 라이브 `assets/v9/window-glass-mask.png` HTTP 200 · 8,439 bytes (로컬과 바이트 동일) · `actorsVersion v9-actors-011` · `catalogVersion v9-catalog-008`.
+- **틴트 레이어만 분리 측정** (`night` 캔버스 − 같은 밤 프리셋에서 `weatherTint`만 끈 캔버스):
+  - 변경 픽셀 **7,803px** (마스크 α≥128 7,313px + 1px 페더) — 창별 ceo 2,735 · ai1 2,456 · ai2 2,612.
+  - **마스크 밖 변경 픽셀 0px · 최대 차이 0.0** (창틀·아치·창살·벽면 무변화) — 데스크톱·모바일 동일.
+  - 자동 밤 모드(`autoTod=true → autoApply()` → preset `night`) 캔버스가 수동 밤 캔버스와 **픽셀 완전 동일**.
+- 라이브 착석 8인: 전원 `anchor [128,172]`(하향 −7.02px) · `pass true` · `footExposurePx 0` · `chairCoverPx 0` · `sitSinkPx 30.42`(v93 4명) / `7.02`(구버전 4명).
+
+### 증거 (`qa/evidence/`)
+
+- `night-window-live-check.json` — 라이브 실측(빌드·자산·착석·틴트 격리·오류).
+- `night-window-live-{desktop|mobile}-night-{ceo|ai1|ai2}.png` — 밤 창문 3개 5배 클로즈업(틴트가 유리판 안에만).
+- `night-window-live-{desktop|mobile}-night-windows-wide.png` — 밤 창문 3개 한눈 보기(2배).
+- `night-window-live-{desktop|mobile}-night-page.png` · `-am-page.png` — 라이브 페이지 전체(밤·오전, 8인 착석).
+- `night-window-live-{desktop|mobile}-seated-ai-desks-2x.png` · `-seated-ceo-3x.png` — 8인 착석 하향 후 확대.
+- `night-window-live-{desktop|mobile}-{am|night|autonight}-canvas.png` · `-am-{ceo|ai1|ai2}.png` — 캔버스 원본·오전 비교.
+- 기존 6종 테스트 결과 JSON·스크린샷은 빌드 `b64c28bc1a` 기준으로 갱신.

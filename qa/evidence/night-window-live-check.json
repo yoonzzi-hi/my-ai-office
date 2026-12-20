@@ -1,0 +1,626 @@
+{
+ "desktop": {
+  "label": "desktop",
+  "viewport": {
+   "width": 1280,
+   "height": 1000
+  },
+  "dpr": 1,
+  "steps": 170,
+  "served": {
+   "build": "b64c28bc1a",
+   "manifestBuild": "b64c28bc1a",
+   "manifestFiles": 106,
+   "actorsVersion": "v9-actors-011",
+   "anchors": {
+    "boss": [
+     128,
+     172
+    ],
+    "wife": [
+     128,
+     172
+    ],
+    "pickle": [
+     128,
+     172
+    ],
+    "gpt": [
+     128,
+     172
+    ],
+    "gemini": [
+     128,
+     172
+    ],
+    "claude": [
+     128,
+     172
+    ],
+    "grok": [
+     128,
+     172
+    ],
+    "muse": [
+     128,
+     172
+    ]
+   },
+   "catalogVersion": "v9-catalog-008",
+   "mapWeather": {
+    "id": "windows3",
+    "note": "아치 창 3개(대표실 1 + AI 사무실 위-오른쪽 2). 마스크는 1200x800 전면 캔버스.",
+    "polygon": [
+     [
+      0,
+      0
+     ],
+     [
+      1200,
+      0
+     ],
+     [
+      1200,
+      800
+     ],
+     [
+      0,
+      800
+     ]
+    ],
+    "mask": {
+     "src": "assets/v9/window-glass-mask.png",
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 800
+    },
+    "windows": [
+     {
+      "id": "ceo",
+      "bbox": [
+       352,
+       200,
+       80,
+       72
+      ]
+     },
+     {
+      "id": "ai1",
+      "bbox": [
+       832,
+       243,
+       70,
+       74
+      ]
+     },
+     {
+      "id": "ai2",
+      "bbox": [
+       981,
+       317,
+       76,
+       76
+      ]
+     }
+    ],
+    "glassPixels": 7513
+   },
+   "maskStatus": 200,
+   "maskBytes": 8439,
+   "cacheKeys": []
+  },
+  "cacheKeys": [
+   "my-ai-office-pwa-v9-b64c28bc1a"
+  ],
+  "seated": {
+   "boss": {
+    "pass": true,
+    "seatId": "ceo_desk_1:seat_1",
+    "pose": "sit",
+    "anchor": [
+     128,
+     172
+    ],
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "sitSinkPx": 7.02,
+    "orderOK": true,
+    "cycles": 0,
+    "drawY": 170.51,
+    "contactY": 237.59,
+    "groundY": 267.92,
+    "scale": 0.39,
+    "expectedDropPx": 7.02
+   },
+   "wife": {
+    "pass": true,
+    "seatId": "ceo_desk_2:seat_1",
+    "pose": "sit",
+    "anchor": [
+     128,
+     172
+    ],
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "sitSinkPx": 7.02,
+    "orderOK": true,
+    "cycles": 0,
+    "drawY": 230.19,
+    "contactY": 297.27,
+    "groundY": 327.6,
+    "scale": 0.39,
+    "expectedDropPx": 7.02
+   },
+   "pickle": {
+    "pass": true,
+    "seatId": "ai_desk_1:seat_1",
+    "pose": "sit",
+    "anchor": [
+     128,
+     172
+    ],
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "sitSinkPx": 30.42,
+    "orderOK": true,
+    "cycles": 0,
+    "drawY": 241.45,
+    "contactY": 308.53,
+    "groundY": 338.32,
+    "scale": 0.39,
+    "expectedDropPx": 7.02
+   },
+   "gpt": {
+    "pass": true,
+    "seatId": "ai_desk_2:seat_1",
+    "pose": "sit",
+    "anchor": [
+     128,
+     172
+    ],
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "sitSinkPx": 30.42,
+    "orderOK": true,
+    "cycles": 0,
+    "drawY": 271.85,
+    "contactY": 338.93,
+    "groundY": 368.72,
+    "scale": 0.39,
+    "expectedDropPx": 7.02
+   },
+   "gemini": {
+    "pass": true,
+    "seatId": "ai_desk_3:seat_1",
+    "pose": "sit",
+    "anchor": [
+     128,
+     172
+    ],
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "sitSinkPx": 30.42,
+    "orderOK": true,
+    "cycles": 0,
+    "drawY": 312.01,
+    "contactY": 379.09,
+    "groundY": 408.88,
+    "scale": 0.39,
+    "expectedDropPx": 7.02
+   },
+   "claude": {
+    "pass": true,
+    "seatId": "ai_desk_4:seat_1",
+    "pose": "sit",
+    "anchor": [
+     128,
+     172
+    ],
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "sitSinkPx": 30.42,
+    "orderOK": true,
+    "cycles": 0,
+    "drawY": 319.53,
+    "contactY": 386.61,
+    "groundY": 416.4,
+    "scale": 0.39,
+    "expectedDropPx": 7.02
+   },
+   "grok": {
+    "pass": true,
+    "seatId": "ai_desk_5:seat_1",
+    "pose": "sit",
+    "anchor": [
+     128,
+     172
+    ],
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "sitSinkPx": 7.02,
+    "orderOK": true,
+    "cycles": 0,
+    "drawY": 352.01,
+    "contactY": 419.09,
+    "groundY": 448.88,
+    "scale": 0.39,
+    "expectedDropPx": 7.02
+   },
+   "muse": {
+    "pass": true,
+    "seatId": "ai_desk_6:seat_1",
+    "pose": "sit",
+    "anchor": [
+     128,
+     172
+    ],
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "sitSinkPx": 7.02,
+    "orderOK": true,
+    "cycles": 0,
+    "drawY": 357.45,
+    "contactY": 424.53,
+    "groundY": 454.32,
+    "scale": 0.39,
+    "expectedDropPx": 7.02
+   }
+  },
+  "autoNightPreset": "night",
+  "autoNightEqualsManual": true,
+  "nightCheck": {
+   "outsideMaskChangedPx": 0,
+   "outsideMaskMaxDiff": 0.0,
+   "totalChangedPx": 7803,
+   "maskPxGe128": 7313,
+   "perWindow": {
+    "ceo": {
+     "changedPx": 2735,
+     "glassPx": 2581,
+     "outsideChangedPx": 0,
+     "maxLumaDrop": 316.7
+    },
+    "ai1": {
+     "changedPx": 2456,
+     "glassPx": 2324,
+     "outsideChangedPx": 0,
+     "maxLumaDrop": 293.8
+    },
+    "ai2": {
+     "changedPx": 2612,
+     "glassPx": 2408,
+     "outsideChangedPx": 0,
+     "maxLumaDrop": 265.6
+    }
+   }
+  },
+  "errors": {},
+  "errorCount": {
+   "console": 0,
+   "pageerror": 0,
+   "requestfailed": 0,
+   "http4xx5xx": 0
+  }
+ },
+ "mobile": {
+  "label": "mobile",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "dpr": 2,
+  "steps": 170,
+  "served": {
+   "build": "b64c28bc1a",
+   "manifestBuild": "b64c28bc1a",
+   "manifestFiles": 106,
+   "actorsVersion": "v9-actors-011",
+   "anchors": {
+    "boss": [
+     128,
+     172
+    ],
+    "wife": [
+     128,
+     172
+    ],
+    "pickle": [
+     128,
+     172
+    ],
+    "gpt": [
+     128,
+     172
+    ],
+    "gemini": [
+     128,
+     172
+    ],
+    "claude": [
+     128,
+     172
+    ],
+    "grok": [
+     128,
+     172
+    ],
+    "muse": [
+     128,
+     172
+    ]
+   },
+   "catalogVersion": "v9-catalog-008",
+   "mapWeather": {
+    "id": "windows3",
+    "note": "아치 창 3개(대표실 1 + AI 사무실 위-오른쪽 2). 마스크는 1200x800 전면 캔버스.",
+    "polygon": [
+     [
+      0,
+      0
+     ],
+     [
+      1200,
+      0
+     ],
+     [
+      1200,
+      800
+     ],
+     [
+      0,
+      800
+     ]
+    ],
+    "mask": {
+     "src": "assets/v9/window-glass-mask.png",
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 800
+    },
+    "windows": [
+     {
+      "id": "ceo",
+      "bbox": [
+       352,
+       200,
+       80,
+       72
+      ]
+     },
+     {
+      "id": "ai1",
+      "bbox": [
+       832,
+       243,
+       70,
+       74
+      ]
+     },
+     {
+      "id": "ai2",
+      "bbox": [
+       981,
+       317,
+       76,
+       76
+      ]
+     }
+    ],
+    "glassPixels": 7513
+   },
+   "maskStatus": 200,
+   "maskBytes": 8439,
+   "cacheKeys": []
+  },
+  "cacheKeys": [
+   "my-ai-office-pwa-v9-b64c28bc1a"
+  ],
+  "seated": {
+   "boss": {
+    "pass": true,
+    "seatId": "ceo_desk_1:seat_1",
+    "pose": "sit",
+    "anchor": [
+     128,
+     172
+    ],
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "sitSinkPx": 7.02,
+    "orderOK": true,
+    "cycles": 0,
+    "drawY": 170.51,
+    "contactY": 237.59,
+    "groundY": 267.92,
+    "scale": 0.39,
+    "expectedDropPx": 7.02
+   },
+   "wife": {
+    "pass": true,
+    "seatId": "ceo_desk_2:seat_1",
+    "pose": "sit",
+    "anchor": [
+     128,
+     172
+    ],
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "sitSinkPx": 7.02,
+    "orderOK": true,
+    "cycles": 0,
+    "drawY": 230.19,
+    "contactY": 297.27,
+    "groundY": 327.6,
+    "scale": 0.39,
+    "expectedDropPx": 7.02
+   },
+   "pickle": {
+    "pass": true,
+    "seatId": "ai_desk_1:seat_1",
+    "pose": "sit",
+    "anchor": [
+     128,
+     172
+    ],
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "sitSinkPx": 30.42,
+    "orderOK": true,
+    "cycles": 0,
+    "drawY": 241.45,
+    "contactY": 308.53,
+    "groundY": 338.32,
+    "scale": 0.39,
+    "expectedDropPx": 7.02
+   },
+   "gpt": {
+    "pass": true,
+    "seatId": "ai_desk_2:seat_1",
+    "pose": "sit",
+    "anchor": [
+     128,
+     172
+    ],
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "sitSinkPx": 30.42,
+    "orderOK": true,
+    "cycles": 0,
+    "drawY": 271.85,
+    "contactY": 338.93,
+    "groundY": 368.72,
+    "scale": 0.39,
+    "expectedDropPx": 7.02
+   },
+   "gemini": {
+    "pass": true,
+    "seatId": "ai_desk_3:seat_1",
+    "pose": "sit",
+    "anchor": [
+     128,
+     172
+    ],
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "sitSinkPx": 30.42,
+    "orderOK": true,
+    "cycles": 0,
+    "drawY": 312.01,
+    "contactY": 379.09,
+    "groundY": 408.88,
+    "scale": 0.39,
+    "expectedDropPx": 7.02
+   },
+   "claude": {
+    "pass": true,
+    "seatId": "ai_desk_4:seat_1",
+    "pose": "sit",
+    "anchor": [
+     128,
+     172
+    ],
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "sitSinkPx": 30.42,
+    "orderOK": true,
+    "cycles": 0,
+    "drawY": 319.53,
+    "contactY": 386.61,
+    "groundY": 416.4,
+    "scale": 0.39,
+    "expectedDropPx": 7.02
+   },
+   "grok": {
+    "pass": true,
+    "seatId": "ai_desk_5:seat_1",
+    "pose": "sit",
+    "anchor": [
+     128,
+     172
+    ],
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "sitSinkPx": 7.02,
+    "orderOK": true,
+    "cycles": 0,
+    "drawY": 352.01,
+    "contactY": 419.09,
+    "groundY": 448.88,
+    "scale": 0.39,
+    "expectedDropPx": 7.02
+   },
+   "muse": {
+    "pass": true,
+    "seatId": "ai_desk_6:seat_1",
+    "pose": "sit",
+    "anchor": [
+     128,
+     172
+    ],
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "sitSinkPx": 7.02,
+    "orderOK": true,
+    "cycles": 0,
+    "drawY": 357.45,
+    "contactY": 424.53,
+    "groundY": 454.32,
+    "scale": 0.39,
+    "expectedDropPx": 7.02
+   }
+  },
+  "autoNightPreset": "night",
+  "autoNightEqualsManual": true,
+  "nightCheck": {
+   "outsideMaskChangedPx": 0,
+   "outsideMaskMaxDiff": 0.0,
+   "totalChangedPx": 7803,
+   "maskPxGe128": 7313,
+   "perWindow": {
+    "ceo": {
+     "changedPx": 2735,
+     "glassPx": 2581,
+     "outsideChangedPx": 0,
+     "maxLumaDrop": 316.7
+    },
+    "ai1": {
+     "changedPx": 2456,
+     "glassPx": 2324,
+     "outsideChangedPx": 0,
+     "maxLumaDrop": 293.8
+    },
+    "ai2": {
+     "changedPx": 2612,
+     "glassPx": 2408,
+     "outsideChangedPx": 0,
+     "maxLumaDrop": 265.6
+    }
+   }
+  },
+  "errors": {},
+  "errorCount": {
+   "console": 0,
+   "pageerror": 0,
+   "requestfailed": 0,
+   "http4xx5xx": 0
+  }
+ }
+}
