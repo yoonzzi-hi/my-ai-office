@@ -1,7 +1,7 @@
 {
  "mode": "local",
- "build": "b64c28bc1a",
- "ts": "2026-12-20 19:04:38",
+ "build": "3c52cf70dd",
+ "ts": "2026-12-20 19:45:46",
  "static": {
   "catalogVersion": "v9-catalog-008",
   "desk": {
@@ -212,10 +212,10 @@
   "rendererRule": true,
   "officeChairCover": true,
   "sw": {
-   "build": "b64c28bc1a",
-   "manifestBuild": "b64c28bc1a",
+   "build": "3c52cf70dd",
+   "manifestBuild": "3c52cf70dd",
    "match": true,
-   "files": 106
+   "files": 118
   }
  },
  "desktop": {
@@ -226,11 +226,11 @@
    "height": 1000
   },
   "dpr": 1,
-  "autoSteps": 291,
+  "autoSteps": 288,
   "info": {
    "catalogVersion": "v9-catalog-008",
    "mapVersion": "v9-p2c-003",
-   "actorsVersion": "v9-actors-011",
+   "actorsVersion": "v9-actors-012",
    "validationOK": true
   },
   "modesDesks": {
@@ -254,7 +254,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      0,
      1,
@@ -272,7 +272,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      5,
      6,
@@ -362,7 +362,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      29,
      30,
@@ -380,7 +380,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      33,
      34,
@@ -523,7 +523,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      16,
      26,
@@ -541,7 +541,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      16,
      26,
@@ -628,7 +628,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      54,
      56
@@ -644,7 +644,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      55,
      57
@@ -704,7 +704,7 @@
   "info": {
    "catalogVersion": "v9-catalog-008",
    "mapVersion": "v9-p2c-003",
-   "actorsVersion": "v9-actors-011",
+   "actorsVersion": "v9-actors-012",
    "validationOK": true
   },
   "modesDesks": {
@@ -728,7 +728,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      0,
      1,
@@ -746,7 +746,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      5,
      6,
@@ -836,7 +836,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      29,
      30,
@@ -854,7 +854,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      33,
      34,
@@ -997,7 +997,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      16,
      26,
@@ -1015,7 +1015,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      16,
      26,
@@ -1102,7 +1102,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      54,
      56
@@ -1118,7 +1118,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02,
+    "sitSinkPx": 30.42,
     "order": [
      55,
      57
