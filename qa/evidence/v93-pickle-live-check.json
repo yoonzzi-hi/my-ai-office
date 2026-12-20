@@ -1,13 +1,13 @@
 {
  "mode": "live",
- "build": "b64c28bc1a",
- "ts": "2026-12-20 19:10:17",
+ "build": "3c52cf70dd",
+ "ts": "2026-12-20 19:56:58",
  "http": {
   "swStatus": 200,
-  "swBuild": "b64c28bc1a",
+  "swBuild": "3c52cf70dd",
   "manifestStatus": 200,
-  "manifestBuild": "b64c28bc1a",
-  "manifestFileCount": 106,
+  "manifestBuild": "3c52cf70dd",
+  "manifestFileCount": 118,
   "manifestHasPickle": [
    "assets/v9/actors/pickle/idle.png",
    "assets/v9/actors/pickle/sit.png",
@@ -17,7 +17,7 @@
    "assets/v9/actors/pickle/walk_sw.png"
   ],
   "actorsStatus": 200,
-  "actorsVersion": "v9-actors-011",
+  "actorsVersion": "v9-actors-012",
   "pickleDirs": {
    "idle": [
     "SW"
@@ -89,14 +89,15 @@
    "err": null,
    "modes": {
     "seated": 2,
-    "toEntry": 2,
+    "toEntry": 1,
+    "settling": 1,
     "idle": 4
    },
    "seats": 18,
    "actors": 8,
    "mapVersion": "v9-p2c-003",
    "catalogVersion": "v9-catalog-008",
-   "actorsVersion": "v9-actors-011",
+   "actorsVersion": "v9-actors-012",
    "validation": {
     "ok": true,
     "errors": [],
@@ -445,14 +446,26 @@
      },
      "walk": {
       "SW": {
-       "src": "assets/v9/actors/boss/walk.png",
+       "src": "assets/v9/actors/boss/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/boss/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/boss/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/boss/walk_ne.png",
        "frames": 4
       }
      },
      "sit": {
       "SW": {
        "src": "assets/v9/actors/boss/sit.png",
-       "frames": 1
+       "frames": 4
       }
      }
     },
@@ -465,14 +478,26 @@
      },
      "walk": {
       "SW": {
-       "src": "assets/v9/actors/wife/walk.png",
+       "src": "assets/v9/actors/wife/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/wife/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/wife/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/wife/walk_ne.png",
        "frames": 4
       }
      },
      "sit": {
       "SW": {
        "src": "assets/v9/actors/wife/sit.png",
-       "frames": 1
+       "frames": 4
       }
      }
     },
@@ -581,14 +606,26 @@
      },
      "walk": {
       "SW": {
-       "src": "assets/v9/actors/grok/walk.png",
+       "src": "assets/v9/actors/grok/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/grok/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/grok/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/grok/walk_ne.png",
        "frames": 4
       }
      },
      "sit": {
       "SW": {
        "src": "assets/v9/actors/grok/sit.png",
-       "frames": 1
+       "frames": 4
       }
      }
     },
@@ -601,23 +638,35 @@
      },
      "walk": {
       "SW": {
-       "src": "assets/v9/actors/muse/walk.png",
+       "src": "assets/v9/actors/muse/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/muse/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/muse/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/muse/walk_ne.png",
        "frames": 4
       }
      },
      "sit": {
       "SW": {
        "src": "assets/v9/actors/muse/sit.png",
-       "frames": 1
+       "frames": 4
       }
      }
     }
    }
   },
   "served": {
-   "build": "b64c28bc1a",
-   "manifestBuild": "b64c28bc1a",
-   "manifestFiles": 106,
+   "build": "3c52cf70dd",
+   "manifestBuild": "3c52cf70dd",
+   "manifestFiles": 118,
    "manifestHasPickle": [
     "assets/v9/actors/pickle/idle.png",
     "assets/v9/actors/pickle/sit.png",
@@ -653,7 +702,1117 @@
     }
    },
    "cacheKeys": [
-    "my-ai-office-pwa-v9-b64c28bc1a"
+    "my-ai-office-pwa-v9-3c52cf70dd"
+   ]
+  },
+  "autoSteps": 167,
+  "modesAfterAuto": {
+   "boss": "seated",
+   "wife": "seated",
+   "pickle": "seated",
+   "gpt": "seated",
+   "gemini": "seated",
+   "claude": "seated",
+   "grok": "seated",
+   "muse": "seated"
+  },
+  "seated": 8,
+  "pickleSeated": {
+   "actorId": "pickle",
+   "pass": true,
+   "pose": "sit",
+   "seatId": "ai_desk_1:seat_1",
+   "floatingPx": 0,
+   "footExposurePx": 0,
+   "orderOK": true,
+   "cycles": 0,
+   "duplicateRender": 0,
+   "slip": 0,
+   "unitPoseId": "sit",
+   "unitSrc": "assets/v9/actors/pickle/sit.png",
+   "unitFrame": 0,
+   "unitFrames": 4,
+   "unitFps": 5,
+   "err": null
+  },
+  "pickleLeave": {
+   "ok": true,
+   "steps": 111,
+   "actorId": "pickle",
+   "mode": "idle",
+   "atSpawn": true,
+   "resCleared": true,
+   "pass": true
+  },
+  "pickleIdle": {
+   "poseId": "idle",
+   "src": "assets/v9/actors/pickle/idle.png",
+   "frame": 0,
+   "fps": 0,
+   "frames": 1,
+   "anchor": [
+    128,
+    243
+   ],
+   "screen": {
+    "x": 809.19,
+    "y": 238.82999999999998,
+    "w": 61.620000000000005,
+    "h": 80.34
+   },
+   "drawRect": {
+    "x": 790.08,
+    "y": 223.23,
+    "w": 99.84,
+    "h": 99.84
+   },
+   "facing": "SE",
+   "mode": "idle",
+   "walkTime": 1.85,
+   "cycles": 0,
+   "duplicate": 0
+  },
+  "frameTable": [
+   {
+    "facing": "SW",
+    "wantFrame": 0,
+    "src": "assets/v9/actors/pickle/walk_sw.png",
+    "frame": 0,
+    "poseId": "walk",
+    "frames": 4,
+    "fps": 8,
+    "ok": true
+   },
+   {
+    "facing": "SW",
+    "wantFrame": 1,
+    "src": "assets/v9/actors/pickle/walk_sw.png",
+    "frame": 1,
+    "poseId": "walk",
+    "frames": 4,
+    "fps": 8,
+    "ok": true
+   },
+   {
+    "facing": "SW",
+    "wantFrame": 2,
+    "src": "assets/v9/actors/pickle/walk_sw.png",
+    "frame": 2,
+    "poseId": "walk",
+    "frames": 4,
+    "fps": 8,
+    "ok": true
+   },
+   {
+    "facing": "SW",
+    "wantFrame": 3,
+    "src": "assets/v9/actors/pickle/walk_sw.png",
+    "frame": 3,
+    "poseId": "walk",
+    "frames": 4,
+    "fps": 8,
+    "ok": true
+   },
+   {
+    "facing": "SE",
+    "wantFrame": 0,
+    "src": "assets/v9/actors/pickle/walk_se.png",
+    "frame": 0,
+    "poseId": "walk",
+    "frames": 4,
+    "fps": 8,
+    "ok": true
+   },
+   {
+    "facing": "SE",
+    "wantFrame": 1,
+    "src": "assets/v9/actors/pickle/walk_se.png",
+    "frame": 1,
+    "poseId": "walk",
+    "frames": 4,
+    "fps": 8,
+    "ok": true
+   },
+   {
+    "facing": "SE",
+    "wantFrame": 2,
+    "src": "assets/v9/actors/pickle/walk_se.png",
+    "frame": 2,
+    "poseId": "walk",
+    "frames": 4,
+    "fps": 8,
+    "ok": true
+   },
+   {
+    "facing": "SE",
+    "wantFrame": 3,
+    "src": "assets/v9/actors/pickle/walk_se.png",
+    "frame": 3,
+    "poseId": "walk",
+    "frames": 4,
+    "fps": 8,
+    "ok": true
+   },
+   {
+    "facing": "NW",
+    "wantFrame": 0,
+    "src": "assets/v9/actors/pickle/walk_nw.png",
+    "frame": 0,
+    "poseId": "walk",
+    "frames": 4,
+    "fps": 8,
+    "ok": true
+   },
+   {
+    "facing": "NW",
+    "wantFrame": 1,
+    "src": "assets/v9/actors/pickle/walk_nw.png",
+    "frame": 1,
+    "poseId": "walk",
+    "frames": 4,
+    "fps": 8,
+    "ok": true
+   },
+   {
+    "facing": "NW",
+    "wantFrame": 2,
+    "src": "assets/v9/actors/pickle/walk_nw.png",
+    "frame": 2,
+    "poseId": "walk",
+    "frames": 4,
+    "fps": 8,
+    "ok": true
+   },
+   {
+    "facing": "NW",
+    "wantFrame": 3,
+    "src": "assets/v9/actors/pickle/walk_nw.png",
+    "frame": 3,
+    "poseId": "walk",
+    "frames": 4,
+    "fps": 8,
+    "ok": true
+   },
+   {
+    "facing": "NE",
+    "wantFrame": 0,
+    "src": "assets/v9/actors/pickle/walk_ne.png",
+    "frame": 0,
+    "poseId": "walk",
+    "frames": 4,
+    "fps": 8,
+    "ok": true
+   },
+   {
+    "facing": "NE",
+    "wantFrame": 1,
+    "src": "assets/v9/actors/pickle/walk_ne.png",
+    "frame": 1,
+    "poseId": "walk",
+    "frames": 4,
+    "fps": 8,
+    "ok": true
+   },
+   {
+    "facing": "NE",
+    "wantFrame": 2,
+    "src": "assets/v9/actors/pickle/walk_ne.png",
+    "frame": 2,
+    "poseId": "walk",
+    "frames": 4,
+    "fps": 8,
+    "ok": true
+   },
+   {
+    "facing": "NE",
+    "wantFrame": 3,
+    "src": "assets/v9/actors/pickle/walk_ne.png",
+    "frame": 3,
+    "poseId": "walk",
+    "frames": 4,
+    "fps": 8,
+    "ok": true
+   }
+  ],
+  "stillSpot": {
+   "x": 8,
+   "y": 6.5,
+   "score": 10,
+   "occl": 0,
+   "tot": 3979,
+   "aov": 0,
+   "near": 0,
+   "sx": 617.2,
+   "sy": 326.8
+  },
+  "stillIdleUnit": {
+   "poseId": "idle",
+   "src": "assets/v9/actors/pickle/idle.png",
+   "frame": 0,
+   "fps": 0,
+   "frames": 1,
+   "anchor": [
+    128,
+    243
+   ],
+   "screen": {
+    "x": 617.19,
+    "y": 326.83000000000004,
+    "w": 61.620000000000005,
+    "h": 80.34
+   },
+   "drawRect": {
+    "x": 598.08,
+    "y": 311.23,
+    "w": 99.84,
+    "h": 99.84
+   },
+   "facing": "SW",
+   "mode": "idle",
+   "walkTime": 0,
+   "cycles": 0,
+   "duplicate": 0
+  },
+  "pickleIdleAfterShots": {
+   "poseId": "idle",
+   "src": "assets/v9/actors/pickle/idle.png",
+   "frame": 0,
+   "fps": 0,
+   "frames": 1,
+   "anchor": [
+    128,
+    243
+   ],
+   "screen": {
+    "x": 809.19,
+    "y": 238.82999999999998,
+    "w": 61.620000000000005,
+    "h": 80.34
+   },
+   "drawRect": {
+    "x": 790.08,
+    "y": 223.23,
+    "w": 99.84,
+    "h": 99.84
+   },
+   "facing": "SE",
+   "mode": "idle",
+   "walkTime": 0,
+   "cycles": 0,
+   "duplicate": 0
+  },
+  "tourPlan": {
+   "picked": [
+    "collab_table:seat_tl"
+   ],
+   "coveredBy": [
+    {
+     "seatId": "collab_table:seat_tl",
+     "dirs": [
+      "NW",
+      "SW",
+      "NE",
+      "SE"
+     ],
+     "pIn": 2,
+     "pOut": 3
+    }
+   ],
+   "uncovered": []
+  },
+  "walkTour": {
+   "facings": {
+    "NW": 66,
+    "SW": 143,
+    "NE": 165,
+    "SE": 47
+   },
+   "srcs": {
+    "NW": "assets/v9/actors/pickle/walk_nw.png",
+    "SW": "assets/v9/actors/pickle/walk_sw.png",
+    "NE": "assets/v9/actors/pickle/walk_ne.png",
+    "SE": "assets/v9/actors/pickle/walk_se.png"
+   },
+   "framesByFacing": {
+    "NW": {
+     "0": 21,
+     "1": 15,
+     "2": 15,
+     "3": 15
+    },
+    "SW": {
+     "0": 29,
+     "1": 39,
+     "2": 36,
+     "3": 39
+    },
+    "NE": {
+     "0": 43,
+     "1": 46,
+     "2": 37,
+     "3": 39
+    },
+    "SE": {
+     "0": 9,
+     "1": 8,
+     "2": 14,
+     "3": 16
+    }
+   },
+   "mismatches": [],
+   "seatPass": [
+    {
+     "seatId": "collab_table:seat_tl",
+     "pass": true,
+     "floatingPx": 0,
+     "footExposurePx": 0,
+     "orderOK": true,
+     "pose": "sit"
+    }
+   ],
+   "leavePass": [
+    {
+     "seatId": "collab_table:seat_tl",
+     "pass": true,
+     "atSpawn": true,
+     "resCleared": true
+    }
+   ],
+   "steps": 434,
+   "transitions": [
+    {
+     "facing": "NW",
+     "src": "assets/v9/actors/pickle/walk_nw.png",
+     "step": 1
+    },
+    {
+     "facing": "SW",
+     "src": "assets/v9/actors/pickle/walk_sw.png",
+     "step": 67
+    },
+    {
+     "facing": "NE",
+     "src": "assets/v9/actors/pickle/walk_ne.png",
+     "step": 222
+    },
+    {
+     "facing": "SE",
+     "src": "assets/v9/actors/pickle/walk_se.png",
+     "step": 387
+    }
+   ],
+   "visits": [
+    {
+     "seatId": "collab_table:seat_tl",
+     "seatPass": true,
+     "leavePass": true
+    }
+   ]
+  },
+  "round8": {
+   "pickleResit": {
+    "ok": true,
+    "steps": 86,
+    "actorId": "pickle",
+    "seatId": "ai_desk_1:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "slip": 0,
+    "pose": "sit",
+    "pass": true,
+    "err": null
+   },
+   "leavePass": 8,
+   "leaveTotal": 8,
+   "sitPass": 8,
+   "sitTotal": 8,
+   "maxFloat": 0,
+   "footExposure": 0,
+   "orderFail": 0,
+   "cycles": 0,
+   "dup": 0,
+   "fails": []
+  },
+  "modesFinal": {
+   "modes": {
+    "seated": 8
+   },
+   "seats": 18,
+   "actors": 8,
+   "mapVersion": "v9-p2c-003",
+   "catalogVersion": "v9-catalog-008",
+   "actorsVersion": "v9-actors-012",
+   "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+   }
+  },
+  "hudSeatChip": "8",
+  "shots": [
+   "qa/evidence/v93-pickle-live-desktop-page-seated.png",
+   "qa/evidence/v93-pickle-live-desktop-sit.png",
+   "qa/evidence/v93-pickle-live-desktop-idle.png",
+   "qa/evidence/v93-pickle-live-desktop-walk-sw.png",
+   "qa/evidence/v93-pickle-live-desktop-walk-se.png",
+   "qa/evidence/v93-pickle-live-desktop-walk-nw.png",
+   "qa/evidence/v93-pickle-live-desktop-walk-ne.png",
+   "qa/evidence/v93-pickle-live-desktop.png",
+   "qa/evidence/v93-pickle-live-desktop-pickle-sit.png"
+  ],
+  "errorSamples": {},
+  "errorCount": {
+   "console": 0,
+   "pageerror": 0,
+   "requestfailed": 0,
+   "http4xx5xx": 0
+  }
+ },
+ "mobile": {
+  "label": "mobile",
+  "mode": "live",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "dpr": 2,
+  "bootWalk": {
+   "facings": {
+    "NW": 3
+   },
+   "srcs": {
+    "NW": "assets/v9/actors/pickle/walk_nw.png"
+   },
+   "framesByFacing": {
+    "NW": {
+     "0": 1,
+     "1": 1,
+     "2": 1
+    }
+   },
+   "mismatches": [],
+   "samples": 3
+  },
+  "boot": {
+   "err": null,
+   "modes": {
+    "seated": 2,
+    "toEntry": 2,
+    "idle": 4
+   },
+   "seats": 18,
+   "actors": 8,
+   "mapVersion": "v9-p2c-003",
+   "catalogVersion": "v9-catalog-008",
+   "actorsVersion": "v9-actors-012",
+   "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+   }
+  },
+  "reach": {
+   "total": 144,
+   "fail": [],
+   "disconnected": 0
+  },
+  "poses": {
+   "dirs": {
+    "idle": [
+     "SW"
+    ],
+    "walk": [
+     "SW",
+     "SE",
+     "NW",
+     "NE"
+    ],
+    "sit": [
+     "SW"
+    ]
+   },
+   "resolved": {
+    "idle.SW": {
+     "src": "assets/v9/actors/pickle/idle.png",
+     "frames": 1,
+     "fps": 0,
+     "anchor": [
+      128,
+      243
+     ],
+     "headAnchor": [
+      128,
+      42
+     ]
+    },
+    "idle.SE": {
+     "src": "assets/v9/actors/pickle/idle.png",
+     "frames": 1,
+     "fps": 0,
+     "anchor": [
+      128,
+      243
+     ],
+     "headAnchor": [
+      128,
+      42
+     ]
+    },
+    "idle.NW": {
+     "src": "assets/v9/actors/pickle/idle.png",
+     "frames": 1,
+     "fps": 0,
+     "anchor": [
+      128,
+      243
+     ],
+     "headAnchor": [
+      128,
+      42
+     ]
+    },
+    "idle.NE": {
+     "src": "assets/v9/actors/pickle/idle.png",
+     "frames": 1,
+     "fps": 0,
+     "anchor": [
+      128,
+      243
+     ],
+     "headAnchor": [
+      128,
+      42
+     ]
+    },
+    "walk.SW": {
+     "src": "assets/v9/actors/pickle/walk_sw.png",
+     "frames": 4,
+     "fps": 8,
+     "anchor": [
+      128,
+      243
+     ],
+     "headAnchor": [
+      128,
+      42
+     ]
+    },
+    "walk.SE": {
+     "src": "assets/v9/actors/pickle/walk_se.png",
+     "frames": 4,
+     "fps": 8,
+     "anchor": [
+      128,
+      243
+     ],
+     "headAnchor": [
+      128,
+      42
+     ]
+    },
+    "walk.NW": {
+     "src": "assets/v9/actors/pickle/walk_nw.png",
+     "frames": 4,
+     "fps": 8,
+     "anchor": [
+      128,
+      243
+     ],
+     "headAnchor": [
+      128,
+      38
+     ]
+    },
+    "walk.NE": {
+     "src": "assets/v9/actors/pickle/walk_ne.png",
+     "frames": 4,
+     "fps": 8,
+     "anchor": [
+      128,
+      243
+     ],
+     "headAnchor": [
+      128,
+      41
+     ]
+    },
+    "sit.SW": {
+     "src": "assets/v9/actors/pickle/sit.png",
+     "frames": 4,
+     "fps": 5,
+     "anchor": [
+      128,
+      172
+     ],
+     "headAnchor": [
+      128,
+      25
+     ]
+    },
+    "sit.SE": {
+     "src": "assets/v9/actors/pickle/sit.png",
+     "frames": 4,
+     "fps": 5,
+     "anchor": [
+      128,
+      172
+     ],
+     "headAnchor": [
+      128,
+      25
+     ]
+    },
+    "sit.NW": {
+     "src": "assets/v9/actors/pickle/sit.png",
+     "frames": 4,
+     "fps": 5,
+     "anchor": [
+      128,
+      172
+     ],
+     "headAnchor": [
+      128,
+      25
+     ]
+    },
+    "sit.NE": {
+     "src": "assets/v9/actors/pickle/sit.png",
+     "frames": 4,
+     "fps": 5,
+     "anchor": [
+      128,
+      172
+     ],
+     "headAnchor": [
+      128,
+      25
+     ]
+    }
+   },
+   "images": {
+    "assets/v9/actors/pickle/idle.png": {
+     "w": 256,
+     "h": 256,
+     "complete": true
+    },
+    "assets/v9/actors/pickle/sit.png": {
+     "w": 1024,
+     "h": 256,
+     "complete": true
+    },
+    "assets/v9/actors/pickle/walk_sw.png": {
+     "w": 1024,
+     "h": 256,
+     "complete": true
+    },
+    "assets/v9/actors/pickle/walk_se.png": {
+     "w": 1024,
+     "h": 256,
+     "complete": true
+    },
+    "assets/v9/actors/pickle/walk_nw.png": {
+     "w": 1024,
+     "h": 256,
+     "complete": true
+    },
+    "assets/v9/actors/pickle/walk_ne.png": {
+     "w": 1024,
+     "h": 256,
+     "complete": true
+    }
+   },
+   "frames": {
+    "assets/v9/actors/pickle/walk_sw.png": [
+     {
+      "minX": 56,
+      "minY": 40,
+      "maxX": 198,
+      "maxY": 245
+     },
+     {
+      "minX": 56,
+      "minY": 40,
+      "maxX": 198,
+      "maxY": 245
+     },
+     {
+      "minX": 57,
+      "minY": 40,
+      "maxX": 198,
+      "maxY": 245
+     },
+     {
+      "minX": 57,
+      "minY": 44,
+      "maxX": 198,
+      "maxY": 245
+     }
+    ],
+    "assets/v9/actors/pickle/walk_se.png": [
+     {
+      "minX": 58,
+      "minY": 40,
+      "maxX": 198,
+      "maxY": 243
+     },
+     {
+      "minX": 57,
+      "minY": 40,
+      "maxX": 198,
+      "maxY": 242
+     },
+     {
+      "minX": 57,
+      "minY": 40,
+      "maxX": 198,
+      "maxY": 244
+     },
+     {
+      "minX": 57,
+      "minY": 40,
+      "maxX": 198,
+      "maxY": 243
+     }
+    ],
+    "assets/v9/actors/pickle/walk_nw.png": [
+     {
+      "minX": 60,
+      "minY": 42,
+      "maxX": 195,
+      "maxY": 245
+     },
+     {
+      "minX": 59,
+      "minY": 42,
+      "maxX": 196,
+      "maxY": 245
+     },
+     {
+      "minX": 58,
+      "minY": 38,
+      "maxX": 197,
+      "maxY": 245
+     },
+     {
+      "minX": 57,
+      "minY": 36,
+      "maxX": 198,
+      "maxY": 245
+     }
+    ],
+    "assets/v9/actors/pickle/walk_ne.png": [
+     {
+      "minX": 60,
+      "minY": 40,
+      "maxX": 195,
+      "maxY": 245
+     },
+     {
+      "minX": 60,
+      "minY": 42,
+      "maxX": 195,
+      "maxY": 245
+     },
+     {
+      "minX": 60,
+      "minY": 39,
+      "maxX": 196,
+      "maxY": 245
+     },
+     {
+      "minX": 59,
+      "minY": 40,
+      "maxX": 196,
+      "maxY": 245
+     }
+    ],
+    "assets/v9/actors/pickle/idle.png": [
+     {
+      "minX": 49,
+      "minY": 40,
+      "maxX": 206,
+      "maxY": 245
+     }
+    ],
+    "assets/v9/actors/pickle/sit.png": [
+     {
+      "minX": 50,
+      "minY": 23,
+      "maxX": 204,
+      "maxY": 249
+     }
+    ]
+   },
+   "others": {
+    "boss": {
+     "idle": {
+      "SW": {
+       "src": "assets/v9/actors/boss/idle.png",
+       "frames": 1
+      }
+     },
+     "walk": {
+      "SW": {
+       "src": "assets/v9/actors/boss/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/boss/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/boss/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/boss/walk_ne.png",
+       "frames": 4
+      }
+     },
+     "sit": {
+      "SW": {
+       "src": "assets/v9/actors/boss/sit.png",
+       "frames": 4
+      }
+     }
+    },
+    "wife": {
+     "idle": {
+      "SW": {
+       "src": "assets/v9/actors/wife/idle.png",
+       "frames": 1
+      }
+     },
+     "walk": {
+      "SW": {
+       "src": "assets/v9/actors/wife/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/wife/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/wife/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/wife/walk_ne.png",
+       "frames": 4
+      }
+     },
+     "sit": {
+      "SW": {
+       "src": "assets/v9/actors/wife/sit.png",
+       "frames": 4
+      }
+     }
+    },
+    "gpt": {
+     "idle": {
+      "SW": {
+       "src": "assets/v9/actors/gpt/idle.png",
+       "frames": 1
+      }
+     },
+     "walk": {
+      "SW": {
+       "src": "assets/v9/actors/gpt/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/gpt/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/gpt/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/gpt/walk_ne.png",
+       "frames": 4
+      }
+     },
+     "sit": {
+      "SW": {
+       "src": "assets/v9/actors/gpt/sit.png",
+       "frames": 4
+      }
+     }
+    },
+    "gemini": {
+     "idle": {
+      "SW": {
+       "src": "assets/v9/actors/gemini/idle.png",
+       "frames": 1
+      }
+     },
+     "walk": {
+      "SW": {
+       "src": "assets/v9/actors/gemini/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/gemini/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/gemini/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/gemini/walk_ne.png",
+       "frames": 4
+      }
+     },
+     "sit": {
+      "SW": {
+       "src": "assets/v9/actors/gemini/sit.png",
+       "frames": 4
+      }
+     }
+    },
+    "claude": {
+     "idle": {
+      "SW": {
+       "src": "assets/v9/actors/claude/idle.png",
+       "frames": 1
+      }
+     },
+     "walk": {
+      "SW": {
+       "src": "assets/v9/actors/claude/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/claude/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/claude/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/claude/walk_ne.png",
+       "frames": 4
+      }
+     },
+     "sit": {
+      "SW": {
+       "src": "assets/v9/actors/claude/sit.png",
+       "frames": 4
+      }
+     }
+    },
+    "grok": {
+     "idle": {
+      "SW": {
+       "src": "assets/v9/actors/grok/idle.png",
+       "frames": 1
+      }
+     },
+     "walk": {
+      "SW": {
+       "src": "assets/v9/actors/grok/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/grok/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/grok/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/grok/walk_ne.png",
+       "frames": 4
+      }
+     },
+     "sit": {
+      "SW": {
+       "src": "assets/v9/actors/grok/sit.png",
+       "frames": 4
+      }
+     }
+    },
+    "muse": {
+     "idle": {
+      "SW": {
+       "src": "assets/v9/actors/muse/idle.png",
+       "frames": 1
+      }
+     },
+     "walk": {
+      "SW": {
+       "src": "assets/v9/actors/muse/walk_sw.png",
+       "frames": 4
+      },
+      "SE": {
+       "src": "assets/v9/actors/muse/walk_se.png",
+       "frames": 4
+      },
+      "NW": {
+       "src": "assets/v9/actors/muse/walk_nw.png",
+       "frames": 4
+      },
+      "NE": {
+       "src": "assets/v9/actors/muse/walk_ne.png",
+       "frames": 4
+      }
+     },
+     "sit": {
+      "SW": {
+       "src": "assets/v9/actors/muse/sit.png",
+       "frames": 4
+      }
+     }
+    }
+   }
+  },
+  "served": {
+   "build": "3c52cf70dd",
+   "manifestBuild": "3c52cf70dd",
+   "manifestFiles": 118,
+   "manifestHasPickle": [
+    "assets/v9/actors/pickle/idle.png",
+    "assets/v9/actors/pickle/sit.png",
+    "assets/v9/actors/pickle/walk_ne.png",
+    "assets/v9/actors/pickle/walk_nw.png",
+    "assets/v9/actors/pickle/walk_se.png",
+    "assets/v9/actors/pickle/walk_sw.png"
+   ],
+   "fetches": {
+    "assets/v9/actors/pickle/idle.png": {
+     "status": 200,
+     "bytes": 54521
+    },
+    "assets/v9/actors/pickle/sit.png": {
+     "status": 200,
+     "bytes": 212086
+    },
+    "assets/v9/actors/pickle/walk_sw.png": {
+     "status": 200,
+     "bytes": 180611
+    },
+    "assets/v9/actors/pickle/walk_se.png": {
+     "status": 200,
+     "bytes": 189550
+    },
+    "assets/v9/actors/pickle/walk_nw.png": {
+     "status": 200,
+     "bytes": 146729
+    },
+    "assets/v9/actors/pickle/walk_ne.png": {
+     "status": 200,
+     "bytes": 147827
+    }
+   },
+   "cacheKeys": [
+    "my-ai-office-pwa-v9-3c52cf70dd"
    ]
   },
   "autoSteps": 173,
@@ -1095,1069 +2254,7 @@
    "actors": 8,
    "mapVersion": "v9-p2c-003",
    "catalogVersion": "v9-catalog-008",
-   "actorsVersion": "v9-actors-011",
-   "validation": {
-    "ok": true,
-    "errors": [],
-    "warnings": []
-   }
-  },
-  "hudSeatChip": "8",
-  "shots": [
-   "qa/evidence/v93-pickle-live-desktop-page-seated.png",
-   "qa/evidence/v93-pickle-live-desktop-sit.png",
-   "qa/evidence/v93-pickle-live-desktop-idle.png",
-   "qa/evidence/v93-pickle-live-desktop-walk-sw.png",
-   "qa/evidence/v93-pickle-live-desktop-walk-se.png",
-   "qa/evidence/v93-pickle-live-desktop-walk-nw.png",
-   "qa/evidence/v93-pickle-live-desktop-walk-ne.png",
-   "qa/evidence/v93-pickle-live-desktop.png",
-   "qa/evidence/v93-pickle-live-desktop-pickle-sit.png"
-  ],
-  "errorSamples": {},
-  "errorCount": {
-   "console": 0,
-   "pageerror": 0,
-   "requestfailed": 0,
-   "http4xx5xx": 0
-  }
- },
- "mobile": {
-  "label": "mobile",
-  "mode": "live",
-  "viewport": {
-   "width": 390,
-   "height": 844
-  },
-  "dpr": 2,
-  "bootWalk": {
-   "facings": {
-    "NW": 3
-   },
-   "srcs": {
-    "NW": "assets/v9/actors/pickle/walk_nw.png"
-   },
-   "framesByFacing": {
-    "NW": {
-     "0": 1,
-     "1": 1,
-     "2": 1
-    }
-   },
-   "mismatches": [],
-   "samples": 3
-  },
-  "boot": {
-   "err": null,
-   "modes": {
-    "seated": 2,
-    "toEntry": 2,
-    "idle": 4
-   },
-   "seats": 18,
-   "actors": 8,
-   "mapVersion": "v9-p2c-003",
-   "catalogVersion": "v9-catalog-008",
-   "actorsVersion": "v9-actors-011",
-   "validation": {
-    "ok": true,
-    "errors": [],
-    "warnings": []
-   }
-  },
-  "reach": {
-   "total": 144,
-   "fail": [],
-   "disconnected": 0
-  },
-  "poses": {
-   "dirs": {
-    "idle": [
-     "SW"
-    ],
-    "walk": [
-     "SW",
-     "SE",
-     "NW",
-     "NE"
-    ],
-    "sit": [
-     "SW"
-    ]
-   },
-   "resolved": {
-    "idle.SW": {
-     "src": "assets/v9/actors/pickle/idle.png",
-     "frames": 1,
-     "fps": 0,
-     "anchor": [
-      128,
-      243
-     ],
-     "headAnchor": [
-      128,
-      42
-     ]
-    },
-    "idle.SE": {
-     "src": "assets/v9/actors/pickle/idle.png",
-     "frames": 1,
-     "fps": 0,
-     "anchor": [
-      128,
-      243
-     ],
-     "headAnchor": [
-      128,
-      42
-     ]
-    },
-    "idle.NW": {
-     "src": "assets/v9/actors/pickle/idle.png",
-     "frames": 1,
-     "fps": 0,
-     "anchor": [
-      128,
-      243
-     ],
-     "headAnchor": [
-      128,
-      42
-     ]
-    },
-    "idle.NE": {
-     "src": "assets/v9/actors/pickle/idle.png",
-     "frames": 1,
-     "fps": 0,
-     "anchor": [
-      128,
-      243
-     ],
-     "headAnchor": [
-      128,
-      42
-     ]
-    },
-    "walk.SW": {
-     "src": "assets/v9/actors/pickle/walk_sw.png",
-     "frames": 4,
-     "fps": 8,
-     "anchor": [
-      128,
-      243
-     ],
-     "headAnchor": [
-      128,
-      42
-     ]
-    },
-    "walk.SE": {
-     "src": "assets/v9/actors/pickle/walk_se.png",
-     "frames": 4,
-     "fps": 8,
-     "anchor": [
-      128,
-      243
-     ],
-     "headAnchor": [
-      128,
-      42
-     ]
-    },
-    "walk.NW": {
-     "src": "assets/v9/actors/pickle/walk_nw.png",
-     "frames": 4,
-     "fps": 8,
-     "anchor": [
-      128,
-      243
-     ],
-     "headAnchor": [
-      128,
-      38
-     ]
-    },
-    "walk.NE": {
-     "src": "assets/v9/actors/pickle/walk_ne.png",
-     "frames": 4,
-     "fps": 8,
-     "anchor": [
-      128,
-      243
-     ],
-     "headAnchor": [
-      128,
-      41
-     ]
-    },
-    "sit.SW": {
-     "src": "assets/v9/actors/pickle/sit.png",
-     "frames": 4,
-     "fps": 5,
-     "anchor": [
-      128,
-      172
-     ],
-     "headAnchor": [
-      128,
-      25
-     ]
-    },
-    "sit.SE": {
-     "src": "assets/v9/actors/pickle/sit.png",
-     "frames": 4,
-     "fps": 5,
-     "anchor": [
-      128,
-      172
-     ],
-     "headAnchor": [
-      128,
-      25
-     ]
-    },
-    "sit.NW": {
-     "src": "assets/v9/actors/pickle/sit.png",
-     "frames": 4,
-     "fps": 5,
-     "anchor": [
-      128,
-      172
-     ],
-     "headAnchor": [
-      128,
-      25
-     ]
-    },
-    "sit.NE": {
-     "src": "assets/v9/actors/pickle/sit.png",
-     "frames": 4,
-     "fps": 5,
-     "anchor": [
-      128,
-      172
-     ],
-     "headAnchor": [
-      128,
-      25
-     ]
-    }
-   },
-   "images": {
-    "assets/v9/actors/pickle/idle.png": {
-     "w": 256,
-     "h": 256,
-     "complete": true
-    },
-    "assets/v9/actors/pickle/sit.png": {
-     "w": 1024,
-     "h": 256,
-     "complete": true
-    },
-    "assets/v9/actors/pickle/walk_sw.png": {
-     "w": 1024,
-     "h": 256,
-     "complete": true
-    },
-    "assets/v9/actors/pickle/walk_se.png": {
-     "w": 1024,
-     "h": 256,
-     "complete": true
-    },
-    "assets/v9/actors/pickle/walk_nw.png": {
-     "w": 1024,
-     "h": 256,
-     "complete": true
-    },
-    "assets/v9/actors/pickle/walk_ne.png": {
-     "w": 1024,
-     "h": 256,
-     "complete": true
-    }
-   },
-   "frames": {
-    "assets/v9/actors/pickle/walk_sw.png": [
-     {
-      "minX": 56,
-      "minY": 40,
-      "maxX": 198,
-      "maxY": 245
-     },
-     {
-      "minX": 56,
-      "minY": 40,
-      "maxX": 198,
-      "maxY": 245
-     },
-     {
-      "minX": 57,
-      "minY": 40,
-      "maxX": 198,
-      "maxY": 245
-     },
-     {
-      "minX": 57,
-      "minY": 44,
-      "maxX": 198,
-      "maxY": 245
-     }
-    ],
-    "assets/v9/actors/pickle/walk_se.png": [
-     {
-      "minX": 58,
-      "minY": 40,
-      "maxX": 198,
-      "maxY": 243
-     },
-     {
-      "minX": 57,
-      "minY": 40,
-      "maxX": 198,
-      "maxY": 242
-     },
-     {
-      "minX": 57,
-      "minY": 40,
-      "maxX": 198,
-      "maxY": 244
-     },
-     {
-      "minX": 57,
-      "minY": 40,
-      "maxX": 198,
-      "maxY": 243
-     }
-    ],
-    "assets/v9/actors/pickle/walk_nw.png": [
-     {
-      "minX": 60,
-      "minY": 42,
-      "maxX": 195,
-      "maxY": 245
-     },
-     {
-      "minX": 59,
-      "minY": 42,
-      "maxX": 196,
-      "maxY": 245
-     },
-     {
-      "minX": 58,
-      "minY": 38,
-      "maxX": 197,
-      "maxY": 245
-     },
-     {
-      "minX": 57,
-      "minY": 36,
-      "maxX": 198,
-      "maxY": 245
-     }
-    ],
-    "assets/v9/actors/pickle/walk_ne.png": [
-     {
-      "minX": 60,
-      "minY": 40,
-      "maxX": 195,
-      "maxY": 245
-     },
-     {
-      "minX": 60,
-      "minY": 42,
-      "maxX": 195,
-      "maxY": 245
-     },
-     {
-      "minX": 60,
-      "minY": 39,
-      "maxX": 196,
-      "maxY": 245
-     },
-     {
-      "minX": 59,
-      "minY": 40,
-      "maxX": 196,
-      "maxY": 245
-     }
-    ],
-    "assets/v9/actors/pickle/idle.png": [
-     {
-      "minX": 49,
-      "minY": 40,
-      "maxX": 206,
-      "maxY": 245
-     }
-    ],
-    "assets/v9/actors/pickle/sit.png": [
-     {
-      "minX": 50,
-      "minY": 23,
-      "maxX": 204,
-      "maxY": 249
-     }
-    ]
-   },
-   "others": {
-    "boss": {
-     "idle": {
-      "SW": {
-       "src": "assets/v9/actors/boss/idle.png",
-       "frames": 1
-      }
-     },
-     "walk": {
-      "SW": {
-       "src": "assets/v9/actors/boss/walk.png",
-       "frames": 4
-      }
-     },
-     "sit": {
-      "SW": {
-       "src": "assets/v9/actors/boss/sit.png",
-       "frames": 1
-      }
-     }
-    },
-    "wife": {
-     "idle": {
-      "SW": {
-       "src": "assets/v9/actors/wife/idle.png",
-       "frames": 1
-      }
-     },
-     "walk": {
-      "SW": {
-       "src": "assets/v9/actors/wife/walk.png",
-       "frames": 4
-      }
-     },
-     "sit": {
-      "SW": {
-       "src": "assets/v9/actors/wife/sit.png",
-       "frames": 1
-      }
-     }
-    },
-    "gpt": {
-     "idle": {
-      "SW": {
-       "src": "assets/v9/actors/gpt/idle.png",
-       "frames": 1
-      }
-     },
-     "walk": {
-      "SW": {
-       "src": "assets/v9/actors/gpt/walk_sw.png",
-       "frames": 4
-      },
-      "SE": {
-       "src": "assets/v9/actors/gpt/walk_se.png",
-       "frames": 4
-      },
-      "NW": {
-       "src": "assets/v9/actors/gpt/walk_nw.png",
-       "frames": 4
-      },
-      "NE": {
-       "src": "assets/v9/actors/gpt/walk_ne.png",
-       "frames": 4
-      }
-     },
-     "sit": {
-      "SW": {
-       "src": "assets/v9/actors/gpt/sit.png",
-       "frames": 4
-      }
-     }
-    },
-    "gemini": {
-     "idle": {
-      "SW": {
-       "src": "assets/v9/actors/gemini/idle.png",
-       "frames": 1
-      }
-     },
-     "walk": {
-      "SW": {
-       "src": "assets/v9/actors/gemini/walk_sw.png",
-       "frames": 4
-      },
-      "SE": {
-       "src": "assets/v9/actors/gemini/walk_se.png",
-       "frames": 4
-      },
-      "NW": {
-       "src": "assets/v9/actors/gemini/walk_nw.png",
-       "frames": 4
-      },
-      "NE": {
-       "src": "assets/v9/actors/gemini/walk_ne.png",
-       "frames": 4
-      }
-     },
-     "sit": {
-      "SW": {
-       "src": "assets/v9/actors/gemini/sit.png",
-       "frames": 4
-      }
-     }
-    },
-    "claude": {
-     "idle": {
-      "SW": {
-       "src": "assets/v9/actors/claude/idle.png",
-       "frames": 1
-      }
-     },
-     "walk": {
-      "SW": {
-       "src": "assets/v9/actors/claude/walk_sw.png",
-       "frames": 4
-      },
-      "SE": {
-       "src": "assets/v9/actors/claude/walk_se.png",
-       "frames": 4
-      },
-      "NW": {
-       "src": "assets/v9/actors/claude/walk_nw.png",
-       "frames": 4
-      },
-      "NE": {
-       "src": "assets/v9/actors/claude/walk_ne.png",
-       "frames": 4
-      }
-     },
-     "sit": {
-      "SW": {
-       "src": "assets/v9/actors/claude/sit.png",
-       "frames": 4
-      }
-     }
-    },
-    "grok": {
-     "idle": {
-      "SW": {
-       "src": "assets/v9/actors/grok/idle.png",
-       "frames": 1
-      }
-     },
-     "walk": {
-      "SW": {
-       "src": "assets/v9/actors/grok/walk.png",
-       "frames": 4
-      }
-     },
-     "sit": {
-      "SW": {
-       "src": "assets/v9/actors/grok/sit.png",
-       "frames": 1
-      }
-     }
-    },
-    "muse": {
-     "idle": {
-      "SW": {
-       "src": "assets/v9/actors/muse/idle.png",
-       "frames": 1
-      }
-     },
-     "walk": {
-      "SW": {
-       "src": "assets/v9/actors/muse/walk.png",
-       "frames": 4
-      }
-     },
-     "sit": {
-      "SW": {
-       "src": "assets/v9/actors/muse/sit.png",
-       "frames": 1
-      }
-     }
-    }
-   }
-  },
-  "served": {
-   "build": "b64c28bc1a",
-   "manifestBuild": "b64c28bc1a",
-   "manifestFiles": 106,
-   "manifestHasPickle": [
-    "assets/v9/actors/pickle/idle.png",
-    "assets/v9/actors/pickle/sit.png",
-    "assets/v9/actors/pickle/walk_ne.png",
-    "assets/v9/actors/pickle/walk_nw.png",
-    "assets/v9/actors/pickle/walk_se.png",
-    "assets/v9/actors/pickle/walk_sw.png"
-   ],
-   "fetches": {
-    "assets/v9/actors/pickle/idle.png": {
-     "status": 200,
-     "bytes": 54521
-    },
-    "assets/v9/actors/pickle/sit.png": {
-     "status": 200,
-     "bytes": 212086
-    },
-    "assets/v9/actors/pickle/walk_sw.png": {
-     "status": 200,
-     "bytes": 180611
-    },
-    "assets/v9/actors/pickle/walk_se.png": {
-     "status": 200,
-     "bytes": 189550
-    },
-    "assets/v9/actors/pickle/walk_nw.png": {
-     "status": 200,
-     "bytes": 146729
-    },
-    "assets/v9/actors/pickle/walk_ne.png": {
-     "status": 200,
-     "bytes": 147827
-    }
-   },
-   "cacheKeys": [
-    "my-ai-office-pwa-v9-b64c28bc1a"
-   ]
-  },
-  "autoSteps": 172,
-  "modesAfterAuto": {
-   "boss": "seated",
-   "wife": "seated",
-   "pickle": "seated",
-   "gpt": "seated",
-   "gemini": "seated",
-   "claude": "seated",
-   "grok": "seated",
-   "muse": "seated"
-  },
-  "seated": 8,
-  "pickleSeated": {
-   "actorId": "pickle",
-   "pass": true,
-   "pose": "sit",
-   "seatId": "ai_desk_1:seat_1",
-   "floatingPx": 0,
-   "footExposurePx": 0,
-   "orderOK": true,
-   "cycles": 0,
-   "duplicateRender": 0,
-   "slip": 0,
-   "unitPoseId": "sit",
-   "unitSrc": "assets/v9/actors/pickle/sit.png",
-   "unitFrame": 0,
-   "unitFrames": 4,
-   "unitFps": 5,
-   "err": null
-  },
-  "pickleLeave": {
-   "ok": true,
-   "steps": 111,
-   "actorId": "pickle",
-   "mode": "idle",
-   "atSpawn": true,
-   "resCleared": true,
-   "pass": true
-  },
-  "pickleIdle": {
-   "poseId": "idle",
-   "src": "assets/v9/actors/pickle/idle.png",
-   "frame": 0,
-   "fps": 0,
-   "frames": 1,
-   "anchor": [
-    128,
-    243
-   ],
-   "screen": {
-    "x": 809.19,
-    "y": 238.82999999999998,
-    "w": 61.620000000000005,
-    "h": 80.34
-   },
-   "drawRect": {
-    "x": 790.08,
-    "y": 223.23,
-    "w": 99.84,
-    "h": 99.84
-   },
-   "facing": "SE",
-   "mode": "idle",
-   "walkTime": 1.85,
-   "cycles": 0,
-   "duplicate": 0
-  },
-  "frameTable": [
-   {
-    "facing": "SW",
-    "wantFrame": 0,
-    "src": "assets/v9/actors/pickle/walk_sw.png",
-    "frame": 0,
-    "poseId": "walk",
-    "frames": 4,
-    "fps": 8,
-    "ok": true
-   },
-   {
-    "facing": "SW",
-    "wantFrame": 1,
-    "src": "assets/v9/actors/pickle/walk_sw.png",
-    "frame": 1,
-    "poseId": "walk",
-    "frames": 4,
-    "fps": 8,
-    "ok": true
-   },
-   {
-    "facing": "SW",
-    "wantFrame": 2,
-    "src": "assets/v9/actors/pickle/walk_sw.png",
-    "frame": 2,
-    "poseId": "walk",
-    "frames": 4,
-    "fps": 8,
-    "ok": true
-   },
-   {
-    "facing": "SW",
-    "wantFrame": 3,
-    "src": "assets/v9/actors/pickle/walk_sw.png",
-    "frame": 3,
-    "poseId": "walk",
-    "frames": 4,
-    "fps": 8,
-    "ok": true
-   },
-   {
-    "facing": "SE",
-    "wantFrame": 0,
-    "src": "assets/v9/actors/pickle/walk_se.png",
-    "frame": 0,
-    "poseId": "walk",
-    "frames": 4,
-    "fps": 8,
-    "ok": true
-   },
-   {
-    "facing": "SE",
-    "wantFrame": 1,
-    "src": "assets/v9/actors/pickle/walk_se.png",
-    "frame": 1,
-    "poseId": "walk",
-    "frames": 4,
-    "fps": 8,
-    "ok": true
-   },
-   {
-    "facing": "SE",
-    "wantFrame": 2,
-    "src": "assets/v9/actors/pickle/walk_se.png",
-    "frame": 2,
-    "poseId": "walk",
-    "frames": 4,
-    "fps": 8,
-    "ok": true
-   },
-   {
-    "facing": "SE",
-    "wantFrame": 3,
-    "src": "assets/v9/actors/pickle/walk_se.png",
-    "frame": 3,
-    "poseId": "walk",
-    "frames": 4,
-    "fps": 8,
-    "ok": true
-   },
-   {
-    "facing": "NW",
-    "wantFrame": 0,
-    "src": "assets/v9/actors/pickle/walk_nw.png",
-    "frame": 0,
-    "poseId": "walk",
-    "frames": 4,
-    "fps": 8,
-    "ok": true
-   },
-   {
-    "facing": "NW",
-    "wantFrame": 1,
-    "src": "assets/v9/actors/pickle/walk_nw.png",
-    "frame": 1,
-    "poseId": "walk",
-    "frames": 4,
-    "fps": 8,
-    "ok": true
-   },
-   {
-    "facing": "NW",
-    "wantFrame": 2,
-    "src": "assets/v9/actors/pickle/walk_nw.png",
-    "frame": 2,
-    "poseId": "walk",
-    "frames": 4,
-    "fps": 8,
-    "ok": true
-   },
-   {
-    "facing": "NW",
-    "wantFrame": 3,
-    "src": "assets/v9/actors/pickle/walk_nw.png",
-    "frame": 3,
-    "poseId": "walk",
-    "frames": 4,
-    "fps": 8,
-    "ok": true
-   },
-   {
-    "facing": "NE",
-    "wantFrame": 0,
-    "src": "assets/v9/actors/pickle/walk_ne.png",
-    "frame": 0,
-    "poseId": "walk",
-    "frames": 4,
-    "fps": 8,
-    "ok": true
-   },
-   {
-    "facing": "NE",
-    "wantFrame": 1,
-    "src": "assets/v9/actors/pickle/walk_ne.png",
-    "frame": 1,
-    "poseId": "walk",
-    "frames": 4,
-    "fps": 8,
-    "ok": true
-   },
-   {
-    "facing": "NE",
-    "wantFrame": 2,
-    "src": "assets/v9/actors/pickle/walk_ne.png",
-    "frame": 2,
-    "poseId": "walk",
-    "frames": 4,
-    "fps": 8,
-    "ok": true
-   },
-   {
-    "facing": "NE",
-    "wantFrame": 3,
-    "src": "assets/v9/actors/pickle/walk_ne.png",
-    "frame": 3,
-    "poseId": "walk",
-    "frames": 4,
-    "fps": 8,
-    "ok": true
-   }
-  ],
-  "stillSpot": {
-   "x": 8,
-   "y": 6.5,
-   "score": 10,
-   "occl": 0,
-   "tot": 3979,
-   "aov": 0,
-   "near": 0,
-   "sx": 617.2,
-   "sy": 326.8
-  },
-  "stillIdleUnit": {
-   "poseId": "idle",
-   "src": "assets/v9/actors/pickle/idle.png",
-   "frame": 0,
-   "fps": 0,
-   "frames": 1,
-   "anchor": [
-    128,
-    243
-   ],
-   "screen": {
-    "x": 617.19,
-    "y": 326.83000000000004,
-    "w": 61.620000000000005,
-    "h": 80.34
-   },
-   "drawRect": {
-    "x": 598.08,
-    "y": 311.23,
-    "w": 99.84,
-    "h": 99.84
-   },
-   "facing": "SW",
-   "mode": "idle",
-   "walkTime": 0,
-   "cycles": 0,
-   "duplicate": 0
-  },
-  "pickleIdleAfterShots": {
-   "poseId": "idle",
-   "src": "assets/v9/actors/pickle/idle.png",
-   "frame": 0,
-   "fps": 0,
-   "frames": 1,
-   "anchor": [
-    128,
-    243
-   ],
-   "screen": {
-    "x": 809.19,
-    "y": 238.82999999999998,
-    "w": 61.620000000000005,
-    "h": 80.34
-   },
-   "drawRect": {
-    "x": 790.08,
-    "y": 223.23,
-    "w": 99.84,
-    "h": 99.84
-   },
-   "facing": "SE",
-   "mode": "idle",
-   "walkTime": 0,
-   "cycles": 0,
-   "duplicate": 0
-  },
-  "tourPlan": {
-   "picked": [
-    "collab_table:seat_tl"
-   ],
-   "coveredBy": [
-    {
-     "seatId": "collab_table:seat_tl",
-     "dirs": [
-      "NW",
-      "SW",
-      "NE",
-      "SE"
-     ],
-     "pIn": 2,
-     "pOut": 3
-    }
-   ],
-   "uncovered": []
-  },
-  "walkTour": {
-   "facings": {
-    "NW": 66,
-    "SW": 143,
-    "NE": 165,
-    "SE": 47
-   },
-   "srcs": {
-    "NW": "assets/v9/actors/pickle/walk_nw.png",
-    "SW": "assets/v9/actors/pickle/walk_sw.png",
-    "NE": "assets/v9/actors/pickle/walk_ne.png",
-    "SE": "assets/v9/actors/pickle/walk_se.png"
-   },
-   "framesByFacing": {
-    "NW": {
-     "0": 21,
-     "1": 15,
-     "2": 15,
-     "3": 15
-    },
-    "SW": {
-     "0": 29,
-     "1": 39,
-     "2": 36,
-     "3": 39
-    },
-    "NE": {
-     "0": 43,
-     "1": 46,
-     "2": 37,
-     "3": 39
-    },
-    "SE": {
-     "0": 9,
-     "1": 8,
-     "2": 14,
-     "3": 16
-    }
-   },
-   "mismatches": [],
-   "seatPass": [
-    {
-     "seatId": "collab_table:seat_tl",
-     "pass": true,
-     "floatingPx": 0,
-     "footExposurePx": 0,
-     "orderOK": true,
-     "pose": "sit"
-    }
-   ],
-   "leavePass": [
-    {
-     "seatId": "collab_table:seat_tl",
-     "pass": true,
-     "atSpawn": true,
-     "resCleared": true
-    }
-   ],
-   "steps": 434,
-   "transitions": [
-    {
-     "facing": "NW",
-     "src": "assets/v9/actors/pickle/walk_nw.png",
-     "step": 1
-    },
-    {
-     "facing": "SW",
-     "src": "assets/v9/actors/pickle/walk_sw.png",
-     "step": 67
-    },
-    {
-     "facing": "NE",
-     "src": "assets/v9/actors/pickle/walk_ne.png",
-     "step": 222
-    },
-    {
-     "facing": "SE",
-     "src": "assets/v9/actors/pickle/walk_se.png",
-     "step": 387
-    }
-   ],
-   "visits": [
-    {
-     "seatId": "collab_table:seat_tl",
-     "seatPass": true,
-     "leavePass": true
-    }
-   ]
-  },
-  "round8": {
-   "pickleResit": {
-    "ok": true,
-    "steps": 86,
-    "actorId": "pickle",
-    "seatId": "ai_desk_1:seat_1",
-    "floatingPx": 0,
-    "footExposurePx": 0,
-    "orderOK": true,
-    "cycles": 0,
-    "duplicateRender": 0,
-    "slip": 0,
-    "pose": "sit",
-    "pass": true,
-    "err": null
-   },
-   "leavePass": 8,
-   "leaveTotal": 8,
-   "sitPass": 8,
-   "sitTotal": 8,
-   "maxFloat": 0,
-   "footExposure": 0,
-   "orderFail": 0,
-   "cycles": 0,
-   "dup": 0,
-   "fails": []
-  },
-  "modesFinal": {
-   "modes": {
-    "seated": 8
-   },
-   "seats": 18,
-   "actors": 8,
-   "mapVersion": "v9-p2c-003",
-   "catalogVersion": "v9-catalog-008",
-   "actorsVersion": "v9-actors-011",
+   "actorsVersion": "v9-actors-012",
    "validation": {
     "ok": true,
     "errors": [],
@@ -2189,8 +2286,9 @@
   "desktop_images": true,
   "desktop_poseDirs": true,
   "desktop_sheets4frames": true,
-  "desktop_othersUnchanged": true,
+  "desktop_othersV93All": true,
   "desktop_group1Walk4dirs": true,
+  "desktop_group2Walk4dirs": true,
   "desktop_reach": true,
   "desktop_seated8": true,
   "desktop_pickleSit": true,
@@ -2207,8 +2305,9 @@
   "mobile_images": true,
   "mobile_poseDirs": true,
   "mobile_sheets4frames": true,
-  "mobile_othersUnchanged": true,
+  "mobile_othersV93All": true,
   "mobile_group1Walk4dirs": true,
+  "mobile_group2Walk4dirs": true,
   "mobile_reach": true,
   "mobile_seated8": true,
   "mobile_pickleSit": true,
