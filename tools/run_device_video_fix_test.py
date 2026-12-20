@@ -334,6 +334,7 @@ def static_checks():
     st["grok"] = {"idle": g["poses"]["idle"]["SW"], "sit": g["poses"]["sit"]["SW"],
                   "walkDirs": sorted(g["poses"]["walk"].keys()),
                   "walkFrames": {k: v.get("frames") for k, v in g["poses"]["walk"].items()}}
+    st["grokRegenerated"] = bool((g.get("v93") or {}).get("regeneratedNoBag"))
     st["grokSpecOK"] = (g["poses"]["idle"]["SW"]["frames"] == 1 and g["poses"]["sit"]["SW"]["frames"] == 4
                         and abs(g["poses"]["sit"]["SW"]["anchor"][0] - 128) <= 6 and 150 <= g["poses"]["sit"]["SW"]["anchor"][1] <= 195
                         and sorted(g["poses"]["walk"].keys()) == ["NE", "NW", "SE", "SW"]
@@ -386,7 +387,8 @@ def summarize(res, mode):
             sv = r["served"]
             checks[pre + "liveBuild"] = sv["build"] == sv["manifestBuild"] == res["http"]["manifestBuild"] \
                 and sv["manifestFiles"] == res["http"]["manifestFiles"]
-            checks[pre + "liveData"] = sv["catalogVersion"] == "v9-catalog-010" and sv["actorsVersion"] == "v9-actors-013" \
+            # 그록 재생성(①) 전 배포는 v9-actors-012 그대로 — 재생성 후 v9-actors-013. 둘 다 허용하고 결과에는 실제 값을 남긴다.
+            checks[pre + "liveData"] = sv["catalogVersion"] == "v9-catalog-010" and sv["actorsVersion"] in ("v9-actors-012", "v9-actors-013") \
                 and sv["deskOrder"] == DESK_ORDER and sv["wallMeta"] is True and sv["keyboardKey"] is True \
                 and sv["kbStatus"] == 200 and sv["kbBytes"] > 300
             checks[pre + "liveCode"] = sv["rendererWalkable"] and sv["depthWallRule"] and sv["officeCamera"]

@@ -12,6 +12,8 @@
 
 상태: **수정 배포 및 실기기 검증 대기** (실기기 영상 재확인 전). `archive/v8.4` · `archive/v9.1` 무변경, `rebuild/v9.0` → `main` 갱신.
 
+> **이번 배포 범위**: ②벽·문 가림 · ③책상 키보드 · ④윤찌·은진 얼굴(카메라) 반영 · ①그록 재생성은 ChatGPT 무료 한도(오후 10:22 회복)로 생성만 보류(아래 5절).
+
 ---
 
 ## 1. 참여 AI · 스레드
@@ -102,8 +104,30 @@
 | `tools/run_device_video_fix_test.py` | 신규 검증 스위트(정적 + 로컬/라이브 런타임) |
 | `tools/run_board_min_test.py` · `run_hud_footer_test.py` · `run_chair_layer_test.py` · `run_v93_group1/2_test.py` · `run_pickle_sit_stroll/typing_test.py` | 카메라 fit·키보드 파츠·버전 문자열 기대값 갱신 |
 
-## 7. 검증
+## 7. 검증 (빌드 `6cf835d034` · 프리캐시 119 files · catalog `v9-catalog-010` · actors `v9-actors-012`)
 
-- 신규 `tools/run_device_video_fix_test.py`: 로컬 N/N, 라이브 N/N (아래 최종 결과에 기재)
-- 기존 회귀(로컬·라이브): chair-layer · v93-group1 · v93-group2 · hud-footer · pickle-sit-stroll · pickle-sit-typing · v93-pickle — 최종 결과에 기재.
+### 신규 `tools/run_device_video_fix_test.py`
+- 로컬 **49/49** · 라이브 **86/86** (`qa/evidence/device-video-fix-results.json` · `device-video-fix-live-check.json`)
+- 정적: 카탈로그 010 · 벽 18종 wall/portal/실제 footprint · 책상 8종 keyboard 파츠·order·mount · `keyboard-sw.png` 32×20 · grok 규격(재생성 전이라 `grokRegenerated: false`)
+- 런타임(데스크톱 1280×1000 · 모바일 360×640/390×844/412×915/430×932/590×1280):
+  - ④ home 기본·보드 접힘·보드 펼침·ceo·ai·full·수동 확대(1.6×) 후 리셋 모두 배우 머리가 가시 영역(안전 영역) 안 — 전 뷰포트 통과.
+    실측: 데스크톱 scale 1.1042(캔버스 1325px) · 390 scale 0.498(598px) · 360 0.3979 · 412 0.5279 · 430 0.5524 · 590 0.7701. 안전 영역 = topbar bottom 98px ~ drawer top(390: 340.8 · 360: 247 · 590: 541.4 · 데스크톱: 468.7).
+  - ② `wallScan`: walkable 0.5타일 격자 1013점에서 벽·문이 배우보다 늦게 그려지며 겹치는 경우 **0건**, DAG 순환 0 (데스크톱·390). 영상 3장면 재현 캡처: `device-video-fix-local-wall-{entrance-arch,corridor-left,pantry-arch}.png`
+  - ③ `keyboardOrder`: 8개 책상 모두 actor < desk < keyboard 렌더 순서 실측. 캡처: `device-video-fix-{local,live}-desktop-{ai-desks-2x,ceo-desks-3x,desk-pickle-4x,desk-grok-4x,grok-sit}.png`
+  - 오류(콘솔·pageerror·요청·4xx/5xx) 0.
+- 라이브 서빙 확인: sw.js BUILD = manifest build = `6cf835d034`, 119 files, `keyboard-sw.png` 200, SW 캐시 `my-ai-office-pwa-v9-6cf835d034`, `served.actorsVersion = v9-actors-012`(그록 재생성 전).
+
+### 기존 회귀 — 로컬 전부 통과 · 라이브 전부 통과
+| 스위트 | 로컬 | 라이브 |
+|---|---|---|
+| `run_chair_layer_test.py` | 32/32 | 32/32 |
+| `run_hud_footer_test.py` | 44/44 | 47/47 |
+| `run_v93_group1_test.py` | 29/29 | 31/31 |
+| `run_v93_group2_test.py` | 28/28 | 29/29 |
+| `run_v93_pickle_test.py` | 32/32 | 38/38 |
+| `run_pickle_sit_stroll_test.py` | 37/37 | 40/40 |
+| `run_pickle_sit_typing_test.py` | 30/30 | 30/30 |
+| `run_board_min_test.py` (로컬 전용) | allPass | — |
+
 - `run_gesture_test.py`(구 D6 핀치·팬 스위트)는 cover-fit 시절의 "zoom 1에서도 무대를 덮는다(covers)" 전제 검사가 남아 있어 새 카메라 모델과 맞지 않는다 — 이번 라운드에서는 수정 대상에서 제외하고 이전 증거를 유지했다.
+- 실기기 확인은 아직 받지 않았다 → 상태 **수정 배포 및 실기기 검증 대기**.
