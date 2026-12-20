@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "actorsVersion": "v9-actors-012",
+ "actorsVersion": "v9-actors-013",
  "cell": [
   256,
   256
@@ -1026,7 +1026,7 @@
       ],
       "headAnchor": [
        128,
-       38
+       42
       ],
       "topShakePx": 0
      },
@@ -1062,7 +1062,7 @@
       ],
       "headAnchor": [
        128,
-       40
+       41
       ],
       "topShakePx": 0
      },
@@ -1080,7 +1080,7 @@
       ],
       "headAnchor": [
        128,
-       42
+       38
       ],
       "topShakePx": 0
      }
@@ -1100,9 +1100,9 @@
       ],
       "headAnchor": [
        128,
-       36
+       39
       ],
-      "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지. | 이전 메모: 2026-12-20 — v93 2그룹 치이카와풍 통일 재제작(원본 참고 이미지 attachments/2026-12-19/59778-20341c569f7447c185815b7b8adda8f5.jpg · 스타일 참조 1그룹 v93 IDLE 4명): IDLE·WALK 4방향·SIT 타이핑 4프레임(소품 제거·빈손 타이핑). 머리 폭 160 = IDLE 159의 101%, 실루엣 하단 y=249."
+      "anchorNote": "2026-12-20 3사 취합안 — 가방(배낭·두루마리·스트랩) 제거 재생성본. 표준 sit 앵커 [128,172] 유지 · 머리 폭 IDLE 일치 정규화(normalize_v93.py sit --idle). 2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지. | 이전 메모: 2026-12-20 — v93 2그룹 치이카와풍 통일 재제작(원본 참고 이미지 attachments/2026-12-19/59778-20341c569f7447c185815b7b8adda8f5.jpg · 스타일 참조 1그룹 v93 IDLE 4명): IDLE·WALK 4방향·SIT 타이핑 4프레임(소품 제거·빈손 타이핑). 머리 폭 160 = IDLE 159의 101%, 실루엣 하단 y=249."
      }
     }
    },
@@ -1157,6 +1157,68 @@
      "bottom": 250,
      "headWidth": 160,
      "fps": 5
+    },
+    "regeneratedNoBag": {
+     "at": "2026-12-20",
+     "chat": "ChatGPT 새 스레드 https://chatgpt.com/c/6b27c6d8-4aa4-83ec-9680-f204e801558d (Instant, 최종 취합안 프롬프트)",
+     "changes": "배낭·양피지 두루마리·가방 스트랩 제거 / idle 서기 자세(양발 나란히) / sit SW 타이핑(빈손, 태블릿·카드 없음) / walk 4방향",
+     "idle": {
+      "bbox": [
+       42,
+       40,
+       214,
+       245
+      ],
+      "size": [
+       173,
+       206
+      ],
+      "headWidth": 161,
+      "scale": 0.1767
+     },
+     "sit": {
+      "bbox": [
+       46,
+       38,
+       208,
+       249
+      ],
+      "scale": 0.3426,
+      "bottom": 250,
+      "headWidth": 161
+     },
+     "walk": {
+      "SW": {
+       "scale": 0.3763,
+       "headAnchor": [
+        128,
+        42
+       ]
+      },
+      "SE": {
+       "scale": 0.3675,
+       "headAnchor": [
+        128,
+        41
+       ]
+      },
+      "NW": {
+       "scale": 0.3794,
+       "headAnchor": [
+        128,
+        41
+       ]
+      },
+      "NE": {
+       "scale": 0.4071,
+       "headAnchor": [
+        128,
+        38
+       ]
+      }
+     },
+     "normalized": "work/v90/actors-v93/grok2/normalized/*.png (normalize_v93.py)",
+     "raw": "work/v90/actors-v93/grok2/raw/*.png"
     }
    }
   },

@@ -5,7 +5,7 @@
 그리고 착석 시 케릭터가 작아지는 현상이있는데 그 부분 지피티랑 이야기해서 수정해줘"
 
 검증 항목
-  정적  : data/v9/actors.json actorsVersion v9-actors-012 · pickle sit frames 4 / fps 5 /
+  정적  : data/v9/actors.json actorsVersion v9-actors-013 · pickle sit frames 4 / fps 5 /
           anchor [128,172] / headAnchor [128,25] · 8인 sit anchor 모두 [128,172] ·
           assets/v9/actors/pickle/sit.png 1024×256 (4프레임) · 4프레임 bbox 동일 ·
           머리(최대 행) 폭 155px == idle 155px (이전 114px = 74%) ·
@@ -308,7 +308,7 @@ def summarize(res, mode):
     checks = {}
     st = res.get("static") or {}
     if mode == "local":
-        checks["static_actorsVersion012"] = st.get("actorsVersion") == "v9-actors-012"
+        checks["static_actorsVersion012"] = st.get("actorsVersion") == "v9-actors-013"
         checks["static_allAnchors172"] = st.get("allAnchors172") is True
         checks["static_pickleSitFrames4"] = st.get("pickleSitFrames4") is True
         checks["static_sitSheet4frames"] = st.get("sitSheet4frames") is True
@@ -322,7 +322,7 @@ def summarize(res, mode):
         pre = f"{label}_"
         checks[pre + "seated8"] = r.get("seated") == 8
         inf = r.get("info", {})
-        checks[pre + "actorsVersion012"] = inf.get("actorsVersion") == "v9-actors-012"
+        checks[pre + "actorsVersion012"] = inf.get("actorsVersion") == "v9-actors-013"
         ps = inf.get("pickleSit", {})
         checks[pre + "pickleSitPose4x5"] = ps.get("frames") == 4 and ps.get("fps") == 5 and ps.get("anchor") == [128, 172] \
             and ps.get("headAnchor") == [128, 25] and str(ps.get("src", "")).endswith("pickle/sit.png")
@@ -347,7 +347,7 @@ def summarize(res, mode):
             sv = r.get("served", {})
             checks[pre + "liveBuild"] = sv.get("build") == sv.get("manifestBuild") == res["http"]["manifestBuild"] \
                 and sv.get("manifestFiles") == res["http"]["manifestFiles"]
-            checks[pre + "liveActors012"] = sv.get("actorsVersion") == "v9-actors-012" and sv.get("pickleSitAnchor") == [128, 172] \
+            checks[pre + "liveActors012"] = sv.get("actorsVersion") == "v9-actors-013" and sv.get("pickleSitAnchor") == [128, 172] \
                 and sv.get("pickleSitFrames") == 4 and sv.get("pickleSitFps") == 5 and sv.get("pickleSitHeadAnchor") == [128, 25] \
                 and sv.get("rendererSitFrames") is True
             checks[pre + "liveAssets"] = all(v.get("status") == 200 and v.get("bytes", 0) > 10000 for v in sv.get("fetches", {}).values())

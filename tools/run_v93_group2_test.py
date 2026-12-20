@@ -6,7 +6,7 @@
   idle 256×256 (1프레임) · walk 4방향 1024×256 (4프레임) · sit 타이핑 1024×256 (4프레임)
 
 검증 항목
-  정적  : actors.json actorsVersion v9-actors-012 · 2그룹 4명 각각 idle/walk 4방향/sit
+  정적  : actors.json actorsVersion v9-actors-013 · 2그룹 4명 각각 idle/walk 4방향/sit
           (frames 4 · fps 5 · anchor [128,172]) · 옛 walk.png 제거 · 6종 PNG 크기/알파 실측 ·
           sit 머리 폭 == idle 머리 폭(±3px) · sit 4프레임이 서로 다름(타이핑 모션) ·
           sw.js BUILD == cache-manifest build · 프리캐시 119 files · 그룹 24개 에셋 포함 ·
@@ -543,7 +543,7 @@ def summarize(res, mode):
     checks = {}
     st = res.get("static") or {}
     if mode == "local":
-        checks["static_actorsVersion012"] = st.get("actors", {}).get("version") == "v9-actors-012"
+        checks["static_actorsVersion012"] = st.get("actors", {}).get("version") == "v9-actors-013"
         ok = True
         for aid in GROUP:
             e = st["actors"][aid]
@@ -580,7 +580,7 @@ def summarize(res, mode):
         r = res[label]
         pre = f"{label}_"
         checks[pre + "boot"] = (r["boot"]["err"] is None and r["boot"]["validation"]["ok"] is True
-                                and r["boot"]["actorsVersion"] == "v9-actors-012")
+                                and r["boot"]["actorsVersion"] == "v9-actors-013")
         sc8 = r["seatChecks8"]
         checks[pre + "seated8"] = r.get("seated") == 8
         checks[pre + "seat8Pass"] = all(sc8[a]["pass"] and sc8[a]["pose"] == "sit" and sc8[a]["chairCoverPx"] == 0
@@ -617,7 +617,7 @@ def summarize(res, mode):
     if mode == "live":
         h = res.get("http", {})
         checks["http_build"] = h.get("buildMatch") is True and h.get("manifestFiles") == EXPECT_FILES \
-            and h.get("actorsVersion") == "v9-actors-012" and h.get("catalogVersion") == "v9-catalog-010" \
+            and h.get("actorsVersion") == "v9-actors-013" and h.get("catalogVersion") == "v9-catalog-010" \
             and all(v["status"] == 200 and v["bytes"] > 10000 for v in h.get("fetches", {}).values())
     res["checks"] = checks
     res["ok"] = all(checks.values())
