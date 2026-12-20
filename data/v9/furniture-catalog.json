@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "v9-catalog-010",
+ "catalogVersion": "v9-catalog-011",
  "defs": [
   {
    "id": "desk-ai-1",
@@ -132,21 +132,49 @@
         "y": 9
        },
        "local": {
-        "x": 0.1668,
-        "y": 0.3758,
+        "x": -0.6144,
+        "y": -0.1555,
         "z": 0
        },
        "role": "keyboard",
        "localOrder": 31,
        "bounds": {
-        "minX": -0.18,
-        "maxX": 0.52,
-        "minY": 0.13,
-        "maxY": 0.63,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어."
+       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음·monitor 앞 레이어 — 모니터 뒤로 일부 가려진다."
+      },
+      {
+       "id": "monitor",
+       "src": "assets/v9/furniture/desk-ai-1/monitor.png",
+       "size": {
+        "w": 92,
+        "h": 85
+       },
+       "anchorPx": {
+        "x": 68.68,
+        "y": 43.36
+       },
+       "local": {
+        "x": 0.0012,
+        "y": 0.0014,
+        "z": 0
+       },
+       "role": "monitor",
+       "localOrder": 33,
+       "bounds": {
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "모니터 픽셀(desk.png 에서 분리한 가림 레이어). keyboard 다음 — 키보드가 모니터 뒤로 들어가 보인다."
       }
      ],
      "slots": [
@@ -158,8 +186,8 @@
        },
        "seatHeightPx": 29.79017566688354,
        "pxOffset": {
-        "x": 0,
-        "y": 0
+        "x": -1,
+        "y": 15
        },
        "entryLocal": {
         "x": -0.88,
@@ -174,7 +202,8 @@
       "chair-seat",
       "actor:seat_1",
       "desk",
-      "keyboard"
+      "keyboard",
+      "monitor"
      ],
      "ao": {
       "note": "접지 그림자는 배경 그림에 포함(noShadow).",
@@ -182,9 +211,10 @@
       "bodyPool": false
      },
      "keyboardMountPx": [
-      46,
-      43
-     ]
+      54,
+      31
+     ],
+     "seatFitNote": "좌석 착석 pxOffset — 책상 상판 back edge 아래로 발·다리 픽셀이 1px도 안 뜨도록 하향(14px)·좌향 보정(apply_desk_keyboard.py SEAT_FIT_PX)."
     }
    }
   },
@@ -318,21 +348,49 @@
         "y": 9
        },
        "local": {
-        "x": 0.1302,
-        "y": 0.3875,
+        "x": -0.6511,
+        "y": -0.1438,
         "z": 0
        },
        "role": "keyboard",
        "localOrder": 31,
        "bounds": {
-        "minX": -0.22,
-        "maxX": 0.48,
-        "minY": 0.14,
-        "maxY": 0.64,
+        "minX": -2.44,
+        "maxX": 1.59,
+        "minY": -1.69,
+        "maxY": 2.33,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어."
+       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음·monitor 앞 레이어 — 모니터 뒤로 일부 가려진다."
+      },
+      {
+       "id": "monitor",
+       "src": "assets/v9/furniture/desk-ai-2/monitor.png",
+       "size": {
+        "w": 92,
+        "h": 84
+       },
+       "anchorPx": {
+        "x": 70.25,
+        "y": 43.69
+       },
+       "local": {
+        "x": -0.0006,
+        "y": -0.0011,
+        "z": 0
+       },
+       "role": "monitor",
+       "localOrder": 33,
+       "bounds": {
+        "minX": -2.44,
+        "maxX": 1.59,
+        "minY": -1.69,
+        "maxY": 2.33,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "모니터 픽셀(desk.png 에서 분리한 가림 레이어). keyboard 다음 — 키보드가 모니터 뒤로 들어가 보인다."
       }
      ],
      "slots": [
@@ -344,8 +402,8 @@
        },
        "seatHeightPx": 29.79017566688354,
        "pxOffset": {
-        "x": 0,
-        "y": 0
+        "x": -2,
+        "y": 14
        },
        "entryLocal": {
         "x": 0.13,
@@ -360,7 +418,8 @@
       "chair-seat",
       "actor:seat_1",
       "desk",
-      "keyboard"
+      "keyboard",
+      "monitor"
      ],
      "ao": {
       "note": "접지 그림자는 배경 그림에 포함(noShadow).",
@@ -368,9 +427,10 @@
       "bodyPool": false
      },
      "keyboardMountPx": [
-      46,
-      43
-     ]
+      54,
+      31
+     ],
+     "seatFitNote": "좌석 착석 pxOffset — 책상 상판 back edge 아래로 발·다리 픽셀이 1px도 안 뜨도록 하향(14px)·좌향 보정(apply_desk_keyboard.py SEAT_FIT_PX)."
     }
    }
   },
@@ -504,21 +564,49 @@
         "y": 9
        },
        "local": {
-        "x": 0.1794,
-        "y": 0.3284,
+        "x": -0.6331,
+        "y": -0.2341,
         "z": 0
        },
        "role": "keyboard",
        "localOrder": 31,
        "bounds": {
-        "minX": -0.17,
-        "maxX": 0.53,
-        "minY": 0.08,
-        "maxY": 0.58,
+        "minX": -2.39,
+        "maxX": 1.57,
+        "minY": -1.75,
+        "maxY": 2.22,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어."
+       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음·monitor 앞 레이어 — 모니터 뒤로 일부 가려진다."
+      },
+      {
+       "id": "monitor",
+       "src": "assets/v9/furniture/desk-ai-3/monitor.png",
+       "size": {
+        "w": 92,
+        "h": 82
+       },
+       "anchorPx": {
+        "x": 66.67,
+        "y": 43.77
+       },
+       "local": {
+        "x": -0.0048,
+        "y": -0.0018,
+        "z": 0
+       },
+       "role": "monitor",
+       "localOrder": 33,
+       "bounds": {
+        "minX": -2.39,
+        "maxX": 1.57,
+        "minY": -1.75,
+        "maxY": 2.22,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "모니터 픽셀(desk.png 에서 분리한 가림 레이어). keyboard 다음 — 키보드가 모니터 뒤로 들어가 보인다."
       }
      ],
      "slots": [
@@ -530,8 +618,8 @@
        },
        "seatHeightPx": 29.79017566688354,
        "pxOffset": {
-        "x": 0,
-        "y": 0
+        "x": -6,
+        "y": 13
        },
        "entryLocal": {
         "x": -0.93,
@@ -546,7 +634,8 @@
       "chair-seat",
       "actor:seat_1",
       "desk",
-      "keyboard"
+      "keyboard",
+      "monitor"
      ],
      "ao": {
       "note": "접지 그림자는 배경 그림에 포함(noShadow).",
@@ -554,9 +643,10 @@
       "bodyPool": false
      },
      "keyboardMountPx": [
-      46,
-      43
-     ]
+      54,
+      30
+     ],
+     "seatFitNote": "좌석 착석 pxOffset — 책상 상판 back edge 아래로 발·다리 픽셀이 1px도 안 뜨도록 하향(14px)·좌향 보정(apply_desk_keyboard.py SEAT_FIT_PX)."
     }
    }
   },
@@ -690,21 +780,49 @@
         "y": 9
        },
        "local": {
-        "x": 0.2149,
-        "y": 0.3849,
+        "x": -0.6288,
+        "y": -0.1464,
         "z": 0
        },
        "role": "keyboard",
        "localOrder": 31,
        "bounds": {
-        "minX": -0.14,
-        "maxX": 0.56,
-        "minY": 0.13,
-        "maxY": 0.63,
+        "minX": -2.37,
+        "maxX": 1.74,
+        "minY": -1.68,
+        "maxY": 2.44,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어."
+       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음·monitor 앞 레이어 — 모니터 뒤로 일부 가려진다."
+      },
+      {
+       "id": "monitor",
+       "src": "assets/v9/furniture/desk-ai-4/monitor.png",
+       "size": {
+        "w": 91,
+        "h": 87
+       },
+       "anchorPx": {
+        "x": 67.34,
+        "y": 42.36
+       },
+       "local": {
+        "x": -0.0029,
+        "y": 0.0002,
+        "z": 0
+       },
+       "role": "monitor",
+       "localOrder": 33,
+       "bounds": {
+        "minX": -2.37,
+        "maxX": 1.74,
+        "minY": -1.68,
+        "maxY": 2.44,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "모니터 픽셀(desk.png 에서 분리한 가림 레이어). keyboard 다음 — 키보드가 모니터 뒤로 들어가 보인다."
       }
      ],
      "slots": [
@@ -716,8 +834,8 @@
        },
        "seatHeightPx": 29.79017566688354,
        "pxOffset": {
-        "x": 0,
-        "y": 0
+        "x": -6,
+        "y": 15
        },
        "entryLocal": {
         "x": -1.16,
@@ -732,7 +850,8 @@
       "chair-seat",
       "actor:seat_1",
       "desk",
-      "keyboard"
+      "keyboard",
+      "monitor"
      ],
      "ao": {
       "note": "접지 그림자는 배경 그림에 포함(noShadow).",
@@ -740,9 +859,10 @@
       "bodyPool": false
      },
      "keyboardMountPx": [
-      46,
-      43
-     ]
+      52,
+      30
+     ],
+     "seatFitNote": "좌석 착석 pxOffset — 책상 상판 back edge 아래로 발·다리 픽셀이 1px도 안 뜨도록 하향(14px)·좌향 보정(apply_desk_keyboard.py SEAT_FIT_PX)."
     }
    }
   },
@@ -876,21 +996,49 @@
         "y": 9
        },
        "local": {
-        "x": 0.1898,
-        "y": 0.3173,
+        "x": -0.4821,
+        "y": -0.0733,
         "z": 0
        },
        "role": "keyboard",
        "localOrder": 31,
        "bounds": {
-        "minX": -0.16,
-        "maxX": 0.54,
-        "minY": 0.07,
-        "maxY": 0.57,
+        "minX": -2.39,
+        "maxX": 1.86,
+        "minY": -1.8,
+        "maxY": 2.45,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어."
+       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음·monitor 앞 레이어 — 모니터 뒤로 일부 가려진다."
+      },
+      {
+       "id": "monitor",
+       "src": "assets/v9/furniture/desk-ai-5/monitor.png",
+       "size": {
+        "w": 95,
+        "h": 90
+       },
+       "anchorPx": {
+        "x": 66.17,
+        "y": 43.86
+       },
+       "local": {
+        "x": 0.0006,
+        "y": -0.0022,
+        "z": 0
+       },
+       "role": "monitor",
+       "localOrder": 33,
+       "bounds": {
+        "minX": -2.39,
+        "maxX": 1.86,
+        "minY": -1.8,
+        "maxY": 2.45,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "모니터 픽셀(desk.png 에서 분리한 가림 레이어). keyboard 다음 — 키보드가 모니터 뒤로 들어가 보인다."
       }
      ],
      "slots": [
@@ -902,8 +1050,8 @@
        },
        "seatHeightPx": 29.79017566688354,
        "pxOffset": {
-        "x": 0,
-        "y": 0
+        "x": -1,
+        "y": 14
        },
        "entryLocal": {
         "x": 0.94,
@@ -918,7 +1066,8 @@
       "chair-seat",
       "actor:seat_1",
       "desk",
-      "keyboard"
+      "keyboard",
+      "monitor"
      ],
      "ao": {
       "note": "접지 그림자는 배경 그림에 포함(noShadow).",
@@ -926,9 +1075,10 @@
       "bodyPool": false
      },
      "keyboardMountPx": [
-      46,
-      43
-     ]
+      53,
+      35
+     ],
+     "seatFitNote": "좌석 착석 pxOffset — 책상 상판 back edge 아래로 발·다리 픽셀이 1px도 안 뜨도록 하향(14px)·좌향 보정(apply_desk_keyboard.py SEAT_FIT_PX)."
     }
    }
   },
@@ -1062,21 +1212,49 @@
         "y": 9
        },
        "local": {
-        "x": 0.1032,
-        "y": 0.3769,
+        "x": -0.6312,
+        "y": -0.1387,
         "z": 0
        },
        "role": "keyboard",
        "localOrder": 31,
        "bounds": {
-        "minX": -0.25,
-        "maxX": 0.45,
-        "minY": 0.13,
-        "maxY": 0.63,
+        "minX": -2.45,
+        "maxX": 1.64,
+        "minY": -1.68,
+        "maxY": 2.42,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어."
+       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음·monitor 앞 레이어 — 모니터 뒤로 일부 가려진다."
+      },
+      {
+       "id": "monitor",
+       "src": "assets/v9/furniture/desk-ai-6/monitor.png",
+       "size": {
+        "w": 92,
+        "h": 87
+       },
+       "anchorPx": {
+        "x": 70.83,
+        "y": 44.27
+       },
+       "local": {
+        "x": -0.0004,
+        "y": -0.0026,
+        "z": 0
+       },
+       "role": "monitor",
+       "localOrder": 33,
+       "bounds": {
+        "minX": -2.45,
+        "maxX": 1.64,
+        "minY": -1.68,
+        "maxY": 2.42,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "모니터 픽셀(desk.png 에서 분리한 가림 레이어). keyboard 다음 — 키보드가 모니터 뒤로 들어가 보인다."
       }
      ],
      "slots": [
@@ -1088,8 +1266,8 @@
        },
        "seatHeightPx": 29.79017566688354,
        "pxOffset": {
-        "x": 0,
-        "y": 0
+        "x": -4,
+        "y": 15
        },
        "entryLocal": {
         "x": -0.1,
@@ -1104,7 +1282,8 @@
       "chair-seat",
       "actor:seat_1",
       "desk",
-      "keyboard"
+      "keyboard",
+      "monitor"
      ],
      "ao": {
       "note": "접지 그림자는 배경 그림에 포함(noShadow).",
@@ -1112,9 +1291,10 @@
       "bodyPool": false
      },
      "keyboardMountPx": [
-      46,
-      43
-     ]
+      55,
+      32
+     ],
+     "seatFitNote": "좌석 착석 pxOffset — 책상 상판 back edge 아래로 발·다리 픽셀이 1px도 안 뜨도록 하향(14px)·좌향 보정(apply_desk_keyboard.py SEAT_FIT_PX)."
     }
    }
   },
@@ -1243,21 +1423,49 @@
         "y": 9
        },
        "local": {
-        "x": 0.0174,
-        "y": -0.1376,
+        "x": -0.9982,
+        "y": 0.128,
         "z": 0
        },
        "role": "keyboard",
        "localOrder": 31,
        "bounds": {
-        "minX": -0.33,
-        "maxX": 0.37,
-        "minY": -0.39,
-        "maxY": 0.11,
+        "minX": -3.56,
+        "maxX": 1.96,
+        "minY": -2.33,
+        "maxY": 3.19,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어."
+       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음·monitor 앞 레이어 — 모니터 뒤로 일부 가려진다."
+      },
+      {
+       "id": "monitor",
+       "src": "assets/v9/furniture/desk-ceo-1/monitor.png",
+       "size": {
+        "w": 152,
+        "h": 102
+       },
+       "anchorPx": {
+        "x": 114.85,
+        "y": 56.95
+       },
+       "local": {
+        "x": -0.0021,
+        "y": 0.0038,
+        "z": 0
+       },
+       "role": "monitor",
+       "localOrder": 33,
+       "bounds": {
+        "minX": -3.56,
+        "maxX": 1.96,
+        "minY": -2.33,
+        "maxY": 3.19,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "모니터 픽셀(desk.png 에서 분리한 가림 레이어). keyboard 다음 — 키보드가 모니터 뒤로 들어가 보인다."
       }
      ],
      "slots": [
@@ -1285,16 +1493,18 @@
       "chair-seat",
       "actor:seat_1",
       "desk",
-      "keyboard"
+      "keyboard",
+      "monitor"
      ],
      "ao": {
       "legs": [],
       "bodyPool": false
      },
      "keyboardMountPx": [
-      104,
-      46
-     ]
+      79,
+      43
+     ],
+     "seatFitNote": "좌석 착석 pxOffset — 책상 상판 back edge 아래로 발·다리 픽셀이 1px도 안 뜨도록 하향(14px)·좌향 보정(apply_desk_keyboard.py SEAT_FIT_PX)."
     }
    }
   },
@@ -1423,21 +1633,49 @@
         "y": 9
        },
        "local": {
-        "x": 0.3105,
-        "y": 0.0269,
+        "x": -0.5333,
+        "y": -0.0044,
         "z": 0
        },
        "role": "keyboard",
        "localOrder": 31,
        "bounds": {
-        "minX": -0.04,
-        "maxX": 0.66,
-        "minY": -0.22,
-        "maxY": 0.28,
+        "minX": -3.25,
+        "maxX": 2.17,
+        "minY": -2.24,
+        "maxY": 3.18,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어."
+       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음·monitor 앞 레이어 — 모니터 뒤로 일부 가려진다."
+      },
+      {
+       "id": "monitor",
+       "src": "assets/v9/furniture/desk-ceo-2/monitor.png",
+       "size": {
+        "w": 149,
+        "h": 101
+       },
+       "anchorPx": {
+        "x": 107.03,
+        "y": 51.53
+       },
+       "local": {
+        "x": -0.0006,
+        "y": -0.0039,
+        "z": 0
+       },
+       "role": "monitor",
+       "localOrder": 33,
+       "bounds": {
+        "minX": -3.25,
+        "maxX": 2.17,
+        "minY": -2.24,
+        "maxY": 3.18,
+        "minZ": 0.0,
+        "maxZ": 1.35
+       },
+       "note": "모니터 픽셀(desk.png 에서 분리한 가림 레이어). keyboard 다음 — 키보드가 모니터 뒤로 들어가 보인다."
       }
      ],
      "slots": [
@@ -1450,7 +1688,7 @@
        "seatHeightPx": 30.33181522446324,
        "pxOffset": {
         "x": 0,
-        "y": 0
+        "y": 11
        },
        "entryLocal": {
         "x": -0.83,
@@ -1465,16 +1703,18 @@
       "chair-seat",
       "actor:seat_1",
       "desk",
-      "keyboard"
+      "keyboard",
+      "monitor"
      ],
      "ao": {
       "legs": [],
       "bodyPool": false
      },
      "keyboardMountPx": [
-      100,
-      48
-     ]
+      90,
+      43
+     ],
+     "seatFitNote": "좌석 착석 pxOffset — 책상 상판 back edge 아래로 발·다리 픽셀이 1px도 안 뜨도록 하향(14px)·좌향 보정(apply_desk_keyboard.py SEAT_FIT_PX)."
     }
    }
   },

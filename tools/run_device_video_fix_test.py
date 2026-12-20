@@ -30,6 +30,7 @@ import urllib.request
 
 os.environ.setdefault("LD_LIBRARY_PATH", "/workspace/.chromium-libs/usr/lib/x86_64-linux-gnu")
 from PIL import Image  # noqa: E402
+import numpy as np  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,7 +41,7 @@ LIVE_URL = "https://yoonzzi-hi.github.io/my-ai-office/"
 ALL8 = ["boss", "wife", "pickle", "gpt", "gemini", "claude", "grok", "muse"]
 DESK_DEFS = ["desk-ai-1", "desk-ai-2", "desk-ai-3", "desk-ai-4", "desk-ai-5", "desk-ai-6",
              "desk-ceo-1", "desk-ceo-2"]
-DESK_ORDER = ["chair-back", "chair-seat", "actor:seat_1", "desk", "keyboard"]
+DESK_ORDER = ["chair-back", "chair-seat", "actor:seat_1", "desk", "keyboard", "monitor"]
 WALL_DEFS_RE = re.compile(r"^(wall-front-\d+|wall-inner-\d+|door-entrance|door-ai)$")
 
 HELPERS = r"""
@@ -125,7 +126,7 @@ window.__dvf = {
     Object.assign(v.state.actors.pickle, saved); r.draw(v.state);
     return res;
   },
-  // ③ 키보드: 8개 책상의 렌더 순서(desk < keyboard, actor < desk < keyboard) 실측
+  // ③ 키보드·모니터: 8개 책상의 렌더 순서(chair-back < chair-seat < actor < desk < keyboard < monitor) 실측
   keyboardOrder() {
     const v = window.OfficeView; v.renderer.draw(v.state);
     const b = v.renderer.lastBuild; const out = {};
@@ -133,11 +134,48 @@ window.__dvf = {
     const amap = { ai_desk_1: 'pickle', ai_desk_2: 'gpt', ai_desk_3: 'gemini', ai_desk_4: 'claude', ai_desk_5: 'grok', ai_desk_6: 'muse', ceo_desk_1: 'boss', ceo_desk_2: 'wife' };
     for (const inst of insts) {
       const kb = b.byId.get(inst + ':keyboard'); const desk = b.byId.get(inst + ':desk'); const act = b.byId.get('actor:' + amap[inst]);
-      out[inst] = { hasKeyboard: !!kb, idx: { actor: b.orderIndex.get('actor:' + amap[inst]), desk: b.orderIndex.get(inst + ':desk'),
-                   keyboard: b.orderIndex.get(inst + ':keyboard') },
-                    ok: !!(kb && desk && act && b.orderIndex.get('actor:' + amap[inst]) < b.orderIndex.get(inst + ':desk')
-                           && b.orderIndex.get(inst + ':desk') < b.orderIndex.get(inst + ':keyboard')),
+      const mon = b.byId.get(inst + ':monitor'); const cb = b.byId.get(inst + ':chair-back'); const cs = b.byId.get(inst + ':chair-seat');
+      const ix = { chairBack: b.orderIndex.get(inst + ':chair-back'), chairSeat: b.orderIndex.get(inst + ':chair-seat'),
+                   actor: b.orderIndex.get('actor:' + amap[inst]), desk: b.orderIndex.get(inst + ':desk'),
+                   keyboard: b.orderIndex.get(inst + ':keyboard'), monitor: b.orderIndex.get(inst + ':monitor') };
+      out[inst] = { hasKeyboard: !!kb, hasMonitor: !!mon, idx: ix,
+                    ok: !!(kb && mon && desk && act && cb && cs && ix.chairBack < ix.chairSeat && ix.chairSeat < ix.actor
+                           && ix.actor < ix.desk && ix.desk < ix.keyboard && ix.keyboard < ix.monitor),
                     screen: kb ? kb.screen : null, src: kb ? kb.src : null };
+    }
+    return out;
+  },
+  // ⑤ 책상 가림 검증(2026-12-21): 착석 배우의 발·다리 픽셀 노출 0 + 키보드가 모니터 뒤로 가려지는지
+  deskFix() {
+    const v = window.OfficeView; v.renderer.draw(v.state);
+    const r = v.renderer; const b = r.lastBuild; const out = {};
+    const amap = { ai_desk_1: 'pickle', ai_desk_2: 'gpt', ai_desk_3: 'gemini', ai_desk_4: 'claude', ai_desk_5: 'grok', ai_desk_6: 'muse', ceo_desk_1: 'boss', ceo_desk_2: 'wife' };
+    for (const inst of Object.keys(amap)) {
+      const aid = amap[inst];
+      const u = b.byId.get('actor:' + aid), du = b.byId.get(inst + ':desk'), ku = b.byId.get(inst + ':keyboard'), mu = b.byId.get(inst + ':monitor');
+      const ac = r.actorLayer(v.state, aid), oc = r.occluderLayer(v.state, aid);
+      const A = ac.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, 1200, 800).data;
+      const O = oc.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, 1200, 800).data;
+      const def = v.world.actors.actors.find(a => a.id === aid);
+      const footBandY = u.drawRect.y + 215 * def.scale;   // sit 소스 y>=215 = 발 영역
+      let footVisible = 0, actorVisible = 0, actorBottom = -1;
+      for (let y = Math.floor(u.screen.y); y <= u.screen.y + u.screen.h; y++) for (let x = Math.floor(u.screen.x); x <= u.screen.x + u.screen.w; x++) {
+        const i = (y * 1200 + x) * 4;
+        if (A[i + 3] > 40 && O[i + 3] <= 40) { actorVisible++; if (y >= footBandY) footVisible++; if (y > actorBottom) actorBottom = y; }
+      }
+      const kc = r.renderLayerCanvas(v.state, x => x.id === inst + ':keyboard');
+      const mc = r.renderLayerCanvas(v.state, x => x.id === inst + ':monitor');
+      const K = kc.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, 1200, 800).data;
+      const M = mc.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, 1200, 800).data;
+      let kbPx = 0, kbHiddenByMonitor = 0;
+      const kx0 = Math.floor(ku.drawRect.x), ky0 = Math.floor(ku.drawRect.y);
+      for (let y = ky0; y < ky0 + 20; y++) for (let x = kx0; x < kx0 + 32; x++) {
+        const i = (y * 1200 + x) * 4;
+        if (K[i + 3] > 40) { kbPx++; if (M[i + 3] > 40) kbHiddenByMonitor++; }
+      }
+      out[inst] = { actorId: aid, footVisible, actorVisible, actorBottom, footBandY: +footBandY.toFixed(1),
+                    kbPx, kbHiddenByMonitor, monitorBbox: mu ? mu.screen : null,
+                    kbCenter: [kx0 + 16, ky0 + 9], deskOrigin: [Math.round(du.drawRect.x), Math.round(du.drawRect.y)] };
     }
     return out;
   }
@@ -239,6 +277,7 @@ def run_session(p, url, label, vp, dpr=1, mobile=False, mode="local"):
 
     # ③ 키보드 렌더 순서 + 캡처
     out["keyboardOrder"] = pg.evaluate("() => window.__dvf.keyboardOrder()")
+    out["deskFix"] = pg.evaluate("() => window.__dvf.deskFix()")
     if label == "desktop":
         png = shot_canvas("-canvas-seated.png")
         shots.append(crop_png(png, (660, 230, 1120, 540), os.path.join(EVID, tag + "-ai-desks-2x.png"), scale=2))
@@ -275,6 +314,7 @@ def run_session(p, url, label, vp, dpr=1, mobile=False, mode="local"):
             return { build, manifestBuild: man.build, manifestFiles: man.files.length, catalogVersion: cat.catalogVersion,
                      actorsVersion: act.actorsVersion, deskOrder: d1.order, wallMeta: !!w1.wall,
                      keyboardKey: man.files.includes('assets/v9/furniture/keyboard-sw.png'),
+                     monitorKey: man.files.includes('assets/v9/furniture/desk-ai-1/monitor.png') && man.files.includes('assets/v9/furniture/desk-ceo-2/monitor.png'),
                      kbStatus: kbr.status, kbBytes: (await kbr.arrayBuffer()).byteLength,
                      rendererWalkable: ren.includes('isWalkableFloor'), depthWallRule: dd.includes('wallVsActor'),
                      officeCamera: off.includes('setCamera'), cacheKeys };
@@ -322,13 +362,39 @@ def static_checks():
         v = defs[did]["variants"]["SW"]
         parts = {p["id"]: p for p in v["parts"]}
         k = parts.get("keyboard")
+        m = parts.get("monitor")
+        mon_path = os.path.join(ROOT, "assets/v9/furniture", did, "monitor.png")
+        mon_im = Image.open(mon_path) if os.path.exists(mon_path) else None
         desks[did] = {"order": v.get("order"), "mount": v.get("keyboardMountPx"),
-                      "kb": {"src": k.get("src"), "size": k.get("size"), "anchor": k.get("anchorPx"), "role": k.get("role")} if k else None}
+                      "slot": v["slots"][0], "parts": sorted(parts.keys()),
+                      "kb": {"src": k.get("src"), "size": k.get("size"), "anchor": k.get("anchorPx"), "role": k.get("role")} if k else None,
+                      "mon": {"src": m.get("src"), "size": m.get("size"), "anchor": m.get("anchorPx"), "local": m.get("local"),
+                              "role": m.get("role"), "png": list(mon_im.size) if mon_im else None,
+                              "alphaPx": int((np.asarray(mon_im.convert("RGBA"))[:, :, 3] > 40).sum()) if mon_im else 0} if m else None}
     st["desks"] = desks
     st["deskOrderOK"] = all(desks[d]["order"] == DESK_ORDER for d in DESK_DEFS)
     st["deskKbOK"] = all(desks[d]["kb"] and desks[d]["kb"]["src"] == "assets/v9/furniture/keyboard-sw.png"
                          and desks[d]["kb"]["size"] == {"w": 32, "h": 20} and desks[d]["kb"]["anchor"] == {"x": 16, "y": 9}
                          and desks[d]["kb"]["role"] == "keyboard" and desks[d]["mount"] for d in DESK_DEFS)
+    # (2026-12-21) 모니터 가림 파츠 + 좌석 착석 보정(pxOffset)
+    st["deskMonitorOK"] = all(
+        desks[d]["mon"] and desks[d]["mon"]["src"] == f"assets/v9/furniture/{d}/monitor.png"
+        and desks[d]["mon"]["role"] == "monitor"
+        and desks[d]["mon"]["png"] == [desks[d]["mon"]["size"]["w"], desks[d]["mon"]["size"]["h"]]
+        and desks[d]["mon"]["alphaPx"] > 200 and desks[d]["mon"]["anchor"] == defs[d]["variants"]["SW"]["parts"][0]["anchorPx"]
+        and desks[d]["mon"]["local"] == defs[d]["variants"]["SW"]["parts"][0]["local"]
+        for d in DESK_DEFS)
+    # 복원된 책상 상판·모니터 파츠·좌석 보정 문서
+    rep_path = os.path.join(ROOT, "docs/desk-top-repair.json")
+    rep = json.load(open(rep_path, encoding="utf-8")) if os.path.exists(rep_path) else {}
+    st["deskTopRepair"] = {"exists": os.path.exists(rep_path),
+                           "filledPx": {r["defId"]: r.get("filledPx", 0) for r in rep.get("desks", [])},
+                           "monitorDefs": [r["defId"] for r in rep.get("monitor", [])]}
+    st["deskTopRepairOK"] = (st["deskTopRepair"]["exists"]
+                             and all(st["deskTopRepair"]["filledPx"].get(d, 0) >= 100 for d in DESK_DEFS)
+                             and sorted(st["deskTopRepair"]["monitorDefs"]) == sorted(DESK_DEFS))
+    st["seatFitOK"] = all(isinstance(desks[d]["slot"].get("pxOffset"), dict)
+                          and (desks[d]["slot"]["pxOffset"].get("y", 0) >= 10 or d == "desk-ceo-1") for d in DESK_DEFS)
     # ① 그록 v93: 규격 + 새 파일(해시 다름 — git 이전 버전과 비교)
     g = next(a for a in act["actors"] if a["id"] == "grok")
     st["grok"] = {"idle": g["poses"]["idle"]["SW"], "sit": g["poses"]["sit"]["SW"],
@@ -351,9 +417,12 @@ def summarize(res, mode):
     checks = {}
     st = res.get("static") or {}
     if mode == "local":
-        checks["static_catalog010"] = st.get("catalogVersion") == "v9-catalog-010"
+        checks["static_catalog011"] = st.get("catalogVersion") == "v9-catalog-011"
         checks["static_wallsMeta"] = st.get("wallsOK") is True and st.get("wallBoundsReal") is True and len(st.get("wallIds", [])) == 18
         checks["static_desksKeyboard"] = st.get("deskOrderOK") is True and st.get("deskKbOK") is True
+        checks["static_deskMonitor"] = st.get("deskMonitorOK") is True
+        checks["static_deskTopRepair"] = st.get("deskTopRepairOK") is True
+        checks["static_seatFit"] = st.get("seatFitOK") is True
         checks["static_keyboardAsset"] = st.get("keyboardAsset", {}).get("exists") is True and st.get("keyboardAsset", {}).get("size") == [32, 20]
         checks["static_grokSpec"] = st.get("grokSpecOK") is True
         checks["static_code"] = all(st.get("code", {}).values())
@@ -377,7 +446,11 @@ def summarize(res, mode):
         checks[pre + "resetHome"] = okr and r["afterReset"]["mode"] == "home" and r["afterReset"]["zoom"] == 1
         # ③ 키보드 렌더 순서
         ko = r["keyboardOrder"]
-        checks[pre + "keyboardOrder8"] = len(ko) == 8 and all(v["ok"] and v["hasKeyboard"] for v in ko.values())
+        checks[pre + "keyboardOrder8"] = len(ko) == 8 and all(v["ok"] and v["hasKeyboard"] and v["hasMonitor"] for v in ko.values())
+        # ⑤ 책상 가림: 발·다리 픽셀 노출 0 · 키보드가 모니터 뒤로 일부 가려짐 · 책상 상판 픽셀 유지
+        df = r.get("deskFix") or {}
+        checks[pre + "deskFootHidden8"] = len(df) == 8 and all(v["footVisible"] == 0 and v["actorVisible"] > 500 for v in df.values())
+        checks[pre + "keyboardBehindMonitor8"] = len(df) == 8 and all(v["kbPx"] > 200 and v["kbHiddenByMonitor"] >= 40 for v in df.values())
         # ② 벽 스캔
         if "wallScan" in r:
             ws = r["wallScan"]
@@ -388,8 +461,8 @@ def summarize(res, mode):
             checks[pre + "liveBuild"] = sv["build"] == sv["manifestBuild"] == res["http"]["manifestBuild"] \
                 and sv["manifestFiles"] == res["http"]["manifestFiles"]
             # 그록 재생성(①) 전 배포는 v9-actors-013 그대로 — 재생성 후 v9-actors-013. 둘 다 허용하고 결과에는 실제 값을 남긴다.
-            checks[pre + "liveData"] = sv["catalogVersion"] == "v9-catalog-010" and sv["actorsVersion"] in ("v9-actors-013", "v9-actors-013") \
-                and sv["deskOrder"] == DESK_ORDER and sv["wallMeta"] is True and sv["keyboardKey"] is True \
+            checks[pre + "liveData"] = sv["catalogVersion"] == "v9-catalog-011" and sv["actorsVersion"] in ("v9-actors-013", "v9-actors-013") \
+                and sv["deskOrder"] == DESK_ORDER and sv["wallMeta"] is True and sv["keyboardKey"] is True and sv.get("monitorKey") is True \
                 and sv["kbStatus"] == 200 and sv["kbBytes"] > 300
             checks[pre + "liveCode"] = sv["rendererWalkable"] and sv["depthWallRule"] and sv["officeCamera"]
             checks[pre + "swCache"] = f"my-ai-office-pwa-v9-{sv['manifestBuild']}" in sv["cacheKeys"]

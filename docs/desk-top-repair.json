@@ -1,0 +1,263 @@
+{
+  "generatedBy": "tools/repair_desk_top.py",
+  "desks": [
+    {
+      "defId": "desk-ai-1",
+      "backEdge": [
+        [
+          49,
+          23
+        ],
+        [
+          85,
+          43
+        ]
+      ],
+      "filledPx": 356,
+      "filledArea": 335.5,
+      "seamSealedPx": 1,
+      "size": [
+        92,
+        85
+      ],
+      "healedHolePx": 0
+    },
+    {
+      "defId": "desk-ai-2",
+      "backEdge": [
+        [
+          50,
+          24
+        ],
+        [
+          85,
+          43
+        ]
+      ],
+      "filledPx": 350,
+      "filledArea": 330.4,
+      "seamSealedPx": 2,
+      "size": [
+        92,
+        84
+      ],
+      "healedHolePx": 2
+    },
+    {
+      "defId": "desk-ai-3",
+      "backEdge": [
+        [
+          50,
+          23
+        ],
+        [
+          85,
+          42
+        ]
+      ],
+      "filledPx": 385,
+      "filledArea": 365.4,
+      "seamSealedPx": 2,
+      "size": [
+        92,
+        82
+      ],
+      "healedHolePx": 0
+    },
+    {
+      "defId": "desk-ai-4",
+      "backEdge": [
+        [
+          47,
+          22
+        ],
+        [
+          84,
+          46
+        ]
+      ],
+      "filledPx": 316,
+      "filledArea": 295.0,
+      "seamSealedPx": 0,
+      "size": [
+        91,
+        87
+      ],
+      "healedHolePx": 8
+    },
+    {
+      "defId": "desk-ai-5",
+      "backEdge": [
+        [
+          51,
+          29
+        ],
+        [
+          88,
+          49
+        ]
+      ],
+      "filledPx": 207,
+      "filledArea": 193.9,
+      "seamSealedPx": 1,
+      "size": [
+        95,
+        90
+      ],
+      "healedHolePx": 133
+    },
+    {
+      "defId": "desk-ai-6",
+      "backEdge": [
+        [
+          49,
+          23
+        ],
+        [
+          85,
+          46
+        ]
+      ],
+      "filledPx": 329,
+      "filledArea": 308.0,
+      "seamSealedPx": 1,
+      "size": [
+        92,
+        87
+      ],
+      "healedHolePx": 5
+    },
+    {
+      "defId": "desk-ceo-1",
+      "backEdge": [
+        [
+          75,
+          34
+        ],
+        [
+          148,
+          39
+        ]
+      ],
+      "filledPx": 1197,
+      "filledArea": 1167.9,
+      "seamSealedPx": 3,
+      "size": [
+        152,
+        102
+      ],
+      "healedHolePx": 69
+    },
+    {
+      "defId": "desk-ceo-2",
+      "backEdge": [
+        [
+          96,
+          29
+        ],
+        [
+          144,
+          59
+        ]
+      ],
+      "filledPx": 742,
+      "filledArea": 713.2,
+      "seamSealedPx": 2,
+      "size": [
+        149,
+        101
+      ],
+      "healedHolePx": 164
+    }
+  ],
+  "monitor": [
+    {
+      "defId": "desk-ai-1",
+      "bbox": [
+        19,
+        9,
+        46,
+        38
+      ],
+      "area": 568,
+      "partPx": 667
+    },
+    {
+      "defId": "desk-ai-2",
+      "bbox": [
+        18,
+        8,
+        46,
+        39
+      ],
+      "area": 604,
+      "partPx": 711
+    },
+    {
+      "defId": "desk-ai-3",
+      "bbox": [
+        19,
+        7,
+        46,
+        37
+      ],
+      "area": 583,
+      "partPx": 688
+    },
+    {
+      "defId": "desk-ai-4",
+      "bbox": [
+        16,
+        11,
+        44,
+        42
+      ],
+      "area": 600,
+      "partPx": 717
+    },
+    {
+      "defId": "desk-ai-5",
+      "bbox": [
+        17,
+        13,
+        45,
+        44
+      ],
+      "area": 607,
+      "partPx": 728
+    },
+    {
+      "defId": "desk-ai-6",
+      "bbox": [
+        18,
+        12,
+        47,
+        43
+      ],
+      "area": 595,
+      "partPx": 725
+    },
+    {
+      "defId": "desk-ceo-1",
+      "bbox": [
+        42,
+        21,
+        71,
+        55
+      ],
+      "area": 700,
+      "partPx": 864
+    },
+    {
+      "defId": "desk-ceo-2",
+      "bbox": [
+        53,
+        20,
+        91,
+        54
+      ],
+      "area": 706,
+      "partPx": 885
+    }
+  ]
+}

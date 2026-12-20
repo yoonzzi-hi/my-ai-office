@@ -9,7 +9,7 @@
           anchor [128,172] / headAnchor [128,25] · 8인 sit anchor 모두 [128,172] ·
           assets/v9/actors/pickle/sit.png 1024×256 (4프레임) · 4프레임 bbox 동일 ·
           머리(최대 행) 폭 155px == idle 155px (이전 114px = 74%) ·
-          sw.js BUILD == cache-manifest build · 프리캐시 119 files ·
+          sw.js BUILD == cache-manifest build · 프리캐시 127 files ·
           engine/renderer.js sit 다중 프레임(sitFrame) 지원
   실시간: 자동 착석 8인 · seatChecks(pickle) pass (floating 0 · footExposure 0 · orderOK ·
           sitSinkPx 30.42) · 8인 모두 pass · frozen 해제 뒤 피클 sit 프레임이 0→1→2→3 순환
@@ -315,7 +315,7 @@ def summarize(res, mode):
         checks["static_sitFramesSameBbox"] = st.get("sitFramesSameBbox") is True
         checks["static_sitHeadMatchIdle"] = st.get("sitHeadMatchIdle") is True
         checks["static_swBuildMatchesManifest"] = st.get("sw", {}).get("match") is True and st.get("sw", {}).get("hasPickle") is True \
-            and st.get("sw", {}).get("files") == 119
+            and st.get("sw", {}).get("files") == 127
         checks["static_rendererSitFrames"] = st.get("rendererSitFrames") is True
     for label in ("desktop", "mobile"):
         r = res[label]

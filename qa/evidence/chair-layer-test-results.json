@@ -1,9 +1,9 @@
 {
  "mode": "local",
- "build": "b0bd09a723",
- "ts": "2026-12-20 22:41:38",
+ "build": "0edba0b594",
+ "ts": "2026-12-21 07:56:55",
  "static": {
-  "catalogVersion": "v9-catalog-010",
+  "catalogVersion": "v9-catalog-011",
   "desk": {
    "desk-ai-1": {
     "order": [
@@ -11,7 +11,8 @@
      "chair-seat",
      "actor:seat_1",
      "desk",
-     "keyboard"
+     "keyboard",
+     "monitor"
     ],
     "covers": {
      "chair-back": [
@@ -28,7 +29,8 @@
      "chair-seat",
      "actor:seat_1",
      "desk",
-     "keyboard"
+     "keyboard",
+     "monitor"
     ],
     "covers": {
      "chair-back": [
@@ -45,7 +47,8 @@
      "chair-seat",
      "actor:seat_1",
      "desk",
-     "keyboard"
+     "keyboard",
+     "monitor"
     ],
     "covers": {
      "chair-back": [
@@ -62,7 +65,8 @@
      "chair-seat",
      "actor:seat_1",
      "desk",
-     "keyboard"
+     "keyboard",
+     "monitor"
     ],
     "covers": {
      "chair-back": [
@@ -79,7 +83,8 @@
      "chair-seat",
      "actor:seat_1",
      "desk",
-     "keyboard"
+     "keyboard",
+     "monitor"
     ],
     "covers": {
      "chair-back": [
@@ -96,7 +101,8 @@
      "chair-seat",
      "actor:seat_1",
      "desk",
-     "keyboard"
+     "keyboard",
+     "monitor"
     ],
     "covers": {
      "chair-back": [
@@ -113,7 +119,8 @@
      "chair-seat",
      "actor:seat_1",
      "desk",
-     "keyboard"
+     "keyboard",
+     "monitor"
     ],
     "covers": {
      "chair-back": [
@@ -130,7 +137,8 @@
      "chair-seat",
      "actor:seat_1",
      "desk",
-     "keyboard"
+     "keyboard",
+     "monitor"
     ],
     "covers": {
      "chair-back": [
@@ -220,10 +228,10 @@
   "rendererRule": true,
   "officeChairCover": true,
   "sw": {
-   "build": "b0bd09a723",
-   "manifestBuild": "b0bd09a723",
+   "build": "0edba0b594",
+   "manifestBuild": "0edba0b594",
    "match": true,
-   "files": 119
+   "files": 127
   }
  },
  "desktop": {
@@ -236,7 +244,7 @@
   "dpr": 1,
   "autoSteps": 291,
   "info": {
-   "catalogVersion": "v9-catalog-010",
+   "catalogVersion": "v9-catalog-011",
    "mapVersion": "v9-p2c-003",
    "actorsVersion": "v9-actors-013",
    "validationOK": true
@@ -268,7 +276,8 @@
      1,
      2,
      3,
-     4
+     4,
+     5
     ]
    },
    "wife": {
@@ -283,11 +292,12 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     6,
      7,
      8,
      9,
-     10
+     10,
+     11,
+     12
     ]
    },
    "pickle": {
@@ -302,11 +312,12 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     12,
-     13,
      14,
      15,
-     16
+     16,
+     17,
+     18,
+     19
     ]
    },
    "gpt": {
@@ -321,11 +332,12 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     17,
-     18,
-     19,
      20,
-     21
+     21,
+     22,
+     23,
+     24,
+     25
     ]
    },
    "gemini": {
@@ -340,11 +352,12 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     25,
-     26,
-     27,
-     28,
-     33
+     29,
+     30,
+     31,
+     32,
+     33,
+     34
     ]
    },
    "claude": {
@@ -359,11 +372,12 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     29,
-     30,
-     31,
-     32,
-     34
+     35,
+     36,
+     37,
+     38,
+     39,
+     40
     ]
    },
    "grok": {
@@ -378,11 +392,12 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     35,
-     36,
-     37,
-     38,
-     43
+     41,
+     42,
+     43,
+     44,
+     45,
+     46
     ]
    },
    "muse": {
@@ -397,11 +412,12 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     39,
-     40,
-     41,
-     42,
-     44
+     47,
+     48,
+     49,
+     50,
+     51,
+     52
     ]
    }
   },
@@ -412,14 +428,16 @@
     "ai_desk_1:chair-seat",
     "actor:pickle",
     "ai_desk_1:desk",
-    "ai_desk_1:keyboard"
+    "ai_desk_1:keyboard",
+    "ai_desk_1:monitor"
    ],
    "idx": {
-    "ai_desk_1:chair-back": 12,
-    "ai_desk_1:chair-seat": 13,
-    "actor:pickle": 14,
-    "ai_desk_1:desk": 15,
-    "ai_desk_1:keyboard": 16
+    "ai_desk_1:chair-back": 14,
+    "ai_desk_1:chair-seat": 15,
+    "actor:pickle": 16,
+    "ai_desk_1:desk": 17,
+    "ai_desk_1:keyboard": 18,
+    "ai_desk_1:monitor": 19
    }
   },
   "orderBoss": {
@@ -429,20 +447,22 @@
     "ceo_desk_1:chair-seat",
     "actor:boss",
     "ceo_desk_1:desk",
-    "ceo_desk_1:keyboard"
+    "ceo_desk_1:keyboard",
+    "ceo_desk_1:monitor"
    ],
    "idx": {
     "ceo_desk_1:chair-back": 0,
     "ceo_desk_1:chair-seat": 1,
     "actor:boss": 2,
     "ceo_desk_1:desk": 3,
-    "ceo_desk_1:keyboard": 4
+    "ceo_desk_1:keyboard": 4,
+    "ceo_desk_1:monitor": 5
    }
   },
   "pickleUnit": {
    "screen": {
-    "x": 729.2600000000001,
-    "y": 250.41982433311645,
+    "x": 728.2600000000001,
+    "y": 265.4198243331165,
     "w": 60.45,
     "h": 88.53
    },
@@ -473,10 +493,10 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     20,
-     45,
-     48,
-     49
+     24,
+     53,
+     56,
+     57
     ]
    },
    "gpt": {
@@ -491,10 +511,10 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     20,
-     46,
-     48,
-     49
+     24,
+     54,
+     56,
+     57
     ]
    },
    "gemini": {
@@ -509,10 +529,10 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     20,
-     47,
-     48,
-     49
+     24,
+     55,
+     56,
+     57
     ]
    },
    "claude": {
@@ -527,10 +547,10 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     20,
-     48,
-     49,
-     50
+     24,
+     56,
+     57,
+     58
     ]
    },
    "grok": {
@@ -545,10 +565,10 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     20,
-     48,
-     49,
-     51
+     24,
+     56,
+     57,
+     59
     ]
    },
    "muse": {
@@ -563,10 +583,10 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     20,
-     48,
-     49,
-     52
+     24,
+     56,
+     57,
+     60
     ]
    }
   },
@@ -584,15 +604,15 @@
     "actor:muse"
    ],
    "idx": {
-    "collab_table:chairs-far": 20,
-    "actor:pickle": 45,
-    "actor:gpt": 46,
-    "actor:gemini": 47,
-    "collab_table:table": 48,
-    "collab_table:chairs-near": 49,
-    "actor:claude": 50,
-    "actor:grok": 51,
-    "actor:muse": 52
+    "collab_table:chairs-far": 24,
+    "actor:pickle": 53,
+    "actor:gpt": 54,
+    "actor:gemini": 55,
+    "collab_table:table": 56,
+    "collab_table:chairs-near": 57,
+    "actor:claude": 58,
+    "actor:grok": 59,
+    "actor:muse": 60
    }
   },
   "modesExtras": {
@@ -618,8 +638,8 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     45,
-     60
+     53,
+     68
     ]
    },
    "claude": {
@@ -634,8 +654,8 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     44,
-     59
+     52,
+     67
     ]
    },
    "grok": {
@@ -650,8 +670,8 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     62,
-     64
+     70,
+     72
     ]
    },
    "muse": {
@@ -666,8 +686,8 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     63,
-     65
+     71,
+     73
     ]
    }
   },
@@ -678,8 +698,8 @@
     "actor:gemini"
    ],
    "idx": {
-    "pantry_stool_1:stool": 45,
-    "actor:gemini": 60
+    "pantry_stool_1:stool": 53,
+    "actor:gemini": 68
    }
   },
   "orderBench": {
@@ -689,8 +709,8 @@
     "actor:grok"
    ],
    "idx": {
-    "garden_bench_1:bench": 62,
-    "actor:grok": 64
+    "garden_bench_1:bench": 70,
+    "actor:grok": 72
    }
   },
   "shots": [
@@ -722,7 +742,7 @@
   "dpr": 2,
   "autoSteps": 291,
   "info": {
-   "catalogVersion": "v9-catalog-010",
+   "catalogVersion": "v9-catalog-011",
    "mapVersion": "v9-p2c-003",
    "actorsVersion": "v9-actors-013",
    "validationOK": true
@@ -754,7 +774,8 @@
      1,
      2,
      3,
-     4
+     4,
+     5
     ]
    },
    "wife": {
@@ -769,11 +790,12 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     6,
      7,
      8,
      9,
-     10
+     10,
+     11,
+     12
     ]
    },
    "pickle": {
@@ -788,11 +810,12 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     12,
-     13,
      14,
      15,
-     16
+     16,
+     17,
+     18,
+     19
     ]
    },
    "gpt": {
@@ -807,11 +830,12 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     17,
-     18,
-     19,
      20,
-     21
+     21,
+     22,
+     23,
+     24,
+     25
     ]
    },
    "gemini": {
@@ -826,11 +850,12 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     25,
-     26,
-     27,
-     28,
-     33
+     29,
+     30,
+     31,
+     32,
+     33,
+     34
     ]
    },
    "claude": {
@@ -845,11 +870,12 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     29,
-     30,
-     31,
-     32,
-     34
+     35,
+     36,
+     37,
+     38,
+     39,
+     40
     ]
    },
    "grok": {
@@ -864,11 +890,12 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     35,
-     36,
-     37,
-     38,
-     43
+     41,
+     42,
+     43,
+     44,
+     45,
+     46
     ]
    },
    "muse": {
@@ -883,11 +910,12 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     39,
-     40,
-     41,
-     42,
-     44
+     47,
+     48,
+     49,
+     50,
+     51,
+     52
     ]
    }
   },
@@ -898,14 +926,16 @@
     "ai_desk_1:chair-seat",
     "actor:pickle",
     "ai_desk_1:desk",
-    "ai_desk_1:keyboard"
+    "ai_desk_1:keyboard",
+    "ai_desk_1:monitor"
    ],
    "idx": {
-    "ai_desk_1:chair-back": 12,
-    "ai_desk_1:chair-seat": 13,
-    "actor:pickle": 14,
-    "ai_desk_1:desk": 15,
-    "ai_desk_1:keyboard": 16
+    "ai_desk_1:chair-back": 14,
+    "ai_desk_1:chair-seat": 15,
+    "actor:pickle": 16,
+    "ai_desk_1:desk": 17,
+    "ai_desk_1:keyboard": 18,
+    "ai_desk_1:monitor": 19
    }
   },
   "orderBoss": {
@@ -915,20 +945,22 @@
     "ceo_desk_1:chair-seat",
     "actor:boss",
     "ceo_desk_1:desk",
-    "ceo_desk_1:keyboard"
+    "ceo_desk_1:keyboard",
+    "ceo_desk_1:monitor"
    ],
    "idx": {
     "ceo_desk_1:chair-back": 0,
     "ceo_desk_1:chair-seat": 1,
     "actor:boss": 2,
     "ceo_desk_1:desk": 3,
-    "ceo_desk_1:keyboard": 4
+    "ceo_desk_1:keyboard": 4,
+    "ceo_desk_1:monitor": 5
    }
   },
   "pickleUnit": {
    "screen": {
-    "x": 729.2600000000001,
-    "y": 250.41982433311645,
+    "x": 728.2600000000001,
+    "y": 265.4198243331165,
     "w": 60.45,
     "h": 88.53
    },
@@ -959,10 +991,10 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     20,
-     45,
-     48,
-     49
+     24,
+     53,
+     56,
+     57
     ]
    },
    "gpt": {
@@ -977,10 +1009,10 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     20,
-     46,
-     48,
-     49
+     24,
+     54,
+     56,
+     57
     ]
    },
    "gemini": {
@@ -995,10 +1027,10 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     20,
-     47,
-     48,
-     49
+     24,
+     55,
+     56,
+     57
     ]
    },
    "claude": {
@@ -1013,10 +1045,10 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     20,
-     48,
-     49,
-     50
+     24,
+     56,
+     57,
+     58
     ]
    },
    "grok": {
@@ -1031,10 +1063,10 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     20,
-     48,
-     49,
-     51
+     24,
+     56,
+     57,
+     59
     ]
    },
    "muse": {
@@ -1049,10 +1081,10 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     20,
-     48,
-     49,
-     52
+     24,
+     56,
+     57,
+     60
     ]
    }
   },
@@ -1070,15 +1102,15 @@
     "actor:muse"
    ],
    "idx": {
-    "collab_table:chairs-far": 20,
-    "actor:pickle": 45,
-    "actor:gpt": 46,
-    "actor:gemini": 47,
-    "collab_table:table": 48,
-    "collab_table:chairs-near": 49,
-    "actor:claude": 50,
-    "actor:grok": 51,
-    "actor:muse": 52
+    "collab_table:chairs-far": 24,
+    "actor:pickle": 53,
+    "actor:gpt": 54,
+    "actor:gemini": 55,
+    "collab_table:table": 56,
+    "collab_table:chairs-near": 57,
+    "actor:claude": 58,
+    "actor:grok": 59,
+    "actor:muse": 60
    }
   },
   "modesExtras": {
@@ -1104,8 +1136,8 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     45,
-     60
+     53,
+     68
     ]
    },
    "claude": {
@@ -1120,8 +1152,8 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     44,
-     59
+     52,
+     67
     ]
    },
    "grok": {
@@ -1136,8 +1168,8 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     62,
-     64
+     70,
+     72
     ]
    },
    "muse": {
@@ -1152,8 +1184,8 @@
     "duplicateRender": 0,
     "sitSinkPx": 30.42,
     "order": [
-     63,
-     65
+     71,
+     73
     ]
    }
   },
@@ -1164,8 +1196,8 @@
     "actor:gemini"
    ],
    "idx": {
-    "pantry_stool_1:stool": 45,
-    "actor:gemini": 60
+    "pantry_stool_1:stool": 53,
+    "actor:gemini": 68
    }
   },
   "orderBench": {
@@ -1175,8 +1207,8 @@
     "actor:grok"
    ],
    "idx": {
-    "garden_bench_1:bench": 62,
-    "actor:grok": 64
+    "garden_bench_1:bench": 70,
+    "actor:grok": 72
    }
   },
   "shots": [

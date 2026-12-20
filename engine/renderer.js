@@ -570,10 +570,12 @@ export class Renderer {
     ctx.globalAlpha = prev;
   }
 
-  /** narrow canvases (mobile) cannot show a 10.5px pill: it lands under 5 CSS px */
+  /** narrow canvases (mobile) cannot show a 10.5px pill: it lands under 5 CSS px
+   *  (2026-12-21) 경계값 600 → 620: 홈 카메라 fit 후 390px 폰 캔버스 폭이 598~601px 로
+   *  오가면서 점(dot)↔알약(pill) 표시가 1px 차이로 뒤집히지 않게 여유를 둔다. */
   isCompactHud() {
     const w = this.canvas && this.canvas.clientWidth;
-    return !!w && w > 0 && w < 600;
+    return !!w && w > 0 && w < 620;
   }
 
   /** scratch layer for the selection marks (see drawSelection) */
@@ -807,6 +809,8 @@ export class Renderer {
       const px = footBox.x, py = footBox.y;
 
       // --- 말풍선: 기존처럼 머리 위(headAnchor). 이름표와 분리되어 있고 서로 겹치면 위로 올린다.
+      //     (2026-12-21) 캐릭터 실루엣과도 겹치지 않게 가로로 살짝 밀거나 위로 올린다 —
+      //     걷는 캐릭터의 말풍선이 옆 책상 앞 캐릭터의 머리·어깨를 덮지 않도록.
       let bubbleBox = null;
       if (it.bubble) {
         ctx.font = '500 10.5px system-ui, sans-serif';
@@ -815,9 +819,17 @@ export class Renderer {
         const bh = lines.length * 13 + 12;
         const bx = clampX(Math.round(it.hx - bw / 2), bw);
         const by0 = Math.round(it.hy - HUD_HEAD_GAP - bh);
-        for (let lift = 0; lift <= 99; lift += 9) {
-          const cand = { x: bx, y: Math.max(HUD_EDGE, by0 - lift), w: bw, h: bh };
-          if (!placed.some(p => intersects(p, cand))) { bubbleBox = Object.assign({ lines }, cand); break; }
+        const blocksB = placed.concat(actorBoxes);
+        const okCand = (x, y) => {
+          if (x < HUD_EDGE || y < HUD_EDGE || x + bw > 1200 - HUD_EDGE || y + bh > 800 - HUD_EDGE) return null;
+          const cand = { x, y, w: bw, h: bh };
+          return blocksB.some(p => intersects(p, cand)) ? null : cand;
+        };
+        outer: for (let lift = 0; lift <= 99; lift += 9) {
+          for (const dx of [0, 12, -12, 24, -24, 36, -36, 48, -48]) {
+            const cand = okCand(clampX(bx + dx, bw), Math.max(HUD_EDGE, by0 - lift));
+            if (cand) { bubbleBox = Object.assign({ lines }, cand); break outer; }
+          }
         }
         if (!bubbleBox) bubbleBox = Object.assign({ lines }, { x: bx, y: Math.max(HUD_EDGE, by0), w: bw, h: bh });
       }

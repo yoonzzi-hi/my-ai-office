@@ -3,7 +3,7 @@
 
 검증 항목
   정적  : data/v9/actors.json actorsVersion v9-actors-013 · pickle sit anchor [128,172] ·
-          나머지 7명 sit anchor [128,172] 불변 · sw.js BUILD == cache-manifest build · 프리캐시 119 files ·
+          나머지 7명 sit anchor [128,172] 불변 · sw.js BUILD == cache-manifest build · 프리캐시 127 files ·
           renderer.js 하단 HUD(HUD_FOOT_GAP/HUD_FOOT_OFFSETS/groundScreenY) 포함
   좌석  : 피클 착석 — seatChecks pass · floating 0 · sitSinkPx 30.42 · footExposure 0 · orderOK · 8인 모두 pass
   하단  : 8인 착석 시 이름·상태 표시창이 모두 발끝/좌석 바닥선 아래(below) · 서로 겹침 0 · 캔버스 밖 0 ·
@@ -324,7 +324,7 @@ def summarize(res, mode):
         checks["static_othersAnchor172"] = st.get("othersAnchor172") is True
         checks["static_actorsVersion012"] = st.get("actorsVersion") == "v9-actors-013"
         checks["static_swBuildMatchesManifest"] = st.get("sw", {}).get("match") is True and st.get("sw", {}).get("hasPickle") is True \
-            and st.get("sw", {}).get("files") == 119
+            and st.get("sw", {}).get("files") == 127
         checks["static_rendererFooterHud"] = all(st.get("renderer", {}).values())
     for label in ("desktop", "mobile"):
         r = res[label]

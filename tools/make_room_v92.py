@@ -367,6 +367,13 @@ AI_DESK_ARM_SPANS = {
 }
 # chair poly relative to bbox (w,h): (rx0,ry0,rx1,ry1) in fraction of w for x, px for y
 CHAIR_REL = {"fx0": 0.56, "fx1": 0.92, "y1": 46, "seatLine": 32}
+# (2026-12-21) 좌석 착석 보정(px) — 책상 상판 back edge 아래로 발·다리 픽셀이 1px도 안 뜨도록
+# 하향(14px)·좌향 보정. apply_desk_keyboard.py SEAT_FIT_PX 와 동기.
+SEAT_FIT_PX = {
+    "desk-ai-1": (-1, 15), "desk-ai-2": (-2, 14), "desk-ai-3": (-6, 13),
+    "desk-ai-4": (-6, 15), "desk-ai-5": (-1, 14), "desk-ai-6": (-4, 15),
+    "desk-ceo-1": (0, 0), "desk-ceo-2": (0, 11),
+}
 
 # --- 대표실 책상 2세트
 CEO_DESKS = [('desk-ceo-1', (458.4, 189.6, 598.4, 282.6), (564.4, 241.6), [(70, 2), (132, 2), (136, 28), (131, 56), (104, 56), (93, 40), (70, 28)], 36), ('desk-ceo-2', (336.4, 249.6, 472.4, 341.6), (434.4, 296.6), [(90, 3), (132, 3), (136, 30), (130, 56), (102, 56), (92, 40), (90, 28)], 38)]
@@ -494,7 +501,8 @@ def main():
         ]
         slots = [{
             "id": "seat_1", "groundLocal": {"x": 0, "y": 0}, "seatHeightPx": 27.5 * S,
-            "pxOffset": {"x": 0, "y": 0}, "entryLocal": {"x": 0, "y": -1.4}, "facing": "SW", "capacity": 1,
+            "pxOffset": {"x": SEAT_FIT_PX[def_id][0], "y": SEAT_FIT_PX[def_id][1]},
+            "entryLocal": {"x": 0, "y": -1.4}, "facing": "SW", "capacity": 1,
         }]
         defs.append({
             "id": def_id, "name": f"AI 업무 데스크 {def_id[-1]}",
@@ -565,7 +573,8 @@ def main():
         ]
         slots = [{
             "id": "seat_1", "groundLocal": {"x": 0, "y": 0}, "seatHeightPx": 28.0 * S,
-            "pxOffset": {"x": 0, "y": 0}, "entryLocal": {"x": 0, "y": -1.4}, "facing": "SW", "capacity": 1,
+            "pxOffset": {"x": SEAT_FIT_PX[def_id][0], "y": SEAT_FIT_PX[def_id][1]},
+            "entryLocal": {"x": 0, "y": -1.4}, "facing": "SW", "capacity": 1,
         }]
         defs.append({
             "id": def_id, "name": f"대표실 데스크 {def_id[-1]}",
@@ -583,39 +592,49 @@ def main():
                           "facing": "SW", "rotation": 0, "zone": "boss"})
         seats_meta.append({"seat": f"ceo_desk_{def_id[-1]}:seat_1", "defId": def_id, "x": inst[0], "y": inst[1]})
 
-    # ---------------- (2026-12-20 3사 취합안) 8개 책상 키보드 파츠 — 8석 공용 keyboard-sw.png
-    #  desk PNG 좌상단 기준 keyboardMountPx 위치에 keyboard 파츠(role keyboard, localOrder desk+1)를 둔다.
-    #  8개 책상의 order 는 chair-back → chair-seat → actor:seat_1 → desk → keyboard.
+    # ---------------- (2026-12-20 3사 취합안 → 2026-12-21 위치·레이어 수정) 8개 책상 키보드 파츠
+    #  desk PNG 좌상단 기준 keyboardMountPx = 키보드 상판 중심(anchorPx[16,9] 와 같은 점) 위치.
+    #  초기판은 anchorPx 를 한 번 더 더해 키보드가 책상 앞-오른쪽 모서리로 밀렸다(사용자 캡처 2026-12-21).
+    #  새 좌표: 모니터 오른쪽 끝 + 8px(키보드 왼쪽 ~7px 이 모니터 뒤로 가림), 상판 back edge 바로 아래.
+    #  8개 책상의 order 는 chair-back → chair-seat → actor:seat_1 → desk → keyboard → monitor.
+    #  monitor.png(elevated 가림 레이어)는 tools/repair_desk_top.py 가 desk.png 에서 분리해 만든다.
     KB_MOUNT_PX = {
-        "desk-ai-1": (46, 43), "desk-ai-2": (46, 43), "desk-ai-3": (46, 43),
-        "desk-ai-4": (46, 43), "desk-ai-5": (46, 43), "desk-ai-6": (46, 43),
-        "desk-ceo-1": (104, 46), "desk-ceo-2": (100, 48),
+        "desk-ai-1": (54, 31), "desk-ai-2": (54, 31), "desk-ai-3": (54, 30),
+        "desk-ai-4": (52, 30), "desk-ai-5": (53, 35), "desk-ai-6": (55, 32),
+        "desk-ceo-1": (79, 43), "desk-ceo-2": (90, 43),
     }
     for d in defs:
         did = d["id"]
         if did not in KB_MOUNT_PX:
             continue
         v = d["variants"]["SW"]
-        v["parts"] = [p for p in v["parts"] if p["id"] != "keyboard"]
+        v["parts"] = [p for p in v["parts"] if p["id"] not in ("keyboard", "monitor")]
         parts = {p["id"]: p for p in v["parts"]}
         desk = parts["desk"]
         inst = next(i for i in instances if i["defId"] == did)
         aS = to_screen(inst["x"] + desk["local"]["x"], inst["y"] + desk["local"]["y"])
         drect = (aS[0] - desk["anchorPx"]["x"], aS[1] - desk["anchorPx"]["y"])
         mx, my = KB_MOUNT_PX[did]
-        kx, ky = tile_of_final_px(drect[0] + mx + 16, drect[1] + my + 9)
+        kx, ky = tile_of_final_px(drect[0] + mx, drect[1] + my)
         local = {"x": round(kx - inst["x"], 4), "y": round(ky - inst["y"], 4), "z": 0}
+        # bounds 는 depth-DAG 교차 그룹 AABB 판정 전용 — 책상과 같은 상자(사이클 방지, 2026-12-21)
         kb = {
             "id": "keyboard", "src": "assets/v9/furniture/keyboard-sw.png",
             "size": {"w": 32, "h": 20}, "anchorPx": {"x": 16, "y": 9}, "local": local,
             "role": "keyboard", "localOrder": (desk.get("localOrder", 30) + 1),
-            "bounds": {"minX": round(kx - inst["x"] - 0.35, 2), "maxX": round(kx - inst["x"] + 0.35, 2),
-                       "minY": round(ky - inst["y"] - 0.25, 2), "maxY": round(ky - inst["y"] + 0.25, 2),
-                       "minZ": 0.0, "maxZ": 1.35},
-            "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음(배우 앞) 레이어.",
+            "bounds": dict(desk["bounds"]),
+            "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음·monitor 앞 레이어 — 모니터 뒤로 일부 가려진다.",
+        }
+        mon = {
+            "id": "monitor", "src": f"assets/v9/furniture/{did}/monitor.png",
+            "size": dict(desk["size"]), "anchorPx": dict(desk["anchorPx"]), "local": dict(desk["local"]),
+            "role": "monitor", "localOrder": (desk.get("localOrder", 30) + 3),
+            "bounds": dict(desk["bounds"]),
+            "note": "모니터 픽셀(desk.png 에서 분리한 가림 레이어). keyboard 다음 — 키보드가 모니터 뒤로 들어가 보인다.",
         }
         v["parts"].append(kb)
-        v["order"] = ["chair-back", "chair-seat", "actor:seat_1", "desk", "keyboard"]
+        v["parts"].append(mon)
+        v["order"] = ["chair-back", "chair-seat", "actor:seat_1", "desk", "keyboard", "monitor"]
         v["keyboardMountPx"] = [mx, my]
 
     # ---------------- collab table (6 seats)
@@ -1101,6 +1120,14 @@ def main():
         json.dump(map_doc, f, ensure_ascii=False, indent=1)
     with open(os.path.join(V91, "furniture-catalog.json"), "w", encoding="utf-8") as f:
         json.dump(catalog, f, ensure_ascii=False, indent=1)
+
+    # (2026-12-21) chair_poly 로 잘려 나간 책상 상판 뒤쪽을 복원하고 모니터 픽셀을 monitor.png 로 분리한다.
+    #  → desk 가 착석 배우의 하체·발을 가리고, keyboard 는 monitor 뒤로 들어가 가려진다.
+    try:
+        import repair_desk_top as _repair
+        _repair.main()
+    except Exception as _e:  # pragma: no cover
+        print("WARN repair_desk_top:", _e)
 
     # actors.json: 스케일 조정(새 배경 가구 크기에 맞춤 — 18x18 0.34 × S·K_OLD = 0.39)
     ap = os.path.join(V91, "actors.json")

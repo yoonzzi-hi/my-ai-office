@@ -4,7 +4,7 @@
 사용자 피드백: "속도 괜찮는디 의자 팔걸이가 케릭터 위로 표시돼 그부분만 체크해줘"
 
 검증 항목
-  정적  : data/v9/furniture-catalog.json catalogVersion v9-catalog-010 ·
+  정적  : data/v9/furniture-catalog.json catalogVersion v9-catalog-011 ·
           책상 8종(AI 6 + 대표실 2) order = chair-back → chair-seat → actor:seat_1 → desk → keyboard ·
           collab-table order = chairs-far → 원거리 3인 → table → chairs-near → 근거리 3인 ·
           의자 파츠 coversSlots(스툴·벤치 포함) · engine/renderer.js normalizeSeatGroupOrder ·
@@ -43,7 +43,7 @@ ALL8 = ["boss", "wife", "pickle", "gpt", "gemini", "claude", "grok", "muse"]
 MEET6 = ["pickle", "gpt", "gemini", "claude", "grok", "muse"]
 DESK_DEFS = ["desk-ai-1", "desk-ai-2", "desk-ai-3", "desk-ai-4", "desk-ai-5", "desk-ai-6",
              "desk-ceo-1", "desk-ceo-2"]
-DESK_ORDER = ["chair-back", "chair-seat", "actor:seat_1", "desk", "keyboard"]
+DESK_ORDER = ["chair-back", "chair-seat", "actor:seat_1", "desk", "keyboard", "monitor"]
 COLLAB_ORDER = ["chairs-far", "actor:seat_tl", "actor:seat_tr", "actor:seat_l", "table",
                 "chairs-near", "actor:seat_r", "actor:seat_bl", "actor:seat_br"]
 EXTRA_SEATS = [["gemini", "pantry_stool_1:seat_1"], ["claude", "pantry_stool_2:seat_1"],
@@ -295,7 +295,7 @@ def summarize(res, mode):
     checks = {}
     st = res.get("static") or {}
     if mode == "local":
-        checks["static_catalog006"] = st.get("catalogVersion") == "v9-catalog-010"
+        checks["static_catalog006"] = st.get("catalogVersion") == "v9-catalog-011"
         checks["static_deskOrder"] = st.get("deskOrderOK") is True
         checks["static_deskCovers"] = st.get("deskCoversOK") is True
         checks["static_collabOrder"] = st.get("collabOrderOK") is True
@@ -304,12 +304,12 @@ def summarize(res, mode):
         checks["static_catalogRule"] = st.get("catalogRuleOK") is True
         checks["static_rendererRule"] = st.get("rendererRule") is True
         checks["static_officeChairCover"] = st.get("officeChairCover") is True
-        checks["static_swBuildMatchesManifest"] = st.get("sw", {}).get("match") is True and st.get("sw", {}).get("files") == 119
+        checks["static_swBuildMatchesManifest"] = st.get("sw", {}).get("match") is True and st.get("sw", {}).get("files") == 127
     for label in ("desktop", "mobile"):
         r = res[label]
         pre = f"{label}_"
         inf = r.get("info", {})
-        checks[pre + "catalog006"] = inf.get("catalogVersion") == "v9-catalog-010" and inf.get("validationOK") is True
+        checks[pre + "catalog006"] = inf.get("catalogVersion") == "v9-catalog-011" and inf.get("validationOK") is True
 
         def seat_group_ok(d):
             return (len(d) > 0 and all(v.get("pass") and v.get("pose") == "sit" and v.get("chairCoverPx") == 0
@@ -332,7 +332,8 @@ def summarize(res, mode):
         op = r.get("orderPickle") or {}
         idx = op.get("idx") or {}
         checks[pre + "deskRenderOrder"] = (idx.get("ai_desk_1:chair-back", 99) < idx.get("ai_desk_1:chair-seat", 99)
-                                           < idx.get("actor:pickle", -1) < idx.get("ai_desk_1:desk", -1) < idx.get("ai_desk_1:keyboard", -1))
+                                           < idx.get("actor:pickle", -1) < idx.get("ai_desk_1:desk", -1) < idx.get("ai_desk_1:keyboard", -1)
+                                           < idx.get("ai_desk_1:monitor", -1))
         oc = r.get("orderCollab") or {}
         cidx = oc.get("idx") or {}
         far = [cidx.get("actor:" + a, -1) for a in ("pickle", "gpt", "gemini")]
@@ -351,7 +352,7 @@ def summarize(res, mode):
             sv = r.get("served", {})
             checks[pre + "liveBuild"] = sv.get("build") == sv.get("manifestBuild") == res["http"]["manifestBuild"] \
                 and sv.get("manifestFiles") == res["http"]["manifestFiles"]
-            checks[pre + "liveCatalog006"] = sv.get("catalogVersion") == "v9-catalog-010" == res["http"]["catalogVersion"]
+            checks[pre + "liveCatalog006"] = sv.get("catalogVersion") == "v9-catalog-011" == res["http"]["catalogVersion"]
             checks[pre + "liveOrders"] = sv.get("deskOrder") == DESK_ORDER and sv.get("collabOrder") == COLLAB_ORDER \
                 and sv.get("deskCovers") == [["seat_1"], ["seat_1"]]
             checks[pre + "liveCode"] = sv.get("rendererRule") is True and sv.get("officeChairCover") is True \
