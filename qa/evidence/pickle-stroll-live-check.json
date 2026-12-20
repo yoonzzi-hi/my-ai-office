@@ -1,16 +1,16 @@
 {
  "mode": "live",
- "build": "747763288f",
- "ts": "2026-12-20 11:23:37",
+ "build": "8146608114",
+ "ts": "2026-12-20 11:43:26",
  "http": {
-  "manifestBuild": "747763288f",
+  "manifestBuild": "8146608114",
   "manifestFiles": 97,
-  "swBuild": "747763288f",
+  "swBuild": "8146608114",
   "buildMatch": true,
-  "actorsVersion": "v9-actors-006",
+  "actorsVersion": "v9-actors-007",
   "pickleSitAnchor": [
    128,
-   162
+   150
   ]
  },
  "desktop": {
@@ -21,10 +21,10 @@
    "height": 1000
   },
   "dpr": 1,
-  "autoSteps": 290,
+  "autoSteps": 291,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-006",
+   "actorsVersion": "v9-actors-007",
    "anchors": {
     "boss": [
      128,
@@ -36,7 +36,7 @@
     ],
     "pickle": [
      128,
-     162
+     150
     ],
     "gpt": [
      128,
@@ -100,7 +100,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 11.7
+    "sitSinkPx": 16.38
    },
    "gpt": {
     "pass": true,
@@ -159,13 +159,13 @@
    }
   },
   "served": {
-   "build": "747763288f",
-   "manifestBuild": "747763288f",
+   "build": "8146608114",
+   "manifestBuild": "8146608114",
    "manifestFiles": 97,
-   "actorsVersion": "v9-actors-006",
+   "actorsVersion": "v9-actors-007",
    "pickleSitAnchor": [
     128,
-    162
+    150
    ],
    "fetches": {
     "assets/v9/actors/pickle/sit.png": {
@@ -194,7 +194,7 @@
     }
    },
    "cacheKeys": [
-    "my-ai-office-pwa-v9-747763288f"
+    "my-ai-office-pwa-v9-8146608114"
    ]
   },
   "sheetOpen": true,
@@ -214,19 +214,19 @@
    "src": "assets/v9/actors/pickle/walk_nw.png",
    "frame": 1,
    "screen": {
-    "x": 722.9756338974447,
-    "y": 256.12107984900626,
+    "x": 722.980974336977,
+    "y": 256.1231566866022,
     "w": 53.82,
     "h": 79.56
    },
    "drawRect": {
-    "x": 699.9656338974447,
-    "y": 239.74107984900624,
+    "x": 699.9709743369771,
+    "y": 239.7431566866022,
     "w": 99.84,
     "h": 99.84
    },
    "info": {
-    "actorsVersion": "v9-actors-006",
+    "actorsVersion": "v9-actors-007",
     "anchors": {
      "boss": [
       128,
@@ -238,7 +238,7 @@
      ],
      "pickle": [
       128,
-      162
+      150
      ],
      "gpt": [
       128,
@@ -267,7 +267,7 @@
     "frozen": false,
     "tour": {
      "actorId": "pickle",
-     "at": 5.649807333333319
+     "at": 5.649999999999985
     },
     "roamNextAt": 31.65,
     "clock": 5.83,
@@ -276,10 +276,10 @@
   },
   "tour": {
    "facings": {
-    "NW": 56,
-    "NE": 68,
-    "SE": 58,
-    "SW": 49
+    "NW": 58,
+    "NE": 66,
+    "SE": 60,
+    "SW": 48
    },
    "srcs": {
     "NW": "assets/v9/actors/pickle/walk_nw.png",
@@ -289,28 +289,28 @@
    },
    "framesByFacing": {
     "NW": {
-     "1": 15,
-     "2": 14,
-     "3": 14,
-     "0": 13
+     "1": 16,
+     "2": 13,
+     "3": 15,
+     "0": 14
     },
     "NE": {
      "1": 20,
-     "2": 14,
-     "3": 19,
-     "0": 15
+     "2": 15,
+     "3": 17,
+     "0": 14
     },
     "SE": {
-     "2": 15,
-     "3": 15,
-     "0": 14,
+     "2": 14,
+     "3": 16,
+     "0": 16,
      "1": 14
     },
     "SW": {
-     "0": 12,
-     "1": 15,
-     "2": 9,
-     "3": 13
+     "0": 13,
+     "1": 13,
+     "2": 10,
+     "3": 12
     }
    },
    "mismatches": [],
@@ -330,88 +330,88 @@
      "y": 2.641
     },
     {
-     "sec": 1.17,
+     "sec": 1.18,
      "facing": "SE",
      "src": "assets/v9/actors/pickle/walk_se.png",
-     "x": 6.365,
+     "x": 6.403,
      "y": 1.25
     },
     {
-     "sec": 3.8,
+     "sec": 3.81,
      "facing": "SW",
      "src": "assets/v9/actors/pickle/walk_sw.png",
      "x": 11.25,
-     "y": 1.403
+     "y": 1.442
     },
     {
-     "sec": 4.26,
+     "sec": 4.28,
      "facing": "NE",
      "src": "assets/v9/actors/pickle/walk_ne.png",
      "x": 11.25,
-     "y": 2.058
+     "y": 2.02
     },
     {
-     "sec": 4.73,
+     "sec": 4.66,
      "facing": "NW",
      "src": "assets/v9/actors/pickle/walk_nw.png",
-     "x": 11.02,
+     "x": 11.173,
      "y": 1.25
     },
     {
-     "sec": 6.81,
+     "sec": 6.84,
      "facing": "SW",
      "src": "assets/v9/actors/pickle/walk_sw.png",
      "x": 6.617,
      "y": 2.15
     },
     {
-     "sec": 10.93,
+     "sec": 10.92,
      "facing": "SE",
      "src": "assets/v9/actors/pickle/walk_se.png",
-     "x": 7.416,
-     "y": 11.345
+     "x": 7.35,
+     "y": 11.307
     },
     {
-     "sec": 14.78,
+     "sec": 14.85,
      "facing": "NE",
      "src": "assets/v9/actors/pickle/walk_ne.png",
-     "x": 13.767,
-     "y": 13.216
+     "x": 13.836,
+     "y": 13.079
     },
     {
-     "sec": 15.85,
+     "sec": 15.83,
      "facing": "SE",
      "src": "assets/v9/actors/pickle/walk_se.png",
-     "x": 14.98,
+     "x": 14.942,
      "y": 11.25
     },
     {
-     "sec": 16.89,
+     "sec": 16.85,
      "facing": "NW",
      "src": "assets/v9/actors/pickle/walk_nw.png",
-     "x": 15.602,
-     "y": 11.292
+     "x": 15.676,
+     "y": 11.271
     },
     {
-     "sec": 18.86,
+     "sec": 18.93,
      "facing": "SW",
      "src": "assets/v9/actors/pickle/walk_sw.png",
-     "x": 11.233,
-     "y": 12.284
+     "x": 11.164,
+     "y": 12.421
     },
     {
-     "sec": 19.44,
+     "sec": 19.41,
      "facing": "NW",
      "src": "assets/v9/actors/pickle/walk_nw.png",
-     "x": 10.572,
-     "y": 13.179
+     "x": 10.608,
+     "y": 13.193
     },
     {
-     "sec": 21.03,
+     "sec": 21.01,
      "facing": "NE",
      "src": "assets/v9/actors/pickle/walk_ne.png",
-     "x": 8.13,
-     "y": 12.1
+     "x": 8.178,
+     "y": 12.16
     },
     {
      "sec": 26.06,
@@ -421,7 +421,7 @@
      "y": 2.75
     }
    ],
-   "samples": 231,
+   "samples": 232,
    "seconds": 26.53
   },
   "afterTour": {
@@ -436,13 +436,13 @@
    "frame": 0,
    "screen": {
     "x": 737.0600000000001,
-    "y": 255.48982433311642,
+    "y": 260.1698243331164,
     "w": 45.24,
     "h": 64.74000000000001
    },
    "drawRect": {
     "x": 709.7600000000001,
-    "y": 245.34982433311643,
+    "y": 250.02982433311644,
     "w": 99.84,
     "h": 99.84
    },
@@ -455,7 +455,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 11.7
+    "sitSinkPx": 16.38
    }
   },
   "roam": {
@@ -466,7 +466,7 @@
      "ev": "start"
     },
     {
-     "t": 17.93,
+     "t": 17.97,
      "id": "boss",
      "ev": "end",
      "mode": "settling"
@@ -476,27 +476,27 @@
    "stateWalking": {
     "mode": "strolling",
     "facing": "SW",
-    "x": 0.367,
-    "y": 5.01,
+    "x": 0.37,
+    "y": 5.048,
     "seatId": "ceo_desk_1:seat_1",
     "phase": "out",
     "poseId": "walk",
     "src": "assets/v9/actors/boss/walk.png",
     "frame": 0,
     "screen": {
-     "x": 421.029470820218,
-     "y": 182.02887381701828,
+     "x": 419.89168709205245,
+     "y": 182.67903594739857,
      "w": 60.84,
      "h": 78.39
     },
     "drawRect": {
-     "x": 401.529470820218,
-     "y": 165.25887381701827,
+     "x": 400.39168709205245,
+     "y": 165.90903594739856,
      "w": 99.84,
      "h": 99.84
     }
    },
-   "seconds": 17.93
+   "seconds": 17.97
   },
   "shots": [
    "qa/evidence/pickle-stroll-live-desktop-pickle-sit.png",
@@ -560,7 +560,7 @@
   "roamSim": {
    "events": [
     {
-     "t": 10,
+     "t": 8.7,
      "id": "pickle",
      "ev": "start",
      "stop": [
@@ -571,7 +571,7 @@
      ]
     },
     {
-     "t": 23.6,
+     "t": 26.8,
      "id": "gpt",
      "ev": "start",
      "stop": [
@@ -582,19 +582,19 @@
      ]
     },
     {
-     "t": 30.6,
+     "t": 29.3,
      "id": "pickle",
      "ev": "end",
      "mode": "settling"
     },
     {
-     "t": 35,
+     "t": 38.2,
      "id": "gpt",
      "ev": "end",
      "mode": "settling"
     },
     {
-     "t": 41.1,
+     "t": 42.5,
      "id": "gemini",
      "ev": "start",
      "stop": [
@@ -605,7 +605,7 @@
      ]
     },
     {
-     "t": 55.1,
+     "t": 58.1,
      "id": "claude",
      "ev": "start",
      "stop": [
@@ -616,13 +616,13 @@
      ]
     },
     {
-     "t": 59.5,
+     "t": 60.9,
      "id": "gemini",
      "ev": "end",
      "mode": "settling"
     },
     {
-     "t": 68.6,
+     "t": 71.3,
      "id": "grok",
      "ev": "start",
      "stop": [
@@ -633,7 +633,7 @@
      ]
     },
     {
-     "t": 70.8,
+     "t": 73.8,
      "id": "claude",
      "ev": "end",
      "mode": "settling"
@@ -641,9 +641,9 @@
    ],
    "starts": 5,
    "gaps": [
-    17.5,
-    14,
-    13.5
+    15.7,
+    15.6,
+    13.2
    ],
    "uniqueActors": [
     "pickle",
@@ -669,10 +669,10 @@
    "height": 844
   },
   "dpr": 2,
-  "autoSteps": 291,
+  "autoSteps": 292,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-006",
+   "actorsVersion": "v9-actors-007",
    "anchors": {
     "boss": [
      128,
@@ -684,7 +684,7 @@
     ],
     "pickle": [
      128,
-     162
+     150
     ],
     "gpt": [
      128,
@@ -748,7 +748,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 11.7
+    "sitSinkPx": 16.38
    },
    "gpt": {
     "pass": true,
@@ -807,13 +807,13 @@
    }
   },
   "served": {
-   "build": "747763288f",
-   "manifestBuild": "747763288f",
+   "build": "8146608114",
+   "manifestBuild": "8146608114",
    "manifestFiles": 97,
-   "actorsVersion": "v9-actors-006",
+   "actorsVersion": "v9-actors-007",
    "pickleSitAnchor": [
     128,
-    162
+    150
    ],
    "fetches": {
     "assets/v9/actors/pickle/sit.png": {
@@ -842,7 +842,7 @@
     }
    },
    "cacheKeys": [
-    "my-ai-office-pwa-v9-747763288f"
+    "my-ai-office-pwa-v9-8146608114"
    ]
   },
   "sheetOpen": true,
@@ -874,7 +874,7 @@
     "h": 99.84
    },
    "info": {
-    "actorsVersion": "v9-actors-006",
+    "actorsVersion": "v9-actors-007",
     "anchors": {
      "boss": [
       128,
@@ -886,7 +886,7 @@
      ],
      "pickle": [
       128,
-      162
+      150
      ],
      "gpt": [
       128,
@@ -915,19 +915,19 @@
     "frozen": false,
     "tour": {
      "actorId": "pickle",
-     "at": 5.650099999999987
+     "at": 5.733366666666651
     },
-    "roamNextAt": 31.65,
-    "clock": 5.83,
+    "roamNextAt": 31.73,
+    "clock": 5.92,
     "sheetHidden": "true"
    }
   },
   "tour": {
    "facings": {
-    "NW": 59,
-    "NE": 68,
-    "SE": 57,
-    "SW": 48
+    "NW": 57,
+    "NE": 67,
+    "SE": 62,
+    "SW": 47
    },
    "srcs": {
     "NW": "assets/v9/actors/pickle/walk_nw.png",
@@ -937,26 +937,26 @@
    },
    "framesByFacing": {
     "NW": {
-     "1": 17,
+     "1": 15,
      "2": 14,
-     "3": 15,
-     "0": 13
-    },
-    "NE": {
-     "1": 20,
-     "2": 16,
-     "3": 18,
+     "3": 14,
      "0": 14
     },
+    "NE": {
+     "1": 21,
+     "2": 14,
+     "3": 17,
+     "0": 15
+    },
     "SE": {
-     "3": 14,
-     "0": 14,
-     "1": 15,
+     "3": 18,
+     "0": 13,
+     "1": 17,
      "2": 14
     },
     "SW": {
-     "0": 15,
-     "1": 11,
+     "0": 13,
+     "1": 12,
      "2": 10,
      "3": 12
     }
@@ -974,103 +974,103 @@
      "sec": 0.47,
      "facing": "NE",
      "src": "assets/v9/actors/pickle/walk_ne.png",
-     "x": 6.702,
-     "y": 2.605
+     "x": 6.714,
+     "y": 2.641
     },
     {
-     "sec": 1.24,
+     "sec": 1.25,
      "facing": "SE",
      "src": "assets/v9/actors/pickle/walk_se.png",
-     "x": 6.48,
+     "x": 6.441,
      "y": 1.25
     },
     {
-     "sec": 3.77,
+     "sec": 3.86,
      "facing": "SW",
      "src": "assets/v9/actors/pickle/walk_sw.png",
      "x": 11.25,
-     "y": 1.288
+     "y": 1.48
     },
     {
      "sec": 4.23,
      "facing": "NE",
      "src": "assets/v9/actors/pickle/walk_ne.png",
      "x": 11.25,
-     "y": 2.173
+     "y": 2.212
     },
     {
      "sec": 4.7,
      "facing": "NW",
      "src": "assets/v9/actors/pickle/walk_nw.png",
-     "x": 11.135,
+     "x": 11.173,
      "y": 1.25
     },
     {
-     "sec": 6.85,
+     "sec": 6.88,
      "facing": "SW",
      "src": "assets/v9/actors/pickle/walk_sw.png",
-     "x": 6.604,
-     "y": 2.187
+     "x": 6.592,
+     "y": 2.223
     },
     {
-     "sec": 10.99,
+     "sec": 10.96,
      "facing": "SE",
      "src": "assets/v9/actors/pickle/walk_se.png",
-     "x": 7.416,
-     "y": 11.345
+     "x": 7.317,
+     "y": 11.288
     },
     {
-     "sec": 14.83,
+     "sec": 14.89,
      "facing": "NE",
      "src": "assets/v9/actors/pickle/walk_ne.png",
-     "x": 13.767,
-     "y": 13.216
+     "x": 13.801,
+     "y": 13.147
     },
     {
-     "sec": 15.87,
+     "sec": 15.85,
      "facing": "SE",
      "src": "assets/v9/actors/pickle/walk_se.png",
-     "x": 14.942,
+     "x": 14.827,
      "y": 11.25
     },
     {
-     "sec": 16.9,
+     "sec": 16.97,
      "facing": "NW",
      "src": "assets/v9/actors/pickle/walk_nw.png",
-     "x": 15.676,
-     "y": 11.271
+     "x": 15.566,
+     "y": 11.303
     },
     {
-     "sec": 18.97,
+     "sec": 18.94,
      "facing": "SW",
      "src": "assets/v9/actors/pickle/walk_sw.png",
-     "x": 11.181,
-     "y": 12.387
+     "x": 11.233,
+     "y": 12.284
     },
     {
-     "sec": 19.44,
+     "sec": 19.51,
      "facing": "NW",
      "src": "assets/v9/actors/pickle/walk_nw.png",
-     "x": 10.643,
-     "y": 13.207
+     "x": 10.536,
+     "y": 13.165
     },
     {
-     "sec": 21.03,
+     "sec": 21.09,
      "facing": "NE",
      "src": "assets/v9/actors/pickle/walk_ne.png",
-     "x": 8.202,
-     "y": 12.19
+     "x": 8.13,
+     "y": 12.1
     },
     {
-     "sec": 26.16,
+     "sec": 26.13,
      "facing": "SE",
      "src": "assets/v9/actors/pickle/walk_se.png",
-     "x": 6.442,
+     "x": 6.327,
      "y": 2.75
     }
    ],
-   "samples": 232,
-   "seconds": 26.53
+   "samples": 233,
+   "seconds": 26.6
   },
   "afterTour": {
    "mode": "seated",
@@ -1084,13 +1084,13 @@
    "frame": 0,
    "screen": {
     "x": 737.0600000000001,
-    "y": 255.48982433311642,
+    "y": 260.1698243331164,
     "w": 45.24,
     "h": 64.74000000000001
    },
    "drawRect": {
     "x": 709.7600000000001,
-    "y": 245.34982433311643,
+    "y": 250.02982433311644,
     "w": 99.84,
     "h": 99.84
    },
@@ -1103,7 +1103,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 11.7
+    "sitSinkPx": 16.38
    }
   },
   "roam": {
@@ -1114,37 +1114,37 @@
      "ev": "start"
     },
     {
-     "t": 18.1,
+     "t": 18.02,
      "id": "boss",
      "ev": "end",
-     "mode": "seated"
+     "mode": "settling"
     }
    ],
    "shot": "qa/evidence/pickle-stroll-live-mobile-roam-walk.png",
    "stateWalking": {
     "mode": "strolling",
     "facing": "SW",
-    "x": 0.383,
-    "y": 5.239,
+    "x": 0.375,
+    "y": 5.124,
     "seatId": "ceo_desk_1:seat_1",
     "phase": "out",
     "poseId": "walk",
     "src": "assets/v9/actors/boss/walk.png",
     "frame": 0,
     "screen": {
-     "x": 414.18906021353683,
-     "y": 185.9376798779789,
+     "x": 417.6024113980329,
+     "y": 183.98719348683835,
      "w": 60.84,
      "h": 78.39
     },
     "drawRect": {
-     "x": 394.68906021353683,
-     "y": 169.16767987797888,
+     "x": 398.1024113980329,
+     "y": 167.21719348683834,
      "w": 99.84,
      "h": 99.84
     }
    },
-   "seconds": 18.1
+   "seconds": 18.02
   },
   "shots": [
    "qa/evidence/pickle-stroll-live-mobile-pickle-sit.png",
@@ -1208,24 +1208,7 @@
   "roamSim": {
    "events": [
     {
-     "t": 9.1,
-     "id": "wife",
-     "ev": "start",
-     "stop": [
-      [
-       6.75,
-       12.75
-      ]
-     ]
-    },
-    {
-     "t": 22.5,
-     "id": "wife",
-     "ev": "end",
-     "mode": "settling"
-    },
-    {
-     "t": 24.2,
+     "t": 9.9,
      "id": "pickle",
      "ev": "start",
      "stop": [
@@ -1236,8 +1219,31 @@
      ]
     },
     {
-     "t": 42.7,
+     "t": 23.1,
      "id": "gpt",
+     "ev": "start",
+     "stop": [
+      [
+       6.25,
+       6.25
+      ]
+     ]
+    },
+    {
+     "t": 30.5,
+     "id": "pickle",
+     "ev": "end",
+     "mode": "settling"
+    },
+    {
+     "t": 34.5,
+     "id": "gpt",
+     "ev": "end",
+     "mode": "settling"
+    },
+    {
+     "t": 37.7,
+     "id": "gemini",
      "ev": "start",
      "stop": [
       [
@@ -1247,14 +1253,8 @@
      ]
     },
     {
-     "t": 44.8,
-     "id": "pickle",
-     "ev": "end",
-     "mode": "settling"
-    },
-    {
-     "t": 58.8,
-     "id": "gemini",
+     "t": 55.3,
+     "id": "claude",
      "ev": "start",
      "stop": [
       [
@@ -1264,14 +1264,14 @@
      ]
     },
     {
-     "t": 59.4,
-     "id": "gpt",
+     "t": 56.1,
+     "id": "gemini",
      "ev": "end",
      "mode": "settling"
     },
     {
-     "t": 75.3,
-     "id": "claude",
+     "t": 68.9,
+     "id": "grok",
      "ev": "start",
      "stop": [
       [
@@ -1279,20 +1279,26 @@
        12.75
       ]
      ]
+    },
+    {
+     "t": 70.9,
+     "id": "claude",
+     "ev": "end",
+     "mode": "settling"
     }
    ],
    "starts": 5,
    "gaps": [
-    18.5,
-    16.1,
-    16.5
+    14.6,
+    17.6,
+    13.6
    ],
    "uniqueActors": [
-    "wife",
     "pickle",
     "gpt",
     "gemini",
-    "claude"
+    "claude",
+    "grok"
    ]
   },
   "errorCountFinal": {
@@ -1306,9 +1312,9 @@
  "checks": {
   "desktop_seated8": true,
   "desktop_pickleSeatPass": true,
-  "desktop_pickleSink11_7": true,
+  "desktop_pickleSink16_4": true,
   "desktop_all8SeatPass": true,
-  "desktop_actorsVersion006": true,
+  "desktop_actorsVersion007": true,
   "desktop_buttonVisible": true,
   "desktop_clickStartsTour": true,
   "desktop_tour4directions": true,
@@ -1321,14 +1327,14 @@
   "desktop_orderRecall": true,
   "desktop_errors0": true,
   "desktop_liveBuild": true,
-  "desktop_liveActors006": true,
+  "desktop_liveActors007": true,
   "desktop_liveAssets": true,
   "desktop_swCache": true,
   "mobile_seated8": true,
   "mobile_pickleSeatPass": true,
-  "mobile_pickleSink11_7": true,
+  "mobile_pickleSink16_4": true,
   "mobile_all8SeatPass": true,
-  "mobile_actorsVersion006": true,
+  "mobile_actorsVersion007": true,
   "mobile_buttonVisible": true,
   "mobile_clickStartsTour": true,
   "mobile_tour4directions": true,
@@ -1341,7 +1347,7 @@
   "mobile_orderRecall": true,
   "mobile_errors0": true,
   "mobile_liveBuild": true,
-  "mobile_liveActors006": true,
+  "mobile_liveActors007": true,
   "mobile_liveAssets": true,
   "mobile_swCache": true
  },
