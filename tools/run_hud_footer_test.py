@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""MY AI OFFICE v9.0 — 피클 sit anchor [128,150] + 이름·상태 표시창 하단 이동 검증 (2026-12-20).
+"""MY AI OFFICE v9.0 — 피클 sit anchor [128,130] + 이름·상태 표시창 하단 이동 검증 (2026-12-20).
 
 검증 항목
-  정적  : data/v9/actors.json actorsVersion v9-actors-007 · pickle sit anchor [128,150] ·
+  정적  : data/v9/actors.json actorsVersion v9-actors-008 · pickle sit anchor [128,130] ·
           나머지 7명 sit anchor [128,190] 불변 · sw.js BUILD == cache-manifest build · 프리캐시 97 files ·
           renderer.js 하단 HUD(HUD_FOOT_GAP/HUD_FOOT_OFFSETS/groundScreenY) 포함
-  좌석  : 피클 착석 — seatChecks pass · floating 0 · sitSinkPx 16.38 · footExposure 0 · orderOK · 8인 모두 pass
+  좌석  : 피클 착석 — seatChecks pass · floating 0 · sitSinkPx 24.18 · footExposure 0 · orderOK · 8인 모두 pass
   하단  : 8인 착석 시 이름·상태 표시창이 모두 발끝/좌석 바닥선 아래(below) · 서로 겹침 0 · 캔버스 밖 0 ·
           캐릭터 화면 실루엣(뒤쪽·앞쪽 캐릭터 얼굴/몸통) 가림 0 · 피클·GPT 는 가로로 밀려 빈 자리에 놓임
   말풍선: 머리 위(headAnchor)에 그대로 표시 · 이름표와 겹침 0 · 이름표 위치 불변 · 캔버스 밖 0
@@ -297,7 +297,7 @@ def static_checks():
     st["actorsVersion"] = a.get("actorsVersion")
     anchors = {x["id"]: x["poses"]["sit"]["SW"]["anchor"] for x in a["actors"]}
     st["anchors"] = anchors
-    st["pickleAnchor"] = anchors["pickle"] == [128, 150]
+    st["pickleAnchor"] = anchors["pickle"] == [128, 130]
     st["othersAnchor190"] = all(anchors[i] == [128, 190] for i in OTHER_ACTORS)
     pk = next(x for x in a["actors"] if x["id"] == "pickle")
     st["pickleHeadAnchor"] = pk["poses"]["sit"]["SW"]["headAnchor"]
@@ -320,9 +320,9 @@ def summarize(res, mode):
     checks = {}
     st = res.get("static") or {}
     if mode == "local":
-        checks["static_pickleAnchor150"] = st.get("pickleAnchor") is True
+        checks["static_pickleAnchor130"] = st.get("pickleAnchor") is True
         checks["static_othersAnchor190"] = st.get("othersAnchor190") is True
-        checks["static_actorsVersion007"] = st.get("actorsVersion") == "v9-actors-007"
+        checks["static_actorsVersion008"] = st.get("actorsVersion") == "v9-actors-008"
         checks["static_swBuildMatchesManifest"] = st.get("sw", {}).get("match") is True and st.get("sw", {}).get("hasPickle") is True \
             and st.get("sw", {}).get("files") == 97
         checks["static_rendererFooterHud"] = all(st.get("renderer", {}).values())
@@ -334,9 +334,9 @@ def summarize(res, mode):
         pk = sc.get("pickle", {})
         checks[pre + "pickleSeatPass"] = bool(pk.get("pass")) and pk.get("pose") == "sit" and pk.get("seatId") == "ai_desk_1:seat_1" \
             and pk.get("floatingPx", 9) <= 2.0 and pk.get("footExposurePx") == 0 and pk.get("orderOK") is True
-        checks[pre + "pickleSink16_4"] = abs(float(pk.get("sitSinkPx", 0)) - 16.38) <= 0.3
+        checks[pre + "pickleSink24_2"] = abs(float(pk.get("sitSinkPx", 0)) - 24.18) <= 0.3
         checks[pre + "all8SeatPass"] = all(v.get("pass") for v in sc.values()) and len(sc) == 8
-        checks[pre + "actorsVersion007"] = r.get("info", {}).get("actorsVersion") == "v9-actors-007"
+        checks[pre + "actorsVersion008"] = r.get("info", {}).get("actorsVersion") == "v9-actors-008"
 
         hs = r.get("hudSeated", {})
         checks[pre + "hudSeatedBelow"] = hs.get("allBelow") is True and len(hs.get("footers", [])) == 8
@@ -382,7 +382,7 @@ def summarize(res, mode):
             sv = r.get("served", {})
             checks[pre + "liveBuild"] = sv.get("build") == sv.get("manifestBuild") == res["http"]["manifestBuild"] \
                 and sv.get("manifestFiles") == res["http"]["manifestFiles"]
-            checks[pre + "liveActors007"] = sv.get("actorsVersion") == "v9-actors-007" and sv.get("pickleSitAnchor") == [128, 150] \
+            checks[pre + "liveActors008"] = sv.get("actorsVersion") == "v9-actors-008" and sv.get("pickleSitAnchor") == [128, 130] \
                 and sv.get("rendererFooterHud") is True
             checks[pre + "liveAssets"] = all(v.get("status") == 200 and v.get("bytes", 0) > 10000 for v in sv.get("fetches", {}).values())
             checks[pre + "swCache"] = f"my-ai-office-pwa-v9-{sv.get('manifestBuild')}" in sv.get("cacheKeys", [])

@@ -567,7 +567,7 @@ def summarize(res, mode):
         r = res[label]
         poses = r["poses"]
         checks[f"{label}_boot"] = (r["boot"]["err"] is None and r["boot"]["validation"]["ok"]
-                                   and r["boot"]["actorsVersion"] == "v9-actors-007")
+                                   and r["boot"]["actorsVersion"] == "v9-actors-008")
         checks[f"{label}_images"] = all(v and v["complete"] for v in poses["images"].values()) and \
             poses["images"]["assets/v9/actors/pickle/idle.png"]["w"] == 256 and \
             poses["images"]["assets/v9/actors/pickle/sit.png"]["w"] == 256 and \
