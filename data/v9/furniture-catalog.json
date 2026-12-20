@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "v9-catalog-007",
+ "catalogVersion": "v9-catalog-008",
  "defs": [
   {
    "id": "desk-ai-1",
@@ -1573,7 +1573,7 @@
         "x": 0,
         "y": 0
        },
-       "seatHeightPx": 23.398828887443074,
+       "seatHeightPx": 30.418829,
        "pxOffset": {
         "x": 0,
         "y": 0
@@ -1655,7 +1655,7 @@
         "x": 0,
         "y": 0
        },
-       "seatHeightPx": 23.398828887443074,
+       "seatHeightPx": 30.418829,
        "pxOffset": {
         "x": 0,
         "y": 0
@@ -1737,7 +1737,7 @@
         "x": 0,
         "y": 0
        },
-       "seatHeightPx": 23.83214053350683,
+       "seatHeightPx": 30.852141,
        "pxOffset": {
         "x": 0,
         "y": 0
@@ -1819,7 +1819,7 @@
         "x": 0,
         "y": 0
        },
-       "seatHeightPx": 23.83214053350683,
+       "seatHeightPx": 30.852141,
        "pxOffset": {
         "x": 0,
         "y": 0

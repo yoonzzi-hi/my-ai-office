@@ -1,5 +1,5 @@
 {
-  "generatedFrom": "tools/make_room_v92.py",
+  "generatedFrom": "tools/make_room_v92.py (build_window_mask — geometry panes, 2026-12-20)",
   "source": "assets/v9/room-base.png",
   "mask": {
     "path": "assets/v9/window-glass-mask.png",
@@ -18,16 +18,96 @@
     "ai2"
   ],
   "perWindowPx": {
-    "ceo": 4111,
-    "ai1": 3271,
-    "ai2": 3019
+    "ceo": 2696,
+    "ai1": 2336,
+    "ai2": 2481
   },
-  "glassPixels": 10401,
+  "glassPixels": 7513,
   "bbox": [
-    351,
-    192,
-    1049,
-    389
+    352,
+    200,
+    1056,
+    392
   ],
-  "note": "아치 창 3개(대표실 1 + AI 사무실 위-오른쪽 2)의 유리판만 알파 255. 창살·창틀·벽은 0."
+  "paneGeometry": [
+    {
+      "id": "ceo",
+      "slope": -0.465,
+      "cols": [
+        [
+          352.0,
+          390.0
+        ],
+        [
+          396.3,
+          432.0
+        ]
+      ],
+      "upperV": [
+        398.3,
+        415.9
+      ],
+      "lowerV": [
+        418.3,
+        435.8
+      ],
+      "archRadii": [
+        8.0,
+        9.0
+      ]
+    },
+    {
+      "id": "ai1",
+      "slope": 0.5,
+      "cols": [
+        [
+          832.0,
+          864.0
+        ],
+        [
+          870.4,
+          902.0
+        ]
+      ],
+      "upperV": [
+        -176.25,
+        -160.25
+      ],
+      "lowerV": [
+        -154.25,
+        -134.25
+      ],
+      "archRadii": [
+        9.0,
+        10.0
+      ]
+    },
+    {
+      "id": "ai2",
+      "slope": 0.5,
+      "cols": [
+        [
+          981.0,
+          1015.2
+        ],
+        [
+          1022.2,
+          1056.3
+        ]
+      ],
+      "upperV": [
+        -176.25,
+        -160.25
+      ],
+      "lowerV": [
+        -154.25,
+        -135.25
+      ],
+      "archRadii": [
+        9.0,
+        10.0
+      ]
+    }
+  ],
+  "note": "아치 창 3개(대표실 1 + AI 사무실 위-오른쪽 2)의 유리판 4개(2열x2행)만 알파 255(가장자리 1px 페더). 창살·창틀·벽은 0. 밤 틴트·비/눈 파티클 공용."
 }

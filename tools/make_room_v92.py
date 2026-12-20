@@ -91,28 +91,131 @@ def r2(t):
 
 
 # ---------------------------------------------------------------- windows
-WINDOWS = {'ceo': [(349.9, 252.1), (349.9, 214.2), (366.4, 196.1), (389.4, 180.4), (424.0, 168.1), (450.4, 169.7), (453.7, 212.5), (412.5, 230.7), (371.3, 245.5)], 'ai1': [(797.9, 220.8), (809.4, 210.9), (832.5, 209.2), (869.5, 235.6), (872.0, 286.6), (840.7, 278.4), (809.4, 270.2), (797.9, 253.7)], 'ai2': [(934.6, 299.0), (947.8, 289.1), (970.8, 288.3), (1008.7, 316.3), (1011.2, 359.1), (972.5, 348.4), (939.5, 337.7), (932.9, 319.6)]}
+# (2026-12-20) 밤 창유리 마스크 재구축 — 색 임계값 대신 '유리판 기하'로 생성.
+# 이전 build_window_mask() 는 잎·하늘 색 검출 + 세로 닫기(9x45) + 폴리곤 침식으로 마스크를
+# 만들어, 아치 창틀 위 베이지 벽면과 창틀 안쪽까지 밤 틴트가 삐져나와 그래픽이 깨져 보였다.
+# 이제 최종 캔버스(1200x800) px 실측값으로 유리판 4개(2열 x 2행)만 정확히 채운다.
+#   v = y - s*x   벽면 가로줄 좌표 (s = 창이 놓인 벽의 기울기; 왼쪽 벽 -, 오른쪽 벽 +)
+#   cols          좌·우 열의 x 범위 (가운데 세로 창살 기둥은 제외)
+#   upper/lower   위칸·아래칸의 v 범위 (가운데 가로 창살 레일은 제외)
+#   rx, rv        위칸 바깥 위 모서리의 아치 라운딩(타원 rx x rv)
+# 알파는 픽셀당 4x4 슈퍼샘플링으로 1px 이하 소프트 페더 — 창틀·벽면 알파 0 보장.
+WINDOW_PANES = [
+    {"id": "ceo", "s": -0.465, "cols": [(352.0, 390.0), (396.3, 432.0)],
+     "upper": (398.3, 415.9), "lower": (418.3, 435.8), "rx": 8.0, "rv": 9.0},
+    {"id": "ai1", "s": 0.5, "cols": [(832.0, 864.0), (870.4, 902.0)],
+     "upper": (-176.25, -160.25), "lower": (-154.25, -134.25), "rx": 9.0, "rv": 10.0},
+    {"id": "ai2", "s": 0.5, "cols": [(981.0, 1015.2), (1022.2, 1056.3)],
+     "upper": (-176.25, -160.25), "lower": (-154.25, -135.25), "rx": 9.0, "rv": 10.0},
+]
+WINDOW_SS = 4  # 슈퍼샘플링 배율(축당)
 
 
-def build_window_mask(v1_rgb):
-    im = v1_rgb.astype(int)
-    R, G, B = im[..., 0], im[..., 1], im[..., 2]
-    fol = ((B < 78) & (G > 105) & (G > B + 50) & (R < 246) & (G > R - 45)).astype(np.uint8) * 255
-    # 하늘·반사로 밝은 유리면(분홍 배경 제외: B>165 & G>B & G>205)
-    sky = ((R > 235) & (G > 205) & (B > 165) & (B < 240) & (G > B)).astype(np.uint8) * 255
-    glass = cv2.bitwise_or(fol, sky)
-    out = np.zeros((H, W), np.uint8)
-    for name, poly in WINDOWS.items():
-        pm = np.zeros((H, W), np.uint8)
-        cv2.fillPoly(pm, [np.array(poly, np.int32)], 255)
-        m = cv2.bitwise_and(glass, pm)
-        m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
-        # 유리판 위쪽의 밝은(반사) 부분까지 채운다: 세로 닫기 → 열림 폴리곤 안으로 제한
-        cl = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (9, 45)))
-        er = cv2.erode(pm, np.ones((5, 5), np.uint8))
-        m2 = cv2.bitwise_and(cl, er)
-        out = np.maximum(out, m2)
-    return cv2.GaussianBlur(out, (3, 3), 0.6)
+def _window_pane_alpha(win, x0, y0, x1, y1):
+    """창 하나의 유리판 알파(0..1) — 정수 박스 [x0,x1)x[y0,y1) 안에서만 계산."""
+    s = win["s"]
+    offs = (np.arange(WINDOW_SS) + 0.5) / WINDOW_SS
+    ys = np.arange(y0, y1)[:, None] + offs[None, :]
+    xs = np.arange(x0, x1)[:, None] + offs[None, :]
+    X = np.broadcast_to(xs[None, :, None, :], (len(ys), len(xs), WINDOW_SS, WINDOW_SS)).astype(np.float64)
+    Y = np.broadcast_to(ys[:, None, :, None], (len(ys), len(xs), WINDOW_SS, WINDOW_SS)).astype(np.float64)
+    V = Y - s * X
+    m = np.zeros(X.shape, dtype=bool)
+    rx, rv = win["rx"], win["rv"]
+    for ci, (cx0, cx1) in enumerate(win["cols"]):
+        inx = (X >= cx0) & (X <= cx1)
+        v0, v1 = win["upper"]
+        mu = inx & (V >= v0) & (V <= v1)
+        if ci == 0:   # 왼쪽 위칸 → 바깥 위 모서리(위-왼쪽) 아치 라운딩
+            cor = (X < cx0 + rx) & (V < v0 + rv)
+            keep = (((X - (cx0 + rx)) / rx) ** 2 + ((V - (v0 + rv)) / rv) ** 2) <= 1.0
+            mu = mu & (~cor | keep)
+        else:         # 오른쪽 위칸 → 바깥 위 모서리(위-오른쪽) 아치 라운딩
+            cor = (X > cx1 - rx) & (V < v0 + rv)
+            keep = (((X - (cx1 - rx)) / rx) ** 2 + ((V - (v0 + rv)) / rv) ** 2) <= 1.0
+            mu = mu & (~cor | keep)
+        m |= mu
+        v0, v1 = win["lower"]
+        m |= inx & (V >= v0) & (V <= v1)
+    return m.mean(axis=(2, 3)).astype(np.float32)
+
+
+def build_window_mask():
+    """최종 캔버스(1200x800) 유리판 마스크 알파(0..255, uint8)와 창별 박스/픽셀 수.
+
+    반환: (wm_uint8, win_boxes, per) — 창별 bbox 는 비/눈 파티클 분포용.
+    """
+    acc = np.zeros((H, W), np.float32)
+    for win in WINDOW_PANES:
+        xs_all = [win["cols"][0][0], win["cols"][0][1], win["cols"][1][0], win["cols"][1][1]]
+        bx0 = max(0, int(np.floor(min(xs_all))) - 2)
+        bx1 = min(W, int(np.ceil(max(xs_all))) + 2)
+        ys_all = []
+        for vv in (win["upper"][0], win["lower"][1]):
+            for xx in (bx0, bx1):
+                ys_all.append(vv + win["s"] * xx)
+        by0 = max(0, int(np.floor(min(ys_all))) - 2)
+        by1 = min(H, int(np.ceil(max(ys_all))) + 2)
+        a = _window_pane_alpha(win, bx0, by0, bx1, by1)
+        acc[by0:by1, bx0:bx1] = np.maximum(acc[by0:by1, bx0:bx1], a)
+    wm = np.clip(np.round(acc * 255.0), 0, 255).astype(np.uint8)
+    win_boxes = []
+    per = {}
+    for win in WINDOW_PANES:
+        xs_all = [win["cols"][0][0], win["cols"][0][1], win["cols"][1][0], win["cols"][1][1]]
+        bx0 = max(0, int(np.floor(min(xs_all))) - 2)
+        bx1 = min(W, int(np.ceil(max(xs_all))) + 2)
+        ys_all = []
+        for vv in (win["upper"][0], win["lower"][1]):
+            for xx in (bx0, bx1):
+                ys_all.append(vv + win["s"] * xx)
+        by0 = max(0, int(np.floor(min(ys_all))) - 2)
+        by1 = min(H, int(np.ceil(max(ys_all))) + 2)
+        sub = wm[by0:by1, bx0:bx1]
+        yy2, xx2 = np.where(sub > 16)
+        win_boxes.append({"id": win["id"], "bbox": [int(xx2.min() + bx0), int(yy2.min() + by0),
+                                                     int(xx2.max() - xx2.min() + 1), int(yy2.max() - yy2.min() + 1)]})
+        per[win["id"]] = int((sub > 16).sum())
+    return wm, win_boxes, per
+
+
+def write_window_mask_assets(update_map=False):
+    """assets/v9/window-glass-mask.png + docs/window-mask-measurements.json(+ map.json weatherAreas) 갱신."""
+    wm, win_boxes, per = build_window_mask()
+    wm_rgba = np.zeros((H, W, 4), np.uint8)
+    wm_rgba[..., :3] = 255
+    wm_rgba[..., 3] = wm
+    Image.fromarray(wm_rgba, "RGBA").save(os.path.join(OUT, "window-glass-mask.png"), optimize=True)
+    ys, xs = np.where(wm > 16)
+    meas = {
+        "generatedFrom": "tools/make_room_v92.py (build_window_mask — geometry panes, 2026-12-20)",
+        "source": "assets/v9/room-base.png",
+        "mask": {"path": "assets/v9/window-glass-mask.png", "x": 0, "y": 0, "w": W, "h": H, "size": [W, H]},
+        "windows": [w["id"] for w in WINDOW_PANES],
+        "perWindowPx": per,
+        "glassPixels": int(sum(per.values())),
+        "bbox": [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())],
+        "paneGeometry": [
+            {"id": w["id"], "slope": w["s"], "cols": [list(c) for c in w["cols"]],
+             "upperV": list(w["upper"]), "lowerV": list(w["lower"]), "archRadii": [w["rx"], w["rv"]]}
+            for w in WINDOW_PANES
+        ],
+        "note": "아치 창 3개(대표실 1 + AI 사무실 위-오른쪽 2)의 유리판 4개(2열x2행)만 알파 255(가장자리 1px 페더). 창살·창틀·벽은 0. 밤 틴트·비/눈 파티클 공용.",
+    }
+    with open(os.path.join(ROOT, "docs/window-mask-measurements.json"), "w", encoding="utf-8") as f:
+        json.dump(meas, f, ensure_ascii=False, indent=2)
+    if update_map:
+        mp = os.path.join(V91, "map.json")
+        doc = json.load(open(mp, encoding="utf-8"))
+        for area in doc.get("weatherAreas", []):
+            if area.get("mask", {}).get("src") == "assets/v9/window-glass-mask.png":
+                area["windows"] = win_boxes
+                area["glassPixels"] = int(sum(per.values()))
+        with open(mp, "w", encoding="utf-8") as f:
+            json.dump(doc, f, ensure_ascii=False, indent=1)
+        print("map.json weatherAreas windows/glassPixels updated")
+    print("window mask px", int(sum(per.values())), per, "bbox", meas["bbox"])
+    return win_boxes, per
 
 
 # ---------------------------------------------------------------- mask helpers
@@ -305,41 +408,8 @@ def main():
                            borderMode=cv2.BORDER_CONSTANT, borderValue=tuple(int(v) for v in bg))
     Image.fromarray(final).save(os.path.join(OUT, "room-base.png"), optimize=True)
 
-    # ---- window mask
-    wm_v1 = build_window_mask(v1)
-    wm = cv2.warpAffine(wm_v1, A_SCALE, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
-    wm = cv2.GaussianBlur(wm, (3, 3), 0.5)
-    # 경계 페더 잔여(알파 24 미만)는 0으로 — 마스크 밖 파티클/틴트 변화 0px 보장
-    wm = np.where(wm < 24, 0, wm).astype(np.uint8)
-    wm_rgba = np.zeros((H, W, 4), np.uint8)
-    wm_rgba[..., :3] = 255
-    wm_rgba[..., 3] = wm
-    Image.fromarray(wm_rgba, "RGBA").save(os.path.join(OUT, "window-glass-mask.png"), optimize=True)
-    # 창별 유리 bbox (최종 캔버스 px) — 비/눈 파티클 분포용
-    win_boxes = []
-    for name, poly in WINDOWS.items():
-        m1 = cv2.bitwise_and(wm_v1, poly_mask(poly))
-        mf = cv2.warpAffine(m1, A_SCALE, (W, H), flags=cv2.INTER_NEAREST, borderValue=0)
-        yy2, xx2 = np.where(mf > 16)
-        if len(xx2):
-            win_boxes.append({"id": name, "bbox": [int(xx2.min()), int(yy2.min()),
-                                                   int(xx2.max() - xx2.min() + 1), int(yy2.max() - yy2.min() + 1)]})
-    per = {}
-    for wb in win_boxes:
-        bx, by, bw, bh = wb["bbox"]
-        per[wb["id"]] = int((wm[by:by + bh, bx:bx + bw] > 16).sum())
-    ys, xs = np.where(wm > 16)
-    with open(os.path.join(ROOT, "docs/window-mask-measurements.json"), "w", encoding="utf-8") as f:
-        json.dump({
-            "generatedFrom": "tools/make_room_v92.py",
-            "source": "assets/v9/room-base.png",
-            "mask": {"path": "assets/v9/window-glass-mask.png", "x": 0, "y": 0, "w": W, "h": H, "size": [W, H]},
-            "windows": list(WINDOWS.keys()),
-            "perWindowPx": per,
-            "glassPixels": int(sum(per.values())),
-            "bbox": [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())],
-            "note": "아치 창 3개(대표실 1 + AI 사무실 위-오른쪽 2)의 유리판만 알파 255. 창살·창틀·벽은 0.",
-        }, f, ensure_ascii=False, indent=2)
+    # ---- window mask (2026-12-20: 유리판 기하 실측 마스크로 재구축)
+    win_boxes, per = write_window_mask_assets(update_map=False)
 
     im, R, G, B, green = color_masks(v1)
     PB = PartBuilder(final)
@@ -618,7 +688,7 @@ def main():
                 "footprint": {"w": 0.8, "d": 0.8},
                 "colliders": [{"x": -0.3, "y": -0.3, "w": 0.6, "d": 0.6}], "noShadow": True,
                 "parts": [PB.parts[def_id]["stool"]],
-                "slots": [{"id": "seat_1", "groundLocal": {"x": 0, "y": 0}, "seatHeightPx": 21.6 * S,  # v93 sit 하단(힙 앵커 아래 23.4px = 21.6*S)이 바닥선에 닿도록
+                "slots": [{"id": "seat_1", "groundLocal": {"x": 0, "y": 0}, "seatHeightPx": 21.6 * S + 7.02,  # v93 sit 하단이 바닥선에 닿도록 — 2026-12-20 표준 sit 앵커 190→172(−7.02px) 하향분 보상(21.6*S = 23.4px)
                            "pxOffset": {"x": 0, "y": 0}, "entryLocal": {"x": 0, "y": 1.3},
                            "facing": "SW", "capacity": 1}],
                 "order": ["stool", "actor:seat_1"],
@@ -648,7 +718,7 @@ def main():
                 "footprint": {"w": 1.7, "d": 0.8},
                 "colliders": [{"x": -0.95, "y": -0.35, "w": 1.9, "d": 0.7}], "noShadow": True,
                 "parts": [PB.parts[def_id]["bench"]],
-                "slots": [{"id": "seat_1", "groundLocal": {"x": 0, "y": 0}, "seatHeightPx": 22.0 * S,
+                "slots": [{"id": "seat_1", "groundLocal": {"x": 0, "y": 0}, "seatHeightPx": 22.0 * S + 7.02,  # 2026-12-20 sit 앵커 190→172 하향분 보상(벤치·스툴은 좌면이 바닥선에 이미 닿아 추가 하향 불가)
                            "pxOffset": {"x": 0, "y": 0}, "entryLocal": {"x": 0, "y": 1.3},
                            "facing": "SW", "capacity": 1}],
                 "order": ["bench", "actor:seat_1"],
@@ -961,7 +1031,7 @@ def main():
         }],
     }
 
-    catalog = {"schemaVersion": 1, "catalogVersion": "v9-catalog-007", "defs": defs}
+    catalog = {"schemaVersion": 1, "catalogVersion": "v9-catalog-008", "defs": defs}
     with open(os.path.join(V91, "map.json"), "w", encoding="utf-8") as f:
         json.dump(map_doc, f, ensure_ascii=False, indent=1)
     with open(os.path.join(V91, "furniture-catalog.json"), "w", encoding="utf-8") as f:
@@ -1007,4 +1077,9 @@ def _cropmask(mask, crop):
 
 
 if __name__ == "__main__":
-    main()
+    import sys as _sys
+    if "--window-mask-only" in _sys.argv:
+        # 방 베이스(assets/v9/room-base.png)는 그대로 두고 창유리 마스크·계측·맵 weatherAreas 만 갱신
+        write_window_mask_assets(update_map=("--update-map" in _sys.argv))
+    else:
+        main()

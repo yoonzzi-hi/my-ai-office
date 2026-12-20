@@ -5,12 +5,12 @@
   idle 256×256 (1프레임) · walk 4방향 1024×256 (4프레임) · sit 타이핑 1024×256 (4프레임)
 
 검증 항목
-  정적  : actors.json actorsVersion v9-actors-010 · gpt/gemini/claude 각각 idle/walk 4방향/sit
-          (frames 4 · fps 5 · anchor [128,190]) · 옛 walk.png 제거 · 6종 PNG 크기/알파 실측 ·
+  정적  : actors.json actorsVersion v9-actors-011 · gpt/gemini/claude 각각 idle/walk 4방향/sit
+          (frames 4 · fps 5 · anchor [128,172]) · 옛 walk.png 제거 · 6종 PNG 크기/알파 실측 ·
           sit 머리 폭 == idle 머리 폭(±3px) · sit 4프레임이 서로 다름(타이핑 모션) ·
           sw.js BUILD == cache-manifest build · 프리캐시 106 files · 그룹 18개 에셋 포함
   실시간: 자동 착석 8인 · 4명(피클+gpt+gemini+claude) seatChecks pass(chairCoverPx 0 · footExposurePx 0 ·
-          orderOK · cycles 0 · floatingPx ≤ 2 · sitSinkPx 23.4) · 프레임 표(walk 4방향×4프레임 +
+          orderOK · cycles 0 · floatingPx ≤ 2 · sitSinkPx 30.42) · 프레임 표(walk 4방향×4프레임 +
           sit 4프레임) 3명 모두 일치 · 비-frozen 실시간 sit 프레임 순환 0→1→2→3 (각 2.4초, 불일치 0) ·
           실제 경로 걷기 투어(gpt/gemini/claude 각각 4방향 facing 관찰·mismatch 0·seat/leave pass) ·
           AI 책상 4명 착석 스크린샷·sit 4프레임 스틸 · 오류 0
@@ -518,7 +518,7 @@ def summarize(res, mode):
     checks = {}
     st = res.get("static") or {}
     if mode == "local":
-        checks["static_actorsVersion010"] = st.get("actors", {}).get("version") == "v9-actors-010"
+        checks["static_actorsVersion011"] = st.get("actors", {}).get("version") == "v9-actors-011"
         ok = True
         for aid in GROUP:
             e = st["actors"][aid]
@@ -527,7 +527,7 @@ def summarize(res, mode):
                 and e["walkDirs"] == ["NE", "NW", "SE", "SW"] and e["oldWalkRemoved"] \
                 and all(v["frames"] == 4 and v["fps"] == 8 and v["anchor"] == [128, 243] and v["cell"] == [256, 256]
                         and v["src"].endswith(f"actors/{aid}/walk_{d.lower()}.png") for d, v in e["walk"].items()) \
-                and e["sit"]["frames"] == 4 and e["sit"]["fps"] == 5 and e["sit"]["anchor"] == [128, 190] \
+                and e["sit"]["frames"] == 4 and e["sit"]["fps"] == 5 and e["sit"]["anchor"] == [128, 172] \
                 and e["sit"]["src"].endswith(f"actors/{aid}/sit.png")
         checks["static_actorsConfig"] = ok
         ok = True
@@ -554,13 +554,13 @@ def summarize(res, mode):
         r = res[label]
         pre = f"{label}_"
         checks[pre + "boot"] = (r["boot"]["err"] is None and r["boot"]["validation"]["ok"] is True
-                                and r["boot"]["actorsVersion"] == "v9-actors-010")
+                                and r["boot"]["actorsVersion"] == "v9-actors-011")
         sc4 = r["seatChecks4"]
         checks[pre + "seated8"] = r.get("seated") == 8
         checks[pre + "seat4Pass"] = all(sc4[a]["pass"] and sc4[a]["pose"] == "sit" and sc4[a]["chairCoverPx"] == 0
                                         and sc4[a]["footExposurePx"] == 0 and sc4[a]["orderOK"] is True
                                         and sc4[a]["cycles"] == 0 and sc4[a]["duplicateRender"] == 0
-                                        and sc4[a]["floatingPx"] <= 2.0 and sc4[a]["sitSinkPx"] == 23.4
+                                        and sc4[a]["floatingPx"] <= 2.0 and sc4[a]["sitSinkPx"] == 30.42
                                         and sc4[a]["unitFrames"] == 4 and sc4[a]["unitFps"] == 5
                                         and sc4[a]["unitSrc"].endswith(f"/actors/{a}/sit.png") for a in G4)
         checks[pre + "seat8Pass"] = all(v["pass"] and v["chairCoverPx"] == 0 and v["footExposurePx"] == 0 for v in r["seatChecks8"].values())
@@ -592,7 +592,7 @@ def summarize(res, mode):
     if mode == "live":
         h = res.get("http", {})
         checks["http_build"] = h.get("buildMatch") is True and h.get("manifestFiles") == EXPECT_FILES \
-            and h.get("actorsVersion") == "v9-actors-010" and h.get("catalogVersion") == "v9-catalog-007" \
+            and h.get("actorsVersion") == "v9-actors-011" and h.get("catalogVersion") == "v9-catalog-008" \
             and all(v["status"] == 200 and v["bytes"] > 10000 for v in h.get("fetches", {}).values())
     res["checks"] = checks
     res["ok"] = all(checks.values())

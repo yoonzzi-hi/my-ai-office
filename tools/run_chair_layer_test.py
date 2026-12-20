@@ -4,7 +4,7 @@
 사용자 피드백: "속도 괜찮는디 의자 팔걸이가 케릭터 위로 표시돼 그부분만 체크해줘"
 
 검증 항목
-  정적  : data/v9/furniture-catalog.json catalogVersion v9-catalog-007 ·
+  정적  : data/v9/furniture-catalog.json catalogVersion v9-catalog-008 ·
           책상 8종(AI 6 + 대표실 2) order = chair-back → chair-seat → actor:seat_1 → desk ·
           collab-table order = chairs-far → 원거리 3인 → table → chairs-near → 근거리 3인 ·
           의자 파츠 coversSlots(스툴·벤치 포함) · engine/renderer.js normalizeSeatGroupOrder ·
@@ -295,7 +295,7 @@ def summarize(res, mode):
     checks = {}
     st = res.get("static") or {}
     if mode == "local":
-        checks["static_catalog006"] = st.get("catalogVersion") == "v9-catalog-007"
+        checks["static_catalog006"] = st.get("catalogVersion") == "v9-catalog-008"
         checks["static_deskOrder"] = st.get("deskOrderOK") is True
         checks["static_deskCovers"] = st.get("deskCoversOK") is True
         checks["static_collabOrder"] = st.get("collabOrderOK") is True
@@ -309,7 +309,7 @@ def summarize(res, mode):
         r = res[label]
         pre = f"{label}_"
         inf = r.get("info", {})
-        checks[pre + "catalog006"] = inf.get("catalogVersion") == "v9-catalog-007" and inf.get("validationOK") is True
+        checks[pre + "catalog006"] = inf.get("catalogVersion") == "v9-catalog-008" and inf.get("validationOK") is True
 
         def seat_group_ok(d):
             return (len(d) > 0 and all(v.get("pass") and v.get("pose") == "sit" and v.get("chairCoverPx") == 0
@@ -318,7 +318,7 @@ def summarize(res, mode):
                                         for v in d.values()))
         dk = r.get("deskChecks", {})
         checks[pre + "desks8Pass"] = len(dk) == 8 and seat_group_ok(dk)
-        checks[pre + "pickleChairCover0"] = dk.get("pickle", {}).get("chairCoverPx") == 0 and abs(dk.get("pickle", {}).get("sitSinkPx", 0) - 23.4) <= 0.3
+        checks[pre + "pickleChairCover0"] = dk.get("pickle", {}).get("chairCoverPx") == 0 and abs(dk.get("pickle", {}).get("sitSinkPx", 0) - 30.42) <= 0.3
         mc = r.get("meetChecks", {})
         checks[pre + "meeting6Pass"] = len(mc) == 6 and seat_group_ok(mc)
         checks[pre + "meetingSeatIds"] = all(v.get("seatId", "").startswith("collab_table:") for v in mc.values())
@@ -351,7 +351,7 @@ def summarize(res, mode):
             sv = r.get("served", {})
             checks[pre + "liveBuild"] = sv.get("build") == sv.get("manifestBuild") == res["http"]["manifestBuild"] \
                 and sv.get("manifestFiles") == res["http"]["manifestFiles"]
-            checks[pre + "liveCatalog006"] = sv.get("catalogVersion") == "v9-catalog-007" == res["http"]["catalogVersion"]
+            checks[pre + "liveCatalog006"] = sv.get("catalogVersion") == "v9-catalog-008" == res["http"]["catalogVersion"]
             checks[pre + "liveOrders"] = sv.get("deskOrder") == DESK_ORDER and sv.get("collabOrder") == COLLAB_ORDER \
                 and sv.get("deskCovers") == [["seat_1"], ["seat_1"]]
             checks[pre + "liveCode"] = sv.get("rendererRule") is True and sv.get("officeChairCover") is True \

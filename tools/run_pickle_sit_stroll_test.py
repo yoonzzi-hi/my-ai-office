@@ -2,10 +2,10 @@
 """MY AI OFFICE v9.0 — 피클 앉기 위치 하향 + 산책·4방향 걷기 모션 확인 (2026-12-20).
 
 검증 항목
-  정적  : data/v9/actors.json pickle sit anchor (128,190) · actorsVersion v9-actors-010 ·
-          나머지 7명 sit anchor 불변(190) · sw.js BUILD == cache-manifest build · 프리캐시 106 files
+  정적  : data/v9/actors.json pickle sit anchor (128,172) · actorsVersion v9-actors-011 ·
+          8명 모두 sit anchor [128,172] · sw.js BUILD == cache-manifest build · 프리캐시 106 files
   좌석  : 피클이 의자에 들어가 앉음 — seatChecks(pickle) pass · floating 0 · orderOK ·
-          sitSinkPx 23.4(좌석 안으로 들어간 몫) · footExposure 0 · 8인 seatChecks 모두 pass
+          sitSinkPx 30.42(좌석 안으로 들어간 몫) · footExposure 0 · 8인 seatChecks 모두 pass
   버튼  : 상단 ... 메뉴(더보기 시트)의 '산책·모션 확인' 버튼 → 시트 닫힘 · 피클 strolling 시작
   걷기  : 실제 클릭 뒤 실시간 관찰 — SW·SE·NW·NE 4방향 모두 · 방향별 walk_<dir>.png 일치 ·
           프레임 0..3 모두 관찰 · 제자리(ai_desk_1:seat_1) 복귀 후 seated · seatChecks pass
@@ -344,8 +344,8 @@ def static_checks():
     st["actorsVersion"] = a.get("actorsVersion")
     anchors = {x["id"]: x["poses"]["sit"]["SW"]["anchor"] for x in a["actors"]}
     st["anchors"] = anchors
-    st["pickleAnchor"] = anchors["pickle"] == [128, 190]
-    st["othersAnchor190"] = all(anchors[i] == [128, 190] for i in OTHER_ACTORS)
+    st["pickleAnchor"] = anchors["pickle"] == [128, 172]
+    st["othersAnchor172"] = all(anchors[i] == [128, 172] for i in OTHER_ACTORS)
     st["headAnchor"] = next(x for x in a["actors"] if x["id"] == "pickle")["poses"]["sit"]["SW"]["headAnchor"]
     man = json.load(open(os.path.join(ROOT, "data/v9/cache-manifest.json"), encoding="utf-8"))
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
@@ -366,9 +366,9 @@ def summarize(res, mode):
     checks = {}
     st = res.get("static") or {}
     if mode == "local":
-        checks["static_pickleAnchor190"] = st.get("pickleAnchor") is True
-        checks["static_othersAnchor190"] = st.get("othersAnchor190") is True
-        checks["static_actorsVersion009"] = st.get("actorsVersion") == "v9-actors-010"
+        checks["static_pickleAnchor172"] = st.get("pickleAnchor") is True
+        checks["static_othersAnchor172"] = st.get("othersAnchor172") is True
+        checks["static_actorsVersion011"] = st.get("actorsVersion") == "v9-actors-011"
         checks["static_swBuildMatchesManifest"] = st.get("sw", {}).get("match") is True and st.get("sw", {}).get("hasPickle") is True
         checks["static_uiWired"] = all(st.get("ui", {}).values())
     for label in ("desktop", "mobile"):
@@ -379,9 +379,9 @@ def summarize(res, mode):
         pk = sc.get("pickle", {})
         checks[pre + "pickleSeatPass"] = bool(pk.get("pass")) and pk.get("pose") == "sit" and pk.get("seatId") == "ai_desk_1:seat_1" \
             and pk.get("floatingPx", 9) <= 2.0 and pk.get("footExposurePx") == 0 and pk.get("orderOK") is True
-        checks[pre + "pickleSink23_4"] = abs(float(pk.get("sitSinkPx", 0)) - 23.4) <= 0.3
+        checks[pre + "pickleSink30_4"] = abs(float(pk.get("sitSinkPx", 0)) - 30.42) <= 0.3
         checks[pre + "all8SeatPass"] = all(v.get("pass") for v in sc.values()) and len(sc) == 8
-        checks[pre + "actorsVersion009"] = r.get("info", {}).get("actorsVersion") == "v9-actors-010"
+        checks[pre + "actorsVersion011"] = r.get("info", {}).get("actorsVersion") == "v9-actors-011"
         checks[pre + "buttonVisible"] = r.get("sheetOpen") is True and r.get("button", {}).get("visible") is True \
             and "산책" in (r.get("button", {}).get("text") or "")
         ac = r.get("afterClick", {})
@@ -417,7 +417,7 @@ def summarize(res, mode):
             sv = r.get("served", {})
             checks[pre + "liveBuild"] = sv.get("build") == sv.get("manifestBuild") == res["http"]["manifestBuild"] \
                 and sv.get("manifestFiles") == res["http"]["manifestFiles"]
-            checks[pre + "liveActors009"] = sv.get("actorsVersion") == "v9-actors-010" and sv.get("pickleSitAnchor") == [128, 190]
+            checks[pre + "liveActors011"] = sv.get("actorsVersion") == "v9-actors-011" and sv.get("pickleSitAnchor") == [128, 172]
             checks[pre + "liveAssets"] = all(v.get("status") == 200 and v.get("bytes", 0) > 10000 for v in sv.get("fetches", {}).values())
             checks[pre + "swCache"] = f"my-ai-office-pwa-v9-{sv.get('manifestBuild')}" in sv.get("cacheKeys", [])
     res["checks"] = checks

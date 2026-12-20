@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "actorsVersion": "v9-actors-010",
+ "actorsVersion": "v9-actors-011",
  "cell": [
   256,
   256
@@ -65,13 +65,14 @@
       ],
       "anchor": [
        128,
-       190
+       172
       ],
       "headAnchor": [
        128,
        29
       ],
-      "anchorMeasured": true
+      "anchorMeasured": true,
+      "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지."
      }
     }
    }
@@ -134,13 +135,14 @@
       ],
       "anchor": [
        128,
-       190
+       172
       ],
       "headAnchor": [
        128,
        27
       ],
-      "anchorMeasured": true
+      "anchorMeasured": true,
+      "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지."
      }
     }
    }
@@ -257,13 +259,13 @@
       ],
       "anchor": [
        128,
-       190
+       172
       ],
       "headAnchor": [
        128,
        25
       ],
-      "anchorNote": "2026-12-20 — v93 SIT 타이핑 4프레임 시트(태블릿 제거·양손 책상 타이핑)로 교체. 캐릭터 축소 원인(머리 폭 114px = IDLE 155px의 74%) 수정: 머리 폭 155px = IDLE과 동일, 실루엣 155×227·하단 y=250. 다른 7명과 같은 hip anchor 190 — 스프라이트 하단 331.93 = 이전 [128,130] 시절과 같은 위치(좌석 chair-seat 330~347 안), 상단 243.4(타인 246.5 수준). 좌석 안으로 들어간 몫 sitSinkPx 23.4"
+      "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지. | 이전 메모: 2026-12-20 — v93 SIT 타이핑 4프레임 시트(태블릿 제거·양손 책상 타이핑)로 교체. 캐릭터 축소 원인(머리 폭 114px = IDLE 155px의 74%) 수정: 머리 폭 155px = IDLE과 동일, 실루엣 155×227·하단 y=250. 다른 7명과 같은 hip anchor 190 — 스프라이트 하단 331.93 = 이전 [128,130] 시절과 같은 위치(좌석 chair-seat 330~347 안), 상단 243.4(타인 246.5 수준). 좌석 안으로 들어간 몫 sitSinkPx 23.4"
      }
     }
    },
@@ -408,13 +410,13 @@
       ],
       "anchor": [
        128,
-       190
+       172
       ],
       "headAnchor": [
        128,
        42
       ],
-      "anchorNote": "2026-12-20 — v93 SIT 타이핑 4프레임(소품 제거·양손 앞 타이핑). 머리 폭 166 = IDLE 166의 100%. 실루엣 166×210·하단 y=249·anchor [128,190] (피클 v93와 동일 규격, 다른 7명과 같은 hip anchor)."
+      "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지. | 이전 메모: 2026-12-20 — v93 SIT 타이핑 4프레임(소품 제거·양손 앞 타이핑). 머리 폭 166 = IDLE 166의 100%. 실루엣 166×210·하단 y=249·anchor [128,190] (피클 v93와 동일 규격, 다른 7명과 같은 hip anchor)."
      }
     }
    },
@@ -566,13 +568,13 @@
       ],
       "anchor": [
        128,
-       190
+       172
       ],
       "headAnchor": [
        128,
        26
       ],
-      "anchorNote": "2026-12-20 — v93 SIT 타이핑 4프레임(소품 제거·양손 앞 타이핑). 머리 폭 177 = IDLE 177의 100%. 실루엣 180×226·하단 y=249·anchor [128,190] (피클 v93와 동일 규격, 다른 7명과 같은 hip anchor)."
+      "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지. | 이전 메모: 2026-12-20 — v93 SIT 타이핑 4프레임(소품 제거·양손 앞 타이핑). 머리 폭 177 = IDLE 177의 100%. 실루엣 180×226·하단 y=249·anchor [128,190] (피클 v93와 동일 규격, 다른 7명과 같은 hip anchor)."
      }
     }
    },
@@ -724,13 +726,13 @@
       ],
       "anchor": [
        128,
-       190
+       172
       ],
       "headAnchor": [
        128,
        20
       ],
-      "anchorNote": "2026-12-20 — v93 SIT 타이핑 4프레임(소품 제거·양손 앞 타이핑). 머리 폭 195 = IDLE 194의 101%. 실루엣 197×229·하단 y=249·anchor [128,190] (피클 v93와 동일 규격, 다른 7명과 같은 hip anchor)."
+      "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지. | 이전 메모: 2026-12-20 — v93 SIT 타이핑 4프레임(소품 제거·양손 앞 타이핑). 머리 폭 195 = IDLE 194의 101%. 실루엣 197×229·하단 y=249·anchor [128,190] (피클 v93와 동일 규격, 다른 7명과 같은 hip anchor)."
      }
     }
    },
@@ -828,13 +830,14 @@
       ],
       "anchor": [
        128,
-       190
+       172
       ],
       "headAnchor": [
        128,
        27
       ],
-      "anchorMeasured": true
+      "anchorMeasured": true,
+      "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지."
      }
     }
    }
@@ -897,16 +900,18 @@
       ],
       "anchor": [
        128,
-       190
+       172
       ],
       "headAnchor": [
        128,
        19
       ],
-      "anchorMeasured": true
+      "anchorMeasured": true,
+      "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지."
      }
     }
    }
   }
- ]
+ ],
+ "sitAnchorNote": "표준 sit 앵커 [128,172] (2026-12-20, v9-actors-011) — 190 대비 화면 −7.02px 하향. 2그룹(윤찌·은진·그록·뮤즈) v93 교체 때도 sit 하단 y=250 · 머리 폭=idle · anchor [128,172] 로 맞춘다."
 }
