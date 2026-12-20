@@ -1,9 +1,9 @@
 {
  "mode": "local",
- "build": "b64c28bc1a",
- "ts": "2026-12-20 19:07:31",
+ "build": "3c52cf70dd",
+ "ts": "2026-12-20 19:48:30",
  "static": {
-  "actorsVersion": "v9-actors-011",
+  "actorsVersion": "v9-actors-012",
   "anchors": {
    "boss": [
     128,
@@ -114,10 +114,10 @@
   "sitHeadRatio": 1.0,
   "sitNoTabletColorCheck": true,
   "sw": {
-   "build": "b64c28bc1a",
-   "manifestBuild": "b64c28bc1a",
+   "build": "3c52cf70dd",
+   "manifestBuild": "3c52cf70dd",
    "match": true,
-   "files": 106,
+   "files": 118,
    "hasPickle": true
   },
   "rendererSitFrames": true
@@ -130,10 +130,10 @@
    "height": 1000
   },
   "dpr": 1,
-  "autoSteps": 292,
+  "autoSteps": 288,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-011",
+   "actorsVersion": "v9-actors-012",
    "anchors": {
     "boss": [
      128,
@@ -192,7 +192,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02
+    "sitSinkPx": 30.42
    },
    "wife": {
     "pass": true,
@@ -203,7 +203,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02
+    "sitSinkPx": 30.42
    },
    "pickle": {
     "pass": true,
@@ -258,7 +258,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02
+    "sitSinkPx": 30.42
    },
    "muse": {
     "pass": true,
@@ -269,7 +269,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02
+    "sitSinkPx": 30.42
    }
   },
   "unitSeated": {
@@ -411,28 +411,28 @@
     },
     {
      "t": 0.1,
-     "clock": 5.016,
+     "clock": 5.017,
      "frame": 1,
      "want": 1,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 0.3,
-     "clock": 5.216,
+     "clock": 5.217,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 0.5,
-     "clock": 5.416,
+     "clock": 5.417,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 0.7,
-     "clock": 5.616,
+     "clock": 5.617,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
@@ -446,7 +446,7 @@
     },
     {
      "t": 1.1,
-     "clock": 6.016,
+     "clock": 6.017,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
@@ -474,14 +474,14 @@
     },
     {
      "t": 1.9,
-     "clock": 6.816,
+     "clock": 6.817,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 2.1,
-     "clock": 7.016,
+     "clock": 7.017,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
@@ -559,10 +559,10 @@
    "height": 844
   },
   "dpr": 2,
-  "autoSteps": 290,
+  "autoSteps": 288,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-011",
+   "actorsVersion": "v9-actors-012",
    "anchors": {
     "boss": [
      128,
@@ -621,7 +621,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02
+    "sitSinkPx": 30.42
    },
    "wife": {
     "pass": true,
@@ -632,7 +632,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02
+    "sitSinkPx": 30.42
    },
    "pickle": {
     "pass": true,
@@ -687,7 +687,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02
+    "sitSinkPx": 30.42
    },
    "muse": {
     "pass": true,
@@ -698,7 +698,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 7.02
+    "sitSinkPx": 30.42
    }
   },
   "unitSeated": {
@@ -833,91 +833,91 @@
    "changes": [
     {
      "t": 0.01,
-     "clock": 4.917,
+     "clock": 4.933,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.09,
-     "clock": 5,
+     "t": 0.1,
+     "clock": 5.017,
      "frame": 1,
      "want": 1,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.29,
-     "clock": 5.2,
+     "t": 0.3,
+     "clock": 5.217,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.49,
-     "clock": 5.4,
+     "t": 0.5,
+     "clock": 5.417,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.69,
-     "clock": 5.6,
+     "t": 0.7,
+     "clock": 5.617,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 0.9,
-     "clock": 5.8,
+     "clock": 5.816,
      "frame": 1,
      "want": 1,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 1.09,
-     "clock": 6,
+     "t": 1.1,
+     "clock": 6.017,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 1.29,
-     "clock": 6.2,
+     "t": 1.3,
+     "clock": 6.216,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 1.49,
-     "clock": 6.4,
+     "t": 1.5,
+     "clock": 6.416,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 1.69,
-     "clock": 6.6,
+     "t": 1.7,
+     "clock": 6.616,
      "frame": 1,
      "want": 1,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 1.89,
-     "clock": 6.8,
+     "t": 1.9,
+     "clock": 6.816,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 2.09,
-     "clock": 7,
+     "t": 2.1,
+     "clock": 7.017,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 2.29,
-     "clock": 7.2,
+     "t": 2.3,
+     "clock": 7.216,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
@@ -981,7 +981,7 @@
   }
  },
  "checks": {
-  "static_actorsVersion011": true,
+  "static_actorsVersion012": true,
   "static_allAnchors172": true,
   "static_pickleSitFrames4": true,
   "static_sitSheet4frames": true,
@@ -990,7 +990,7 @@
   "static_swBuildMatchesManifest": true,
   "static_rendererSitFrames": true,
   "desktop_seated8": true,
-  "desktop_actorsVersion011": true,
+  "desktop_actorsVersion012": true,
   "desktop_pickleSitPose4x5": true,
   "desktop_pickleSeatPass": true,
   "desktop_pickleSink30_4": true,
@@ -1001,7 +1001,7 @@
   "desktop_seatPassAfterWatch": true,
   "desktop_errors0": true,
   "mobile_seated8": true,
-  "mobile_actorsVersion011": true,
+  "mobile_actorsVersion012": true,
   "mobile_pickleSitPose4x5": true,
   "mobile_pickleSeatPass": true,
   "mobile_pickleSink30_4": true,
