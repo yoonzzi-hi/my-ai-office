@@ -139,7 +139,7 @@ class PartBuilder:
         self.parts = {}
 
     def add(self, def_id, part_id, crop_v1, mask_v1, anchor_v1, inst_xy, role=None, localOrder=30, bounds=None,
-            emissive=None, note=None):
+            emissive=None, note=None, coversSlots=None):
         x0, y0, x1, y1 = crop_v1
         fx0, fy0 = v1_to_final_xy(x0, y0)
         fx1, fy1 = v1_to_final_xy(x1, y1)
@@ -176,6 +176,9 @@ class PartBuilder:
         }
         if role:
             info["role"] = role
+        if coversSlots:
+            # (2026-12-20) 의자 레이어 규칙: 이 chair 파츠가 감싸는 좌석 슬롯 목록(배우보다 뒤에 그린다)
+            info["coversSlots"] = coversSlots
         info["localOrder"] = localOrder
         if bounds:
             info["bounds"] = bounds
@@ -342,8 +345,10 @@ def main():
         fx0, fy0 = v1_to_final_xy(x0, y0)
         emis = {"cx": round(mon_f[0] - fx0, 1), "cy": round(mon_f[1] - fy0 + 6 * S, 1), "radiusPx": round(34 * sc * S, 1)}
         parts = [
-            PB.add(def_id, "chair-back", crop, back, anchor, inst, role="chair", localOrder=10, bounds=b_crop),
-            PB.add(def_id, "chair-seat", crop, seatp, anchor, inst, role="chair", localOrder=22, bounds=b_crop),
+            PB.add(def_id, "chair-back", crop, back, anchor, inst, role="chair", localOrder=10, bounds=b_crop,
+                   coversSlots=["seat_1"]),
+            PB.add(def_id, "chair-seat", crop, seatp, anchor, inst, role="chair", localOrder=22, bounds=b_crop,
+                   coversSlots=["seat_1"]),
             PB.add(def_id, "desk", crop, desk, anchor, inst, role="desk", localOrder=30, bounds=b_crop, emissive=emis,
                    note="책상 상판+모니터(합성)."),
         ]
@@ -359,7 +364,7 @@ def main():
                 "noShadow": True,
                 "parts": parts,
                 "slots": slots,
-                "order": ["chair-back", "actor:seat_1", "chair-seat", "desk"],
+                "order": ["chair-back", "chair-seat", "actor:seat_1", "desk"],
                 "ao": {"note": "접지 그림자는 배경 그림에 포함(noShadow).", "legs": [], "bodyPool": False},
             }},
         })
@@ -402,8 +407,10 @@ def main():
                "w": round(max(dus) - min(dus), 2), "d": round(max(dvs) - min(dvs), 2)}
         chair_col = {"x": -0.34, "y": -0.34, "w": 0.68, "d": 0.68}
         parts = [
-            PB.add(def_id, "chair-back", crop, back, seat_px, inst, role="chair", localOrder=10, bounds=b_crop),
-            PB.add(def_id, "chair-seat", crop, seatp, seat_px, inst, role="chair", localOrder=22, bounds=b_crop),
+            PB.add(def_id, "chair-back", crop, back, seat_px, inst, role="chair", localOrder=10, bounds=b_crop,
+                   coversSlots=["seat_1"]),
+            PB.add(def_id, "chair-seat", crop, seatp, seat_px, inst, role="chair", localOrder=22, bounds=b_crop,
+                   coversSlots=["seat_1"]),
             PB.add(def_id, "desk", crop, desk, seat_px, inst, role="desk", localOrder=30, bounds=b_crop,
                    note="대표실 책상 상판+모니터."),
         ]
@@ -419,7 +426,7 @@ def main():
                 "noShadow": True,
                 "parts": parts,
                 "slots": slots,
-                "order": ["chair-back", "actor:seat_1", "chair-seat", "desk"],
+                "order": ["chair-back", "chair-seat", "actor:seat_1", "desk"],
                 "ao": {"legs": [], "bodyPool": False},
             }},
         })
@@ -443,11 +450,12 @@ def main():
     parts_t = [
         PB.add("collab-table", "chairs-far", cf, _cropmask(far_mask, cf),
                COLLAB_ANCHOR, t_inst, role="chair", localOrder=8, bounds=bounds_from_crop(cf, t_inst),
-               note="원거리 의자 3개(테이블 뒤)."),
+               note="원거리 의자 3개(테이블 뒤).", coversSlots=["seat_tl", "seat_tr", "seat_l"]),
         PB.add("collab-table", "table", ct, _cropmask(table_mask, ct), COLLAB_ANCHOR, t_inst, role="desk", localOrder=30,
                bounds=bounds_from_crop(ct, t_inst), note="6인 타원형 단체 테이블."),
         PB.add("collab-table", "chairs-near", cn, _cropmask(near_mask, cn), COLLAB_ANCHOR, t_inst, role="chair",
-               localOrder=50, bounds=bounds_from_crop(cn, t_inst), note="근거리 의자 3개(테이블 앞)."),
+               localOrder=50, bounds=bounds_from_crop(cn, t_inst), note="근거리 의자 3개(테이블 앞).",
+               coversSlots=["seat_r", "seat_bl", "seat_br"]),
     ]
     slots_t = []
     order_t = ["chairs-far"]
@@ -460,6 +468,8 @@ def main():
         seats_meta.append({"seat": "collab_table:" + sid, "defId": "collab-table",
                            "x": tile_from_v1(*spx)[0], "y": tile_from_v1(*spx)[1]})
     order_t.append("table")
+    # (2026-12-20) 근거리 의자(chairs-near)는 근거리 좌석 배우들보다 먼저(뒤) — 팔걸이·등받이가 캐릭터 위로 올라오지 않게
+    order_t.append("chairs-near")
     for sid, (crop, poly, spx) in COLLAB_CHAIRS_NEAR.items():
         loc = r2((tile_from_v1(*spx)[0] - t_inst[0], tile_from_v1(*spx)[1] - t_inst[1]))
         slots_t.append({"id": sid, "groundLocal": {"x": loc[0], "y": loc[1]}, "seatHeightPx": 27.5 * S,
@@ -468,7 +478,6 @@ def main():
         order_t.append("actor:" + sid)
         seats_meta.append({"seat": "collab_table:" + sid, "defId": "collab-table",
                            "x": tile_from_v1(*spx)[0], "y": tile_from_v1(*spx)[1]})
-    order_t.append("chairs-near")
     # table collider (ground footprint) : 테이블 상판 화면 타일 + 높이 보정(38px)
     tt = [(551.4, 367.6), (607.4, 335.6), (666.4, 367.6), (608.4, 401.6)]
     tc = [tile_from_v1(px, py + 38) for px, py in tt]
@@ -523,7 +532,7 @@ def main():
         sm = np.maximum(m, m2)
         inst = tile_of(spx)
         PB.add(def_id, "stool", bbox_of_mask(sm, 2), _cropmask(sm, bbox_of_mask(sm, 2)), spx, inst, role="chair", localOrder=12,
-               bounds=bounds_from_crop(crop, inst), note="탕비실 스툴.")
+               bounds=bounds_from_crop(crop, inst), note="탕비실 스툴.", coversSlots=["seat_1"])
         defs.append({
             "id": def_id, "name": "탕비실 스툴",
             "variants": {"SW": {
@@ -553,7 +562,7 @@ def main():
         bm = cv2.morphologyEx(bm, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
         inst = tile_of(spx)
         PB.add(def_id, "bench", bbox_of_mask(bm, 2), _cropmask(bm, bbox_of_mask(bm, 2)), spx, inst, role="chair", localOrder=14,
-               bounds=bounds_from_crop(crop, inst), note="정원 벤치.")
+               bounds=bounds_from_crop(crop, inst), note="정원 벤치.", coversSlots=["seat_1"])
         defs.append({
             "id": def_id, "name": "정원 벤치",
             "variants": {"SW": {
@@ -873,7 +882,7 @@ def main():
         }],
     }
 
-    catalog = {"schemaVersion": 1, "catalogVersion": "v9-catalog-005", "defs": defs}
+    catalog = {"schemaVersion": 1, "catalogVersion": "v9-catalog-006", "defs": defs}
     with open(os.path.join(V91, "map.json"), "w", encoding="utf-8") as f:
         json.dump(map_doc, f, ensure_ascii=False, indent=1)
     with open(os.path.join(V91, "furniture-catalog.json"), "w", encoding="utf-8") as f:

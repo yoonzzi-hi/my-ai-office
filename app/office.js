@@ -1266,7 +1266,8 @@ export class OfficeView {
     res.cycles = built.cycles.length;
     const inst = seat.furnitureId;
     const idx = (id) => built.orderIndex.get(id);
-    // P2-C: 좌석 그룹 순서(카탈로그 variant.order)를 그대로 검사한다 — 의자 뒤 → 캐릭터 → 의자 앞 → 책상/테이블
+    // P2-C: 좌석 그룹 순서(카탈로그 variant.order)를 그대로 검사한다 — 의자(등받이·좌판·팔걸이) 뒤 → 캐릭터 → 책상/테이블 앞
+    // (2026-12-20) 의자 레이어 규칙: chair 파츠는 감싸는 좌석의 배우보다 먼저(뒤) — 팔걸이가 캐릭터 위로 올라오지 않게
     const finst = this.world.map.furniture.find(f => f.id === inst) || {};
     const fdef = this.world.catalog.defs.find(d => d.id === finst.defId);
     const variant = fdef && fdef.variants[finst.facing];
@@ -1300,8 +1301,18 @@ export class OfficeView {
       }
     }
     res.footExposurePx = exposed;
+    // (2026-12-20) 의자 가림 검사 — 같은 좌석(그룹)의 chair 파츠(등받이·좌판·팔걸이)가 배우보다 늦게(앞에)
+    // 그려져 배우의 불투명 픽셀을 덮은 수. 0 이어야 팔걸이·좌판이 캐릭터 위로 뜨지 않는다.
+    // (이웃 스툴처럼 다른 가구와의 깊이 겹침은 일반 깊이 정렬 결과라 여기서 세지 않는다)
+    const ca = built.orderIndex.get('actor:' + actorId);
+    const ch = this.renderer.renderLayerCanvas(this.state, x => x.kind === 'part' && x.role === 'chair' &&
+      x.groupId === u.groupId && built.orderIndex.get(x.id) > ca);
+    const C = ch.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, 1200, 800).data;
+    let chairCover = 0;
+    for (let i = 0; i < A.length; i += 4) if (A[i + 3] > 40 && C[i + 3] > 40) chairCover++;
+    res.chairCoverPx = chairCover;
     res.pass = u.poseId === 'sit' && res.duplicateRender === 0 && res.floatingPx <= 2.0 && res.orderOK &&
-               res.cycles === 0 && res.footExposurePx === 0 && res.seatSlipPx <= 1e-6;
+               res.cycles === 0 && res.footExposurePx === 0 && res.chairCoverPx === 0 && res.seatSlipPx <= 1e-6;
     return res;
   }
 

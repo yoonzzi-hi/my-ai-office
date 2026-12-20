@@ -9,6 +9,38 @@ import { orderRenderUnits, edgeList } from './depth-dag.js';
 
 const W = 1200, H = 800;
 
+/** (2026-12-20) 의자 레이어 규칙 — 좌석 그룹 안에서 role:'chair' 파츠(등받이·좌판·팔걸이)는
+ *  자기가 감싸는 좌석(coversSlots)에 앉은 배우보다 '뒤(먼저)' 그려야 한다.
+ *  SW(↙) 45° 뷰에서 chair-seat 파츠에는 좌판과 함께 팔걸이가 합성돼 있어, 이 파츠가 배우
+ *  뒤(늦게)에 그려지면 팔걸이가 캐릭터 몸통·얼굴 위로 겹친다(피클 ai_desk_1 18px, 회의 근거리
+ *  의자 3석). 반면 책상/테이블(role:'desk')은 원거리 착석 배우의 하단을 가리는 게 자연스러우므로
+ *  variant.order 에 적힌 자리를 그대로 따른다. 카탈로그 순서가 규칙과 어긋나도 여기서 바로잡는다.
+ *  - coversSlots 가 없으면 슬롯이 하나뿐인 가구(책상·스툴·벤치)는 그 슬롯 하나를 감싸는 것으로 본다.
+ *  - NE 등 다른 방향 변형을 추가할 때도 같은 규칙(의자는 배우 뒤)을 쓰되, 의자가 카메라 쪽에
+ *    물리적으로 놓이는 변형이면 그 좌석을 coversSlots 에서 빼고 별도 order 로 분리한다.
+ */
+export function normalizeSeatGroupOrder(entries, variant) {
+  const partDefs = new Map((variant.parts || []).map(p => [p.id, p]));
+  const slots = (variant.slots || []).map(s => s.id);
+  const covers = (pd) => pd.coversSlots || (slots.length === 1 ? slots : []);
+  const out = entries.slice();
+  for (let ai = 0; ai < out.length; ai++) {
+    const actor = out[ai];
+    if (!actor.slotId) continue;
+    const behind = [];
+    for (let k = ai + 1; k < out.length; k++) {
+      const e = out[k];
+      if (!e.partId) continue;
+      const pd = partDefs.get(e.partId);
+      if (pd && pd.role === 'chair' && covers(pd).includes(actor.slotId)) behind.push(e);
+    }
+    if (!behind.length) continue;
+    for (const e of behind) out.splice(out.indexOf(e), 1);
+    out.splice(ai, 0, ...behind);   // 배우 바로 앞(뒤쪽 레이어)으로 옮긴다
+  }
+  return out;
+}
+
 function roundRectPath(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -231,7 +263,7 @@ export class Renderer {
     const present = new Set(units.map(u => u.id));
     const resolvedGroups = [];
     for (const grp of seatGroups) {
-      const orderIds = [];
+      const entries = [];
       for (const o of grp.variant.order) {
         if (o.startsWith('actor:')) {
           const slotId = o.slice(6);
@@ -240,12 +272,14 @@ export class Renderer {
             (a.seatId === seatId && a.mode === 'seated') ||
             (a.mode === 'settling' && a.targetSeat === seatId));
           const actorUnitId = seatedActor ? 'actor:' + seatedActor.id : null;
-          if (actorUnitId && present.has(actorUnitId)) orderIds.push(actorUnitId);
+          if (actorUnitId && present.has(actorUnitId)) entries.push({ unitId: actorUnitId, slotId });
         } else {
           const id = `${grp.instId}:${o}`;
-          if (present.has(id)) orderIds.push(id);
+          if (present.has(id)) entries.push({ unitId: id, partId: o });
         }
       }
+      // 의자 파츠는 감싸는 좌석의 배우보다 먼저(뒤) — 팔걸이가 캐릭터 위로 올라오지 않게
+      const orderIds = normalizeSeatGroupOrder(entries, grp.variant).map(e => e.unitId);
       if (orderIds.length > 1) resolvedGroups.push({ id: grp.id, order: orderIds });
     }
 
