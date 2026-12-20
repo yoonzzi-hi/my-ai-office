@@ -1,11 +1,11 @@
 {
  "mode": "live",
- "build": "3c52cf70dd",
- "ts": "2026-12-20 19:54:17",
+ "build": "6cf835d034",
+ "ts": "2026-12-20 21:54:50",
  "http": {
-  "manifestBuild": "3c52cf70dd",
-  "manifestFiles": 118,
-  "swBuild": "3c52cf70dd",
+  "manifestBuild": "6cf835d034",
+  "manifestFiles": 119,
+  "swBuild": "6cf835d034",
   "buildMatch": true,
   "actorsVersion": "v9-actors-012",
   "pickleSitAnchor": [
@@ -22,7 +22,7 @@
    "height": 1000
   },
   "dpr": 1,
-  "autoSteps": 289,
+  "autoSteps": 291,
   "seated": 8,
   "info": {
    "actorsVersion": "v9-actors-012",
@@ -64,8 +64,8 @@
    "frozen": true,
    "tour": null,
    "sheetHidden": "true",
-   "innerW": 730,
-   "canvasClientW": 730
+   "innerW": 1325,
+   "canvasClientW": 1325
   },
   "seatChecks": {
    "boss": {
@@ -331,9 +331,9 @@
    "maxShiftY": 48
   },
   "served": {
-   "build": "3c52cf70dd",
-   "manifestBuild": "3c52cf70dd",
-   "manifestFiles": 118,
+   "build": "6cf835d034",
+   "manifestBuild": "6cf835d034",
+   "manifestFiles": 119,
    "actorsVersion": "v9-actors-012",
    "pickleSitAnchor": [
     128,
@@ -367,7 +367,7 @@
     }
    },
    "cacheKeys": [
-    "my-ai-office-pwa-v9-3c52cf70dd"
+    "my-ai-office-pwa-v9-6cf835d034"
    ]
   },
   "bubbleIds": [
@@ -1619,7 +1619,7 @@
    "height": 844
   },
   "dpr": 2,
-  "autoSteps": 289,
+  "autoSteps": 290,
   "seated": 8,
   "info": {
    "actorsVersion": "v9-actors-012",
@@ -1661,8 +1661,8 @@
    "frozen": true,
    "tour": null,
    "sheetHidden": "true",
-   "innerW": 538,
-   "canvasClientW": 538
+   "innerW": 598,
+   "canvasClientW": 598
   },
   "seatChecks": {
    "boss": {
@@ -1928,9 +1928,9 @@
    "maxShiftY": 48
   },
   "served": {
-   "build": "3c52cf70dd",
-   "manifestBuild": "3c52cf70dd",
-   "manifestFiles": 118,
+   "build": "6cf835d034",
+   "manifestBuild": "6cf835d034",
+   "manifestFiles": 119,
    "actorsVersion": "v9-actors-012",
    "pickleSitAnchor": [
     128,
@@ -1964,7 +1964,7 @@
     }
    },
    "cacheKeys": [
-    "my-ai-office-pwa-v9-3c52cf70dd"
+    "my-ai-office-pwa-v9-6cf835d034"
    ]
   },
   "bubbleIds": [
@@ -3228,8 +3228,8 @@
    "frozen": true,
    "tour": "pickle",
    "sheetHidden": "true",
-   "innerW": 538,
-   "canvasClientW": 538
+   "innerW": 598,
+   "canvasClientW": 598
   },
   "mobileCollapsedInfo": {
    "actorsVersion": "v9-actors-012",
@@ -3271,11 +3271,11 @@
    "frozen": true,
    "tour": "pickle",
    "sheetHidden": "true",
-   "innerW": 936,
-   "canvasClientW": 936
+   "innerW": 598,
+   "canvasClientW": 598
   },
   "hudCollapsed": {
-   "compact": false,
+   "compact": true,
    "boxes": 8,
    "overlap": 0,
    "outside": 0,
@@ -3283,14 +3283,14 @@
    "footers": [
     {
      "id": "boss",
-     "x": 549,
+     "x": 559,
      "y": 272,
-     "w": 36,
-     "h": 16,
+     "w": 17,
+     "h": 17,
      "dx": 0,
      "dy": 0,
      "base": [
-      549,
+      559,
       272
      ],
      "bubble": null,
@@ -3299,18 +3299,18 @@
      "anchorX": 567,
      "poseId": "sit",
      "below": true,
-     "centerDx": -0.0
+     "centerDx": 0.5
     },
     {
      "id": "wife",
-     "x": 408,
+     "x": 417,
      "y": 332,
-     "w": 36,
-     "h": 16,
+     "w": 17,
+     "h": 17,
      "dx": 0,
      "dy": 0,
      "base": [
-      408,
+      417,
       332
      ],
      "bubble": null,
@@ -3319,18 +3319,18 @@
      "anchorX": 425.9,
      "poseId": "sit",
      "below": true,
-     "centerDx": 0.1
+     "centerDx": -0.4
     },
     {
      "id": "pickle",
-     "x": 674,
+     "x": 723,
      "y": 342,
-     "w": 68,
-     "h": 16,
-     "dx": -52,
+     "w": 17,
+     "h": 17,
+     "dx": -28,
      "dy": 0,
      "base": [
-      726,
+      751,
       342
      ],
      "bubble": null,
@@ -3339,18 +3339,18 @@
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
-     "centerDx": -51.7
+     "centerDx": -28.2
     },
     {
      "id": "gpt",
-     "x": 769,
+     "x": 818,
      "y": 421,
-     "w": 67,
-     "h": 16,
-     "dx": -56,
+     "w": 17,
+     "h": 17,
+     "dx": -32,
      "dy": 48,
      "base": [
-      825,
+      850,
       373
      ],
      "bubble": null,
@@ -3359,18 +3359,18 @@
      "anchorX": 858.2,
      "poseId": "sit",
      "below": true,
-     "centerDx": -55.7
+     "centerDx": -31.7
     },
     {
      "id": "gemini",
-     "x": 897,
-     "y": 453,
-     "w": 89,
-     "h": 16,
+     "x": 933,
+     "y": 413,
+     "w": 17,
+     "h": 17,
      "dx": 0,
-     "dy": 40,
+     "dy": 0,
      "base": [
-      897,
+      933,
       413
      ],
      "bubble": null,
@@ -3383,14 +3383,14 @@
     },
     {
      "id": "claude",
-     "x": 742,
-     "y": 440,
-     "w": 79,
-     "h": 16,
+     "x": 773,
+     "y": 420,
+     "w": 17,
+     "h": 17,
      "dx": 0,
-     "dy": 20,
+     "dy": 0,
      "base": [
-      742,
+      773,
       420
      ],
      "bubble": null,
@@ -3403,14 +3403,14 @@
     },
     {
      "id": "grok",
-     "x": 828,
+     "x": 862,
      "y": 453,
-     "w": 68,
-     "h": 16,
-     "dx": -8,
+     "w": 17,
+     "h": 17,
+     "dx": 0,
      "dy": 0,
      "base": [
-      836,
+      862,
       453
      ],
      "bubble": null,
@@ -3419,18 +3419,18 @@
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
-     "centerDx": -8.1
+     "centerDx": 0.4
     },
     {
      "id": "muse",
-     "x": 988,
+     "x": 1013,
      "y": 458,
-     "w": 68,
-     "h": 16,
+     "w": 17,
+     "h": 17,
      "dx": 0,
      "dy": 0,
      "base": [
-      988,
+      1013,
       458
      ],
      "bubble": null,
@@ -3439,12 +3439,12 @@
      "anchorX": 1021.8,
      "poseId": "sit",
      "below": true,
-     "centerDx": 0.2
+     "centerDx": -0.3
     }
    ],
    "bubbles": [],
    "allBelow": true,
-   "maxShiftX": 56,
+   "maxShiftX": 32,
    "maxShiftY": 48
   },
   "shots": [
@@ -3511,7 +3511,7 @@
   "mobile_standFooterBelowFeet": true,
   "mobile_tourReseats": true,
   "mobile_meetingHudClean": true,
-  "mobile_boardMinPills": true,
+  "mobile_boardMinDots": true,
   "mobile_errors0": true,
   "mobile_liveBuild": true,
   "mobile_liveActors012": true,

@@ -1,14 +1,14 @@
 {
  "mode": "live",
- "build": "3c52cf70dd",
- "ts": "2026-12-20 19:54:25",
+ "build": "6cf835d034",
+ "ts": "2026-12-20 21:55:00",
  "http": {
-  "swBuild": "3c52cf70dd",
-  "manifestBuild": "3c52cf70dd",
-  "manifestFiles": 118,
+  "swBuild": "6cf835d034",
+  "manifestBuild": "6cf835d034",
+  "manifestFiles": 119,
   "buildMatch": true,
   "actorsVersion": "v9-actors-012",
-  "catalogVersion": "v9-catalog-008",
+  "catalogVersion": "v9-catalog-010",
   "fetches": {
    "assets/v9/actors/gpt/idle.png": {
     "status": 200,
@@ -108,9 +108,9 @@
    }
   },
   "served": {
-   "build": "3c52cf70dd",
-   "manifestBuild": "3c52cf70dd",
-   "manifestFiles": 118,
+   "build": "6cf835d034",
+   "manifestBuild": "6cf835d034",
+   "manifestFiles": 119,
    "manifestHasGroup": [
     "assets/v9/actors/claude/idle.png",
     "assets/v9/actors/claude/sit.png",
@@ -206,10 +206,10 @@
     }
    },
    "cacheKeys": [
-    "my-ai-office-pwa-v9-3c52cf70dd"
+    "my-ai-office-pwa-v9-6cf835d034"
    ]
   },
-  "autoSteps": 256,
+  "autoSteps": 266,
   "seated": 8,
   "seatChecks4": {
    "pickle": {
@@ -690,15 +690,15 @@
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.3,
-      "clock": 5.2,
+      "t": 0.31,
+      "clock": 5.217,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.51,
-      "clock": 5.417,
+      "t": 0.49,
+      "clock": 5.4,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/pickle/sit.png"
@@ -830,7 +830,7 @@
      },
      {
       "t": 0.9,
-      "clock": 8.216,
+      "clock": 8.217,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gpt/sit.png"
@@ -865,7 +865,7 @@
      },
      {
       "t": 1.9,
-      "clock": 9.216,
+      "clock": 9.217,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gpt/sit.png"
@@ -2249,7 +2249,8 @@
   "boot": {
    "err": null,
    "modes": {
-    "idle": 8
+    "toEntry": 1,
+    "idle": 7
    },
    "seats": 18,
    "actors": 8,
@@ -2261,9 +2262,9 @@
    }
   },
   "served": {
-   "build": "3c52cf70dd",
-   "manifestBuild": "3c52cf70dd",
-   "manifestFiles": 118,
+   "build": "6cf835d034",
+   "manifestBuild": "6cf835d034",
+   "manifestFiles": 119,
    "manifestHasGroup": [
     "assets/v9/actors/claude/idle.png",
     "assets/v9/actors/claude/sit.png",
@@ -2359,10 +2360,10 @@
     }
    },
    "cacheKeys": [
-    "my-ai-office-pwa-v9-3c52cf70dd"
+    "my-ai-office-pwa-v9-6cf835d034"
    ]
   },
-  "autoSteps": 267,
+  "autoSteps": 262,
   "seated": 8,
   "seatChecks4": {
    "pickle": {
@@ -2830,90 +2831,90 @@
     "changes": [
      {
       "t": 0.01,
-      "clock": 4.917,
+      "clock": 4.933,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.11,
-      "clock": 5.016,
+      "t": 0.1,
+      "clock": 5.017,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.31,
-      "clock": 5.216,
+      "t": 0.3,
+      "clock": 5.217,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.51,
-      "clock": 5.416,
+      "t": 0.5,
+      "clock": 5.417,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.71,
+      "t": 0.7,
       "clock": 5.617,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.91,
+      "t": 0.9,
       "clock": 5.817,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.11,
-      "clock": 6.016,
+      "t": 1.1,
+      "clock": 6.017,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.31,
+      "t": 1.3,
       "clock": 6.217,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.51,
+      "t": 1.5,
       "clock": 6.417,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.71,
+      "t": 1.7,
       "clock": 6.617,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.91,
+      "t": 1.9,
       "clock": 6.817,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 2.11,
+      "t": 2.1,
       "clock": 7.017,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 2.31,
+      "t": 2.3,
       "clock": 7.217,
       "frame": 0,
       "want": 0,
@@ -2948,90 +2949,90 @@
     "changes": [
      {
       "t": 0.01,
-      "clock": 7.333,
+      "clock": 7.35,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 0.1,
-      "clock": 7.417,
+      "t": 0.08,
+      "clock": 7.416,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 0.3,
+      "t": 0.28,
       "clock": 7.617,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 0.5,
+      "t": 0.48,
       "clock": 7.817,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 0.7,
+      "t": 0.68,
       "clock": 8.017,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 0.9,
+      "t": 0.88,
       "clock": 8.216,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 1.1,
-      "clock": 8.416,
+      "t": 1.08,
+      "clock": 8.417,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 1.3,
+      "t": 1.28,
       "clock": 8.617,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 1.5,
-      "clock": 8.816,
+      "t": 1.48,
+      "clock": 8.817,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 1.7,
-      "clock": 9.017,
+      "t": 1.68,
+      "clock": 9.016,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 1.9,
+      "t": 1.88,
       "clock": 9.216,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 2.1,
+      "t": 2.08,
       "clock": 9.416,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 2.3,
+      "t": 2.28,
       "clock": 9.616,
       "frame": 0,
       "want": 0,
@@ -3066,90 +3067,90 @@
     "changes": [
      {
       "t": 0.01,
-      "clock": 9.75,
+      "clock": 9.766,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 0.08,
+      "t": 0.06,
       "clock": 9.816,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 0.28,
+      "t": 0.26,
       "clock": 10.016,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 0.48,
+      "t": 0.46,
       "clock": 10.216,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 0.68,
+      "t": 0.66,
       "clock": 10.416,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 0.88,
+      "t": 0.86,
       "clock": 10.616,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 1.08,
+      "t": 1.06,
       "clock": 10.816,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 1.28,
+      "t": 1.26,
       "clock": 11.016,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 1.48,
+      "t": 1.46,
       "clock": 11.216,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 1.68,
+      "t": 1.66,
       "clock": 11.416,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 1.88,
+      "t": 1.86,
       "clock": 11.616,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 2.08,
+      "t": 2.06,
       "clock": 11.816,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 2.28,
+      "t": 2.26,
       "clock": 12.016,
       "frame": 0,
       "want": 0,
@@ -3184,90 +3185,90 @@
     "changes": [
      {
       "t": 0.01,
-      "clock": 12.166,
+      "clock": 12.183,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 0.06,
+      "t": 0.05,
       "clock": 12.216,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 0.26,
+      "t": 0.25,
       "clock": 12.416,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 0.46,
+      "t": 0.45,
       "clock": 12.616,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 0.66,
+      "t": 0.65,
       "clock": 12.816,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 0.86,
+      "t": 0.85,
       "clock": 13.016,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 1.06,
+      "t": 1.05,
       "clock": 13.216,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 1.26,
+      "t": 1.25,
       "clock": 13.416,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 1.46,
+      "t": 1.45,
       "clock": 13.616,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 1.66,
+      "t": 1.65,
       "clock": 13.816,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 1.86,
+      "t": 1.85,
       "clock": 14.016,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 2.06,
+      "t": 2.05,
       "clock": 14.216,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 2.26,
+      "t": 2.25,
       "clock": 14.416,
       "frame": 0,
       "want": 0,
