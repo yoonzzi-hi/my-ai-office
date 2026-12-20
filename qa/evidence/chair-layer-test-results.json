@@ -1,0 +1,1204 @@
+{
+ "mode": "local",
+ "build": "8c80280fee",
+ "ts": "2026-12-20 13:28:08",
+ "static": {
+  "catalogVersion": "v9-catalog-006",
+  "desk": {
+   "desk-ai-1": {
+    "order": [
+     "chair-back",
+     "chair-seat",
+     "actor:seat_1",
+     "desk"
+    ],
+    "covers": {
+     "chair-back": [
+      "seat_1"
+     ],
+     "chair-seat": [
+      "seat_1"
+     ]
+    }
+   },
+   "desk-ai-2": {
+    "order": [
+     "chair-back",
+     "chair-seat",
+     "actor:seat_1",
+     "desk"
+    ],
+    "covers": {
+     "chair-back": [
+      "seat_1"
+     ],
+     "chair-seat": [
+      "seat_1"
+     ]
+    }
+   },
+   "desk-ai-3": {
+    "order": [
+     "chair-back",
+     "chair-seat",
+     "actor:seat_1",
+     "desk"
+    ],
+    "covers": {
+     "chair-back": [
+      "seat_1"
+     ],
+     "chair-seat": [
+      "seat_1"
+     ]
+    }
+   },
+   "desk-ai-4": {
+    "order": [
+     "chair-back",
+     "chair-seat",
+     "actor:seat_1",
+     "desk"
+    ],
+    "covers": {
+     "chair-back": [
+      "seat_1"
+     ],
+     "chair-seat": [
+      "seat_1"
+     ]
+    }
+   },
+   "desk-ai-5": {
+    "order": [
+     "chair-back",
+     "chair-seat",
+     "actor:seat_1",
+     "desk"
+    ],
+    "covers": {
+     "chair-back": [
+      "seat_1"
+     ],
+     "chair-seat": [
+      "seat_1"
+     ]
+    }
+   },
+   "desk-ai-6": {
+    "order": [
+     "chair-back",
+     "chair-seat",
+     "actor:seat_1",
+     "desk"
+    ],
+    "covers": {
+     "chair-back": [
+      "seat_1"
+     ],
+     "chair-seat": [
+      "seat_1"
+     ]
+    }
+   },
+   "desk-ceo-1": {
+    "order": [
+     "chair-back",
+     "chair-seat",
+     "actor:seat_1",
+     "desk"
+    ],
+    "covers": {
+     "chair-back": [
+      "seat_1"
+     ],
+     "chair-seat": [
+      "seat_1"
+     ]
+    }
+   },
+   "desk-ceo-2": {
+    "order": [
+     "chair-back",
+     "chair-seat",
+     "actor:seat_1",
+     "desk"
+    ],
+    "covers": {
+     "chair-back": [
+      "seat_1"
+     ],
+     "chair-seat": [
+      "seat_1"
+     ]
+    }
+   }
+  },
+  "deskOrderOK": true,
+  "deskCoversOK": true,
+  "collab": {
+   "order": [
+    "chairs-far",
+    "actor:seat_tl",
+    "actor:seat_tr",
+    "actor:seat_l",
+    "table",
+    "chairs-near",
+    "actor:seat_r",
+    "actor:seat_bl",
+    "actor:seat_br"
+   ],
+   "far": [
+    "seat_tl",
+    "seat_tr",
+    "seat_l"
+   ],
+   "near": [
+    "seat_r",
+    "seat_bl",
+    "seat_br"
+   ]
+  },
+  "collabOrderOK": true,
+  "collabCoversOK": true,
+  "extras": {
+   "pantry-stool-1": {
+    "order": [
+     "stool",
+     "actor:seat_1"
+    ],
+    "covers": [
+     [
+      "seat_1"
+     ]
+    ]
+   },
+   "pantry-stool-2": {
+    "order": [
+     "stool",
+     "actor:seat_1"
+    ],
+    "covers": [
+     [
+      "seat_1"
+     ]
+    ]
+   },
+   "garden-bench-1": {
+    "order": [
+     "bench",
+     "actor:seat_1"
+    ],
+    "covers": [
+     [
+      "seat_1"
+     ]
+    ]
+   },
+   "garden-bench-2": {
+    "order": [
+     "bench",
+     "actor:seat_1"
+    ],
+    "covers": [
+     [
+      "seat_1"
+     ]
+    ]
+   }
+  },
+  "extrasOK": true,
+  "catalogRuleOK": true,
+  "rendererRule": true,
+  "officeChairCover": true,
+  "sw": {
+   "build": "8c80280fee",
+   "manifestBuild": "8c80280fee",
+   "match": true,
+   "files": 97
+  }
+ },
+ "desktop": {
+  "label": "desktop",
+  "mode": "local",
+  "viewport": {
+   "width": 1280,
+   "height": 1000
+  },
+  "dpr": 1,
+  "autoSteps": 291,
+  "info": {
+   "catalogVersion": "v9-catalog-006",
+   "mapVersion": "v9-p2c-003",
+   "actorsVersion": "v9-actors-009",
+   "validationOK": true
+  },
+  "modesDesks": {
+   "boss": "seated:ceo_desk_1:seat_1",
+   "wife": "seated:ceo_desk_2:seat_1",
+   "pickle": "seated:ai_desk_1:seat_1",
+   "gpt": "seated:ai_desk_2:seat_1",
+   "gemini": "seated:ai_desk_3:seat_1",
+   "claude": "seated:ai_desk_4:seat_1",
+   "grok": "seated:ai_desk_5:seat_1",
+   "muse": "seated:ai_desk_6:seat_1"
+  },
+  "deskChecks": {
+   "boss": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ceo_desk_1:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "wife": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ceo_desk_2:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "pickle": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_1:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 23.4,
+    "order": [
+     10,
+     11,
+     12,
+     13
+    ]
+   },
+   "gpt": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_2:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "gemini": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_3:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     21,
+     22,
+     23,
+     24
+    ]
+   },
+   "claude": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_4:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     25,
+     26,
+     27,
+     28
+    ]
+   },
+   "grok": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_5:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     29,
+     30,
+     31,
+     32
+    ]
+   },
+   "muse": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_6:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     33,
+     34,
+     35,
+     36
+    ]
+   }
+  },
+  "orderPickle": {
+   "id": "seatGroup:ai_desk_1",
+   "order": [
+    "ai_desk_1:chair-back",
+    "ai_desk_1:chair-seat",
+    "actor:pickle",
+    "ai_desk_1:desk"
+   ],
+   "idx": {
+    "ai_desk_1:chair-back": 10,
+    "ai_desk_1:chair-seat": 11,
+    "actor:pickle": 12,
+    "ai_desk_1:desk": 13
+   }
+  },
+  "orderBoss": {
+   "id": "seatGroup:ceo_desk_1",
+   "order": [
+    "ceo_desk_1:chair-back",
+    "ceo_desk_1:chair-seat",
+    "actor:boss",
+    "ceo_desk_1:desk"
+   ],
+   "idx": {
+    "ceo_desk_1:chair-back": 0,
+    "ceo_desk_1:chair-seat": 1,
+    "actor:boss": 2,
+    "ceo_desk_1:desk": 3
+   }
+  },
+  "pickleUnit": {
+   "screen": {
+    "x": 729.2600000000001,
+    "y": 243.3998243331164,
+    "w": 60.45,
+    "h": 88.53
+   },
+   "poseId": "sit",
+   "src": "assets/v9/actors/pickle/sit.png",
+   "frame": 0
+  },
+  "modesMeeting": {
+   "boss": "seated:ceo_desk_1:seat_1",
+   "wife": "seated:ceo_desk_2:seat_1",
+   "pickle": "seated:collab_table:seat_tl",
+   "gpt": "seated:collab_table:seat_tr",
+   "gemini": "seated:collab_table:seat_l",
+   "claude": "seated:collab_table:seat_r",
+   "grok": "seated:collab_table:seat_bl",
+   "muse": "seated:collab_table:seat_br"
+  },
+  "meetChecks": {
+   "pickle": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "collab_table:seat_tl",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 23.4,
+    "order": [
+     16,
+     17,
+     26,
+     27
+    ]
+   },
+   "gpt": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "collab_table:seat_tr",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     16,
+     18,
+     26,
+     27
+    ]
+   },
+   "gemini": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "collab_table:seat_l",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     16,
+     25,
+     26,
+     27
+    ]
+   },
+   "claude": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "collab_table:seat_r",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     16,
+     26,
+     27,
+     28
+    ]
+   },
+   "grok": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "collab_table:seat_bl",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     16,
+     26,
+     27,
+     36
+    ]
+   },
+   "muse": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "collab_table:seat_br",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     16,
+     26,
+     27,
+     37
+    ]
+   }
+  },
+  "orderCollab": {
+   "id": "seatGroup:collab_table",
+   "order": [
+    "collab_table:chairs-far",
+    "actor:pickle",
+    "actor:gpt",
+    "actor:gemini",
+    "collab_table:table",
+    "collab_table:chairs-near",
+    "actor:claude",
+    "actor:grok",
+    "actor:muse"
+   ],
+   "idx": {
+    "collab_table:chairs-far": 16,
+    "actor:pickle": 17,
+    "actor:gpt": 18,
+    "actor:gemini": 25,
+    "collab_table:table": 26,
+    "collab_table:chairs-near": 27,
+    "actor:claude": 28,
+    "actor:grok": 36,
+    "actor:muse": 37
+   }
+  },
+  "modesExtras": {
+   "boss": "seated:ceo_desk_1:seat_1",
+   "wife": "seated:ceo_desk_2:seat_1",
+   "pickle": "seated:ai_desk_1:seat_1",
+   "gpt": "seated:ai_desk_2:seat_1",
+   "gemini": "seated:pantry_stool_1:seat_1",
+   "claude": "seated:pantry_stool_2:seat_1",
+   "grok": "seated:garden_bench_1:seat_1",
+   "muse": "seated:garden_bench_2:seat_1"
+  },
+  "extraChecks": {
+   "gemini": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "pantry_stool_1:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     38,
+     39
+    ]
+   },
+   "claude": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "pantry_stool_2:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     36,
+     37
+    ]
+   },
+   "grok": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "garden_bench_1:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     54,
+     56
+    ]
+   },
+   "muse": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "garden_bench_2:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     55,
+     57
+    ]
+   }
+  },
+  "orderStool": {
+   "id": "seatGroup:pantry_stool_1",
+   "order": [
+    "pantry_stool_1:stool",
+    "actor:gemini"
+   ],
+   "idx": {
+    "pantry_stool_1:stool": 38,
+    "actor:gemini": 39
+   }
+  },
+  "orderBench": {
+   "id": "seatGroup:garden_bench_1",
+   "order": [
+    "garden_bench_1:bench",
+    "actor:grok"
+   ],
+   "idx": {
+    "garden_bench_1:bench": 54,
+    "actor:grok": 56
+   }
+  },
+  "shots": [
+   "qa/evidence/chair-layer-local-desktop-canvas-seated.png",
+   "qa/evidence/chair-layer-local-desktop-page-seated.png",
+   "qa/evidence/chair-layer-local-desktop-pickle-sit.png",
+   "qa/evidence/chair-layer-local-desktop-ai-desks-2x.png",
+   "qa/evidence/chair-layer-local-desktop-canvas-meeting.png",
+   "qa/evidence/chair-layer-local-desktop-meeting-zoom.png",
+   "qa/evidence/chair-layer-local-desktop-canvas-extras.png",
+   "qa/evidence/chair-layer-local-desktop-extras-pantry.png",
+   "qa/evidence/chair-layer-local-desktop-extras-garden.png"
+  ],
+  "errorSamples": {},
+  "errorCount": {
+   "console": 0,
+   "pageerror": 0,
+   "requestfailed": 0,
+   "http4xx5xx": 0
+  }
+ },
+ "mobile": {
+  "label": "mobile",
+  "mode": "local",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "dpr": 2,
+  "autoSteps": 292,
+  "info": {
+   "catalogVersion": "v9-catalog-006",
+   "mapVersion": "v9-p2c-003",
+   "actorsVersion": "v9-actors-009",
+   "validationOK": true
+  },
+  "modesDesks": {
+   "boss": "seated:ceo_desk_1:seat_1",
+   "wife": "seated:ceo_desk_2:seat_1",
+   "pickle": "seated:ai_desk_1:seat_1",
+   "gpt": "seated:ai_desk_2:seat_1",
+   "gemini": "seated:ai_desk_3:seat_1",
+   "claude": "seated:ai_desk_4:seat_1",
+   "grok": "seated:ai_desk_5:seat_1",
+   "muse": "seated:ai_desk_6:seat_1"
+  },
+  "deskChecks": {
+   "boss": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ceo_desk_1:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "wife": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ceo_desk_2:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "pickle": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_1:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 23.4,
+    "order": [
+     10,
+     11,
+     12,
+     13
+    ]
+   },
+   "gpt": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_2:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "gemini": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_3:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     21,
+     22,
+     23,
+     24
+    ]
+   },
+   "claude": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_4:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     25,
+     26,
+     27,
+     28
+    ]
+   },
+   "grok": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_5:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     29,
+     30,
+     31,
+     32
+    ]
+   },
+   "muse": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_6:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     33,
+     34,
+     35,
+     36
+    ]
+   }
+  },
+  "orderPickle": {
+   "id": "seatGroup:ai_desk_1",
+   "order": [
+    "ai_desk_1:chair-back",
+    "ai_desk_1:chair-seat",
+    "actor:pickle",
+    "ai_desk_1:desk"
+   ],
+   "idx": {
+    "ai_desk_1:chair-back": 10,
+    "ai_desk_1:chair-seat": 11,
+    "actor:pickle": 12,
+    "ai_desk_1:desk": 13
+   }
+  },
+  "orderBoss": {
+   "id": "seatGroup:ceo_desk_1",
+   "order": [
+    "ceo_desk_1:chair-back",
+    "ceo_desk_1:chair-seat",
+    "actor:boss",
+    "ceo_desk_1:desk"
+   ],
+   "idx": {
+    "ceo_desk_1:chair-back": 0,
+    "ceo_desk_1:chair-seat": 1,
+    "actor:boss": 2,
+    "ceo_desk_1:desk": 3
+   }
+  },
+  "pickleUnit": {
+   "screen": {
+    "x": 729.2600000000001,
+    "y": 243.3998243331164,
+    "w": 60.45,
+    "h": 88.53
+   },
+   "poseId": "sit",
+   "src": "assets/v9/actors/pickle/sit.png",
+   "frame": 0
+  },
+  "modesMeeting": {
+   "boss": "seated:ceo_desk_1:seat_1",
+   "wife": "seated:ceo_desk_2:seat_1",
+   "pickle": "seated:collab_table:seat_tl",
+   "gpt": "seated:collab_table:seat_tr",
+   "gemini": "seated:collab_table:seat_l",
+   "claude": "seated:collab_table:seat_r",
+   "grok": "seated:collab_table:seat_bl",
+   "muse": "seated:collab_table:seat_br"
+  },
+  "meetChecks": {
+   "pickle": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "collab_table:seat_tl",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 23.4,
+    "order": [
+     16,
+     17,
+     26,
+     27
+    ]
+   },
+   "gpt": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "collab_table:seat_tr",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     16,
+     18,
+     26,
+     27
+    ]
+   },
+   "gemini": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "collab_table:seat_l",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     16,
+     25,
+     26,
+     27
+    ]
+   },
+   "claude": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "collab_table:seat_r",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     16,
+     26,
+     27,
+     28
+    ]
+   },
+   "grok": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "collab_table:seat_bl",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     16,
+     26,
+     27,
+     36
+    ]
+   },
+   "muse": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "collab_table:seat_br",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     16,
+     26,
+     27,
+     37
+    ]
+   }
+  },
+  "orderCollab": {
+   "id": "seatGroup:collab_table",
+   "order": [
+    "collab_table:chairs-far",
+    "actor:pickle",
+    "actor:gpt",
+    "actor:gemini",
+    "collab_table:table",
+    "collab_table:chairs-near",
+    "actor:claude",
+    "actor:grok",
+    "actor:muse"
+   ],
+   "idx": {
+    "collab_table:chairs-far": 16,
+    "actor:pickle": 17,
+    "actor:gpt": 18,
+    "actor:gemini": 25,
+    "collab_table:table": 26,
+    "collab_table:chairs-near": 27,
+    "actor:claude": 28,
+    "actor:grok": 36,
+    "actor:muse": 37
+   }
+  },
+  "modesExtras": {
+   "boss": "seated:ceo_desk_1:seat_1",
+   "wife": "seated:ceo_desk_2:seat_1",
+   "pickle": "seated:ai_desk_1:seat_1",
+   "gpt": "seated:ai_desk_2:seat_1",
+   "gemini": "seated:pantry_stool_1:seat_1",
+   "claude": "seated:pantry_stool_2:seat_1",
+   "grok": "seated:garden_bench_1:seat_1",
+   "muse": "seated:garden_bench_2:seat_1"
+  },
+  "extraChecks": {
+   "gemini": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "pantry_stool_1:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     38,
+     39
+    ]
+   },
+   "claude": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "pantry_stool_2:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     36,
+     37
+    ]
+   },
+   "grok": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "garden_bench_1:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     54,
+     56
+    ]
+   },
+   "muse": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "garden_bench_2:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "chairCoverPx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0,
+    "order": [
+     55,
+     57
+    ]
+   }
+  },
+  "orderStool": {
+   "id": "seatGroup:pantry_stool_1",
+   "order": [
+    "pantry_stool_1:stool",
+    "actor:gemini"
+   ],
+   "idx": {
+    "pantry_stool_1:stool": 38,
+    "actor:gemini": 39
+   }
+  },
+  "orderBench": {
+   "id": "seatGroup:garden_bench_1",
+   "order": [
+    "garden_bench_1:bench",
+    "actor:grok"
+   ],
+   "idx": {
+    "garden_bench_1:bench": 54,
+    "actor:grok": 56
+   }
+  },
+  "shots": [
+   "qa/evidence/chair-layer-local-mobile-canvas-seated.png",
+   "qa/evidence/chair-layer-local-mobile-page-seated.png",
+   "qa/evidence/chair-layer-local-mobile-pickle-sit.png",
+   "qa/evidence/chair-layer-local-mobile-ai-desks-2x.png",
+   "qa/evidence/chair-layer-local-mobile-canvas-meeting.png",
+   "qa/evidence/chair-layer-local-mobile-meeting-zoom.png",
+   "qa/evidence/chair-layer-local-mobile-canvas-extras.png",
+   "qa/evidence/chair-layer-local-mobile-extras-pantry.png",
+   "qa/evidence/chair-layer-local-mobile-extras-garden.png"
+  ],
+  "errorSamples": {},
+  "errorCount": {
+   "console": 0,
+   "pageerror": 0,
+   "requestfailed": 0,
+   "http4xx5xx": 0
+  }
+ },
+ "checks": {
+  "static_catalog006": true,
+  "static_deskOrder": true,
+  "static_deskCovers": true,
+  "static_collabOrder": true,
+  "static_collabCovers": true,
+  "static_extras": true,
+  "static_catalogRule": true,
+  "static_rendererRule": true,
+  "static_officeChairCover": true,
+  "static_swBuildMatchesManifest": true,
+  "desktop_catalog006": true,
+  "desktop_desks8Pass": true,
+  "desktop_pickleChairCover0": true,
+  "desktop_meeting6Pass": true,
+  "desktop_meetingSeatIds": true,
+  "desktop_extras4Pass": true,
+  "desktop_extrasSeatIds": true,
+  "desktop_deskRenderOrder": true,
+  "desktop_collabRenderOrder": true,
+  "desktop_extrasRenderOrder": true,
+  "desktop_errors0": true,
+  "mobile_catalog006": true,
+  "mobile_desks8Pass": true,
+  "mobile_pickleChairCover0": true,
+  "mobile_meeting6Pass": true,
+  "mobile_meetingSeatIds": true,
+  "mobile_extras4Pass": true,
+  "mobile_extrasSeatIds": true,
+  "mobile_deskRenderOrder": true,
+  "mobile_collabRenderOrder": true,
+  "mobile_extrasRenderOrder": true,
+  "mobile_errors0": true
+ },
+ "ok": true
+}

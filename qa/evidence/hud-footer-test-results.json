@@ -1,7 +1,7 @@
 {
  "mode": "local",
- "build": "e57e2d8b45",
- "ts": "2026-12-20 12:46:37",
+ "build": "8c80280fee",
+ "ts": "2026-12-20 13:28:46",
  "static": {
   "actorsVersion": "v9-actors-009",
   "anchors": {
@@ -63,8 +63,8 @@
    ]
   },
   "sw": {
-   "build": "e57e2d8b45",
-   "manifestBuild": "e57e2d8b45",
+   "build": "8c80280fee",
+   "manifestBuild": "8c80280fee",
    "match": true,
    "files": 97,
    "hasPickle": true
@@ -86,7 +86,7 @@
    "height": 1000
   },
   "dpr": 1,
-  "autoSteps": 290,
+  "autoSteps": 291,
   "seated": 8,
   "info": {
    "actorsVersion": "v9-actors-009",
