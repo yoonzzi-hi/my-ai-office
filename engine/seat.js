@@ -3,6 +3,9 @@
 //
 //   idle --requestSit--> toEntry --(walk path)--> seated
 //   seated --requestLeave--> toSpawn --(step out + walk path)--> idle
+//   seated --requestStroll--> strolling --(stops + wait)--> settling --> seated
+//     (a stroll keeps the actor's own seat reserved; it is used for the 자율 산책
+//      and the '산책·모션 확인' tour — see app/office.js)
 //
 // Reservation rules:
 //   - a seat is reserved for exactly one actor from requestSit until the exit
@@ -198,6 +201,81 @@ export class SeatController {
     return { ok: true };
   }
 
+  /** 서 있던 자리에서 일어나 stops([{x,y,wait}])를 차례로 걷고, 잠시 머문 뒤
+   *  제자리(seat.entry)로 돌아와 다시 앉는다. 좌석 예약은 도는 동안 그대로 유지된다.
+   *  - mode: 'strolling' · phase: 'out'(다음 지점으로) | 'wait'(머무는 중) | 'back'(복귀)
+   *  - 도중에는 actor.seatId 가 남아 있어 다른 배우가 이 좌석을 잡을 수 없다. */
+  requestStroll(actorId, stops, opts = {}) {
+    const actor = this.actors[actorId];
+    if (!actor) return { ok: false, reason: 'unknown_actor' };
+    if (actor.mode !== 'seated') return { ok: false, reason: 'not_seated', mode: actor.mode };
+    const seat = this.getSeat(actor.seatId);
+    if (!seat) return { ok: false, reason: 'no_seat' };
+    const list = (Array.isArray(stops) ? stops : [])
+      .filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.y))
+      .map((p) => ({ x: p.x, y: p.y, wait: Math.max(0, Number(p.wait || p.waitSec || 0) || 0) }));
+    if (!list.length) return { ok: false, reason: 'no_stops' };
+    const p0 = this.nav.findPath(seat.entry, list[0]);
+    if (!p0) return { ok: false, reason: 'no_path' };
+    actor.mode = 'strolling';
+    actor.pose = 'walk';
+    actor.steppedOut = false;
+    actor.stroll = { stops: list, next: 0, phase: 'out', waitLeft: 0, startedAt: Date.now() };
+    actor.path = p0;
+    actor.pathIndex = 0;
+    actor.walkTime = 0;
+    actor.walkDist = 0;
+    this._emit({ type: 'strollStarted', actorId, seatId: actor.seatId, pathLen: p0.length, stops: list.length });
+    return { ok: true, seatId: actor.seatId, stops: list.length, pathLen: p0.length };
+  }
+
+  /** 산책 중인 배우를 곧바로 제자리로 돌려보낸다(회의 시작·업무 배정·수동 조작 때). */
+  cancelStroll(actorId) {
+    const actor = this.actors[actorId];
+    if (!actor || actor.mode !== 'strolling' || !actor.stroll) return { ok: false, reason: 'not_strolling' };
+    const seat = this.getSeat(actor.seatId);
+    const st = actor.stroll;
+    st.next = st.stops.length;
+    if (!seat) {
+      // 좌석이 사라졌으면 그 자리에서 서기 상태로 정리한다
+      actor.stroll = null; actor.mode = 'idle'; actor.pose = 'idle'; actor.path = []; actor.pathIndex = 0;
+      if (actor.seatId && this.reservations.get(actor.seatId) === actor.id) this.reservations.delete(actor.seatId);
+      actor.seatId = null;
+      return { ok: true, seatId: null };
+    }
+    const back = this.nav.findPath({ x: actor.x, y: actor.y }, seat.entry);
+    actor.path = back || [];
+    actor.pathIndex = 0;
+    actor.pose = 'walk';
+    actor.steppedOut = true;
+    st.phase = 'back';
+    this._emit({ type: 'strollCancelled', actorId, seatId: actor.seatId, pathLen: actor.path.length });
+    return { ok: true, seatId: actor.seatId, pathLen: actor.path.length };
+  }
+
+  /** 산책 중 다음 지점으로 이어 걷거나, 마지막 지점이면 좌석 entry 로 복귀한다. */
+  _strollAdvance(actor, seat) {
+    const st = actor.stroll;
+    st.next += 1;
+    if (st.next < st.stops.length) {
+      const to = st.stops[st.next];
+      const p = this.nav.findPath({ x: actor.x, y: actor.y }, to);
+      if (p) {
+        actor.path = p; actor.pathIndex = 0; actor.pose = 'walk'; st.phase = 'out'; actor.steppedOut = true;
+        return;
+      }
+      st.next = st.stops.length;   // 경로가 없는 지점은 건너뛴다
+    }
+    const back = this.nav.findPath({ x: actor.x, y: actor.y }, seat.entry);
+    if (back) {
+      actor.path = back; actor.pathIndex = 0; actor.pose = 'walk'; st.phase = 'back'; actor.steppedOut = true;
+    } else {
+      // 돌아갈 길이 없으면 그 자리에서 앉은 자세로 정리한다
+      actor.settleFrom = { x: actor.x, y: actor.y };
+      actor.settleT = 0; actor.targetSeat = actor.seatId; actor.mode = 'settling';
+    }
+  }
+
   /** step from the chair back onto the entry tile before following the path */
   _stepOut(actor, dt) {
     const seat = this.getSeat(actor.seatId);
@@ -263,6 +341,37 @@ export class SeatController {
           actor.path = [];
           actor.walkDist = 0;
           out.push(this._emit({ type: 'seatChanged', actorId: actor.id, seatId: seat.id, seated: true }));
+        }
+      } else if (actor.mode === 'strolling') {
+        const st = actor.stroll;
+        const seat = this.getSeat(actor.seatId);
+        if (!st || !seat) {
+          actor.stroll = null; actor.mode = 'idle'; actor.pose = 'idle'; actor.path = []; actor.pathIndex = 0;
+          this._release(actor);
+          continue;
+        }
+        if (st.phase === 'wait') {
+          actor.pose = 'idle';
+          st.waitLeft -= dt;
+          if (st.waitLeft <= 0) this._strollAdvance(actor, seat);
+        } else {
+          actor.walkTime += dt;
+          if (!actor.steppedOut) {
+            if (this._stepOut(actor, dt)) actor.steppedOut = true;
+          } else if (this._follow(actor, dt)) {
+            if (st.phase === 'out') {
+              const stop = st.stops[st.next];
+              if (stop && stop.wait > 0) { st.phase = 'wait'; st.waitLeft = stop.wait; actor.pose = 'idle'; }
+              else this._strollAdvance(actor, seat);
+            } else {
+              // 복귀 완료 — 좌석 entry 위에서 기존 착석 정착(settling)으로 넘어간다
+              actor.settleFrom = { x: actor.x, y: actor.y };
+              actor.settleT = 0;
+              actor.targetSeat = actor.seatId;
+              actor.mode = 'settling';
+              actor.stroll = null;
+            }
+          }
         }
       } else if (actor.mode === 'seated') {
         actor.pose = 'sit';

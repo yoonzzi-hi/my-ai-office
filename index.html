@@ -438,6 +438,9 @@
   .od-st.done{background:#E7F6EC;color:#247A46}
   .od-st.wait{background:#FCF0D8;color:#8A5B10}
   .office-detail .more{margin-top:8px;margin-left:0}
+  .office-detail .od-row{margin-top:8px}
+  .office-detail .od-stroll{width:100%;font-size:var(--t-meta);padding:7px 10px;min-height:34px}
+  .office-detail .od-stroll:disabled{opacity:.5}
 
   /* ---------- 피클 총괄 카드 ---------- */
   .pkpop{
@@ -1201,7 +1204,9 @@
           <button type="button" role="radio" data-speed="1" aria-checked="true">1x</button>
           <button type="button" role="radio" data-speed="1.5" aria-checked="false">1.5x</button>
         </span>
+        <button class="btn" id="stroll-btn" type="button" title="대기 중인 캐릭터가 바로 일어나 SW·SE·NW·NE 4방향 걷기를 한 바퀴 걷고 돌아옵니다">🚶 산책·모션 확인</button>
       </div>
+      <p class="smallmuted" id="stroll-hint" style="margin:4px 0 0;font-size:var(--t-meta)">대기 중인 캐릭터가 12~20초마다 한 명씩 탕비실·복도·정원을 산책하고, 버튼을 누르면 바로 4방향 걷기를 보여 드려요.</p>
     </div>
 
     <div class="sect">

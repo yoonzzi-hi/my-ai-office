@@ -66,6 +66,36 @@ const CHATTER = {
   muse: ['다음 영상 구상해 볼게요 🎵', '아이디어 메모 중이에요', '기획안 정리해 둘게요'],
 };
 
+// 자율 산책 지점 — 탕비실 · 중앙 복도 · 정원 · 단체석 앞 · AI 사무실 통로.
+// 8명 책상 입구에서 모두 nav 경로가 있는 자리(2026-12-20 실측)만 쓴다.
+const STROLL_SPOTS = [
+  { id: 'pantry', label: '탕비실', x: 3.25, y: 14.25, wait: 4.5 },
+  { id: 'corridor', label: '중앙 복도', x: 6.75, y: 12.75, wait: 3.5 },
+  { id: 'garden', label: '정원', x: 13.75, y: 13.25, wait: 5.0 },
+  { id: 'collab', label: '단체석', x: 6.25, y: 6.25, wait: 3.5 },
+  { id: 'hall', label: '통로', x: 9.25, y: 11.25, wait: 3.0 },
+];
+const STROLL_LINES = {
+  pantry: ['커피 한 잔 하고 올게요 ☕', '탕비실 잠깐 다녀올게요', '물 한 잔 마시고 올게요 💧'],
+  corridor: ['복도 바람 쐬고 올게요', '잠깐 걸어서 풀고 올게요', '창가 쪽 한 바퀴 돌고 올게요'],
+  garden: ['정원 꽃 구경하고 올게요 🌸', '바람 쐬고 올게요 🍃', '정원 한 바퀴 걷고 올게요'],
+  collab: ['단체석 쪽 보고 올게요', '테이블 정리됐는지 보고 올게요', '잠깐 일어나 걸어볼게요'],
+  hall: ['통로 한 바퀴 돌고 올게요', '몸 좀 풀고 올게요', '잠깐 걸어다닐게요'],
+};
+// '산책·모션 확인' 한 바퀴 동선 — SW·SE·NW·NE 네 방향 걷기가 모두 나오게 실측한 경로
+// (피클 책상 입구 6.75,2.75 → 뒤쪽 NE → 오른쪽 SE → 문 밖 정원 → 복도 → 제자리)
+const MOTION_TOUR = [
+  { x: 6.25, y: 1.25, wait: 0.0 },
+  { x: 9.75, y: 1.25, wait: 0.4 },
+  { x: 11.25, y: 2.25, wait: 0.0 },
+  { x: 13.75, y: 13.25, wait: 0.8 },
+  { x: 15.75, y: 11.25, wait: 0.6 },
+  { x: 11.25, y: 12.25, wait: 0.0 },
+  { x: 8.25, y: 12.25, wait: 0.4 },
+  { x: 6.25, y: 9.75, wait: 0.0 },
+  { x: 6.25, y: 5.25, wait: 0.6 },
+];
+
 const $ = (id) => document.getElementById(id);
 
 export class OfficeView {
@@ -83,6 +113,11 @@ export class OfficeView {
     this.selectHandlers = [];
     this.chatterAt = 0;
     this.autoSeatAt = [];
+    // 자율 산책 순환 · '산책·모션 확인' 투어 (2026-12-20)
+    this.roamNextAt = 0;          // 다음 자율 산책 시각(state.clock)
+    this.roamCursor = 0;          // 번갈아 고르기 위한 커서
+    this._spotCursor = 0;         // 산책 지점 순환 커서
+    this._tour = null;            // { actorId, at } — 모션 확인 투어 진행 중
     this.state = {
       preset: 'am',
       clock: 0,
@@ -496,6 +531,7 @@ export class OfficeView {
         if (seatId && this.seatCtl.getActor(q.id).mode === 'idle') this.seatCtl.requestSit(q.id, seatId);
       }
     }
+    this._tickRoam();
     if (this.chatMode && this.state.clock > this.chatterAt) {
       this.chatterAt = this.state.clock + 7 + Math.random() * 7;
       const pool = Object.values(this.seatCtl.actors).filter(a => a.mode === 'seated');
@@ -510,6 +546,100 @@ export class OfficeView {
       this._rosterAt = this.state.clock;
       this.renderRoster();
     }
+  }
+
+  /** 자율 순환 — 12~20초마다 한 명씩 일어나 탕비실·복도·정원·단체석으로
+   *  산책했다가 잠시 머문 뒤 자기 자리로 돌아와 앉는다.
+   *  회의 모드 · 업무 배정(작업중) · 수동 선택 중에는 시작하지 않고,
+   *  테스트/스틸 컷(frozen)·모션 OFF 에서도 멈춘다. */
+  _tickRoam() {
+    if (!this.ready || this.frozen || !this.motion) return;
+    if (!this.autoSeatAt.length || !this.autoSeatAt.every(q => q.done)) return;
+    const clk = this.state.clock;
+    if (this._tour) {
+      const ta = this.seatCtl.getActor(this._tour.actorId);
+      if (!ta || ta.mode !== 'strolling') this._tour = null;
+      return;
+    }
+    if (this.meetingOn || this._returningFromMeeting) {
+      if (this.roamNextAt < clk + 4) this.roamNextAt = clk + 4;
+      return;
+    }
+    if (!this.roamNextAt) this.roamNextAt = clk + 8 + Math.random() * 4;
+    if (clk < this.roamNextAt) return;
+    this.roamNextAt = clk + 12 + Math.random() * 8;     // 12~20초 간격
+    const id = this._pickRoamer(false);
+    if (!id) return;
+    const spot = this._nextStrollSpot();
+    if (!spot) return;
+    const res = this.seatCtl.requestStroll(id, [spot]);
+    if (!res.ok) return;
+    const lines = STROLL_LINES[spot.id] || [];
+    if (lines.length) this.say(id, lines[Math.floor(Math.random() * lines.length)], 2400);
+  }
+
+  /** 산책 나갈 수 있는 배우 한 명 — 자기 자리에 앉아 있고, 작업중·검토·승인대기가 아니며,
+   *  (자율 순환에서는) 사용자가 선택해 둔 배우를 피한다. */
+  _pickRoamer(allowSelected) {
+    const list = this.world.actors.actors;
+    for (let k = 0; k < list.length; k++) {
+      const i = (this.roamCursor + k) % list.length;
+      const def = list[i];
+      const a = this.seatCtl.getActor(def.id);
+      if (!a || a.mode !== 'seated' || !a.seatId) continue;
+      if (!allowSelected && this.selected === def.id) continue;
+      const st = this.state.ui.statuses[def.id];
+      if (st && (st.key === 'working' || st.key === 'review' || st.key === 'approve')) continue;
+      this.roamCursor = (i + 1) % list.length;
+      return def.id;
+    }
+    return null;
+  }
+
+  /** 다음 산책 지점 — 지점을 차례로 돌며 다른 산책자가 서 있는 곳은 건너뛴다 */
+  _nextStrollSpot() {
+    const n = STROLL_SPOTS.length;
+    for (let k = 0; k < n; k++) {
+      const sp = STROLL_SPOTS[(this._spotCursor + k) % n];
+      const busy = Object.values(this.seatCtl.actors).some(a =>
+        a.mode === 'strolling' && a.x != null && Math.hypot(a.x - sp.x, a.y - sp.y) < 1.5);
+      if (busy) continue;
+      this._spotCursor = (this._spotCursor + k + 1) % n;
+      return sp;
+    }
+    return null;
+  }
+
+  /** 업무가 배정되거나 회의가 시작되면 산책 중인 배우를 곧바로 제자리로 돌린다 */
+  _recallStroller(actorId) {
+    const a = this.seatCtl && this.seatCtl.getActor(actorId);
+    if (a && a.mode === 'strolling') this.seatCtl.cancelStroll(actorId);
+  }
+
+  /** '산책·모션 확인' — 상단 ... 메뉴(또는 캐릭터 상세 카드)의 버튼.
+   *  기다리지 않고 바로 한 명이 일어나 SW·SE·NW·NE 4방향 걷기가 모두 나오는
+   *  한 바퀴 동선(MOTION_TOUR)을 걷고 제자리로 돌아와 앉는다. 기본은 피클. */
+  motionTour(actorId) {
+    if (!this.ready || !this.seatCtl) return { ok: false, reason: 'not_ready' };
+    if (!this.motion) this.setMotion(true, this.speed);   // 모션 OFF면 켜서 보여 준다
+    let id = actorId || null;
+    if (!id) {
+      const pick = this.seatCtl.getActor('pickle');
+      if (pick && pick.mode === 'seated') id = 'pickle';
+      else id = this._pickRoamer(true);
+    }
+    if (!id) return { ok: false, reason: 'no_actor' };
+    const a = this.seatCtl.getActor(id);
+    if (!a) return { ok: false, reason: 'unknown_actor' };
+    if (a.mode === 'strolling') return { ok: false, reason: 'already_strolling', actorId: id };
+    if (a.mode !== 'seated') return { ok: false, reason: 'not_seated', actorId: id, mode: a.mode };
+    const res = this.seatCtl.requestStroll(id, MOTION_TOUR);
+    if (!res.ok) return res;
+    this._tour = { actorId: id, at: this.state.clock };
+    this.roamNextAt = this.state.clock + 26;
+    if (window.toast) window.toast('산책 시작 — 네 방향 걷기를 보여 드려요');
+    this.say(id, '한 바퀴 걷고 올게요! 🚶', 2600);
+    return { ok: true, actorId: id, stops: MOTION_TOUR.length, pathLen: res.pathLen };
   }
 
   _expireBubbles() {
@@ -537,6 +667,11 @@ export class OfficeView {
       this.state.ui.statuses[a.id] = per[a.id] ? per[a.id].st : { key: 'idle', label: '업무 없음', color: '#B9C0CC' };
     }
     this._tasks = list;
+    // 업무가 들어오면 산책 중이던 담당자는 자리로 돌아간다
+    for (const id of Object.keys(ID_TO_AI_NAME)) {
+      const st = this.state.ui.statuses[id];
+      if (st && (st.key === 'working' || st.key === 'review' || st.key === 'approve')) this._recallStroller(id);
+    }
     // 회의/협업 상태: 검토·승인대기 업무가 3인 이상에게 몰리면 단체 테이블로 모인다
     if (list.length) {
       const rev = Object.keys(ID_TO_AI_NAME).filter(id => {
@@ -552,6 +687,7 @@ export class OfficeView {
   setStatus(actorId, status) {
     const st = resolveBadge(status);
     this.state.ui.statuses[actorId] = st;
+    if (st && (st.key === 'working' || st.key === 'review' || st.key === 'approve')) this._recallStroller(actorId);
     this.renderRoster();
   }
 
@@ -614,6 +750,8 @@ export class OfficeView {
   }
 
   goSeat(actorId) {
+    const a = this.seatCtl.getActor(actorId);
+    if (a && a.mode === 'strolling') { this.seatCtl.cancelStroll(actorId); return { ok: true, returning: true }; }
     const seatId = this.world.map.assignments[actorId];
     if (!seatId) return { ok: false, reason: 'no_assignment' };
     return this.seatCtl.requestSit(actorId, seatId);
@@ -622,19 +760,29 @@ export class OfficeView {
   /** 회의/협업 상태: AI 6인을 6인 타원형 단체 테이블(graph.map.meeting)로 모은다/돌려보낸다 */
   setMeeting(on) {
     const next = !!on;
+    if (next && this.world && this.world.map.meeting && this.world.map.meeting.assignments) {
+      // 회의 시작 — 산책 중인 참석자는 곧바로 돌아와 단체석으로 향한다
+      for (const aid of Object.keys(this.world.map.meeting.assignments)) this._recallStroller(aid);
+    }
     if (!next && this.meetingOn) this._returningFromMeeting = true;
     this.meetingOn = next;
     return this.meetingOn;
   }
   isMeeting() { return !!this.meetingOn; }
 
-  leaveSeat(actorId) { return this.seatCtl.requestLeave(actorId); }
+  leaveSeat(actorId) {
+    const a = this.seatCtl.getActor(actorId);
+    if (a && a.mode === 'strolling') { this.seatCtl.cancelStroll(actorId); return { ok: true, returning: true }; }
+    return this.seatCtl.requestLeave(actorId);
+  }
 
   sitAll() {
     const out = {};
     for (const a of this.world.actors.actors) {
       const seatId = this.world.map.assignments[a.id];
       if (!seatId) continue;
+      const cur = this.seatCtl.getActor(a.id);
+      if (cur && cur.mode === 'strolling') { this.seatCtl.cancelStroll(a.id); out[a.id] = { ok: true, returning: true }; continue; }
       out[a.id] = this.seatCtl.requestSit(a.id, seatId);
     }
     return out;
@@ -642,7 +790,11 @@ export class OfficeView {
 
   standAll() {
     const out = {};
-    for (const a of this.world.actors.actors) out[a.id] = this.seatCtl.requestLeave(a.id);
+    for (const a of this.world.actors.actors) {
+      const cur = this.seatCtl.getActor(a.id);
+      if (cur && cur.mode === 'strolling') { this.seatCtl.cancelStroll(a.id); out[a.id] = { ok: true, returning: true }; continue; }
+      out[a.id] = this.seatCtl.requestLeave(a.id);
+    }
     return out;
   }
 
@@ -752,6 +904,19 @@ export class OfficeView {
     if (chat) chat.addEventListener('click', () => {
       this.setChatMode(!this.chatMode);
       if (window.toast) window.toast(this.chatMode ? '수다모드 ON — 캐릭터들이 이야기해요' : '수다모드 OFF');
+    });
+
+    // 상단 ... 메뉴(더보기 시트)의 '산책·모션 확인' 버튼
+    const strollBtn = $('stroll-btn');
+    if (strollBtn) strollBtn.addEventListener('click', () => {
+      const r = this.motionTour();
+      if (!r || !r.ok) {
+        if (window.toast) window.toast(r && r.reason === 'already_strolling' ? '이미 산책 중이에요 — 곧 돌아옵니다' : '지금은 자리에 앉은 캐릭터가 없어 산책을 시작할 수 없어요');
+        return;
+      }
+      // 시트가 사무실을 가리지 않게 닫아 두고 걷는 모습을 보여 준다
+      const close = $('sheet-close');
+      if (close && close.click) close.click();
     });
 
     const bar = $('tod-bar');
@@ -1057,13 +1222,16 @@ export class OfficeView {
     const st = this.state.ui.statuses[this.selected];
     const tasks = (this._tasks || []).filter(t => AI_NAME_TO_ID[t.ai] === def.id);
     const seat = this.seatCtl.seatOfActor(def.id);
+    const act = this.seatCtl.getActor(def.id);
+    const strolling = !!(act && act.mode === 'strolling');
     const esc = window.esc || ((s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])));
     const cls = !st ? '' : (st.key === 'working' || st.key === 'review' || st.key === 'approve') ? 'run'
       : st.key === 'done' ? 'done' : 'review';
     let html = '<div class="od-top"><b>' + esc(def.displayName) + '</b><span>' + esc(def.role || '') + '</span>'
       + '<span class="od-st ' + cls + '">' + esc(st ? st.label : '상태 없음') + '</span>'
       + '<button type="button" class="od-x" id="od-close" aria-label="닫기">✕</button></div>'
-      + '<div class="od-line muted">' + (seat ? '착석 · ' + esc((this.world.map.zones.find(z => z.id === seat.zone) || {}).label || '') : '자리 비움') + '</div>';
+      + '<div class="od-line muted">' + (strolling ? '산책 중 · 사무실 한 바퀴 걷는 중'
+          : seat ? '착석 · ' + esc((this.world.map.zones.find(z => z.id === seat.zone) || {}).label || '') : '자리 비움') + '</div>';
     if (tasks.length) {
       html += '<ul class="od-list">' + tasks.slice(0, 6).map(t =>
         '<li><span class="od-st ' + (/진행|검토|승인/.test(t.status || '') ? 'run' : /완료/.test(t.status || '') ? 'done' : '') + '">'
@@ -1071,10 +1239,14 @@ export class OfficeView {
     } else {
       html += '<div class="od-line muted" style="margin-top:4px">배정된 업무가 없어요.</div>';
     }
+    html += '<div class="od-row"><button type="button" class="btn od-stroll" data-stroll="' + esc(def.id) + '"'
+      + (act && act.mode === 'seated' ? '' : ' disabled') + '>🚶 산책·모션 확인</button></div>';
     box.innerHTML = html;
     box.hidden = false;
     const x = $('od-close');
     if (x) x.addEventListener('click', () => this.select(this.selected));
+    const sb = box.querySelector('[data-stroll]');
+    if (sb) sb.addEventListener('click', () => { this.motionTour(sb.getAttribute('data-stroll')); this.drawDetail(); });
   }
 
   // ------------------------------------------------------------- test API
@@ -1110,13 +1282,17 @@ export class OfficeView {
       seq.every((s, k) => s.id === 'actor:' + actorId ? true : (k < myPos ? s.k < ai : s.k > ai)) &&
       seq.every((s, k) => k === 0 ? s.k >= 0 : s.k > seq[k - 1].k)
     ) : false;
-    // foot exposure: opaque actor pixels below the contact line not covered by a front layer
+    // foot exposure: opaque actor pixels below the seat's floor line not covered by a front layer.
+    // (2026-12-20) v93 피클 sit 은 hip anchor(162) 아래로 몸통이 좌석 안에 들어가는 'sink' 를 가진다 —
+    // 침몰분(sitSinkPx)은 의도된 것이라 검사선을 hip line 이 아니라 좌석 바닥선(screenGround.y)에 둔다.
+    const fbPose = u.pose && u.pose.src ? this.renderer.getFrameBounds(u.pose.src, 0) : null;
+    res.sitSinkPx = fbPose ? Math.max(0, +((u.drawRect.y + (fbPose.maxY + 1) * def.scale) - seat.contact.y).toFixed(2)) : 0;
     const ac = this.renderer.actorLayer(this.state, actorId);
     const oc = this.renderer.occluderLayer(this.state, actorId);
     const A = ac.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, 1200, 800).data;
     const O = oc.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, 1200, 800).data;
     let exposed = 0;
-    const y0 = Math.min(799, Math.max(0, Math.floor(seat.contact.y + 1.5)));  // 스프라이트 스케일 안티에일리어싱 여유 1.5px
+    const y0 = Math.min(799, Math.max(0, Math.floor(seat.screenGround.y + 1.5)));  // 좌석 바닥선 + 안티에일리어싱 여유 1.5px
     for (let y = y0; y < 800; y++) {
       for (let x = 0; x < 1200; x++) {
         const i = (y * 1200 + x) * 4;

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "actorsVersion": "v9-actors-005",
+ "actorsVersion": "v9-actors-006",
  "cell": [
   256,
   256
@@ -257,13 +257,14 @@
       ],
       "anchor": [
        128,
-       190
+       162
       ],
       "headAnchor": [
        128,
        28
       ],
-      "anchorMeasured": true
+      "anchorMeasured": true,
+      "anchorNote": "2026-12-20 — v93 좌식 체형 보정: 앉았을 때 몸통이 의자 등받이 위에 떠 보이지 않고 좌판·스툴·벤치 안에 들어가 책상에 앉은 모습이 되도록 hip anchor를 190→162로 내림(스프라이트 하단 192보다 30px 위 = 몸통이 좌석 안으로 11.7px 들어감)"
      }
     }
    },
