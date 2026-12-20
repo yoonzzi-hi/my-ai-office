@@ -1,16 +1,16 @@
 {
  "mode": "live",
- "build": "8146608114",
- "ts": "2026-12-20 11:43:12",
+ "build": "2a8dbbf2c5",
+ "ts": "2026-12-20 12:09:19",
  "http": {
-  "manifestBuild": "8146608114",
+  "manifestBuild": "2a8dbbf2c5",
   "manifestFiles": 97,
-  "swBuild": "8146608114",
+  "swBuild": "2a8dbbf2c5",
   "buildMatch": true,
-  "actorsVersion": "v9-actors-007",
+  "actorsVersion": "v9-actors-008",
   "pickleSitAnchor": [
    128,
-   150
+   130
   ],
   "rendererFooterHud": true
  },
@@ -25,7 +25,7 @@
   "autoSteps": 291,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-007",
+   "actorsVersion": "v9-actors-008",
    "anchors": {
     "boss": [
      128,
@@ -37,7 +37,7 @@
     ],
     "pickle": [
      128,
-     150
+     130
     ],
     "gpt": [
      128,
@@ -99,7 +99,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 16.38
+    "sitSinkPx": 24.18
    },
    "gpt": {
     "pass": true,
@@ -218,7 +218,7 @@
      ],
      "bubble": null,
      "groundY": 338.3,
-     "headY": 260.9,
+     "headY": 268.7,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -331,13 +331,13 @@
    "maxShiftY": 16
   },
   "served": {
-   "build": "8146608114",
-   "manifestBuild": "8146608114",
+   "build": "2a8dbbf2c5",
+   "manifestBuild": "2a8dbbf2c5",
    "manifestFiles": 97,
-   "actorsVersion": "v9-actors-007",
+   "actorsVersion": "v9-actors-008",
    "pickleSitAnchor": [
     128,
-    150
+    130
    ],
    "rendererFooterHud": true,
    "fetches": {
@@ -367,7 +367,7 @@
     }
    },
    "cacheKeys": [
-    "my-ai-office-pwa-v9-8146608114"
+    "my-ai-office-pwa-v9-2a8dbbf2c5"
    ]
   },
   "bubbleIds": [
@@ -459,12 +459,12 @@
      ],
      "bubble": {
       "x": 681,
-      "y": 219,
+      "y": 227,
       "w": 158,
       "h": 38
      },
      "groundY": 338.3,
-     "headY": 260.9,
+     "headY": 268.7,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -590,10 +590,10 @@
     {
      "id": "pickle",
      "x": 681,
-     "y": 219,
+     "y": 227,
      "w": 158,
      "h": 38,
-     "headY": 260.9,
+     "headY": 268.7,
      "aboveHead": true
     },
     {
@@ -1101,12 +1101,12 @@
      ],
      "bubble": {
       "x": 693,
-      "y": 232,
+      "y": 240,
       "w": 133,
       "h": 25
      },
      "groundY": 338.3,
-     "headY": 260.9,
+     "headY": 268.7,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -1217,10 +1217,10 @@
     {
      "id": "pickle",
      "x": 693,
-     "y": 232,
+     "y": 240,
      "w": 133,
      "h": 25,
-     "headY": 260.9,
+     "headY": 268.7,
      "aboveHead": true
     }
    ],
@@ -1299,7 +1299,7 @@
      ],
      "bubble": null,
      "groundY": 400.1,
-     "headY": 322.7,
+     "headY": 330.5,
      "anchorX": 551.7,
      "poseId": "sit",
      "below": true,
@@ -1472,7 +1472,7 @@
      ],
      "bubble": null,
      "groundY": 338.3,
-     "headY": 260.9,
+     "headY": 268.7,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -1615,7 +1615,7 @@
   "autoSteps": 291,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-007",
+   "actorsVersion": "v9-actors-008",
    "anchors": {
     "boss": [
      128,
@@ -1627,7 +1627,7 @@
     ],
     "pickle": [
      128,
-     150
+     130
     ],
     "gpt": [
      128,
@@ -1689,7 +1689,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 16.38
+    "sitSinkPx": 24.18
    },
    "gpt": {
     "pass": true,
@@ -1808,7 +1808,7 @@
      ],
      "bubble": null,
      "groundY": 338.3,
-     "headY": 260.9,
+     "headY": 268.7,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -1921,13 +1921,13 @@
    "maxShiftY": 0
   },
   "served": {
-   "build": "8146608114",
-   "manifestBuild": "8146608114",
+   "build": "2a8dbbf2c5",
+   "manifestBuild": "2a8dbbf2c5",
    "manifestFiles": 97,
-   "actorsVersion": "v9-actors-007",
+   "actorsVersion": "v9-actors-008",
    "pickleSitAnchor": [
     128,
-    150
+    130
    ],
    "rendererFooterHud": true,
    "fetches": {
@@ -1957,7 +1957,7 @@
     }
    },
    "cacheKeys": [
-    "my-ai-office-pwa-v9-8146608114"
+    "my-ai-office-pwa-v9-2a8dbbf2c5"
    ]
   },
   "bubbleIds": [
@@ -2049,12 +2049,12 @@
      ],
      "bubble": {
       "x": 684,
-      "y": 219,
+      "y": 227,
       "w": 152,
       "h": 38
      },
      "groundY": 338.3,
-     "headY": 260.9,
+     "headY": 268.7,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -2180,10 +2180,10 @@
     {
      "id": "pickle",
      "x": 684,
-     "y": 219,
+     "y": 227,
      "w": 152,
      "h": 38,
-     "headY": 260.9,
+     "headY": 268.7,
      "aboveHead": true
     },
     {
@@ -2691,12 +2691,12 @@
      ],
      "bubble": {
       "x": 695,
-      "y": 232,
+      "y": 240,
       "w": 129,
       "h": 25
      },
      "groundY": 338.3,
-     "headY": 260.9,
+     "headY": 268.7,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -2807,10 +2807,10 @@
     {
      "id": "pickle",
      "x": 695,
-     "y": 232,
+     "y": 240,
      "w": 129,
      "h": 25,
-     "headY": 260.9,
+     "headY": 268.7,
      "aboveHead": true
     }
    ],
@@ -2889,7 +2889,7 @@
      ],
      "bubble": null,
      "groundY": 400.1,
-     "headY": 322.7,
+     "headY": 330.5,
      "anchorX": 551.7,
      "poseId": "sit",
      "below": true,
@@ -3062,7 +3062,7 @@
      ],
      "bubble": null,
      "groundY": 338.3,
-     "headY": 260.9,
+     "headY": 268.7,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -3175,7 +3175,7 @@
    "maxShiftY": 0
   },
   "mobileDefaultInfo": {
-   "actorsVersion": "v9-actors-007",
+   "actorsVersion": "v9-actors-008",
    "anchors": {
     "boss": [
      128,
@@ -3187,7 +3187,7 @@
     ],
     "pickle": [
      128,
-     150
+     130
     ],
     "gpt": [
      128,
@@ -3218,7 +3218,7 @@
    "canvasClientW": 538
   },
   "mobileCollapsedInfo": {
-   "actorsVersion": "v9-actors-007",
+   "actorsVersion": "v9-actors-008",
    "anchors": {
     "boss": [
      128,
@@ -3230,7 +3230,7 @@
     ],
     "pickle": [
      128,
-     150
+     130
     ],
     "gpt": [
      128,
@@ -3321,7 +3321,7 @@
      ],
      "bubble": null,
      "groundY": 338.3,
-     "headY": 260.9,
+     "headY": 268.7,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -3458,9 +3458,9 @@
  "checks": {
   "desktop_seated8": true,
   "desktop_pickleSeatPass": true,
-  "desktop_pickleSink16_4": true,
+  "desktop_pickleSink24_2": true,
   "desktop_all8SeatPass": true,
-  "desktop_actorsVersion007": true,
+  "desktop_actorsVersion008": true,
   "desktop_hudSeatedBelow": true,
   "desktop_hudSeatedNoOverlap": true,
   "desktop_hudSeatedNoActorCover": true,
@@ -3476,14 +3476,14 @@
   "desktop_meetingHudClean": true,
   "desktop_errors0": true,
   "desktop_liveBuild": true,
-  "desktop_liveActors007": true,
+  "desktop_liveActors008": true,
   "desktop_liveAssets": true,
   "desktop_swCache": true,
   "mobile_seated8": true,
   "mobile_pickleSeatPass": true,
-  "mobile_pickleSink16_4": true,
+  "mobile_pickleSink24_2": true,
   "mobile_all8SeatPass": true,
-  "mobile_actorsVersion007": true,
+  "mobile_actorsVersion008": true,
   "mobile_hudSeatedBelow": true,
   "mobile_hudSeatedNoOverlap": true,
   "mobile_hudSeatedNoActorCover": true,
@@ -3500,7 +3500,7 @@
   "mobile_boardMinPills": true,
   "mobile_errors0": true,
   "mobile_liveBuild": true,
-  "mobile_liveActors007": true,
+  "mobile_liveActors008": true,
   "mobile_liveAssets": true,
   "mobile_swCache": true
  },

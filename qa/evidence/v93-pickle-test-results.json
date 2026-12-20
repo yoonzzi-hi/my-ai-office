@@ -1,7 +1,7 @@
 {
  "mode": "local",
- "build": "8146608114",
- "ts": "2026-12-20 11:45:07",
+ "build": "2a8dbbf2c5",
+ "ts": "2026-12-20 12:07:15",
  "static": {
   "files": {
    "idle.png": {
@@ -96,7 +96,7 @@
    }
   },
   "actors": {
-   "version": "v9-actors-007",
+   "version": "v9-actors-008",
    "ids": [
     "boss",
     "wife",
@@ -148,8 +148,8 @@
    "othersUnchanged": true
   },
   "sw": {
-   "build": "8146608114",
-   "manifestBuild": "8146608114",
+   "build": "2a8dbbf2c5",
+   "manifestBuild": "2a8dbbf2c5",
    "match": true,
    "fileCount": 97,
    "pickleFiles": [
@@ -175,24 +175,19 @@
   "dpr": 1,
   "bootWalk": {
    "facings": {
-    "SW": 1,
     "NW": 2
    },
    "srcs": {
-    "SW": "assets/v9/actors/pickle/walk_sw.png",
     "NW": "assets/v9/actors/pickle/walk_nw.png"
    },
    "framesByFacing": {
-    "SW": {
-     "0": 1
-    },
     "NW": {
      "0": 1,
      "1": 1
     }
    },
    "mismatches": [],
-   "samples": 3
+   "samples": 2
   },
   "boot": {
    "err": null,
@@ -206,7 +201,7 @@
    "actors": 8,
    "mapVersion": "v9-p2c-003",
    "catalogVersion": "v9-catalog-005",
-   "actorsVersion": "v9-actors-007",
+   "actorsVersion": "v9-actors-008",
    "validation": {
     "ok": true,
     "errors": [],
@@ -344,7 +339,7 @@
      "fps": 0,
      "anchor": [
       128,
-      150
+      130
      ],
      "headAnchor": [
       128,
@@ -357,7 +352,7 @@
      "fps": 0,
      "anchor": [
       128,
-      150
+      130
      ],
      "headAnchor": [
       128,
@@ -370,7 +365,7 @@
      "fps": 0,
      "anchor": [
       128,
-      150
+      130
      ],
      "headAnchor": [
       128,
@@ -383,7 +378,7 @@
      "fps": 0,
      "anchor": [
       128,
-      150
+      130
      ],
      "headAnchor": [
       128,
@@ -1125,7 +1120,7 @@
    "actors": 8,
    "mapVersion": "v9-p2c-003",
    "catalogVersion": "v9-catalog-005",
-   "actorsVersion": "v9-actors-007",
+   "actorsVersion": "v9-actors-008",
    "validation": {
     "ok": true,
     "errors": [],
@@ -1188,7 +1183,7 @@
    "actors": 8,
    "mapVersion": "v9-p2c-003",
    "catalogVersion": "v9-catalog-005",
-   "actorsVersion": "v9-actors-007",
+   "actorsVersion": "v9-actors-008",
    "validation": {
     "ok": true,
     "errors": [],
@@ -1326,7 +1321,7 @@
      "fps": 0,
      "anchor": [
       128,
-      150
+      130
      ],
      "headAnchor": [
       128,
@@ -1339,7 +1334,7 @@
      "fps": 0,
      "anchor": [
       128,
-      150
+      130
      ],
      "headAnchor": [
       128,
@@ -1352,7 +1347,7 @@
      "fps": 0,
      "anchor": [
       128,
-      150
+      130
      ],
      "headAnchor": [
       128,
@@ -1365,7 +1360,7 @@
      "fps": 0,
      "anchor": [
       128,
-      150
+      130
      ],
      "headAnchor": [
       128,
@@ -2107,7 +2102,7 @@
    "actors": 8,
    "mapVersion": "v9-p2c-003",
    "catalogVersion": "v9-catalog-005",
-   "actorsVersion": "v9-actors-007",
+   "actorsVersion": "v9-actors-008",
    "validation": {
     "ok": true,
     "errors": [],
