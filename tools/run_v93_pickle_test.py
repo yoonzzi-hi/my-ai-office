@@ -113,7 +113,8 @@ window.__v93 = {
     return { actorId, pass: chk.pass, pose: chk.pose, seatId: chk.seatId, floatingPx: +chk.floatingPx.toFixed(3),
              footExposurePx: chk.footExposurePx, orderOK: chk.orderOK, cycles: chk.cycles,
              duplicateRender: chk.duplicateRender, slip: +chk.seatSlipPx.toFixed(6),
-             unitPoseId: u && u.poseId, unitSrc: u && u.src, unitFrame: u && u.frame, err: chk.error || null };
+             unitPoseId: u && u.poseId, unitSrc: u && u.src, unitFrame: u && u.frame,
+             unitFrames: u && u.frames, unitFps: u && u.fps, err: chk.error || null };
   },
   sit(actorId, seatId) {
     const v = window.OfficeView, sc = v.seatCtl, a = sc.getActor(actorId);
@@ -567,10 +568,11 @@ def summarize(res, mode):
         r = res[label]
         poses = r["poses"]
         checks[f"{label}_boot"] = (r["boot"]["err"] is None and r["boot"]["validation"]["ok"]
-                                   and r["boot"]["actorsVersion"] == "v9-actors-008")
+                                   and r["boot"]["actorsVersion"] == "v9-actors-009")
         checks[f"{label}_images"] = all(v and v["complete"] for v in poses["images"].values()) and \
             poses["images"]["assets/v9/actors/pickle/idle.png"]["w"] == 256 and \
-            poses["images"]["assets/v9/actors/pickle/sit.png"]["w"] == 256 and \
+            poses["images"]["assets/v9/actors/pickle/sit.png"]["w"] == 1024 and \
+            poses["images"]["assets/v9/actors/pickle/sit.png"]["h"] == 256 and \
             all(poses["images"][f"assets/v9/actors/pickle/walk_{d}.png"]["w"] == 1024 for d in ("sw", "se", "nw", "ne"))
         checks[f"{label}_poseDirs"] = (set(poses["dirs"]["walk"]) == {"SW", "SE", "NW", "NE"}
                                        and poses["resolved"]["walk.SE"]["src"].endswith("walk_se.png")
@@ -587,7 +589,8 @@ def summarize(res, mode):
         checks[f"{label}_reach"] = r["reach"]["disconnected"] == 0 and r["reach"]["total"] == 144
         checks[f"{label}_seated8"] = r["seated"] == 8
         ps = r["pickleSeated"]
-        checks[f"{label}_pickleSit"] = bool(ps["pass"]) and ps["unitPoseId"] == "sit" and ps["unitSrc"].endswith("pickle/sit.png") and ps["unitFrame"] == 0
+        checks[f"{label}_pickleSit"] = bool(ps["pass"]) and ps["unitPoseId"] == "sit" and ps["unitSrc"].endswith("pickle/sit.png") \
+            and ps.get("unitFrames") == 4 and ps.get("unitFps") == 5 and 0 <= (ps.get("unitFrame") if ps.get("unitFrame") is not None else -1) < 4
         checks[f"{label}_pickleIdle"] = (r["pickleIdle"]["poseId"] == "idle" and r["pickleIdle"]["src"].endswith("pickle/idle.png")
                                          and r["pickleIdle"]["frame"] == 0 and r["pickleLeave"]["pass"])
         checks[f"{label}_frameTable"] = all(x["ok"] for x in r["frameTable"]) and len(r["frameTable"]) == 16

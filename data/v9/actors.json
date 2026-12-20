@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "actorsVersion": "v9-actors-008",
+ "actorsVersion": "v9-actors-009",
  "cell": [
   256,
   256
@@ -249,22 +249,21 @@
     "sit": {
      "SW": {
       "src": "assets/v9/actors/pickle/sit.png",
-      "frames": 1,
-      "fps": 0,
+      "frames": 4,
+      "fps": 5,
       "cell": [
        256,
        256
       ],
       "anchor": [
        128,
-       130
+       190
       ],
       "headAnchor": [
        128,
-       28
+       25
       ],
-      "anchorMeasured": true,
-      "anchorNote": "2026-12-20 — v93 좌식 체형 보정 3차: 실기기에서 '피클 더 내려줘' 요청으로 hip anchor를 150→130으로 추가 하향(스프라이트 하단 192보다 62px 위 = 몸통이 좌석 안으로 24.18px 들어감). 스프라이트 하단 332.71 = chair-seat(330~347) 안에 닿고 groundScreenY(338.32) 위 5.61px. 126~132 클로즈업 비교 후 얼굴·태블릿이 책상에 묻히지 않는 130 선택"
+      "anchorNote": "2026-12-20 — v93 SIT 타이핑 4프레임 시트(태블릿 제거·양손 책상 타이핑)로 교체. 캐릭터 축소 원인(머리 폭 114px = IDLE 155px의 74%) 수정: 머리 폭 155px = IDLE과 동일, 실루엣 155×227·하단 y=250. 다른 7명과 같은 hip anchor 190 — 스프라이트 하단 331.93 = 이전 [128,130] 시절과 같은 위치(좌석 chair-seat 330~347 안), 상단 243.4(타인 246.5 수준). 좌석 안으로 들어간 몫 sitSinkPx 23.4"
      }
     }
    },
@@ -279,11 +278,21 @@
       245
      ],
      "sit": [
-      70,
-      26,
-      185,
-      191
+      50,
+      23,
+      204,
+      249
      ]
+    },
+    "sitTypingV2": {
+     "source": "ChatGPT thread https://chatgpt.com/c/6b268ce9-af98-83ec-9d01-0c2586ec3f95 — 2026-12-20 SIT 수정 재요청(태블릿 제거·타이핑 자세·크기 일치)",
+     "raw": "work/v90/actors-v93/pickle/raw/sit_typing_gpt_v2.png (2172×724, 4프레임, 투명 PNG)",
+     "normalized": "work/v90/actors-v93/pickle/normalized/sit_typing_v2.png (1024×256, 4프레임)",
+     "scale": 0.3667,
+     "height": 227,
+     "bottom": 250,
+     "headWidth": 155,
+     "fps": 5
     }
    }
   },

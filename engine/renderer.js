@@ -169,18 +169,23 @@ export class Renderer {
       if (isSeated && this.seats.has(seatKey)) {
         const seat = this.seats.get(seatKey);
         const pose = this.actorPose(actorDef, 'sit', seat.facing);
+        // (2026-12-20) sit 다중 프레임: 피클 타이핑 4프레임처럼 frames>1·fps>0 이면
+        //   state.clock 기준으로 프레임을 순환한다 (frozen 이면 clock 이 멈춰 정지).
+        const sitFrame = (pose.frames > 1 && pose.fps > 0)
+          ? (Math.floor((state.clock || 0) * pose.fps) % pose.frames)
+          : 0;
         const drawRect = {
           x: seat.contact.x - pose.anchor[0] * scale,
           y: seat.contact.y - pose.anchor[1] * scale,
           w: 256 * scale, h: 256 * scale,
         };
-        const fb = this.getFrameBounds(pose.src, 0);
+        const fb = this.getFrameBounds(pose.src, sitFrame);
         const screen = {
           x: drawRect.x + fb.minX * scale, y: drawRect.y + fb.minY * scale,
           w: (fb.maxX - fb.minX + 1) * scale, h: (fb.maxY - fb.minY + 1) * scale,
         };
         units.push({
-          id: `actor:${actorDef.id}`, kind: 'actor', actorId: actorDef.id, poseId: 'sit', pose, frame: 0,
+          id: `actor:${actorDef.id}`, kind: 'actor', actorId: actorDef.id, poseId: 'sit', pose, frame: sitFrame,
           src: pose.src, drawRect, screen,
           bounds: {
             minX: seat.ground.x - 0.36, maxX: seat.ground.x + 0.36,
