@@ -97,3 +97,5 @@
 
 - 사용자가 라이브에서 피클 새 외형·모션과 배경의 어울림을 확인하면, 같은 규격으로 나머지 7명
   (`gpt → gemini → claude → boss · wife · grok · muse`) 순서로 생성·적용을 진행한다.
+
+> 2026-12-20 후속: 피클 sit anchor 를 `190 → 162` 로 내려 의자 안에 앉도록 보정하고, 자율 산책 순환·'산책·모션 확인' 버튼을 추가했다 — `docs/pickle-sit-stroll-2026-12-20.md` 참조(actorsVersion `v9-actors-006`, build `747763288f`).
