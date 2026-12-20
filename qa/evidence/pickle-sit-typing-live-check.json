@@ -1,13 +1,13 @@
 {
  "mode": "live",
- "build": "6cf835d034",
- "ts": "2026-12-20 21:58:33",
+ "build": "b0bd09a723",
+ "ts": "2026-12-20 22:57:32",
  "http": {
-  "manifestBuild": "6cf835d034",
+  "manifestBuild": "b0bd09a723",
   "manifestFiles": 119,
-  "swBuild": "6cf835d034",
+  "swBuild": "b0bd09a723",
   "buildMatch": true,
-  "actorsVersion": "v9-actors-012",
+  "actorsVersion": "v9-actors-013",
   "pickleSit": {
    "src": "assets/v9/actors/pickle/sit.png",
    "frames": 4,
@@ -36,10 +36,10 @@
    "height": 1000
   },
   "dpr": 1,
-  "autoSteps": 291,
+  "autoSteps": 289,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-012",
+   "actorsVersion": "v9-actors-013",
    "anchors": {
     "boss": [
      128,
@@ -179,10 +179,10 @@
    }
   },
   "served": {
-   "build": "6cf835d034",
-   "manifestBuild": "6cf835d034",
+   "build": "b0bd09a723",
+   "manifestBuild": "b0bd09a723",
    "manifestFiles": 119,
-   "actorsVersion": "v9-actors-012",
+   "actorsVersion": "v9-actors-013",
    "pickleSitAnchor": [
     128,
     172
@@ -221,7 +221,7 @@
     }
    },
    "cacheKeys": [
-    "my-ai-office-pwa-v9-6cf835d034"
+    "my-ai-office-pwa-v9-b0bd09a723"
    ]
   },
   "unitSeated": {
@@ -514,7 +514,7 @@
   "autoSteps": 291,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-012",
+   "actorsVersion": "v9-actors-013",
    "anchors": {
     "boss": [
      128,
@@ -654,10 +654,10 @@
    }
   },
   "served": {
-   "build": "6cf835d034",
-   "manifestBuild": "6cf835d034",
+   "build": "b0bd09a723",
+   "manifestBuild": "b0bd09a723",
    "manifestFiles": 119,
-   "actorsVersion": "v9-actors-012",
+   "actorsVersion": "v9-actors-013",
    "pickleSitAnchor": [
     128,
     172
@@ -696,7 +696,7 @@
     }
    },
    "cacheKeys": [
-    "my-ai-office-pwa-v9-6cf835d034"
+    "my-ai-office-pwa-v9-b0bd09a723"
    ]
   },
   "unitSeated": {
@@ -873,14 +873,14 @@
     },
     {
      "t": 1.11,
-     "clock": 6.017,
+     "clock": 6.016,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 1.31,
-     "clock": 6.217,
+     "clock": 6.216,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
@@ -908,14 +908,14 @@
     },
     {
      "t": 2.11,
-     "clock": 7.017,
+     "clock": 7.016,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 2.31,
-     "clock": 7.217,
+     "clock": 7.216,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"

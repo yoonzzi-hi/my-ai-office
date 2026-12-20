@@ -1,9 +1,9 @@
 {
  "mode": "local",
- "build": "6cf835d034",
- "ts": "2026-12-20 21:47:19",
+ "build": "b0bd09a723",
+ "ts": "2026-12-20 22:41:49",
  "static": {
-  "actorsVersion": "v9-actors-012",
+  "actorsVersion": "v9-actors-013",
   "anchors": {
    "boss": [
     128,
@@ -63,8 +63,8 @@
    ]
   },
   "sw": {
-   "build": "6cf835d034",
-   "manifestBuild": "6cf835d034",
+   "build": "b0bd09a723",
+   "manifestBuild": "b0bd09a723",
    "match": true,
    "files": 119,
    "hasPickle": true
@@ -89,7 +89,7 @@
   "autoSteps": 291,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-012",
+   "actorsVersion": "v9-actors-013",
    "anchors": {
     "boss": [
      128,
@@ -223,7 +223,7 @@
   },
   "hudSeated": {
    "compact": false,
-   "boxes": 8,
+   "boxes": 9,
    "overlap": 0,
    "outside": 0,
    "actorHits": [],
@@ -280,7 +280,12 @@
       726,
       342
      ],
-     "bubble": null,
+     "bubble": {
+      "x": 670,
+      "y": 222,
+      "w": 179,
+      "h": 25
+     },
      "groundY": 338.3,
      "headY": 251.2,
      "anchorX": 759.7,
@@ -362,7 +367,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 366,
+     "headY": 367.2,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -389,7 +394,17 @@
      "centerDx": 0.2
     }
    ],
-   "bubbles": [],
+   "bubbles": [
+    {
+     "id": "pickle",
+     "x": 670,
+     "y": 222,
+     "w": 179,
+     "h": 25,
+     "headY": 251.2,
+     "aboveHead": true
+    }
+   ],
    "allBelow": true,
    "maxShiftX": 56,
    "maxShiftY": 48
@@ -585,7 +600,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 366,
+     "headY": 367.2,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -817,7 +832,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 366,
+     "headY": 367.2,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -992,7 +1007,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 366,
+     "headY": 367.2,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -1217,7 +1232,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 366,
+     "headY": 367.2,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -1378,11 +1393,11 @@
     },
     {
      "id": "gemini",
-     "x": 485,
+     "x": 481,
      "y": 450,
      "w": 89,
      "h": 16,
-     "dx": -24,
+     "dx": -28,
      "dy": 0,
      "base": [
       509,
@@ -1394,7 +1409,7 @@
      "anchorX": 553.9,
      "poseId": "sit",
      "below": true,
-     "centerDx": -24.4
+     "centerDx": -28.4
     },
     {
      "id": "grok",
@@ -1410,7 +1425,7 @@
      ],
      "bubble": null,
      "groundY": 469.4,
-     "headY": 386.5,
+     "headY": 387.7,
      "anchorX": 605.8,
      "poseId": "sit",
      "below": true,
@@ -1583,7 +1598,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 366,
+     "headY": 367.2,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -1643,10 +1658,10 @@
    "height": 844
   },
   "dpr": 2,
-  "autoSteps": 291,
+  "autoSteps": 288,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-012",
+   "actorsVersion": "v9-actors-013",
    "anchors": {
     "boss": [
      128,
@@ -1919,7 +1934,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 366,
+     "headY": 367.2,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -2142,7 +2157,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 366,
+     "headY": 367.2,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -2374,7 +2389,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 366,
+     "headY": 367.2,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -2549,7 +2564,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 366,
+     "headY": 367.2,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -2774,7 +2789,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 366,
+     "headY": 367.2,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -2967,7 +2982,7 @@
      ],
      "bubble": null,
      "groundY": 469.4,
-     "headY": 386.5,
+     "headY": 387.7,
      "anchorX": 605.8,
      "poseId": "sit",
      "below": true,
@@ -3140,7 +3155,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 366,
+     "headY": 367.2,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
@@ -3173,7 +3188,7 @@
    "maxShiftY": 48
   },
   "mobileDefaultInfo": {
-   "actorsVersion": "v9-actors-012",
+   "actorsVersion": "v9-actors-013",
    "anchors": {
     "boss": [
      128,
@@ -3216,7 +3231,7 @@
    "canvasClientW": 598
   },
   "mobileCollapsedInfo": {
-   "actorsVersion": "v9-actors-012",
+   "actorsVersion": "v9-actors-013",
    "anchors": {
     "boss": [
      128,
@@ -3399,7 +3414,7 @@
      ],
      "bubble": null,
      "groundY": 448.9,
-     "headY": 366,
+     "headY": 367.2,
      "anchorX": 870.1,
      "poseId": "sit",
      "below": true,
