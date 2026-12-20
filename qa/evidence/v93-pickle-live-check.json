@@ -1,12 +1,12 @@
 {
  "mode": "live",
- "build": "2a8dbbf2c5",
- "ts": "2026-12-20 12:11:10",
+ "build": "e57e2d8b45",
+ "ts": "2026-12-20 12:52:07",
  "http": {
   "swStatus": 200,
-  "swBuild": "2a8dbbf2c5",
+  "swBuild": "e57e2d8b45",
   "manifestStatus": 200,
-  "manifestBuild": "2a8dbbf2c5",
+  "manifestBuild": "e57e2d8b45",
   "manifestFileCount": 97,
   "manifestHasPickle": [
    "assets/v9/actors/pickle/idle.png",
@@ -17,7 +17,7 @@
    "assets/v9/actors/pickle/walk_sw.png"
   ],
   "actorsStatus": 200,
-  "actorsVersion": "v9-actors-008",
+  "actorsVersion": "v9-actors-009",
   "pickleDirs": {
    "idle": [
     "SW"
@@ -39,7 +39,7 @@
    },
    "sit.png": {
     "status": 200,
-    "bytes": 33274
+    "bytes": 212086
    },
    "walk_sw.png": {
     "status": 200,
@@ -97,7 +97,7 @@
    "actors": 8,
    "mapVersion": "v9-p2c-003",
    "catalogVersion": "v9-catalog-005",
-   "actorsVersion": "v9-actors-008",
+   "actorsVersion": "v9-actors-009",
    "validation": {
     "ok": true,
     "errors": [],
@@ -231,54 +231,54 @@
     },
     "sit.SW": {
      "src": "assets/v9/actors/pickle/sit.png",
-     "frames": 1,
-     "fps": 0,
+     "frames": 4,
+     "fps": 5,
      "anchor": [
       128,
-      130
+      190
      ],
      "headAnchor": [
       128,
-      28
+      25
      ]
     },
     "sit.SE": {
      "src": "assets/v9/actors/pickle/sit.png",
-     "frames": 1,
-     "fps": 0,
+     "frames": 4,
+     "fps": 5,
      "anchor": [
       128,
-      130
+      190
      ],
      "headAnchor": [
       128,
-      28
+      25
      ]
     },
     "sit.NW": {
      "src": "assets/v9/actors/pickle/sit.png",
-     "frames": 1,
-     "fps": 0,
+     "frames": 4,
+     "fps": 5,
      "anchor": [
       128,
-      130
+      190
      ],
      "headAnchor": [
       128,
-      28
+      25
      ]
     },
     "sit.NE": {
      "src": "assets/v9/actors/pickle/sit.png",
-     "frames": 1,
-     "fps": 0,
+     "frames": 4,
+     "fps": 5,
      "anchor": [
       128,
-      130
+      190
      ],
      "headAnchor": [
       128,
-      28
+      25
      ]
     }
    },
@@ -289,7 +289,7 @@
      "complete": true
     },
     "assets/v9/actors/pickle/sit.png": {
-     "w": 256,
+     "w": 1024,
      "h": 256,
      "complete": true
     },
@@ -429,10 +429,10 @@
     ],
     "assets/v9/actors/pickle/sit.png": [
      {
-      "minX": 70,
-      "minY": 26,
-      "maxX": 185,
-      "maxY": 191
+      "minX": 50,
+      "minY": 23,
+      "maxX": 204,
+      "maxY": 249
      }
     ]
    },
@@ -580,8 +580,8 @@
    }
   },
   "served": {
-   "build": "2a8dbbf2c5",
-   "manifestBuild": "2a8dbbf2c5",
+   "build": "e57e2d8b45",
+   "manifestBuild": "e57e2d8b45",
    "manifestFiles": 97,
    "manifestHasPickle": [
     "assets/v9/actors/pickle/idle.png",
@@ -598,7 +598,7 @@
     },
     "assets/v9/actors/pickle/sit.png": {
      "status": 200,
-     "bytes": 33274
+     "bytes": 212086
     },
     "assets/v9/actors/pickle/walk_sw.png": {
      "status": 200,
@@ -618,10 +618,10 @@
     }
    },
    "cacheKeys": [
-    "my-ai-office-pwa-v9-2a8dbbf2c5"
+    "my-ai-office-pwa-v9-e57e2d8b45"
    ]
   },
-  "autoSteps": 174,
+  "autoSteps": 175,
   "modesAfterAuto": {
    "boss": "seated",
    "wife": "seated",
@@ -647,6 +647,8 @@
    "unitPoseId": "sit",
    "unitSrc": "assets/v9/actors/pickle/sit.png",
    "unitFrame": 0,
+   "unitFrames": 4,
+   "unitFps": 5,
    "err": null
   },
   "pickleLeave": {
@@ -1058,7 +1060,7 @@
    "actors": 8,
    "mapVersion": "v9-p2c-003",
    "catalogVersion": "v9-catalog-005",
-   "actorsVersion": "v9-actors-008",
+   "actorsVersion": "v9-actors-009",
    "validation": {
     "ok": true,
     "errors": [],
@@ -1121,7 +1123,7 @@
    "actors": 8,
    "mapVersion": "v9-p2c-003",
    "catalogVersion": "v9-catalog-005",
-   "actorsVersion": "v9-actors-008",
+   "actorsVersion": "v9-actors-009",
    "validation": {
     "ok": true,
     "errors": [],
@@ -1255,54 +1257,54 @@
     },
     "sit.SW": {
      "src": "assets/v9/actors/pickle/sit.png",
-     "frames": 1,
-     "fps": 0,
+     "frames": 4,
+     "fps": 5,
      "anchor": [
       128,
-      130
+      190
      ],
      "headAnchor": [
       128,
-      28
+      25
      ]
     },
     "sit.SE": {
      "src": "assets/v9/actors/pickle/sit.png",
-     "frames": 1,
-     "fps": 0,
+     "frames": 4,
+     "fps": 5,
      "anchor": [
       128,
-      130
+      190
      ],
      "headAnchor": [
       128,
-      28
+      25
      ]
     },
     "sit.NW": {
      "src": "assets/v9/actors/pickle/sit.png",
-     "frames": 1,
-     "fps": 0,
+     "frames": 4,
+     "fps": 5,
      "anchor": [
       128,
-      130
+      190
      ],
      "headAnchor": [
       128,
-      28
+      25
      ]
     },
     "sit.NE": {
      "src": "assets/v9/actors/pickle/sit.png",
-     "frames": 1,
-     "fps": 0,
+     "frames": 4,
+     "fps": 5,
      "anchor": [
       128,
-      130
+      190
      ],
      "headAnchor": [
       128,
-      28
+      25
      ]
     }
    },
@@ -1313,7 +1315,7 @@
      "complete": true
     },
     "assets/v9/actors/pickle/sit.png": {
-     "w": 256,
+     "w": 1024,
      "h": 256,
      "complete": true
     },
@@ -1453,10 +1455,10 @@
     ],
     "assets/v9/actors/pickle/sit.png": [
      {
-      "minX": 70,
-      "minY": 26,
-      "maxX": 185,
-      "maxY": 191
+      "minX": 50,
+      "minY": 23,
+      "maxX": 204,
+      "maxY": 249
      }
     ]
    },
@@ -1604,8 +1606,8 @@
    }
   },
   "served": {
-   "build": "2a8dbbf2c5",
-   "manifestBuild": "2a8dbbf2c5",
+   "build": "e57e2d8b45",
+   "manifestBuild": "e57e2d8b45",
    "manifestFiles": 97,
    "manifestHasPickle": [
     "assets/v9/actors/pickle/idle.png",
@@ -1622,7 +1624,7 @@
     },
     "assets/v9/actors/pickle/sit.png": {
      "status": 200,
-     "bytes": 33274
+     "bytes": 212086
     },
     "assets/v9/actors/pickle/walk_sw.png": {
      "status": 200,
@@ -1642,10 +1644,10 @@
     }
    },
    "cacheKeys": [
-    "my-ai-office-pwa-v9-2a8dbbf2c5"
+    "my-ai-office-pwa-v9-e57e2d8b45"
    ]
   },
-  "autoSteps": 177,
+  "autoSteps": 178,
   "modesAfterAuto": {
    "boss": "seated",
    "wife": "seated",
@@ -1671,6 +1673,8 @@
    "unitPoseId": "sit",
    "unitSrc": "assets/v9/actors/pickle/sit.png",
    "unitFrame": 0,
+   "unitFrames": 4,
+   "unitFps": 5,
    "err": null
   },
   "pickleLeave": {
@@ -2082,7 +2086,7 @@
    "actors": 8,
    "mapVersion": "v9-p2c-003",
    "catalogVersion": "v9-catalog-005",
-   "actorsVersion": "v9-actors-008",
+   "actorsVersion": "v9-actors-009",
    "validation": {
     "ok": true,
     "errors": [],

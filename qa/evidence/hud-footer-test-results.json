@@ -1,9 +1,9 @@
 {
  "mode": "local",
- "build": "2a8dbbf2c5",
- "ts": "2026-12-20 12:05:24",
+ "build": "e57e2d8b45",
+ "ts": "2026-12-20 12:46:37",
  "static": {
-  "actorsVersion": "v9-actors-008",
+  "actorsVersion": "v9-actors-009",
   "anchors": {
    "boss": [
     128,
@@ -15,7 +15,7 @@
    ],
    "pickle": [
     128,
-    130
+    190
    ],
    "gpt": [
     128,
@@ -42,7 +42,7 @@
   "othersAnchor190": true,
   "pickleHeadAnchor": [
    128,
-   28
+   25
   ],
   "pickleWalkHeadAnchors": {
    "SW": [
@@ -63,8 +63,8 @@
    ]
   },
   "sw": {
-   "build": "2a8dbbf2c5",
-   "manifestBuild": "2a8dbbf2c5",
+   "build": "e57e2d8b45",
+   "manifestBuild": "e57e2d8b45",
    "match": true,
    "files": 97,
    "hasPickle": true
@@ -86,10 +86,10 @@
    "height": 1000
   },
   "dpr": 1,
-  "autoSteps": 289,
+  "autoSteps": 290,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-008",
+   "actorsVersion": "v9-actors-009",
    "anchors": {
     "boss": [
      128,
@@ -101,7 +101,7 @@
     ],
     "pickle": [
      128,
-     130
+     190
     ],
     "gpt": [
      128,
@@ -163,7 +163,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 24.18
+    "sitSinkPx": 23.4
    },
    "gpt": {
     "pass": true,
@@ -282,7 +282,7 @@
      ],
      "bubble": null,
      "groundY": 338.3,
-     "headY": 268.7,
+     "headY": 244.2,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -407,6 +407,13 @@
    "outside": 0,
    "actorHits": [
     [
+     767,
+     248,
+     182,
+     25,
+     "pickle"
+    ],
+    [
      685,
      294,
      193,
@@ -483,12 +490,12 @@
      ],
      "bubble": {
       "x": 681,
-      "y": 227,
+      "y": 202,
       "w": 158,
       "h": 38
      },
      "groundY": 338.3,
-     "headY": 268.7,
+     "headY": 244.2,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -508,7 +515,7 @@
      ],
      "bubble": {
       "x": 767,
-      "y": 194,
+      "y": 248,
       "w": 182,
       "h": 25
      },
@@ -614,16 +621,16 @@
     {
      "id": "pickle",
      "x": 681,
-     "y": 227,
+     "y": 202,
      "w": 158,
      "h": 38,
-     "headY": 268.7,
+     "headY": 244.2,
      "aboveHead": true
     },
     {
      "id": "gpt",
      "x": 767,
-     "y": 194,
+     "y": 248,
      "w": 182,
      "h": 25,
      "headY": 276.9,
@@ -1125,12 +1132,12 @@
      ],
      "bubble": {
       "x": 693,
-      "y": 240,
+      "y": 215,
       "w": 133,
       "h": 25
      },
      "groundY": 338.3,
-     "headY": 268.7,
+     "headY": 244.2,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -1241,10 +1248,10 @@
     {
      "id": "pickle",
      "x": 693,
-     "y": 240,
+     "y": 215,
      "w": 133,
      "h": 25,
-     "headY": 268.7,
+     "headY": 244.2,
      "aboveHead": true
     }
    ],
@@ -1323,7 +1330,7 @@
      ],
      "bubble": null,
      "groundY": 400.1,
-     "headY": 330.5,
+     "headY": 305.9,
      "anchorX": 551.7,
      "poseId": "sit",
      "below": true,
@@ -1496,7 +1503,7 @@
      ],
      "bubble": null,
      "groundY": 338.3,
-     "headY": 268.7,
+     "headY": 244.2,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -1639,7 +1646,7 @@
   "autoSteps": 291,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-008",
+   "actorsVersion": "v9-actors-009",
    "anchors": {
     "boss": [
      128,
@@ -1651,7 +1658,7 @@
     ],
     "pickle": [
      128,
-     130
+     190
     ],
     "gpt": [
      128,
@@ -1713,7 +1720,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 24.18
+    "sitSinkPx": 23.4
    },
    "gpt": {
     "pass": true,
@@ -1832,7 +1839,7 @@
      ],
      "bubble": null,
      "groundY": 338.3,
-     "headY": 268.7,
+     "headY": 244.2,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -1957,6 +1964,13 @@
    "outside": 0,
    "actorHits": [
     [
+     770,
+     248,
+     176,
+     25,
+     "pickle"
+    ],
+    [
      688,
      294,
      186,
@@ -2033,12 +2047,12 @@
      ],
      "bubble": {
       "x": 684,
-      "y": 227,
+      "y": 202,
       "w": 152,
       "h": 38
      },
      "groundY": 338.3,
-     "headY": 268.7,
+     "headY": 244.2,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -2058,7 +2072,7 @@
      ],
      "bubble": {
       "x": 770,
-      "y": 194,
+      "y": 248,
       "w": 176,
       "h": 25
      },
@@ -2164,16 +2178,16 @@
     {
      "id": "pickle",
      "x": 684,
-     "y": 227,
+     "y": 202,
      "w": 152,
      "h": 38,
-     "headY": 268.7,
+     "headY": 244.2,
      "aboveHead": true
     },
     {
      "id": "gpt",
      "x": 770,
-     "y": 194,
+     "y": 248,
      "w": 176,
      "h": 25,
      "headY": 276.9,
@@ -2675,12 +2689,12 @@
      ],
      "bubble": {
       "x": 695,
-      "y": 240,
+      "y": 215,
       "w": 129,
       "h": 25
      },
      "groundY": 338.3,
-     "headY": 268.7,
+     "headY": 244.2,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -2791,10 +2805,10 @@
     {
      "id": "pickle",
      "x": 695,
-     "y": 240,
+     "y": 215,
      "w": 129,
      "h": 25,
-     "headY": 268.7,
+     "headY": 244.2,
      "aboveHead": true
     }
    ],
@@ -2873,7 +2887,7 @@
      ],
      "bubble": null,
      "groundY": 400.1,
-     "headY": 330.5,
+     "headY": 305.9,
      "anchorX": 551.7,
      "poseId": "sit",
      "below": true,
@@ -3046,7 +3060,7 @@
      ],
      "bubble": null,
      "groundY": 338.3,
-     "headY": 268.7,
+     "headY": 244.2,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -3159,7 +3173,7 @@
    "maxShiftY": 0
   },
   "mobileDefaultInfo": {
-   "actorsVersion": "v9-actors-008",
+   "actorsVersion": "v9-actors-009",
    "anchors": {
     "boss": [
      128,
@@ -3171,7 +3185,7 @@
     ],
     "pickle": [
      128,
-     130
+     190
     ],
     "gpt": [
      128,
@@ -3202,7 +3216,7 @@
    "canvasClientW": 538
   },
   "mobileCollapsedInfo": {
-   "actorsVersion": "v9-actors-008",
+   "actorsVersion": "v9-actors-009",
    "anchors": {
     "boss": [
      128,
@@ -3214,7 +3228,7 @@
     ],
     "pickle": [
      128,
-     130
+     190
     ],
     "gpt": [
      128,
@@ -3305,7 +3319,7 @@
      ],
      "bubble": null,
      "groundY": 338.3,
-     "headY": 268.7,
+     "headY": 244.2,
      "anchorX": 759.7,
      "poseId": "sit",
      "below": true,
@@ -3440,16 +3454,16 @@
   }
  },
  "checks": {
-  "static_pickleAnchor130": true,
+  "static_pickleAnchor190": true,
   "static_othersAnchor190": true,
-  "static_actorsVersion008": true,
+  "static_actorsVersion009": true,
   "static_swBuildMatchesManifest": true,
   "static_rendererFooterHud": true,
   "desktop_seated8": true,
   "desktop_pickleSeatPass": true,
-  "desktop_pickleSink24_2": true,
+  "desktop_pickleSink23_4": true,
   "desktop_all8SeatPass": true,
-  "desktop_actorsVersion008": true,
+  "desktop_actorsVersion009": true,
   "desktop_hudSeatedBelow": true,
   "desktop_hudSeatedNoOverlap": true,
   "desktop_hudSeatedNoActorCover": true,
@@ -3466,9 +3480,9 @@
   "desktop_errors0": true,
   "mobile_seated8": true,
   "mobile_pickleSeatPass": true,
-  "mobile_pickleSink24_2": true,
+  "mobile_pickleSink23_4": true,
   "mobile_all8SeatPass": true,
-  "mobile_actorsVersion008": true,
+  "mobile_actorsVersion009": true,
   "mobile_hudSeatedBelow": true,
   "mobile_hudSeatedNoOverlap": true,
   "mobile_hudSeatedNoActorCover": true,

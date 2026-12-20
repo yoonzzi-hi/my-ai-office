@@ -1,0 +1,1016 @@
+{
+ "mode": "local",
+ "build": "e57e2d8b45",
+ "ts": "2026-12-20 12:50:06",
+ "static": {
+  "actorsVersion": "v9-actors-009",
+  "anchors": {
+   "boss": [
+    128,
+    190
+   ],
+   "wife": [
+    128,
+    190
+   ],
+   "pickle": [
+    128,
+    190
+   ],
+   "gpt": [
+    128,
+    190
+   ],
+   "gemini": [
+    128,
+    190
+   ],
+   "claude": [
+    128,
+    190
+   ],
+   "grok": [
+    128,
+    190
+   ],
+   "muse": [
+    128,
+    190
+   ]
+  },
+  "allAnchors190": true,
+  "pickleSit": {
+   "frames": 4,
+   "fps": 5,
+   "anchor": [
+    128,
+    190
+   ],
+   "headAnchor": [
+    128,
+    25
+   ],
+   "src": "assets/v9/actors/pickle/sit.png"
+  },
+  "pickleSitFrames4": true,
+  "sitSize": [
+   1024,
+   256
+  ],
+  "sitFrames": [
+   {
+    "bbox": [
+     50,
+     23,
+     204,
+     249
+    ],
+    "w": 155,
+    "h": 227,
+    "headW": 155
+   },
+   {
+    "bbox": [
+     50,
+     23,
+     204,
+     249
+    ],
+    "w": 155,
+    "h": 227,
+    "headW": 155
+   },
+   {
+    "bbox": [
+     50,
+     23,
+     204,
+     249
+    ],
+    "w": 155,
+    "h": 227,
+    "headW": 155
+   },
+   {
+    "bbox": [
+     50,
+     23,
+     204,
+     249
+    ],
+    "w": 155,
+    "h": 227,
+    "headW": 155
+   }
+  ],
+  "idle": {
+   "w": 158,
+   "h": 206,
+   "headW": 155
+  },
+  "sitSheet4frames": true,
+  "sitFramesSameBbox": true,
+  "sitHeadMatchIdle": true,
+  "sitHeadRatio": 1.0,
+  "sitNoTabletColorCheck": true,
+  "sw": {
+   "build": "e57e2d8b45",
+   "manifestBuild": "e57e2d8b45",
+   "match": true,
+   "files": 97,
+   "hasPickle": true
+  },
+  "rendererSitFrames": true
+ },
+ "desktop": {
+  "label": "desktop",
+  "mode": "local",
+  "viewport": {
+   "width": 1280,
+   "height": 1000
+  },
+  "dpr": 1,
+  "autoSteps": 289,
+  "seated": 8,
+  "info": {
+   "actorsVersion": "v9-actors-009",
+   "anchors": {
+    "boss": [
+     128,
+     190
+    ],
+    "wife": [
+     128,
+     190
+    ],
+    "pickle": [
+     128,
+     190
+    ],
+    "gpt": [
+     128,
+     190
+    ],
+    "gemini": [
+     128,
+     190
+    ],
+    "claude": [
+     128,
+     190
+    ],
+    "grok": [
+     128,
+     190
+    ],
+    "muse": [
+     128,
+     190
+    ]
+   },
+   "pickleSit": {
+    "frames": 4,
+    "fps": 5,
+    "anchor": [
+     128,
+     190
+    ],
+    "headAnchor": [
+     128,
+     25
+    ],
+    "src": "assets/v9/actors/pickle/sit.png"
+   }
+  },
+  "seatChecks": {
+   "boss": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ceo_desk_1:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0
+   },
+   "wife": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ceo_desk_2:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0
+   },
+   "pickle": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_1:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 23.4
+   },
+   "gpt": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_2:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0
+   },
+   "gemini": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_3:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0
+   },
+   "claude": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_4:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0
+   },
+   "grok": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_5:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0
+   },
+   "muse": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_6:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0
+   }
+  },
+  "unitSeated": {
+   "screen": {
+    "x": 729.2600000000001,
+    "y": 243.3998243331164,
+    "w": 60.45,
+    "h": 88.53
+   },
+   "poseId": "sit",
+   "src": "assets/v9/actors/pickle/sit.png",
+   "frame": 0,
+   "frames": 4,
+   "fps": 5,
+   "drawRect": {
+    "x": 709.7600000000001,
+    "y": 234.42982433311641,
+    "w": 99.84,
+    "h": 99.84
+   }
+  },
+  "stills": [
+   {
+    "want": 0,
+    "unit": {
+     "screen": {
+      "x": 729.2600000000001,
+      "y": 243.3998243331164,
+      "w": 60.45,
+      "h": 88.53
+     },
+     "poseId": "sit",
+     "src": "assets/v9/actors/pickle/sit.png",
+     "frame": 0,
+     "frames": 4,
+     "fps": 5,
+     "drawRect": {
+      "x": 709.7600000000001,
+      "y": 234.42982433311641,
+      "w": 99.84,
+      "h": 99.84
+     }
+    },
+    "clock": 0.05
+   },
+   {
+    "want": 1,
+    "unit": {
+     "screen": {
+      "x": 729.2600000000001,
+      "y": 243.3998243331164,
+      "w": 60.45,
+      "h": 88.53
+     },
+     "poseId": "sit",
+     "src": "assets/v9/actors/pickle/sit.png",
+     "frame": 1,
+     "frames": 4,
+     "fps": 5,
+     "drawRect": {
+      "x": 709.7600000000001,
+      "y": 234.42982433311641,
+      "w": 99.84,
+      "h": 99.84
+     }
+    },
+    "clock": 0.25
+   },
+   {
+    "want": 2,
+    "unit": {
+     "screen": {
+      "x": 729.2600000000001,
+      "y": 243.3998243331164,
+      "w": 60.45,
+      "h": 88.53
+     },
+     "poseId": "sit",
+     "src": "assets/v9/actors/pickle/sit.png",
+     "frame": 2,
+     "frames": 4,
+     "fps": 5,
+     "drawRect": {
+      "x": 709.7600000000001,
+      "y": 234.42982433311641,
+      "w": 99.84,
+      "h": 99.84
+     }
+    },
+    "clock": 0.45
+   },
+   {
+    "want": 3,
+    "unit": {
+     "screen": {
+      "x": 729.2600000000001,
+      "y": 243.3998243331164,
+      "w": 60.45,
+      "h": 88.53
+     },
+     "poseId": "sit",
+     "src": "assets/v9/actors/pickle/sit.png",
+     "frame": 3,
+     "frames": 4,
+     "fps": 5,
+     "drawRect": {
+      "x": 709.7600000000001,
+      "y": 234.42982433311641,
+      "w": 99.84,
+      "h": 99.84
+     }
+    },
+    "clock": 0.65
+   }
+  ],
+  "watch": {
+   "seq": [
+    0,
+    1,
+    2,
+    3,
+    0,
+    1,
+    2,
+    3,
+    0,
+    1,
+    2,
+    3,
+    0
+   ],
+   "changes": [
+    {
+     "t": 0.01,
+     "clock": 4.917,
+     "frame": 0,
+     "want": 0,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 0.11,
+     "clock": 5.017,
+     "frame": 1,
+     "want": 1,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 0.31,
+     "clock": 5.217,
+     "frame": 2,
+     "want": 2,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 0.51,
+     "clock": 5.417,
+     "frame": 3,
+     "want": 3,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 0.71,
+     "clock": 5.617,
+     "frame": 0,
+     "want": 0,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 0.91,
+     "clock": 5.817,
+     "frame": 1,
+     "want": 1,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 1.11,
+     "clock": 6.017,
+     "frame": 2,
+     "want": 2,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 1.31,
+     "clock": 6.217,
+     "frame": 3,
+     "want": 3,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 1.51,
+     "clock": 6.417,
+     "frame": 0,
+     "want": 0,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 1.71,
+     "clock": 6.617,
+     "frame": 1,
+     "want": 1,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 1.91,
+     "clock": 6.817,
+     "frame": 2,
+     "want": 2,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 2.11,
+     "clock": 7.016,
+     "frame": 3,
+     "want": 3,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 2.31,
+     "clock": 7.216,
+     "frame": 0,
+     "want": 0,
+     "src": "assets/v9/actors/pickle/sit.png"
+    }
+   ],
+   "mismatches": [],
+   "distinct": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "seconds": 2.41
+  },
+  "unitAfterWatch": {
+   "screen": {
+    "x": 729.2600000000001,
+    "y": 243.3998243331164,
+    "w": 60.45,
+    "h": 88.53
+   },
+   "poseId": "sit",
+   "src": "assets/v9/actors/pickle/sit.png",
+   "frame": 0,
+   "frames": 4,
+   "fps": 5,
+   "drawRect": {
+    "x": 709.7600000000001,
+    "y": 234.42982433311641,
+    "w": 99.84,
+    "h": 99.84
+   }
+  },
+  "seatCheckAfter": {
+   "pass": true,
+   "pose": "sit",
+   "seatId": "ai_desk_1:seat_1",
+   "floatingPx": 0,
+   "footExposurePx": 0,
+   "orderOK": true,
+   "cycles": 0,
+   "duplicateRender": 0,
+   "sitSinkPx": 23.4
+  },
+  "shots": [
+   "qa/evidence/pickle-sit-typing-local-desktop-canvas-seated.png",
+   "qa/evidence/pickle-sit-typing-local-desktop-page-seated.png",
+   "qa/evidence/pickle-sit-typing-local-desktop-pickle-sit.png",
+   "qa/evidence/pickle-sit-typing-local-desktop-ai-desks-2x.png",
+   "qa/evidence/pickle-sit-typing-local-desktop-pickle-sit-f0.png",
+   "qa/evidence/pickle-sit-typing-local-desktop-pickle-sit-f1.png",
+   "qa/evidence/pickle-sit-typing-local-desktop-pickle-sit-f2.png",
+   "qa/evidence/pickle-sit-typing-local-desktop-pickle-sit-f3.png"
+  ],
+  "errorSamples": {},
+  "errorCount": {
+   "console": 0,
+   "pageerror": 0,
+   "requestfailed": 0,
+   "http4xx5xx": 0
+  }
+ },
+ "mobile": {
+  "label": "mobile",
+  "mode": "local",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "dpr": 2,
+  "autoSteps": 291,
+  "seated": 8,
+  "info": {
+   "actorsVersion": "v9-actors-009",
+   "anchors": {
+    "boss": [
+     128,
+     190
+    ],
+    "wife": [
+     128,
+     190
+    ],
+    "pickle": [
+     128,
+     190
+    ],
+    "gpt": [
+     128,
+     190
+    ],
+    "gemini": [
+     128,
+     190
+    ],
+    "claude": [
+     128,
+     190
+    ],
+    "grok": [
+     128,
+     190
+    ],
+    "muse": [
+     128,
+     190
+    ]
+   },
+   "pickleSit": {
+    "frames": 4,
+    "fps": 5,
+    "anchor": [
+     128,
+     190
+    ],
+    "headAnchor": [
+     128,
+     25
+    ],
+    "src": "assets/v9/actors/pickle/sit.png"
+   }
+  },
+  "seatChecks": {
+   "boss": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ceo_desk_1:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0
+   },
+   "wife": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ceo_desk_2:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0
+   },
+   "pickle": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_1:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 23.4
+   },
+   "gpt": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_2:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0
+   },
+   "gemini": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_3:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0
+   },
+   "claude": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_4:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0
+   },
+   "grok": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_5:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0
+   },
+   "muse": {
+    "pass": true,
+    "pose": "sit",
+    "seatId": "ai_desk_6:seat_1",
+    "floatingPx": 0,
+    "footExposurePx": 0,
+    "orderOK": true,
+    "cycles": 0,
+    "duplicateRender": 0,
+    "sitSinkPx": 0
+   }
+  },
+  "unitSeated": {
+   "screen": {
+    "x": 729.2600000000001,
+    "y": 243.3998243331164,
+    "w": 60.45,
+    "h": 88.53
+   },
+   "poseId": "sit",
+   "src": "assets/v9/actors/pickle/sit.png",
+   "frame": 0,
+   "frames": 4,
+   "fps": 5,
+   "drawRect": {
+    "x": 709.7600000000001,
+    "y": 234.42982433311641,
+    "w": 99.84,
+    "h": 99.84
+   }
+  },
+  "stills": [
+   {
+    "want": 0,
+    "unit": {
+     "screen": {
+      "x": 729.2600000000001,
+      "y": 243.3998243331164,
+      "w": 60.45,
+      "h": 88.53
+     },
+     "poseId": "sit",
+     "src": "assets/v9/actors/pickle/sit.png",
+     "frame": 0,
+     "frames": 4,
+     "fps": 5,
+     "drawRect": {
+      "x": 709.7600000000001,
+      "y": 234.42982433311641,
+      "w": 99.84,
+      "h": 99.84
+     }
+    },
+    "clock": 0.05
+   },
+   {
+    "want": 1,
+    "unit": {
+     "screen": {
+      "x": 729.2600000000001,
+      "y": 243.3998243331164,
+      "w": 60.45,
+      "h": 88.53
+     },
+     "poseId": "sit",
+     "src": "assets/v9/actors/pickle/sit.png",
+     "frame": 1,
+     "frames": 4,
+     "fps": 5,
+     "drawRect": {
+      "x": 709.7600000000001,
+      "y": 234.42982433311641,
+      "w": 99.84,
+      "h": 99.84
+     }
+    },
+    "clock": 0.25
+   },
+   {
+    "want": 2,
+    "unit": {
+     "screen": {
+      "x": 729.2600000000001,
+      "y": 243.3998243331164,
+      "w": 60.45,
+      "h": 88.53
+     },
+     "poseId": "sit",
+     "src": "assets/v9/actors/pickle/sit.png",
+     "frame": 2,
+     "frames": 4,
+     "fps": 5,
+     "drawRect": {
+      "x": 709.7600000000001,
+      "y": 234.42982433311641,
+      "w": 99.84,
+      "h": 99.84
+     }
+    },
+    "clock": 0.45
+   },
+   {
+    "want": 3,
+    "unit": {
+     "screen": {
+      "x": 729.2600000000001,
+      "y": 243.3998243331164,
+      "w": 60.45,
+      "h": 88.53
+     },
+     "poseId": "sit",
+     "src": "assets/v9/actors/pickle/sit.png",
+     "frame": 3,
+     "frames": 4,
+     "fps": 5,
+     "drawRect": {
+      "x": 709.7600000000001,
+      "y": 234.42982433311641,
+      "w": 99.84,
+      "h": 99.84
+     }
+    },
+    "clock": 0.65
+   }
+  ],
+  "watch": {
+   "seq": [
+    0,
+    1,
+    2,
+    3,
+    0,
+    1,
+    2,
+    3,
+    0,
+    1,
+    2,
+    3,
+    0
+   ],
+   "changes": [
+    {
+     "t": 0.01,
+     "clock": 4.917,
+     "frame": 0,
+     "want": 0,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 0.11,
+     "clock": 5.017,
+     "frame": 1,
+     "want": 1,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 0.31,
+     "clock": 5.217,
+     "frame": 2,
+     "want": 2,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 0.51,
+     "clock": 5.417,
+     "frame": 3,
+     "want": 3,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 0.71,
+     "clock": 5.617,
+     "frame": 0,
+     "want": 0,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 0.91,
+     "clock": 5.817,
+     "frame": 1,
+     "want": 1,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 1.11,
+     "clock": 6.017,
+     "frame": 2,
+     "want": 2,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 1.31,
+     "clock": 6.217,
+     "frame": 3,
+     "want": 3,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 1.51,
+     "clock": 6.417,
+     "frame": 0,
+     "want": 0,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 1.71,
+     "clock": 6.617,
+     "frame": 1,
+     "want": 1,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 1.91,
+     "clock": 6.817,
+     "frame": 2,
+     "want": 2,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 2.11,
+     "clock": 7.017,
+     "frame": 3,
+     "want": 3,
+     "src": "assets/v9/actors/pickle/sit.png"
+    },
+    {
+     "t": 2.31,
+     "clock": 7.217,
+     "frame": 0,
+     "want": 0,
+     "src": "assets/v9/actors/pickle/sit.png"
+    }
+   ],
+   "mismatches": [],
+   "distinct": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "seconds": 2.41
+  },
+  "unitAfterWatch": {
+   "screen": {
+    "x": 729.2600000000001,
+    "y": 243.3998243331164,
+    "w": 60.45,
+    "h": 88.53
+   },
+   "poseId": "sit",
+   "src": "assets/v9/actors/pickle/sit.png",
+   "frame": 0,
+   "frames": 4,
+   "fps": 5,
+   "drawRect": {
+    "x": 709.7600000000001,
+    "y": 234.42982433311641,
+    "w": 99.84,
+    "h": 99.84
+   }
+  },
+  "seatCheckAfter": {
+   "pass": true,
+   "pose": "sit",
+   "seatId": "ai_desk_1:seat_1",
+   "floatingPx": 0,
+   "footExposurePx": 0,
+   "orderOK": true,
+   "cycles": 0,
+   "duplicateRender": 0,
+   "sitSinkPx": 23.4
+  },
+  "shots": [
+   "qa/evidence/pickle-sit-typing-local-mobile-canvas-seated.png",
+   "qa/evidence/pickle-sit-typing-local-mobile-page-seated.png",
+   "qa/evidence/pickle-sit-typing-local-mobile-pickle-sit.png",
+   "qa/evidence/pickle-sit-typing-local-mobile-ai-desks-2x.png",
+   "qa/evidence/pickle-sit-typing-local-mobile-pickle-sit-f0.png",
+   "qa/evidence/pickle-sit-typing-local-mobile-pickle-sit-f1.png",
+   "qa/evidence/pickle-sit-typing-local-mobile-pickle-sit-f2.png",
+   "qa/evidence/pickle-sit-typing-local-mobile-pickle-sit-f3.png"
+  ],
+  "errorSamples": {},
+  "errorCount": {
+   "console": 0,
+   "pageerror": 0,
+   "requestfailed": 0,
+   "http4xx5xx": 0
+  }
+ },
+ "checks": {
+  "static_actorsVersion009": true,
+  "static_allAnchors190": true,
+  "static_pickleSitFrames4": true,
+  "static_sitSheet4frames": true,
+  "static_sitFramesSameBbox": true,
+  "static_sitHeadMatchIdle": true,
+  "static_swBuildMatchesManifest": true,
+  "static_rendererSitFrames": true,
+  "desktop_seated8": true,
+  "desktop_actorsVersion009": true,
+  "desktop_pickleSitPose4x5": true,
+  "desktop_pickleSeatPass": true,
+  "desktop_pickleSink23_4": true,
+  "desktop_all8SeatPass": true,
+  "desktop_seatedUnitSrc": true,
+  "desktop_stillsFrames0to3": true,
+  "desktop_liveCycles0to3": true,
+  "desktop_seatPassAfterWatch": true,
+  "desktop_errors0": true,
+  "mobile_seated8": true,
+  "mobile_actorsVersion009": true,
+  "mobile_pickleSitPose4x5": true,
+  "mobile_pickleSeatPass": true,
+  "mobile_pickleSink23_4": true,
+  "mobile_all8SeatPass": true,
+  "mobile_seatedUnitSrc": true,
+  "mobile_stillsFrames0to3": true,
+  "mobile_liveCycles0to3": true,
+  "mobile_seatPassAfterWatch": true,
+  "mobile_errors0": true
+ },
+ "ok": true
+}
