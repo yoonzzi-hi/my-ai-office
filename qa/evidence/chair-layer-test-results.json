@@ -1,7 +1,7 @@
 {
  "mode": "local",
- "build": "6cf835d034",
- "ts": "2026-12-20 21:44:30",
+ "build": "b0bd09a723",
+ "ts": "2026-12-20 22:41:38",
  "static": {
   "catalogVersion": "v9-catalog-010",
   "desk": {
@@ -220,8 +220,8 @@
   "rendererRule": true,
   "officeChairCover": true,
   "sw": {
-   "build": "6cf835d034",
-   "manifestBuild": "6cf835d034",
+   "build": "b0bd09a723",
+   "manifestBuild": "b0bd09a723",
    "match": true,
    "files": 119
   }
@@ -238,7 +238,7 @@
   "info": {
    "catalogVersion": "v9-catalog-010",
    "mapVersion": "v9-p2c-003",
-   "actorsVersion": "v9-actors-012",
+   "actorsVersion": "v9-actors-013",
    "validationOK": true
   },
   "modesDesks": {
@@ -720,11 +720,11 @@
    "height": 844
   },
   "dpr": 2,
-  "autoSteps": 289,
+  "autoSteps": 291,
   "info": {
    "catalogVersion": "v9-catalog-010",
    "mapVersion": "v9-p2c-003",
-   "actorsVersion": "v9-actors-012",
+   "actorsVersion": "v9-actors-013",
    "validationOK": true
   },
   "modesDesks": {
