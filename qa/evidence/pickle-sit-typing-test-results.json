@@ -1,9 +1,9 @@
 {
  "mode": "local",
- "build": "6cf835d034",
- "ts": "2026-12-20 21:47:05",
+ "build": "b0bd09a723",
+ "ts": "2026-12-20 22:45:50",
  "static": {
-  "actorsVersion": "v9-actors-012",
+  "actorsVersion": "v9-actors-013",
   "anchors": {
    "boss": [
     128,
@@ -114,8 +114,8 @@
   "sitHeadRatio": 1.0,
   "sitNoTabletColorCheck": true,
   "sw": {
-   "build": "6cf835d034",
-   "manifestBuild": "6cf835d034",
+   "build": "b0bd09a723",
+   "manifestBuild": "b0bd09a723",
    "match": true,
    "files": 119,
    "hasPickle": true
@@ -133,7 +133,7 @@
   "autoSteps": 291,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-012",
+   "actorsVersion": "v9-actors-013",
    "anchors": {
     "boss": [
      128,
@@ -410,7 +410,7 @@
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.12,
+     "t": 0.11,
      "clock": 5.017,
      "frame": 1,
      "want": 1,
@@ -460,7 +460,7 @@
     },
     {
      "t": 1.51,
-     "clock": 6.417,
+     "clock": 6.416,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
@@ -481,14 +481,14 @@
     },
     {
      "t": 2.11,
-     "clock": 7.017,
+     "clock": 7.016,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 2.31,
-     "clock": 7.217,
+     "clock": 7.216,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
@@ -559,10 +559,10 @@
    "height": 844
   },
   "dpr": 2,
-  "autoSteps": 289,
+  "autoSteps": 291,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-012",
+   "actorsVersion": "v9-actors-013",
    "anchors": {
     "boss": [
      128,
@@ -839,43 +839,43 @@
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.09,
-     "clock": 5,
+     "t": 0.11,
+     "clock": 5.017,
      "frame": 1,
      "want": 1,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.29,
-     "clock": 5.2,
+     "t": 0.31,
+     "clock": 5.217,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.49,
-     "clock": 5.4,
+     "t": 0.51,
+     "clock": 5.417,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.69,
-     "clock": 5.6,
+     "t": 0.71,
+     "clock": 5.617,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.89,
-     "clock": 5.8,
+     "t": 0.91,
+     "clock": 5.817,
      "frame": 1,
      "want": 1,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 1.09,
-     "clock": 6,
+     "t": 1.11,
+     "clock": 6.017,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
@@ -903,7 +903,7 @@
     },
     {
      "t": 1.91,
-     "clock": 6.817,
+     "clock": 6.816,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
