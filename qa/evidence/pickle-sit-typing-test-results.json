@@ -1,50 +1,50 @@
 {
  "mode": "local",
- "build": "8afd575dfb",
- "ts": "2026-12-20 18:00:26",
+ "build": "b64c28bc1a",
+ "ts": "2026-12-20 19:07:31",
  "static": {
-  "actorsVersion": "v9-actors-010",
+  "actorsVersion": "v9-actors-011",
   "anchors": {
    "boss": [
     128,
-    190
+    172
    ],
    "wife": [
     128,
-    190
+    172
    ],
    "pickle": [
     128,
-    190
+    172
    ],
    "gpt": [
     128,
-    190
+    172
    ],
    "gemini": [
     128,
-    190
+    172
    ],
    "claude": [
     128,
-    190
+    172
    ],
    "grok": [
     128,
-    190
+    172
    ],
    "muse": [
     128,
-    190
+    172
    ]
   },
-  "allAnchors190": true,
+  "allAnchors172": true,
   "pickleSit": {
    "frames": 4,
    "fps": 5,
    "anchor": [
     128,
-    190
+    172
    ],
    "headAnchor": [
     128,
@@ -114,8 +114,8 @@
   "sitHeadRatio": 1.0,
   "sitNoTabletColorCheck": true,
   "sw": {
-   "build": "8afd575dfb",
-   "manifestBuild": "8afd575dfb",
+   "build": "b64c28bc1a",
+   "manifestBuild": "b64c28bc1a",
    "match": true,
    "files": 106,
    "hasPickle": true
@@ -130,42 +130,42 @@
    "height": 1000
   },
   "dpr": 1,
-  "autoSteps": 291,
+  "autoSteps": 292,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-010",
+   "actorsVersion": "v9-actors-011",
    "anchors": {
     "boss": [
      128,
-     190
+     172
     ],
     "wife": [
      128,
-     190
+     172
     ],
     "pickle": [
      128,
-     190
+     172
     ],
     "gpt": [
      128,
-     190
+     172
     ],
     "gemini": [
      128,
-     190
+     172
     ],
     "claude": [
      128,
-     190
+     172
     ],
     "grok": [
      128,
-     190
+     172
     ],
     "muse": [
      128,
-     190
+     172
     ]
    },
    "pickleSit": {
@@ -173,7 +173,7 @@
     "fps": 5,
     "anchor": [
      128,
-     190
+     172
     ],
     "headAnchor": [
      128,
@@ -192,7 +192,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0
+    "sitSinkPx": 7.02
    },
    "wife": {
     "pass": true,
@@ -203,7 +203,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0
+    "sitSinkPx": 7.02
    },
    "pickle": {
     "pass": true,
@@ -214,7 +214,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4
+    "sitSinkPx": 30.42
    },
    "gpt": {
     "pass": true,
@@ -225,7 +225,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4
+    "sitSinkPx": 30.42
    },
    "gemini": {
     "pass": true,
@@ -236,7 +236,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4
+    "sitSinkPx": 30.42
    },
    "claude": {
     "pass": true,
@@ -247,7 +247,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4
+    "sitSinkPx": 30.42
    },
    "grok": {
     "pass": true,
@@ -258,7 +258,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0
+    "sitSinkPx": 7.02
    },
    "muse": {
     "pass": true,
@@ -269,13 +269,13 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0
+    "sitSinkPx": 7.02
    }
   },
   "unitSeated": {
    "screen": {
     "x": 729.2600000000001,
-    "y": 243.3998243331164,
+    "y": 250.41982433311645,
     "w": 60.45,
     "h": 88.53
    },
@@ -286,7 +286,7 @@
    "fps": 5,
    "drawRect": {
     "x": 709.7600000000001,
-    "y": 234.42982433311641,
+    "y": 241.44982433311645,
     "w": 99.84,
     "h": 99.84
    }
@@ -297,7 +297,7 @@
     "unit": {
      "screen": {
       "x": 729.2600000000001,
-      "y": 243.3998243331164,
+      "y": 250.41982433311645,
       "w": 60.45,
       "h": 88.53
      },
@@ -308,7 +308,7 @@
      "fps": 5,
      "drawRect": {
       "x": 709.7600000000001,
-      "y": 234.42982433311641,
+      "y": 241.44982433311645,
       "w": 99.84,
       "h": 99.84
      }
@@ -320,7 +320,7 @@
     "unit": {
      "screen": {
       "x": 729.2600000000001,
-      "y": 243.3998243331164,
+      "y": 250.41982433311645,
       "w": 60.45,
       "h": 88.53
      },
@@ -331,7 +331,7 @@
      "fps": 5,
      "drawRect": {
       "x": 709.7600000000001,
-      "y": 234.42982433311641,
+      "y": 241.44982433311645,
       "w": 99.84,
       "h": 99.84
      }
@@ -343,7 +343,7 @@
     "unit": {
      "screen": {
       "x": 729.2600000000001,
-      "y": 243.3998243331164,
+      "y": 250.41982433311645,
       "w": 60.45,
       "h": 88.53
      },
@@ -354,7 +354,7 @@
      "fps": 5,
      "drawRect": {
       "x": 709.7600000000001,
-      "y": 234.42982433311641,
+      "y": 241.44982433311645,
       "w": 99.84,
       "h": 99.84
      }
@@ -366,7 +366,7 @@
     "unit": {
      "screen": {
       "x": 729.2600000000001,
-      "y": 243.3998243331164,
+      "y": 250.41982433311645,
       "w": 60.45,
       "h": 88.53
      },
@@ -377,7 +377,7 @@
      "fps": 5,
      "drawRect": {
       "x": 709.7600000000001,
-      "y": 234.42982433311641,
+      "y": 241.44982433311645,
       "w": 99.84,
       "h": 99.84
      }
@@ -410,85 +410,85 @@
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.08,
-     "clock": 5,
+     "t": 0.1,
+     "clock": 5.016,
      "frame": 1,
      "want": 1,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.29,
-     "clock": 5.217,
+     "t": 0.3,
+     "clock": 5.216,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.49,
-     "clock": 5.417,
+     "t": 0.5,
+     "clock": 5.416,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.69,
-     "clock": 5.617,
+     "t": 0.7,
+     "clock": 5.616,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.89,
+     "t": 0.9,
      "clock": 5.817,
      "frame": 1,
      "want": 1,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 1.08,
-     "clock": 6,
+     "t": 1.1,
+     "clock": 6.016,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 1.29,
+     "t": 1.3,
      "clock": 6.217,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 1.49,
+     "t": 1.5,
      "clock": 6.417,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 1.69,
-     "clock": 6.617,
+     "t": 1.7,
+     "clock": 6.616,
      "frame": 1,
      "want": 1,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 1.89,
-     "clock": 6.817,
+     "t": 1.9,
+     "clock": 6.816,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 2.09,
-     "clock": 7.017,
+     "t": 2.1,
+     "clock": 7.016,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 2.28,
-     "clock": 7.2,
+     "t": 2.3,
+     "clock": 7.216,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
@@ -506,7 +506,7 @@
   "unitAfterWatch": {
    "screen": {
     "x": 729.2600000000001,
-    "y": 243.3998243331164,
+    "y": 250.41982433311645,
     "w": 60.45,
     "h": 88.53
    },
@@ -517,7 +517,7 @@
    "fps": 5,
    "drawRect": {
     "x": 709.7600000000001,
-    "y": 234.42982433311641,
+    "y": 241.44982433311645,
     "w": 99.84,
     "h": 99.84
    }
@@ -531,7 +531,7 @@
    "orderOK": true,
    "cycles": 0,
    "duplicateRender": 0,
-   "sitSinkPx": 23.4
+   "sitSinkPx": 30.42
   },
   "shots": [
    "qa/evidence/pickle-sit-typing-local-desktop-canvas-seated.png",
@@ -559,42 +559,42 @@
    "height": 844
   },
   "dpr": 2,
-  "autoSteps": 286,
+  "autoSteps": 290,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-010",
+   "actorsVersion": "v9-actors-011",
    "anchors": {
     "boss": [
      128,
-     190
+     172
     ],
     "wife": [
      128,
-     190
+     172
     ],
     "pickle": [
      128,
-     190
+     172
     ],
     "gpt": [
      128,
-     190
+     172
     ],
     "gemini": [
      128,
-     190
+     172
     ],
     "claude": [
      128,
-     190
+     172
     ],
     "grok": [
      128,
-     190
+     172
     ],
     "muse": [
      128,
-     190
+     172
     ]
    },
    "pickleSit": {
@@ -602,7 +602,7 @@
     "fps": 5,
     "anchor": [
      128,
-     190
+     172
     ],
     "headAnchor": [
      128,
@@ -621,7 +621,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0
+    "sitSinkPx": 7.02
    },
    "wife": {
     "pass": true,
@@ -632,7 +632,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0
+    "sitSinkPx": 7.02
    },
    "pickle": {
     "pass": true,
@@ -643,7 +643,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4
+    "sitSinkPx": 30.42
    },
    "gpt": {
     "pass": true,
@@ -654,7 +654,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4
+    "sitSinkPx": 30.42
    },
    "gemini": {
     "pass": true,
@@ -665,7 +665,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4
+    "sitSinkPx": 30.42
    },
    "claude": {
     "pass": true,
@@ -676,7 +676,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 23.4
+    "sitSinkPx": 30.42
    },
    "grok": {
     "pass": true,
@@ -687,7 +687,7 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0
+    "sitSinkPx": 7.02
    },
    "muse": {
     "pass": true,
@@ -698,13 +698,13 @@
     "orderOK": true,
     "cycles": 0,
     "duplicateRender": 0,
-    "sitSinkPx": 0
+    "sitSinkPx": 7.02
    }
   },
   "unitSeated": {
    "screen": {
     "x": 729.2600000000001,
-    "y": 243.3998243331164,
+    "y": 250.41982433311645,
     "w": 60.45,
     "h": 88.53
    },
@@ -715,7 +715,7 @@
    "fps": 5,
    "drawRect": {
     "x": 709.7600000000001,
-    "y": 234.42982433311641,
+    "y": 241.44982433311645,
     "w": 99.84,
     "h": 99.84
    }
@@ -726,7 +726,7 @@
     "unit": {
      "screen": {
       "x": 729.2600000000001,
-      "y": 243.3998243331164,
+      "y": 250.41982433311645,
       "w": 60.45,
       "h": 88.53
      },
@@ -737,7 +737,7 @@
      "fps": 5,
      "drawRect": {
       "x": 709.7600000000001,
-      "y": 234.42982433311641,
+      "y": 241.44982433311645,
       "w": 99.84,
       "h": 99.84
      }
@@ -749,7 +749,7 @@
     "unit": {
      "screen": {
       "x": 729.2600000000001,
-      "y": 243.3998243331164,
+      "y": 250.41982433311645,
       "w": 60.45,
       "h": 88.53
      },
@@ -760,7 +760,7 @@
      "fps": 5,
      "drawRect": {
       "x": 709.7600000000001,
-      "y": 234.42982433311641,
+      "y": 241.44982433311645,
       "w": 99.84,
       "h": 99.84
      }
@@ -772,7 +772,7 @@
     "unit": {
      "screen": {
       "x": 729.2600000000001,
-      "y": 243.3998243331164,
+      "y": 250.41982433311645,
       "w": 60.45,
       "h": 88.53
      },
@@ -783,7 +783,7 @@
      "fps": 5,
      "drawRect": {
       "x": 709.7600000000001,
-      "y": 234.42982433311641,
+      "y": 241.44982433311645,
       "w": 99.84,
       "h": 99.84
      }
@@ -795,7 +795,7 @@
     "unit": {
      "screen": {
       "x": 729.2600000000001,
-      "y": 243.3998243331164,
+      "y": 250.41982433311645,
       "w": 60.45,
       "h": 88.53
      },
@@ -806,7 +806,7 @@
      "fps": 5,
      "drawRect": {
       "x": 709.7600000000001,
-      "y": 234.42982433311641,
+      "y": 241.44982433311645,
       "w": 99.84,
       "h": 99.84
      }
@@ -833,91 +833,91 @@
    "changes": [
     {
      "t": 0.01,
-     "clock": 4.933,
+     "clock": 4.917,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 0.09,
-     "clock": 5.017,
+     "clock": 5,
      "frame": 1,
      "want": 1,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 0.29,
-     "clock": 5.217,
+     "clock": 5.2,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 0.49,
-     "clock": 5.417,
+     "clock": 5.4,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.7,
-     "clock": 5.617,
+     "t": 0.69,
+     "clock": 5.6,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 0.9,
-     "clock": 5.817,
+     "clock": 5.8,
      "frame": 1,
      "want": 1,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 1.09,
-     "clock": 6.017,
+     "clock": 6,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 1.3,
-     "clock": 6.217,
+     "t": 1.29,
+     "clock": 6.2,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 1.5,
-     "clock": 6.417,
+     "t": 1.49,
+     "clock": 6.4,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 1.69,
-     "clock": 6.617,
+     "clock": 6.6,
      "frame": 1,
      "want": 1,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 1.89,
-     "clock": 6.816,
+     "clock": 6.8,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 2.09,
-     "clock": 7.017,
+     "clock": 7,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 2.29,
-     "clock": 7.217,
+     "clock": 7.2,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
@@ -935,7 +935,7 @@
   "unitAfterWatch": {
    "screen": {
     "x": 729.2600000000001,
-    "y": 243.3998243331164,
+    "y": 250.41982433311645,
     "w": 60.45,
     "h": 88.53
    },
@@ -946,7 +946,7 @@
    "fps": 5,
    "drawRect": {
     "x": 709.7600000000001,
-    "y": 234.42982433311641,
+    "y": 241.44982433311645,
     "w": 99.84,
     "h": 99.84
    }
@@ -960,7 +960,7 @@
    "orderOK": true,
    "cycles": 0,
    "duplicateRender": 0,
-   "sitSinkPx": 23.4
+   "sitSinkPx": 30.42
   },
   "shots": [
    "qa/evidence/pickle-sit-typing-local-mobile-canvas-seated.png",
@@ -981,8 +981,8 @@
   }
  },
  "checks": {
-  "static_actorsVersion009": true,
-  "static_allAnchors190": true,
+  "static_actorsVersion011": true,
+  "static_allAnchors172": true,
   "static_pickleSitFrames4": true,
   "static_sitSheet4frames": true,
   "static_sitFramesSameBbox": true,
@@ -990,10 +990,10 @@
   "static_swBuildMatchesManifest": true,
   "static_rendererSitFrames": true,
   "desktop_seated8": true,
-  "desktop_actorsVersion009": true,
+  "desktop_actorsVersion011": true,
   "desktop_pickleSitPose4x5": true,
   "desktop_pickleSeatPass": true,
-  "desktop_pickleSink23_4": true,
+  "desktop_pickleSink30_4": true,
   "desktop_all8SeatPass": true,
   "desktop_seatedUnitSrc": true,
   "desktop_stillsFrames0to3": true,
@@ -1001,10 +1001,10 @@
   "desktop_seatPassAfterWatch": true,
   "desktop_errors0": true,
   "mobile_seated8": true,
-  "mobile_actorsVersion009": true,
+  "mobile_actorsVersion011": true,
   "mobile_pickleSitPose4x5": true,
   "mobile_pickleSeatPass": true,
-  "mobile_pickleSink23_4": true,
+  "mobile_pickleSink30_4": true,
   "mobile_all8SeatPass": true,
   "mobile_seatedUnitSrc": true,
   "mobile_stillsFrames0to3": true,
