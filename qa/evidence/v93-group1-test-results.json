@@ -1,10 +1,10 @@
 {
  "mode": "local",
- "build": "8afd575dfb",
- "ts": "2026-12-20 18:09:19",
+ "build": "b64c28bc1a",
+ "ts": "2026-12-20 19:04:48",
  "static": {
   "actors": {
-   "version": "v9-actors-010",
+   "version": "v9-actors-011",
    "gpt": {
     "idle": {
      "src": "assets/v9/actors/gpt/idle.png",
@@ -93,13 +93,13 @@
      ],
      "anchor": [
       128,
-      190
+      172
      ],
      "headAnchor": [
       128,
       42
      ],
-     "anchorNote": "2026-12-20 — v93 SIT 타이핑 4프레임(소품 제거·양손 앞 타이핑). 머리 폭 166 = IDLE 166의 100%. 실루엣 166×210·하단 y=249·anchor [128,190] (피클 v93와 동일 규격, 다른 7명과 같은 hip anchor)."
+     "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지. | 이전 메모: 2026-12-20 — v93 SIT 타이핑 4프레임(소품 제거·양손 앞 타이핑). 머리 폭 166 = IDLE 166의 100%. 실루엣 166×210·하단 y=249·anchor [128,190] (피클 v93와 동일 규격, 다른 7명과 같은 hip anchor)."
     },
     "oldWalkRemoved": true
    },
@@ -191,13 +191,13 @@
      ],
      "anchor": [
       128,
-      190
+      172
      ],
      "headAnchor": [
       128,
       26
      ],
-     "anchorNote": "2026-12-20 — v93 SIT 타이핑 4프레임(소품 제거·양손 앞 타이핑). 머리 폭 177 = IDLE 177의 100%. 실루엣 180×226·하단 y=249·anchor [128,190] (피클 v93와 동일 규격, 다른 7명과 같은 hip anchor)."
+     "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지. | 이전 메모: 2026-12-20 — v93 SIT 타이핑 4프레임(소품 제거·양손 앞 타이핑). 머리 폭 177 = IDLE 177의 100%. 실루엣 180×226·하단 y=249·anchor [128,190] (피클 v93와 동일 규격, 다른 7명과 같은 hip anchor)."
     },
     "oldWalkRemoved": true
    },
@@ -289,13 +289,13 @@
      ],
      "anchor": [
       128,
-      190
+      172
      ],
      "headAnchor": [
       128,
       20
      ],
-     "anchorNote": "2026-12-20 — v93 SIT 타이핑 4프레임(소품 제거·양손 앞 타이핑). 머리 폭 195 = IDLE 194의 101%. 실루엣 197×229·하단 y=249·anchor [128,190] (피클 v93와 동일 규격, 다른 7명과 같은 hip anchor)."
+     "anchorNote": "2026-12-20 — 사용자 요청 \"전체 캐릭터 좌표 10정도 아래로\": 표준 sit 앵커 [128,190] → [128,172] (−18 source px = 화면 −7.02px). drawRect.y = seat.contact.y − anchor.y×0.39 이므로 anchor.y 를 낮추면 스프라이트가 아래로 내려간다. 172 는 좌석 바닥선(screenGround.y+1.5) 아래로 불투명 픽셀이 하나도 드러나지 않는 최대 하향값 — 171 이하면 v93 아치 하단이 책상 아래로 2~3px 튀어나와 footExposurePx 가 5~33 으로 올라간다. 스툴·벤치는 좌면 높이(seatHeightPx)를 +7.02 보정해 기존 높이 유지. | 이전 메모: 2026-12-20 — v93 SIT 타이핑 4프레임(소품 제거·양손 앞 타이핑). 머리 폭 195 = IDLE 194의 101%. 실루엣 197×229·하단 y=249·anchor [128,190] (피클 v93와 동일 규격, 다른 7명과 같은 hip anchor)."
     },
     "oldWalkRemoved": true
    }
@@ -1359,18 +1359,18 @@
    }
   },
   "sw": {
-   "build": "8afd575dfb",
-   "manifestBuild": "8afd575dfb",
+   "build": "b64c28bc1a",
+   "manifestBuild": "b64c28bc1a",
    "match": true,
    "fileCount": 106,
    "hasAllGroup": true,
    "noOldWalk": true
   },
   "catalog": {
-   "version": "v9-catalog-007",
+   "version": "v9-catalog-008",
    "stoolSeatHeight": {
-    "pantry-stool-1": 23.398828887443074,
-    "pantry-stool-2": 23.398828887443074
+    "pantry-stool-1": 30.418829,
+    "pantry-stool-2": 30.418829
    }
   }
  },
@@ -1390,14 +1390,14 @@
    },
    "seats": 18,
    "actors": 8,
-   "actorsVersion": "v9-actors-010",
+   "actorsVersion": "v9-actors-011",
    "validation": {
     "ok": true,
     "errors": [],
     "warnings": []
    }
   },
-  "autoSteps": 271,
+  "autoSteps": 272,
   "seated": 8,
   "seatChecks4": {
    "pickle": {
@@ -1412,7 +1412,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/pickle/sit.png",
     "unitFrame": 0,
@@ -1432,7 +1432,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/gpt/sit.png",
     "unitFrame": 0,
@@ -1452,7 +1452,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/gemini/sit.png",
     "unitFrame": 0,
@@ -1472,7 +1472,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/claude/sit.png",
     "unitFrame": 0,
@@ -1494,7 +1494,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/boss/sit.png",
     "unitFrame": 0,
@@ -1514,7 +1514,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/wife/sit.png",
     "unitFrame": 0,
@@ -1534,7 +1534,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/pickle/sit.png",
     "unitFrame": 0,
@@ -1554,7 +1554,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/gpt/sit.png",
     "unitFrame": 0,
@@ -1574,7 +1574,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/gemini/sit.png",
     "unitFrame": 0,
@@ -1594,7 +1594,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/claude/sit.png",
     "unitFrame": 0,
@@ -1614,7 +1614,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/grok/sit.png",
     "unitFrame": 0,
@@ -1634,7 +1634,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/muse/sit.png",
     "unitFrame": 0,
@@ -1864,92 +1864,92 @@
     ],
     "changes": [
      {
-      "t": 0.01,
+      "t": 0,
       "clock": 4.917,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.11,
+      "t": 0.1,
       "clock": 5.017,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.31,
-      "clock": 5.216,
+      "t": 0.3,
+      "clock": 5.217,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.51,
-      "clock": 5.417,
+      "t": 0.49,
+      "clock": 5.4,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.71,
+      "t": 0.7,
       "clock": 5.617,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.91,
+      "t": 0.9,
       "clock": 5.817,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.11,
-      "clock": 6.016,
+      "t": 1.1,
+      "clock": 6.017,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.31,
-      "clock": 6.216,
+      "t": 1.3,
+      "clock": 6.217,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.51,
+      "t": 1.5,
       "clock": 6.417,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.71,
-      "clock": 6.616,
+      "t": 1.7,
+      "clock": 6.617,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.91,
-      "clock": 6.816,
+      "t": 1.9,
+      "clock": 6.817,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 2.11,
-      "clock": 7.016,
+      "t": 2.1,
+      "clock": 7.017,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 2.31,
-      "clock": 7.216,
+      "t": 2.3,
+      "clock": 7.217,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/pickle/sit.png"
@@ -1962,7 +1962,7 @@
      2,
      3
     ],
-    "seconds": 2.41
+    "seconds": 2.4
    },
    "gpt": {
     "seq": [
@@ -1990,21 +1990,21 @@
      },
      {
       "t": 0.1,
-      "clock": 7.416,
+      "clock": 7.417,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
       "t": 0.3,
-      "clock": 7.616,
+      "clock": 7.617,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
       "t": 0.5,
-      "clock": 7.816,
+      "clock": 7.817,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/gpt/sit.png"
@@ -2018,21 +2018,21 @@
      },
      {
       "t": 0.9,
-      "clock": 8.216,
+      "clock": 8.217,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
       "t": 1.1,
-      "clock": 8.416,
+      "clock": 8.417,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
       "t": 1.3,
-      "clock": 8.616,
+      "clock": 8.617,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/gpt/sit.png"
@@ -2046,7 +2046,7 @@
      },
      {
       "t": 1.7,
-      "clock": 9.016,
+      "clock": 9.017,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gpt/sit.png"
@@ -3327,7 +3327,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/pickle/sit.png",
     "unitFrame": 1,
@@ -3347,7 +3347,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/gpt/sit.png",
     "unitFrame": 1,
@@ -3367,7 +3367,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/gemini/sit.png",
     "unitFrame": 1,
@@ -3387,7 +3387,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/claude/sit.png",
     "unitFrame": 1,
@@ -3442,14 +3442,14 @@
    },
    "seats": 18,
    "actors": 8,
-   "actorsVersion": "v9-actors-010",
+   "actorsVersion": "v9-actors-011",
    "validation": {
     "ok": true,
     "errors": [],
     "warnings": []
    }
   },
-  "autoSteps": 267,
+  "autoSteps": 271,
   "seated": 8,
   "seatChecks4": {
    "pickle": {
@@ -3464,7 +3464,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/pickle/sit.png",
     "unitFrame": 0,
@@ -3484,7 +3484,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/gpt/sit.png",
     "unitFrame": 0,
@@ -3504,7 +3504,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/gemini/sit.png",
     "unitFrame": 0,
@@ -3524,7 +3524,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/claude/sit.png",
     "unitFrame": 0,
@@ -3546,7 +3546,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/boss/sit.png",
     "unitFrame": 0,
@@ -3566,7 +3566,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/wife/sit.png",
     "unitFrame": 0,
@@ -3586,7 +3586,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/pickle/sit.png",
     "unitFrame": 0,
@@ -3606,7 +3606,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/gpt/sit.png",
     "unitFrame": 0,
@@ -3626,7 +3626,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/gemini/sit.png",
     "unitFrame": 0,
@@ -3646,7 +3646,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/claude/sit.png",
     "unitFrame": 0,
@@ -3666,7 +3666,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/grok/sit.png",
     "unitFrame": 0,
@@ -3686,7 +3686,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 0,
+    "sitSinkPx": 7.02,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/muse/sit.png",
     "unitFrame": 0,
@@ -3916,22 +3916,22 @@
     ],
     "changes": [
      {
-      "t": 0,
-      "clock": 4.917,
+      "t": 0.01,
+      "clock": 4.933,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.09,
-      "clock": 5,
+      "t": 0.1,
+      "clock": 5.017,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.29,
-      "clock": 5.2,
+      "t": 0.3,
+      "clock": 5.217,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/pickle/sit.png"
@@ -3951,15 +3951,15 @@
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 0.89,
-      "clock": 5.8,
+      "t": 0.9,
+      "clock": 5.817,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.09,
-      "clock": 6,
+      "t": 1.1,
+      "clock": 6.017,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/pickle/sit.png"
@@ -3972,8 +3972,8 @@
       "src": "assets/v9/actors/pickle/sit.png"
      },
      {
-      "t": 1.49,
-      "clock": 6.4,
+      "t": 1.5,
+      "clock": 6.417,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/pickle/sit.png"
@@ -4014,7 +4014,7 @@
      2,
      3
     ],
-    "seconds": 2.4
+    "seconds": 2.41
    },
    "gpt": {
     "seq": [
@@ -4035,90 +4035,90 @@
     "changes": [
      {
       "t": 0.01,
-      "clock": 7.333,
+      "clock": 7.35,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 0.1,
+      "t": 0.08,
       "clock": 7.417,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 0.3,
+      "t": 0.28,
       "clock": 7.617,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 0.5,
+      "t": 0.48,
       "clock": 7.817,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 0.7,
+      "t": 0.68,
       "clock": 8.017,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 0.9,
+      "t": 0.88,
       "clock": 8.217,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 1.1,
+      "t": 1.08,
       "clock": 8.417,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 1.3,
+      "t": 1.28,
       "clock": 8.617,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 1.5,
+      "t": 1.48,
       "clock": 8.817,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 1.7,
+      "t": 1.68,
       "clock": 9.017,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 1.9,
+      "t": 1.88,
       "clock": 9.217,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 2.1,
-      "clock": 9.416,
+      "t": 2.08,
+      "clock": 9.417,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/gpt/sit.png"
      },
      {
-      "t": 2.3,
+      "t": 2.28,
       "clock": 9.617,
       "frame": 0,
       "want": 0,
@@ -4153,90 +4153,90 @@
     "changes": [
      {
       "t": 0.01,
-      "clock": 9.75,
+      "clock": 9.766,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 0.08,
-      "clock": 9.817,
+      "t": 0.06,
+      "clock": 9.816,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 0.28,
+      "t": 0.26,
       "clock": 10.016,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 0.48,
-      "clock": 10.216,
+      "t": 0.46,
+      "clock": 10.217,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 0.68,
-      "clock": 10.417,
+      "t": 0.66,
+      "clock": 10.416,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 0.88,
+      "t": 0.86,
       "clock": 10.616,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 1.08,
+      "t": 1.06,
       "clock": 10.816,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 1.28,
+      "t": 1.26,
       "clock": 11.016,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 1.48,
+      "t": 1.46,
       "clock": 11.216,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 1.68,
+      "t": 1.66,
       "clock": 11.416,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 1.88,
+      "t": 1.86,
       "clock": 11.616,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 2.08,
+      "t": 2.06,
       "clock": 11.816,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/gemini/sit.png"
      },
      {
-      "t": 2.28,
+      "t": 2.26,
       "clock": 12.016,
       "frame": 0,
       "want": 0,
@@ -4271,90 +4271,90 @@
     "changes": [
      {
       "t": 0.01,
-      "clock": 12.166,
+      "clock": 12.183,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 0.06,
+      "t": 0.05,
       "clock": 12.216,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 0.26,
+      "t": 0.25,
       "clock": 12.416,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 0.46,
+      "t": 0.45,
       "clock": 12.616,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 0.66,
+      "t": 0.65,
       "clock": 12.816,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 0.86,
+      "t": 0.85,
       "clock": 13.016,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 1.06,
+      "t": 1.05,
       "clock": 13.216,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 1.26,
+      "t": 1.25,
       "clock": 13.416,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 1.47,
+      "t": 1.45,
       "clock": 13.616,
       "frame": 0,
       "want": 0,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 1.67,
+      "t": 1.65,
       "clock": 13.816,
       "frame": 1,
       "want": 1,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 1.86,
+      "t": 1.85,
       "clock": 14.016,
       "frame": 2,
       "want": 2,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 2.06,
+      "t": 2.05,
       "clock": 14.216,
       "frame": 3,
       "want": 3,
       "src": "assets/v9/actors/claude/sit.png"
      },
      {
-      "t": 2.26,
+      "t": 2.25,
       "clock": 14.416,
       "frame": 0,
       "want": 0,
@@ -5379,7 +5379,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/pickle/sit.png",
     "unitFrame": 1,
@@ -5399,7 +5399,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/gpt/sit.png",
     "unitFrame": 1,
@@ -5419,7 +5419,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/gemini/sit.png",
     "unitFrame": 1,
@@ -5439,7 +5439,7 @@
     "cycles": 0,
     "duplicateRender": 0,
     "slip": 0,
-    "sitSinkPx": 23.4,
+    "sitSinkPx": 30.42,
     "unitPoseId": "sit",
     "unitSrc": "assets/v9/actors/claude/sit.png",
     "unitFrame": 1,
@@ -5479,7 +5479,7 @@
   }
  },
  "checks": {
-  "static_actorsVersion010": true,
+  "static_actorsVersion011": true,
   "static_actorsConfig": true,
   "static_sprites": true,
   "static_swBuildMatchesManifest": true,
