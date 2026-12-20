@@ -23,14 +23,23 @@ function roundRectPath(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-function box(w, h, x, y, bubbleBox, hx) {
-  const r = { x, y, w, h };
-  if (!bubbleBox) return r;
-  const b = { x: bubbleBox.x, y: y - bubbleBox.h - 5, w: bubbleBox.w, h: bubbleBox.h };
-  const x0 = Math.min(r.x, b.x), x1 = Math.max(r.x + r.w, b.x + b.w);
-  const y0 = Math.min(r.y, b.y), y1 = Math.max(r.y + r.h, b.y + b.h);
-  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
-}
+// HUD 배치(2026-12-20): 이름·상태 표시창은 캐릭터 하단(발끝/좌석 바닥선 아래),
+// 말풍선은 기존처럼 머리 위(headAnchor)에 둔다.
+const HUD_FOOT_GAP = 4;      // 좌석 바닥선/발끝 아래로 띄우는 간격(px)
+const HUD_HEAD_GAP = 4;      // 말풍선 꼬리 끝에서 머리 상단까지 간격(px)
+const HUD_EDGE = 4;          // 캔버스 가장자리 여백
+// 하단 표시창 후보 오프셋 — 가로 이동을 먼저, 그다음 아래로 밀어 낸다.
+// (뒤쪽 책상 캐릭터의 이름표가 앞줄 캐릭터를 가리지 않도록 가까운 빈 자리를 찾는다)
+const HUD_FOOT_OFFSETS = (() => {
+  const a = [];
+  for (let dy = 0; dy <= 64; dy += 4) {
+    for (let dx = -96; dx <= 96; dx += 4) {
+      a.push({ dx, dy, cost: Math.abs(dx) + dy * 2.0 });
+    }
+  }
+  a.sort((p, q) => p.cost - q.cost || Math.abs(p.dx) - Math.abs(q.dx) || p.dy - q.dy);
+  return a;
+})();
 
 function intersects(a, b) {
   return !(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y);
@@ -653,15 +662,17 @@ export class Renderer {
     ctx.restore();
   }
 
-  /** compact name+badge pill and speech bubble, with overlap handling (§3.4) */
+  /** 하단 이름·상태 표시창(점/배지)과 머리 위 말풍선, 겹침 회피 포함 (§3.4 · 2026-12-20 하단 이동) */
   drawHUD(ctx, state, built) {
     const ui = state.ui || {};
     const statuses = ui.statuses || {};
     const bubbles = ui.bubbles || {};
     const compact = this.isCompactHud();
     const items = [];
+    const actorBoxes = [];
     for (const u of built.units) {
       if (u.kind !== 'actor') continue;
+      actorBoxes.push(u.screen);
       const def = this.world.actors.actors.find(a => a.id === u.actorId);
       const sc = def.scale;
       const ha = u.pose.headAnchor || [128, 40];
@@ -669,13 +680,18 @@ export class Renderer {
         id: u.actorId, def, name: def.displayName,
         hx: u.drawRect.x + ha[0] * sc,
         hy: u.drawRect.y + ha[1] * sc,
+        fx: u.drawRect.x + u.pose.anchor[0] * sc,   // 발끝·착석 기준점 x
+        fy: u.groundScreenY,                        // 발끝(서기/걷기) 또는 좌석 바닥선(앉기) y
         st: statuses[u.actorId] || null,
         bubble: bubbles[u.actorId] || null,
       });
     }
-    items.sort((a, b) => a.hy - b.hy);
+    items.sort((a, b) => a.fy - b.fy);              // 뒤(위)에서 앞(아래) 순으로 자리를 잡는다
 
-    const placed = [];
+    const clampX = (x, w) => Math.max(HUD_EDGE, Math.min(1200 - HUD_EDGE - w, x));
+    const placed = [];          // 이미 그린 HUD 박스(하단 표시창 + 말풍선)
+    const outBoxes = [];        // this.lastHudBoxes — 실제로 그린 박스들
+    const footers = [];         // QA 기록
     for (const it of items) {
       ctx.save();
       let markW, markH, badgeLabel = '', badgeW = 0, nameW = 0;
@@ -690,26 +706,41 @@ export class Renderer {
         markW = Math.round(nameW + 14 + badgeW);
         markH = 16;
       }
-      const px = Math.round(it.hx - markW / 2);
-      let py = compact ? Math.round(it.hy - markH - 4) : Math.round(it.hy - markH - 8);
 
+      // --- 하단 이름·상태 표시창: 발끝/좌석 바닥선 아래.
+      //     다른 캐릭터의 화면 실루엣이나 이미 놓인 HUD 박스와 겹치면 가까운 빈 자리로 밀어 낸다.
+      const baseX = Math.round(it.fx - markW / 2);
+      const baseTop = Math.round(it.fy) + HUD_FOOT_GAP;
+      const blocks = placed.concat(actorBoxes);
+      let footBox = null, footDx = 0, footDy = 0;
+      for (const o of HUD_FOOT_OFFSETS) {
+        const x = baseX + o.dx, y = baseTop + o.dy;
+        if (x < HUD_EDGE || y < HUD_EDGE || x + markW > 1200 - HUD_EDGE || y + markH > 800 - HUD_EDGE) continue;
+        const r = { x, y, w: markW, h: markH };
+        if (blocks.some(b => intersects(b, r))) continue;
+        footBox = r; footDx = o.dx; footDy = o.dy; break;
+      }
+      if (!footBox) {
+        footBox = { x: clampX(baseX, markW), y: Math.max(HUD_EDGE, Math.min(800 - HUD_EDGE - markH, baseTop)), w: markW, h: markH };
+      }
+      const px = footBox.x, py = footBox.y;
+
+      // --- 말풍선: 기존처럼 머리 위(headAnchor). 이름표와 분리되어 있고 서로 겹치면 위로 올린다.
       let bubbleBox = null;
       if (it.bubble) {
         ctx.font = '500 10.5px system-ui, sans-serif';
         const lines = wrapText(ctx, it.bubble.text || it.bubble, 176, 2);
         const bw = Math.round(Math.max(...lines.map(l => ctx.measureText(l).width)) + 18);
         const bh = lines.length * 13 + 12;
-        bubbleBox = { x: Math.round(it.hx - bw / 2), y: py - bh - 5, w: bw, h: bh, lines };
+        const bx = clampX(Math.round(it.hx - bw / 2), bw);
+        const by0 = Math.round(it.hy - HUD_HEAD_GAP - bh);
+        for (let lift = 0; lift <= 99; lift += 9) {
+          const cand = { x: bx, y: Math.max(HUD_EDGE, by0 - lift), w: bw, h: bh };
+          if (!placed.some(p => intersects(p, cand))) { bubbleBox = Object.assign({ lines }, cand); break; }
+        }
+        if (!bubbleBox) bubbleBox = Object.assign({ lines }, { x: bx, y: Math.max(HUD_EDGE, by0), w: bw, h: bh });
       }
-      // one nudge loop: lift until the pill (and bubble) no longer overlap another HUD box
-      let lift = 0;
-      for (let guard = 0; guard < 5; guard++) {
-        const test = box(markW, markH, px, py - lift, bubbleBox, it.hx);
-        if (!placed.some(p => intersects(p, test))) break;
-        lift += 9;
-      }
-      py -= lift;
-      const bubbleY = bubbleBox ? py - bubbleBox.h - 5 : 0;
+      const bubbleY = bubbleBox ? bubbleBox.y : 0;
       ctx.restore();
 
       const isSel = ui.selected === it.id;
@@ -736,6 +767,17 @@ export class Renderer {
           ctx.lineWidth = 1.3;
           ctx.stroke();
         }
+        // 가로로 밀어 낸 이름표(예: 피클·GPT)는 자기 캐릭터 쪽을 가리키는 쐐기 꼬리를 단다
+        if (footDx !== 0) {
+          const tx = Math.max(px + 8, Math.min(px + markW - 8, it.fx));
+          ctx.beginPath();
+          ctx.moveTo(tx - 4.5, py + 0.5);
+          ctx.lineTo(tx, py - 4.5);
+          ctx.lineTo(tx + 4.5, py + 0.5);
+          ctx.closePath();
+          ctx.fillStyle = isSel ? 'rgba(206, 124, 34, 0.96)' : 'rgba(38, 30, 22, 0.80)';
+          ctx.fill();
+        }
         ctx.font = '700 10.5px system-ui, sans-serif';
         ctx.fillStyle = '#FFF8EC';
         ctx.textAlign = 'left';
@@ -753,6 +795,7 @@ export class Renderer {
       }
       // bubble
       if (bubbleBox) {
+        const tx = Math.max(bubbleBox.x + 6, Math.min(bubbleBox.x + bubbleBox.w - 6, it.hx));
         roundRectPath(ctx, bubbleBox.x, bubbleY, bubbleBox.w, bubbleBox.h, 8);
         ctx.fillStyle = 'rgba(255, 253, 246, 0.97)';
         ctx.fill();
@@ -760,9 +803,9 @@ export class Renderer {
         ctx.lineWidth = 1;
         ctx.stroke();
         ctx.beginPath();
-        ctx.moveTo(it.hx - 4.5, bubbleY + bubbleBox.h - 0.5);
-        ctx.lineTo(it.hx, bubbleY + bubbleBox.h + 4.5);
-        ctx.lineTo(it.hx + 4.5, bubbleY + bubbleBox.h - 0.5);
+        ctx.moveTo(tx - 4.5, bubbleY + bubbleBox.h - 0.5);
+        ctx.lineTo(tx, bubbleY + bubbleBox.h + 4.5);
+        ctx.lineTo(tx + 4.5, bubbleY + bubbleBox.h - 0.5);
         ctx.closePath();
         ctx.fill();
         ctx.fillStyle = '#4A3A28';
@@ -773,11 +816,14 @@ export class Renderer {
         });
       }
       ctx.restore();
-      placed.push(box(markW, markH, px, py, bubbleBox, it.hx));
+      placed.push(footBox); outBoxes.push(footBox);
+      if (bubbleBox) { placed.push({ x: bubbleBox.x, y: bubbleBox.y, w: bubbleBox.w, h: bubbleBox.h }); outBoxes.push({ x: bubbleBox.x, y: bubbleBox.y, w: bubbleBox.w, h: bubbleBox.h }); }
+      footers.push({ id: it.id, x: px, y: py, w: markW, h: markH, dx: footDx, dy: footDy, base: [baseX, baseTop], bubble: bubbleBox ? { x: bubbleBox.x, y: bubbleBox.y, w: bubbleBox.w, h: bubbleBox.h } : null });
     }
     // measurement hook for QA (D5): the boxes actually painted this frame
-    this.lastHudBoxes = placed;
+    this.lastHudBoxes = outBoxes;
     this.lastHudCompact = compact;
+    this.lastHudFooters = footers;
   }
 
   drawGrid(ctx, proj) {
