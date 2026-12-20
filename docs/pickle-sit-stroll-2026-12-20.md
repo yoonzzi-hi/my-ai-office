@@ -102,7 +102,7 @@ seated --requestStroll(stops)--> strolling(phase out → wait → out … → ba
 
 | 항목 | 로컬 | 라이브 (GitHub Pages) |
 |---|---|---|
-| 체크 통과 | **37 / 37** (`ok: true`) | (아래 라이브 결과 표 참조) |
+| 체크 통과 | **37 / 37** (`ok: true`) | **40 / 40** (`ok: true`) |
 | 정적 | actorsVersion `v9-actors-006` · pickle anchor `[128,162]` · 나머지 7명 `[128,190]` · BUILD==manifest `747763288f` · 97 files | `actors.json` anchor `[128,162]` · BUILD==manifest |
 | 좌석 검사 8인 | 8/8 pass · 부양 0px · `sitSinkPx` 피클 **11.7** / 나머지 0 · 발 노출 0 · orderOK · 순환 0 · 중복 0 | 동일 |
 | `...` 메뉴 버튼 | 시트 열림 · `🚶 산책·모션 확인` 보임 · 누르면 시트 닫힘(aria-hidden true)·피클 `strolling` 시작 | 동일 |
@@ -128,9 +128,28 @@ seated --requestStroll(stops)--> strolling(phase out → wait → out … → ba
 
 ---
 
-## 5. 배포
+## 5. 배포 · 라이브 확인
 
-(커밋·푸시·라이브 확인 결과를 아래에 기재)
+- 커밋
+  - `3158c03 fix(v9.0): 피클 앉기 위치 하향(sit anchor 190→162, actorsVersion v9-actors-006) + 자율 산책 순환·'산책·모션 확인' 4방향 걷기 버튼 + 캐시 빌드 747763288f`
+  - `821f103 docs(v9.0): 피클 앉기·산책 모션 로컬 검증 증거(빌드 747763288f) — 스크린샷 28장·체크 JSON·문서`
+  - (본 문서의 라이브 절 갱신 커밋 포함)
+- 푸시: `origin/rebuild/v9.0`, `origin/main` 모두 동일 커밋 (archive/v8.4 · archive/v9.1 무변경)
+- GitHub Pages(`https://yoonzzi-hi.github.io/my-ai-office/`): Pages 빌드 `built 821f103` →
+  라이브 `sw.js` BUILD **`747763288f`** == `cache-manifest.json` build `747763288f` (97 files) ·
+  라이브 `data/v9/actors.json` `actorsVersion` **`v9-actors-006`** · pickle `sit` anchor **[128,162]** ·
+  새 브라우저 컨텍스트에서 캐시 `my-ai-office-pwa-v9-747763288f` 생성 ·
+  피클 에셋 6개 HTTP 200 (sit 33,274 / idle 54,521 / walk_sw 180,611 / walk_se 189,550 / walk_nw 146,729 / walk_ne 147,827 bytes)
+- 라이브 검증(`tools/run_pickle_sit_stroll_test.py --live`): **40 / 40 통과** (`qa/evidence/pickle-stroll-live-check.json`)
+  - 데스크톱(1280×1000)·모바일(390×844 DPR2) 모두: 8인 착석 · 피클 seatChecks pass(부양 0 · `sitSinkPx 11.7` · 발 노출 0 · orderOK) ·
+    시트 버튼 클릭 → 피클 `strolling` · 실시간 4방향 걷기(SW 47–49 / SE 57–58 / NW 56–59 / NE 67–68 샘플, 불일치 0, 프레임 0–3 모두) ·
+    26.5초 뒤 `ai_desk_1:seat_1` 착석 · 투어 직후 `boss` 자율 산책 18초 후 복귀 · 충돌(회의·업무 배정)·순환 시뮬 5회(간격 13.5–18.5초) ·
+    콘솔 0 · 페이지 오류 0 · 요청 실패 0 · HTTP 4xx/5xx 0
+
+### 실기기(안드로이드) 확인 대기
+
+데스크톱·모바일 브라우저 라이브 자동 검증은 통과했지만, 사용자가 보내 준 실기기 캡처 기준으로 최종 판정하는 규칙에 따라
+**실기기에서 피클 앉기 위치와 걷기 모션이 확인되기 전까지는 '수정 배포 및 실기기 검증 대기'** 상태로 둔다.
 
 ---
 
