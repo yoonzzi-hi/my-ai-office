@@ -45,7 +45,10 @@
   - `sit_arms.png`: 손이 움직이는 4개 블롭을 감싸는 **둥근 타원 2개** 마스크로 소매+앞발만 분리(4프레임)
 - 정규화 스크립트: `work/v90/proto91/make_room_shell.py`, `normalize_gen.py`, `make_pickle_sit.py`, 검증·캡처 `run_proto_shots.py`
 
-## 4. 로컬 검증 요약 (`qa/proto-verify-local.json`)
+## 4. 로컬·라이브 검증 요약 (`qa/proto-verify-local.json` · `qa/proto-verify-live.json`)
+
+- 라이브: `https://yoonzzi-hi.github.io/my-ai-office/proto-v91/` — 배포 커밋 `2ed4bde`, 로컬과 동일 수치(콘솔·페이지·요청 오류 0)
+- 운영 v9.0: `https://yoonzzi-hi.github.io/my-ai-office/` — `sw.js` BUILD `ecf97bc899` 그대로 (v9.0 앱/자산 무변경)
 
 - 4프레임 사이 **arms 레이어 박스 밖 변경 픽셀 0px** (가구·모니터·본체 고정)
 - 좌석 접촉선 아래 **배우(body) 노출 픽셀 0px** (책상·키보드·모니터 가림 후) — 하체·발 없음
@@ -53,7 +56,8 @@
 - 앞발 중심 이동 범위: L (0.78, 2.95)px · R (0.52, 4.12)px (logical screen px)
 - `seatContact`가 의자 알파 내부 · 몸통 하단 중심 (751.5, 344.0)과 5.7px 이내
 - 콘솔 오류 0 · 페이지 오류 0 · 요청 실패 0 · HTTP 4xx/5xx 0
-- 캡처: `downloads/v91-proto-2026-12-21/`
+- 앞발 면적 중 키보드 불투명 픽셀 위 비율: L 40.7~53.9% · R 54.3~78.7% (4프레임), 뒤에 모니터가 가린 앞발 비율 L 최대 16.2%(F1·F3) · R 0%
+- 캡처: `downloads/v91-proto-2026-12-21/` (`local-*` 로컬, `live-*` GitHub Pages)
 
 ## 5. 알려진 한계
 
