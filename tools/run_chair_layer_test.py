@@ -304,7 +304,7 @@ def summarize(res, mode):
         checks["static_catalogRule"] = st.get("catalogRuleOK") is True
         checks["static_rendererRule"] = st.get("rendererRule") is True
         checks["static_officeChairCover"] = st.get("officeChairCover") is True
-        checks["static_swBuildMatchesManifest"] = st.get("sw", {}).get("match") is True and st.get("sw", {}).get("files") == 127
+        checks["static_swBuildMatchesManifest"] = st.get("sw", {}).get("match") is True and st.get("sw", {}).get("files") == 135
     for label in ("desktop", "mobile"):
         r = res[label]
         pre = f"{label}_"

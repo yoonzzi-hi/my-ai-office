@@ -4,7 +4,7 @@
 사용자 실기기 영상(59796-…mp4) 4건 수정 + 3사(GPT·제미나이·클로드 → GPT 취합) 확정안 검증.
   ① 그록 v93 에셋 재생성: 가방(배낭·두루마리) 제거 · idle 서기 · sit SW 타이핑 · walk 4방향
      - assets/v9/actors/grok/* 바이트 변경 · 배낭 제거 검사(가슴 가로 스트랩·배낭 픽셀 색 없음) ·
-       idle/walk/sit 규격(frames, anchor, headAnchor) · actorsVersion v9-actors-013
+       idle/walk/sit 규격(frames, anchor, headAnchor) · actorsVersion v9-actors-014
   ② 벽·문 가림: walkable 전 타일 표본에서 벽·문 파츠가 배우 뒤(늦게) 그려지는 경우 0 · DAG 순환 0
      (wall-front/inner/door 전 def에 wall{axis,line,s0,s1,thickness} + 문 portal, bounds 는 실제 footprint)
   ③ 책상 키보드: 8개 책상(AI 6 + 대표실 2) keyboard 파츠(공용 keyboard-sw.png 32×20, anchor [16,9])
@@ -41,7 +41,8 @@ LIVE_URL = "https://yoonzzi-hi.github.io/my-ai-office/"
 ALL8 = ["boss", "wife", "pickle", "gpt", "gemini", "claude", "grok", "muse"]
 DESK_DEFS = ["desk-ai-1", "desk-ai-2", "desk-ai-3", "desk-ai-4", "desk-ai-5", "desk-ai-6",
              "desk-ceo-1", "desk-ceo-2"]
-DESK_ORDER = ["chair-back", "chair-seat", "actor:seat_1", "desk", "keyboard", "monitor"]
+DESK_ORDER = ["chair-back", "chair-seat", "actor:seat_1", "desk", "keyboard", "monitor"]   # = DESK_ORDER_CORE (DAG)
+DESK_ORDER_FINAL = ["chair-back", "chair-seat", "actor:seat_1", "desk", "keyboard", "actor-hands:seat_1", "monitor"]
 WALL_DEFS_RE = re.compile(r"^(wall-front-\d+|wall-inner-\d+|door-entrance|door-ai)$")
 
 HELPERS = r"""
@@ -178,6 +179,129 @@ window.__dvf = {
                     kbCenter: [kx0 + 16, ky0 + 9], deskOrigin: [Math.round(du.drawRect.x), Math.round(du.drawRect.y)] };
     }
     return out;
+  },
+  // (2026-12-21) 착석 손 복원(actor-hands) 검증 — GPT 2차 최종 판정 기준
+  //   · 최종 순서 chair-back → chair-seat → actor:seat_1 → desk → keyboard → actor-hands:seat_1 → monitor
+  //   · 손 유닛: kind actorHands · role actor-hands · slot actor-hands:seat_1 · localOrder 32
+  //     · frame/drawRect 가 착석 배우와 완전 동일 · depth-DAG 에는 없음(orderDag) · hitTest false
+  //   · 발: feet polygon 기반 footExposurePx(=0) · 손·발 마스크 교집합 0
+  //   · 복원율 = sum(min(V,E))/sum(E) (E=H×(1−M) 노출 가능 영역, V=최종 렌더의 실제 손 가시 영역) : 전체≥95%, 좌우 각≥90%
+  //   · 진단 지표: 전체/좌우 노출률(구 기준), 모니터 가림률
+  handsFix() {
+    const v = window.OfficeView; const r = v.renderer; const W = 1200, H = 800;
+    const hm = window.__handMasks;
+    if (!hm) return { error: 'no handMasks' };
+    const mapActor = { ai_desk_1: 'pickle', ai_desk_2: 'gpt', ai_desk_3: 'gemini', ai_desk_4: 'claude',
+                       ai_desk_5: 'grok', ai_desk_6: 'muse', ceo_desk_1: 'boss', ceo_desk_2: 'wife' };
+    const cv = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c.getContext('2d', { willReadFrequently: true }); };
+    const layer = (fn) => { const x = cv(); fn(x); return x.getImageData(0, 0, W, H).data; };
+    function polyLayer(aid, frame, keys) {
+      const b = r.lastBuild; const u = b.byId.get('actor:' + aid);
+      const def = v.world.actors.actors.find(a => a.id === aid); const s = def.scale; const dr = u.drawRect;
+      const fr = hm.actors[aid].frames[String(frame)]; const img = v.world.images[u.pose.src];
+      return layer(x => {
+        x.fillStyle = '#fff';
+        for (const k of keys) for (const poly of (k === 'feet' ? fr.feet : [fr[k]])) {
+          x.beginPath();
+          poly.forEach((p, i) => { const px = dr.x + p[0]*s, py = dr.y + p[1]*s; i ? x.lineTo(px, py) : x.moveTo(px, py); });
+          x.closePath(); x.fill();
+        }
+        x.globalCompositeOperation = 'destination-in';
+        x.drawImage(img, frame*256, 0, 256, 256, dr.x, dr.y, 256*s, 256*s);
+      });
+    }
+    const out = {}; const savedClock = v.state.clock; const savedSel = v.state.ui.selected;
+    v.state.ui.bubbles = {}; v.state.ui.selected = null;
+    for (const inst of Object.keys(mapActor)) {
+      const aid = mapActor[inst]; const fo = { actorId: aid, frames: [] };
+      for (let f = 0; f < 4; f++) {
+        v.state.clock = (f + 0.25) / 5;
+        r.draw(v.state);
+        const b = r.lastBuild; const au = b.byId.get('actor:' + aid); const hu = b.byId.get('actor:' + aid + ':hands');
+        if (!au || !hu) { fo.frames.push({ f, missing: true }); continue; }
+        const hIdx = b.orderIndex.get(hu.id); const aIdx = b.orderIndex.get('actor:' + aid);
+        const s = v.world.actors.actors.find(a => a.id === aid).scale; const dr = hu.drawRect;
+        // 최종 순서(그룹 내)
+        if (f === 0) {
+          const grpIds = b.order.filter(id => { const u = b.byId.get(id); return u.groupId === 'seatGroup:' + inst || u.id === 'actor:' + aid; });
+          fo.finalOrder = grpIds.map(id => id === 'actor:' + aid ? 'actor:seat_1' : id === hu.id ? 'actor-hands:seat_1'
+            : id.replace(inst + ':', ''));
+          fo.dagOrder = b.orderDag.filter(id => { const u = b.byId.get(id); return u.groupId === 'seatGroup:' + inst || u.id === 'actor:' + aid; })
+            .map(id => id === 'actor:' + aid ? 'actor:seat_1' : id.replace(inst + ':', ''));
+          fo.unit = { id: hu.id, kind: hu.kind, role: hu.role, slot: hu.slot, localOrder: hu.localOrder, hitTest: hu.hitTest,
+                      groupSame: hu.groupId === au.groupId, actorSame: hu.actorId === aid };
+        }
+        const Hl = layer(x => x.drawImage(v.world.images[hu.src], f*256, 0, 256, 256, dr.x, dr.y, 256*s, 256*s));
+        const C = layer(x => { for (const id of b.order.slice(hIdx + 1)) r.drawUnit(x, b.byId.get(id), v.state); });
+        const Oa = layer(x => { for (const id of b.order.slice(aIdx + 1)) { const u = b.byId.get(id); if (u.kind === 'actorHands') continue; r.drawUnit(x, u, v.state); } });
+        const Mi = layer(x => r.drawUnit(x, b.byId.get(inst + ':monitor'), v.state));
+        const Fw = layer(x => { for (const id of b.order) r.drawUnit(x, b.byId.get(id), v.state); });
+        const Fn = layer(x => { for (const id of b.order) { const u = b.byId.get(id); if (u.kind === 'actorHands') continue; r.drawUnit(x, u, v.state); } });
+        const L = polyLayer(aid, f, ['leftHand']); const R = polyLayer(aid, f, ['rightHand']); const F = polyLayer(aid, f, ['feet']);
+        let dA = 0, vSum = 0, eSum = 0, monHide = 0, exSum = 0;
+        let dL = 0, eL = 0, vL = 0, dR = 0, eR = 0, vR = 0;
+        let feetExp = 0, feetMask = 0, feetInter = 0;
+        for (let i = 0; i < Hl.length; i += 4) {
+          const a = Hl[i+3], c = C[i+3], m = Mi[i+3], fe = F[i+3];
+          if (a > 0) {
+            dA += a;
+            if (m > 40) monHide += a;
+            const e = a * (1 - c / 255);
+            // V: 최종 렌더에서 손이 실제로 보이는가 — (손 오버레이가 바꾼 픽셀) 또는 (본체 손이 원래 가려지지 않은 픽셀)
+            const changed = Math.abs(Fw[i] - Fn[i]) + Math.abs(Fw[i+1] - Fn[i+1]) + Math.abs(Fw[i+2] - Fn[i+2]) + Math.abs(Fw[i+3] - Fn[i+3]) > 6;
+            const vis = (changed || Oa[i+3] <= 40) ? e : 0;
+            vSum += Math.min(vis, e); eSum += e;
+            if (e > 8) exSum += a * (1 - c / 255);
+            const lw = L[i+3] / 255, rw = R[i+3] / 255;
+            if (lw > 0.02) { dL += a*lw; eL += e*lw; vL += Math.min(vis, e)*lw; }
+            if (rw > 0.02) { dR += a*rw; eR += e*rw; vR += Math.min(vis, e)*rw; }
+          }
+          if (fe > 8) {
+            feetMask++;
+            // 손·발 마스크 교집합: 두 마스크 모두 '내부'(알파 >127)인 픽셀만 센다(경계 AA 잔여는 제외)
+            if (fe > 127 && a > 127) feetInter++;
+            // 최종 렌더에서 발 픽셀이 가려지지 않았나: 배우 뒤(늦게) 그리는 유닛(손 포함)의 커버리지
+            if (Oa[i+3] > 40) continue;
+            feetExp++;
+          }
+        }
+        fo.frames.push({
+          f, frame: hu.frame, frameMatch: hu.frame === au.frame,
+          drawRectDiff: +(Math.abs(hu.drawRect.x - au.drawRect.x) + Math.abs(hu.drawRect.y - au.drawRect.y)).toFixed(6),
+          handsAlpha: Math.round(dA / 255), restore: eSum > 0 ? +(vSum / eSum).toFixed(4) : null,
+          restoreL: eL > 0 ? +(vL / eL).toFixed(4) : null, restoreR: eR > 0 ? +(vR / eR).toFixed(4) : null,
+          overallExposure: dA > 0 ? +(eSum / dA).toFixed(3) : 0,
+          leftExposure: dL > 0 ? +(eL / dL).toFixed(3) : null, rightExposure: dR > 0 ? +(eR / dR).toFixed(3) : null,
+          monitorShare: dA > 0 ? +(monHide / dA).toFixed(3) : 0,
+          feetExposurePx: feetExp, feetMaskPx: feetMask, handFeetIntersectionPx: feetInter,
+          fullyOccluded: eSum <= 8, visualReview: eSum <= 8 || (eL <= 8),
+        });
+      }
+      out[inst] = fo;
+    }
+    v.state.clock = savedClock; v.state.ui.selected = savedSel; r.draw(v.state);
+    return out;
+  },
+  // settling(정착 중)에는 손 유닛 0개, 착석 완료(seated)에는 배우당 1개인지 확인
+  handsSettling() {
+    const v = window.OfficeView; const r = v.renderer;
+    const actor = v.seatCtl.getActor('pickle'); const seatId = actor.seatId;
+    const res = { startMode: actor.mode };
+    v.seatCtl.requestLeave('pickle');
+    let n = 0; while (actor.mode !== 'idle' && n < 4000) { v.state.clock += 1/60; v._tick(1/60); n++; }
+    res.afterLeave = actor.mode;
+    const req = v.seatCtl.requestSit('pickle', seatId);
+    n = 0; while (actor.mode !== 'settling' && actor.mode !== 'seated' && n < 4000) { v.state.clock += 1/60; v._tick(1/60); n++; }
+    res.settlingReached = actor.mode;
+    r.draw(v.state);
+    res.handsWhileSettling = r.lastBuild.handUnits.filter(u => u.actorId === 'pickle').length;
+    res.actorUnitWhileSettling = r.lastBuild.byId.has('actor:pickle') ? r.lastBuild.byId.get('actor:pickle').poseId : null;
+    n = 0; while (actor.mode !== 'seated' && n < 4000) { v.state.clock += 1/60; v._tick(1/60); n++; }
+    r.draw(v.state);
+    res.handsSeated = r.lastBuild.handUnits.filter(u => u.actorId === 'pickle').length;
+    res.totalHandUnitsSeated = r.lastBuild.handUnits.length;
+    res.reqOk = !!req.ok;
+    return res;
   }
 };
 """
@@ -291,6 +415,12 @@ def run_session(p, url, label, vp, dpr=1, mobile=False, mode="local"):
     elif label == "mobile390":
         shot_canvas("-canvas-home.png")
 
+    # (2026-12-21) 착석 손 복원(actor-hands) 검증 — 데스크톱 세션에서 32프레임 실측 + settling 검사
+    if label == "desktop":
+        pg.evaluate("async () => { window.__handMasks = await fetch('tools/hand_masks.json', {cache:'no-store'}).then(r => r.json()); }")
+        out["handsFix"] = pg.evaluate("() => window.__dvf.handsFix()")
+        out["handsSettling"] = pg.evaluate("() => window.__dvf.handsSettling()")
+
     if mode == "live":
         out["served"] = pg.evaluate("""async () => {
             const man = await fetch('data/v9/cache-manifest.json', {cache:'no-store'}).then(r => r.json());
@@ -302,6 +432,8 @@ def run_session(p, url, label, vp, dpr=1, mobile=False, mode="local"):
             const dd = await fetch('engine/depth-dag.js', {cache:'no-store'}).then(r => r.text());
             const build = (swr.match(/const BUILD = '([0-9a-f]+)'/) || [])[1];
             const kbr = await fetch('assets/v9/furniture/keyboard-sw.png', {cache:'no-store'});
+            const hbr = await fetch('assets/v9/actors/pickle/sit_hands.png', {cache:'no-store'});
+            const hmr = await fetch('tools/hand_masks.json', {cache:'no-store'});
             let cacheKeys = [];
             const want = 'my-ai-office-pwa-v9-' + man.build;
             for (let i = 0; i < 80; i++) {
@@ -316,6 +448,9 @@ def run_session(p, url, label, vp, dpr=1, mobile=False, mode="local"):
                      keyboardKey: man.files.includes('assets/v9/furniture/keyboard-sw.png'),
                      monitorKey: man.files.includes('assets/v9/furniture/desk-ai-1/monitor.png') && man.files.includes('assets/v9/furniture/desk-ceo-2/monitor.png'),
                      kbStatus: kbr.status, kbBytes: (await kbr.arrayBuffer()).byteLength,
+                     handsKey: man.files.includes('assets/v9/actors/pickle/sit_hands.png') && man.files.includes('assets/v9/actors/wife/sit_hands.png'),
+                     handsPngStatus: hbr.status, handsPngBytes: (await hbr.arrayBuffer()).byteLength,
+                     handsMasksStatus: hmr.status, handsApi: ren.includes('actorHands') && ren.includes('drawActorHands') && ren.includes('actor-hands'),
                      rendererWalkable: ren.includes('isWalkableFloor'), depthWallRule: dd.includes('wallVsActor'),
                      officeCamera: off.includes('setCamera'), cacheKeys };
         }""")
@@ -395,6 +530,32 @@ def static_checks():
                              and sorted(st["deskTopRepair"]["monitorDefs"]) == sorted(DESK_DEFS))
     st["seatFitOK"] = all(isinstance(desks[d]["slot"].get("pxOffset"), dict)
                           and (desks[d]["slot"]["pxOffset"].get("y", 0) >= 10 or d == "desk-ceo-1") for d in DESK_DEFS)
+    # (2026-12-21 2차) 착석 손 복원 에셋: sit_hands.png 8장 + tools/hand_masks.json 32프레임 + actors.json hands
+    hs = {}
+    for a in act["actors"]:
+        aid = a["id"]; sit = a["poses"]["sit"]["SW"]
+        p = os.path.join(ROOT, "assets/v9/actors", aid, "sit_hands.png")
+        hs[aid] = {"exists": os.path.exists(p), "size": list(Image.open(p).size) if os.path.exists(p) else None,
+                   "hands": sit.get("hands"), "center": sit.get("handsCenterPx")}
+    st["handsAssets"] = hs
+    hmp = os.path.join(ROOT, "tools/hand_masks.json")
+    hm = json.load(open(hmp, encoding="utf-8")) if os.path.exists(hmp) else {}
+    hda = hm.get("actors", {})
+    st["handsMasks"] = {"exists": os.path.exists(hmp), "featherPx": hm.get("featherPx"), "actors": len(hda),
+                        "framesOK": all(sorted(v.get("frames", {}).keys()) == ["0", "1", "2", "3"] for v in hda.values()),
+                        "allHavePolys": all(all(all(k in fr and len(fr[k]) > 0 for k in ("leftHand", "rightHand", "feet"))
+                                                                 for fr in v.get("frames", {}).values()) for v in hda.values())}
+    hrp = os.path.join(ROOT, "docs/sit-hands-report.json")
+    hrep = json.load(open(hrp, encoding="utf-8")) if os.path.exists(hrp) else {}
+    st["handsReport"] = {"exists": os.path.exists(hrp), "allOk": hrep.get("allOk") is True,
+                         "inter0": all(f.get("feetIntersectionPx") == 0 for v in hrep.get("actors", {}).values() for f in v.get("frames", {}).values())}
+    st["handsAssetsOK"] = (len(hs) == 8 and all(h["exists"] and h["size"] == [1024, 256]
+                          and h["hands"] == f"assets/v9/actors/{a}/sit_hands.png" and isinstance(h["center"], list)
+                          for a, h in hs.items()))
+    st["handsMasksOK"] = (st["handsMasks"]["exists"] and st["handsMasks"]["actors"] == 8
+                          and st["handsMasks"]["featherPx"] == 1.0 and st["handsMasks"]["framesOK"] is True
+                          and st["handsMasks"]["allHavePolys"] is True
+                          and st["handsReport"]["exists"] and st["handsReport"]["allOk"] and st["handsReport"]["inter0"])
     # ① 그록 v93: 규격 + 새 파일(해시 다름 — git 이전 버전과 비교)
     g = next(a for a in act["actors"] if a["id"] == "grok")
     st["grok"] = {"idle": g["poses"]["idle"]["SW"], "sit": g["poses"]["sit"]["SW"],
@@ -406,10 +567,13 @@ def static_checks():
                         and sorted(g["poses"]["walk"].keys()) == ["NE", "NW", "SE", "SW"]
                         and all(g["poses"]["walk"][d]["frames"] == 4 for d in ("NE", "NW", "SE", "SW")))
     ren = open(os.path.join(ROOT, "engine/renderer.js"), encoding="utf-8").read()
+    ld = open(os.path.join(ROOT, "engine/loader.js"), encoding="utf-8").read()
     dd = open(os.path.join(ROOT, "engine/depth-dag.js"), encoding="utf-8").read()
     off = open(os.path.join(ROOT, "app/office.js"), encoding="utf-8").read()
     st["code"] = {"walkable": "isWalkableFloor" in ren, "wallMeta": "wallMeta" in ren and "wallOccluder" in ren,
-                  "wallVsActor": "wallVsActor" in dd, "camera": all(k in off for k in ("setCamera", "_cameraContent", "_safeRect", "camMode"))}
+                  "wallVsActor": "wallVsActor" in dd, "camera": all(k in off for k in ("setCamera", "_cameraContent", "_safeRect", "camMode")),
+                  "hands": all(k in ren for k in ("actorHands", "drawActorHands", "actor-hands", "orderDag", "handUnits"))
+                           and "pose.hands" in ld}
     return st
 
 
@@ -426,6 +590,8 @@ def summarize(res, mode):
         checks["static_keyboardAsset"] = st.get("keyboardAsset", {}).get("exists") is True and st.get("keyboardAsset", {}).get("size") == [32, 20]
         checks["static_grokSpec"] = st.get("grokSpecOK") is True
         checks["static_code"] = all(st.get("code", {}).values())
+        checks["static_handsAssets"] = st.get("handsAssetsOK") is True
+        checks["static_handsMasks"] = st.get("handsMasksOK") is True
         checks["static_swMatch"] = st.get("sw", {}).get("match") is True and st.get("sw", {}).get("hasKeyboard") is True
     for label, r in res.get("sessions", {}).items():
         pre = label + "_"
@@ -451,6 +617,26 @@ def summarize(res, mode):
         df = r.get("deskFix") or {}
         checks[pre + "deskFootHidden8"] = len(df) == 8 and all(v["footVisible"] == 0 and v["actorVisible"] > 500 for v in df.values())
         checks[pre + "keyboardBehindMonitor8"] = len(df) == 8 and all(v["kbPx"] > 200 and v["kbHiddenByMonitor"] >= 40 for v in df.values())
+        # (2026-12-21) 착석 손 복원(actor-hands) — GPT 2차 최종 판정 지표
+        if "handsFix" in r:
+            hf = r.get("handsFix") or {}; hsx = r.get("handsSettling") or {}
+            frames = [fr for v in hf.values() for fr in v.get("frames", [])]
+            checks[pre + "handsOrderFinal8"] = len(hf) == 8 and all(v.get("finalOrder") == DESK_ORDER_FINAL for v in hf.values())
+            checks[pre + "handsOrderDagCore8"] = len(hf) == 8 and all(v.get("dagOrder") == DESK_ORDER for v in hf.values())
+            checks[pre + "handsUnitSpec8"] = len(hf) == 8 and all(
+                (v.get("unit") or {}).get("kind") == "actorHands" and v["unit"].get("role") == "actor-hands"
+                and v["unit"].get("slot") == "actor-hands:seat_1" and v["unit"].get("localOrder") == 32
+                and v["unit"].get("hitTest") is False and v["unit"].get("groupSame") is True and v["unit"].get("actorSame") is True
+                for v in hf.values())
+            checks[pre + "hands32Frames"] = len(frames) == 32 and all("missing" not in f for f in frames)
+            checks[pre + "handsFrameDrawSame32"] = len(frames) == 32 and all(f.get("frameMatch") is True and f.get("drawRectDiff") == 0 for f in frames)
+            checks[pre + "handsFeetExposure0"] = len(frames) == 32 and all(f.get("feetExposurePx") == 0 for f in frames)
+            checks[pre + "handsFeetInter0"] = len(frames) == 32 and all(f.get("handFeetIntersectionPx") == 0 for f in frames)
+            checks[pre + "handsRestore95"] = len(frames) == 32 and all(f.get("restore") is not None and f["restore"] >= 0.95 for f in frames)
+            checks[pre + "handsRestoreLR90"] = len(frames) == 32 and all(
+                (f.get("restoreL") is None or f["restoreL"] >= 0.90) and (f.get("restoreR") is None or f["restoreR"] >= 0.90) for f in frames)
+            checks[pre + "handsSettling0"] = hsx.get("settlingReached") == "settling" and hsx.get("handsWhileSettling") == 0
+            checks[pre + "handsSeated1"] = hsx.get("handsSeated") == 1 and hsx.get("totalHandUnitsSeated") == 8
         # ② 벽 스캔
         if "wallScan" in r:
             ws = r["wallScan"]
@@ -460,11 +646,13 @@ def summarize(res, mode):
             sv = r["served"]
             checks[pre + "liveBuild"] = sv["build"] == sv["manifestBuild"] == res["http"]["manifestBuild"] \
                 and sv["manifestFiles"] == res["http"]["manifestFiles"]
-            # 그록 재생성(①) 전 배포는 v9-actors-013 그대로 — 재생성 후 v9-actors-013. 둘 다 허용하고 결과에는 실제 값을 남긴다.
-            checks[pre + "liveData"] = sv["catalogVersion"] == "v9-catalog-011" and sv["actorsVersion"] in ("v9-actors-013", "v9-actors-013") \
+            # 그록 재생성(①) 전 배포는 v9-actors-014 그대로 — 재생성 후 v9-actors-014. 둘 다 허용하고 결과에는 실제 값을 남긴다.
+            checks[pre + "liveData"] = sv["catalogVersion"] == "v9-catalog-011" and sv["actorsVersion"] in ("v9-actors-014", "v9-actors-014") \
                 and sv["deskOrder"] == DESK_ORDER and sv["wallMeta"] is True and sv["keyboardKey"] is True and sv.get("monitorKey") is True \
                 and sv["kbStatus"] == 200 and sv["kbBytes"] > 300
             checks[pre + "liveCode"] = sv["rendererWalkable"] and sv["depthWallRule"] and sv["officeCamera"]
+            checks[pre + "liveHands"] = sv.get("handsKey") is True and sv.get("handsPngStatus") == 200 \
+                and sv.get("handsPngBytes", 0) > 100000 and sv.get("handsMasksStatus") == 200 and sv.get("handsApi") is True
             checks[pre + "swCache"] = f"my-ai-office-pwa-v9-{sv['manifestBuild']}" in sv["cacheKeys"]
     res["checks"] = checks
     res["ok"] = all(checks.values())

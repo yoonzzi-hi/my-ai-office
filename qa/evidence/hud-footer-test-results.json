@@ -1,9 +1,9 @@
 {
  "mode": "local",
- "build": "0edba0b594",
- "ts": "2026-12-21 07:56:04",
+ "build": "ecf97bc899",
+ "ts": "2026-12-21 09:30:33",
  "static": {
-  "actorsVersion": "v9-actors-013",
+  "actorsVersion": "v9-actors-014",
   "anchors": {
    "boss": [
     128,
@@ -63,10 +63,10 @@
    ]
   },
   "sw": {
-   "build": "0edba0b594",
-   "manifestBuild": "0edba0b594",
+   "build": "ecf97bc899",
+   "manifestBuild": "ecf97bc899",
    "match": true,
-   "files": 127,
+   "files": 135,
    "hasPickle": true
   },
   "renderer": {
@@ -89,7 +89,7 @@
   "autoSteps": 291,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-013",
+   "actorsVersion": "v9-actors-014",
    "anchors": {
     "boss": [
      128,
@@ -223,7 +223,7 @@
   },
   "hudSeated": {
    "compact": false,
-   "boxes": 9,
+   "boxes": 8,
    "overlap": 0,
    "outside": 0,
    "actorHits": [],
@@ -280,12 +280,7 @@
       725,
       342
      ],
-     "bubble": {
-      "x": 669,
-      "y": 237,
-      "w": 179,
-      "h": 25
-     },
+     "bubble": null,
      "groundY": 338.3,
      "headY": 266.2,
      "anchorX": 758.7,
@@ -394,17 +389,7 @@
      "centerDx": 0.2
     }
    ],
-   "bubbles": [
-    {
-     "id": "pickle",
-     "x": 669,
-     "y": 237,
-     "w": 179,
-     "h": 25,
-     "headY": 266.2,
-     "aboveHead": true
-    }
-   ],
+   "bubbles": [],
    "allBelow": true,
    "maxShiftX": 68,
    "maxShiftY": 60
@@ -1647,7 +1632,7 @@
   "autoSteps": 291,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-013",
+   "actorsVersion": "v9-actors-014",
    "anchors": {
     "boss": [
      128,
@@ -3160,7 +3145,7 @@
    "maxShiftY": 16
   },
   "mobileDefaultInfo": {
-   "actorsVersion": "v9-actors-013",
+   "actorsVersion": "v9-actors-014",
    "anchors": {
     "boss": [
      128,
@@ -3203,7 +3188,7 @@
    "canvasClientW": 601
   },
   "mobileCollapsedInfo": {
-   "actorsVersion": "v9-actors-013",
+   "actorsVersion": "v9-actors-014",
    "anchors": {
     "boss": [
      128,

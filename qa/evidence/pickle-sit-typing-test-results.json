@@ -1,9 +1,9 @@
 {
  "mode": "local",
- "build": "0edba0b594",
- "ts": "2026-12-21 07:57:05",
+ "build": "ecf97bc899",
+ "ts": "2026-12-21 09:30:51",
  "static": {
-  "actorsVersion": "v9-actors-013",
+  "actorsVersion": "v9-actors-014",
   "anchors": {
    "boss": [
     128,
@@ -114,10 +114,10 @@
   "sitHeadRatio": 1.0,
   "sitNoTabletColorCheck": true,
   "sw": {
-   "build": "0edba0b594",
-   "manifestBuild": "0edba0b594",
+   "build": "ecf97bc899",
+   "manifestBuild": "ecf97bc899",
    "match": true,
-   "files": 127,
+   "files": 135,
    "hasPickle": true
   },
   "rendererSitFrames": true
@@ -130,10 +130,10 @@
    "height": 1000
   },
   "dpr": 1,
-  "autoSteps": 291,
+  "autoSteps": 290,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-013",
+   "actorsVersion": "v9-actors-014",
    "anchors": {
     "boss": [
      128,
@@ -446,7 +446,7 @@
     },
     {
      "t": 1.1,
-     "clock": 6.016,
+     "clock": 6.017,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
@@ -460,14 +460,14 @@
     },
     {
      "t": 1.5,
-     "clock": 6.417,
+     "clock": 6.416,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 1.7,
-     "clock": 6.617,
+     "clock": 6.616,
      "frame": 1,
      "want": 1,
      "src": "assets/v9/actors/pickle/sit.png"
@@ -481,14 +481,14 @@
     },
     {
      "t": 2.1,
-     "clock": 7.016,
+     "clock": 7.017,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 2.3,
-     "clock": 7.216,
+     "clock": 7.217,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
@@ -559,10 +559,10 @@
    "height": 844
   },
   "dpr": 2,
-  "autoSteps": 290,
+  "autoSteps": 291,
   "seated": 8,
   "info": {
-   "actorsVersion": "v9-actors-013",
+   "actorsVersion": "v9-actors-014",
    "anchors": {
     "boss": [
      128,
@@ -832,92 +832,92 @@
    ],
    "changes": [
     {
-     "t": 0,
-     "clock": 4.917,
+     "t": 0.01,
+     "clock": 4.933,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.08,
-     "clock": 5,
+     "t": 0.09,
+     "clock": 5.016,
      "frame": 1,
      "want": 1,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 0.29,
-     "clock": 5.2,
+     "clock": 5.216,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 0.49,
-     "clock": 5.4,
+     "clock": 5.416,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 0.69,
-     "clock": 5.6,
+     "clock": 5.617,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 0.9,
+     "t": 0.89,
      "clock": 5.817,
      "frame": 1,
      "want": 1,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 1.1,
+     "t": 1.09,
      "clock": 6.017,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 1.28,
-     "clock": 6.2,
+     "t": 1.29,
+     "clock": 6.216,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 1.5,
-     "clock": 6.417,
+     "t": 1.49,
+     "clock": 6.416,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
      "t": 1.69,
-     "clock": 6.6,
+     "clock": 6.616,
      "frame": 1,
      "want": 1,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 1.9,
-     "clock": 6.817,
+     "t": 1.89,
+     "clock": 6.816,
      "frame": 2,
      "want": 2,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 2.1,
-     "clock": 7.017,
+     "t": 2.09,
+     "clock": 7.016,
      "frame": 3,
      "want": 3,
      "src": "assets/v9/actors/pickle/sit.png"
     },
     {
-     "t": 2.28,
-     "clock": 7.2,
+     "t": 2.29,
+     "clock": 7.216,
      "frame": 0,
      "want": 0,
      "src": "assets/v9/actors/pickle/sit.png"
@@ -930,7 +930,7 @@
     2,
     3
    ],
-   "seconds": 2.4
+   "seconds": 2.41
   },
   "unitAfterWatch": {
    "screen": {

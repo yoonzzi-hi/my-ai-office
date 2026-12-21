@@ -268,6 +268,10 @@ export class Renderer {
           seatId: seat.id,
           ground: { x: seat.ground.x, y: seat.ground.y },
           onWalkable: true,       // 착석 좌석은 통행 가능 구역으로 본다(가시 통행 타일)
+          // (2026-12-21) 착석 손 복원(actor-hands) 후보 — 착석 완료(mode==='seated') 상태에서만 손 유닛을 만든다
+          handsSettled: actor.mode === 'seated',
+          handsSrc: (actor.mode === 'seated' && pose.hands && this.world.images[pose.hands]) ? pose.hands : null,
+          seatSlotId: seat.slotId || 'seat_1',
         });
       } else {
         const poseId = actor.pose === 'walk' ? 'walk' : 'idle';
@@ -326,9 +330,93 @@ export class Renderer {
     }
 
     const orderResult = orderRenderUnits(units, { seatGroups: resolvedGroups });
-    const byId = new Map(units.map(u => [u.id, u]));
-    const orderIndex = new Map(orderResult.order.map((id, i) => [id, i]));
-    return { units, byId, seatGroups: resolvedGroups, ...orderResult, orderIndex };
+    const baseById = new Map(units.map(u => [u.id, u]));
+    // (2026-12-21) 착석 손 복원 유닛(actor-hands) — GPT 최종 승인안(제미나이·클로드 → GPT)
+    //   kind:'actorHands' · role:'actor-hands' · slot:'actor-hands:seat_1' · localOrder:32
+    //   · 착석 완료(mode==='seated') 상태에서만 생성한다(settling·이동·정지 중에는 0개)
+    //   · drawRect·frame 은 착석 배우와 완전히 같은 스냅샷을 쓴다(위치·프레임 차이 0)
+    //   · depth-DAG 에는 넣지 않고, 정렬이 끝난 뒤 같은 좌석 그룹의 monitor 바로 앞에 삽입한다
+    //     (최종 순서: chair-back → chair-seat → actor:seat_1 → desk → keyboard → actor-hands:seat_1 → monitor)
+    //   · desk·keyboard 가 실제로 가린 손 영역만 복원하도록 그 둘의 가림 rect 를 함께 싣는다
+    //   · 이름표·선택 표시·히트테스트·좌석 점유 계산에는 참여하지 않는다(hitTest:false, kind!=='actor')
+    const handUnits = [];
+    for (const au of units) {
+      if (au.kind !== 'actor' || au.poseId !== 'sit' || !au.handsSettled || !au.handsSrc) continue;
+      const instId = String(au.groupId || '').replace(/^seatGroup:/, '');
+      const maskParts = [`${instId}:desk`, `${instId}:keyboard`]
+        .map(id => baseById.get(id)).filter(Boolean)
+        .map(pu => ({ src: pu.src, x: Math.round(pu.drawRect.x), y: Math.round(pu.drawRect.y) }));
+      handUnits.push({
+        id: `actor:${au.actorId}:hands`, kind: 'actorHands', role: 'actor-hands',
+        slot: `actor-hands:${au.seatSlotId || 'seat_1'}`,
+        localOrder: 32, groupId: au.groupId, actorId: au.actorId, src: au.handsSrc,
+        frame: au.frame, drawRect: au.drawRect, screen: au.screen, bounds: au.bounds,
+        groundScreenY: au.groundScreenY, pose: au.pose, seatId: au.seatId,
+        handOwnerUnitId: au.id, maskParts, hitTest: false,
+      });
+    }
+    const orderFinal = orderResult.order.slice();
+    for (const hu of handUnits) {
+      let at = orderFinal.findIndex(id => {
+        const pu = baseById.get(id);
+        return pu && pu.groupId === hu.groupId && pu.role === 'monitor';
+      });
+      if (at < 0) {
+        let last = -1;
+        orderFinal.forEach((id, k) => { const pu = baseById.get(id); if (pu && pu.groupId === hu.groupId) last = k; });
+        at = last + 1;
+      }
+      orderFinal.splice(at, 0, hu.id);
+    }
+    const byId = new Map(baseById);
+    for (const hu of handUnits) byId.set(hu.id, hu);
+    const allUnits = units.concat(handUnits);
+    const orderIndex = new Map(orderFinal.map((id, i) => [id, i]));
+    return {
+      units: allUnits, baseUnits: units, byId, seatGroups: resolvedGroups, ...orderResult,
+      orderDag: orderResult.order, order: orderFinal, handUnits, orderIndex,
+    };
+  }
+
+  /** (2026-12-21) 착석 손 복원(actorHands) — 원본 sit.png 의 손 영역(sit_hands.png)을
+   *  desk·keyboard 가 실제로 가린 자리에만 복원한다.
+   *  · 원본 sit.png 에도 손이 있으므로 그대로 덧그리면 반투명 경계가 두꺼워진다 → 오프스크린 버퍼에서
+   *    sit_hands 알파에 desk·keyboard 합집합 알파 마스크를 destination-in 으로 씌운다.
+   *  · 메인 캔버스에 destination-in 을 직접 쓰지 않는다. monitor 는 이 유닛 뒤에 그려져 계속 덮는다. */
+  drawActorHands(ctx, u, state) {
+    const img = this.world.images[u.src];
+    if (!img) return;
+    const cell = u.pose.cell || [256, 256];
+    const dr = u.drawRect;
+    const ox = Math.floor(dr.x), oy = Math.floor(dr.y);
+    const w = Math.ceil(dr.x + dr.w) - ox + 2, h = Math.ceil(dr.y + dr.h) - oy + 2;
+    if (!this.handsBuf || this.handsBuf.width < w || this.handsBuf.height < h) {
+      this.handsBuf = document.createElement('canvas');
+      this.handsBuf.width = Math.max(w, 128); this.handsBuf.height = Math.max(h, 128);
+    }
+    if (!this.handsMaskBuf || this.handsMaskBuf.width < w || this.handsMaskBuf.height < h) {
+      this.handsMaskBuf = document.createElement('canvas');
+      this.handsMaskBuf.width = Math.max(w, 128); this.handsMaskBuf.height = Math.max(h, 128);
+    }
+    const buf = this.handsBuf, bx = buf.getContext('2d');
+    bx.setTransform(1, 0, 0, 1, 0, 0);
+    bx.globalAlpha = 1;
+    bx.globalCompositeOperation = 'source-over';
+    bx.clearRect(0, 0, buf.width, buf.height);
+    bx.drawImage(img, u.frame * cell[0], 0, cell[0], cell[1], dr.x - ox, dr.y - oy, dr.w, dr.h);
+    const mk = this.handsMaskBuf, mx = mk.getContext('2d');
+    mx.setTransform(1, 0, 0, 1, 0, 0);
+    mx.globalAlpha = 1;
+    mx.globalCompositeOperation = 'source-over';
+    mx.clearRect(0, 0, mk.width, mk.height);
+    for (const mp of (u.maskParts || [])) {
+      const mimg = this.world.images[mp.src];
+      if (mimg) mx.drawImage(mimg, mp.x - ox, mp.y - oy);
+    }
+    bx.globalCompositeOperation = 'destination-in';
+    bx.drawImage(mk, 0, 0);
+    bx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(buf, 0, 0, w, h, ox, oy, w, h);
   }
 
   drawUnit(ctx, u, state) {
@@ -336,6 +424,7 @@ export class Renderer {
       ctx.drawImage(this.world.images[u.src], Math.round(u.drawRect.x), Math.round(u.drawRect.y));
       return;
     }
+    if (u.kind === 'actorHands') { this.drawActorHands(ctx, u, state); return; }
     // actor
     const img = this.world.images[u.src];
     const cell = u.pose.cell;

@@ -5,7 +5,7 @@
   idle 256×256 (1프레임) · walk 4방향 1024×256 (4프레임) · sit 타이핑 1024×256 (4프레임)
 
 검증 항목
-  정적  : actors.json actorsVersion v9-actors-013 · gpt/gemini/claude 각각 idle/walk 4방향/sit
+  정적  : actors.json actorsVersion v9-actors-014 · gpt/gemini/claude 각각 idle/walk 4방향/sit
           (frames 4 · fps 5 · anchor [128,172]) · 옛 walk.png 제거 · 6종 PNG 크기/알파 실측 ·
           sit 머리 폭 == idle 머리 폭(±3px) · sit 4프레임이 서로 다름(타이핑 모션) ·
           sw.js BUILD == cache-manifest build · 프리캐시 127 files · 그룹 18개 에셋 포함
@@ -45,7 +45,7 @@ ALL_IDS = ["boss", "wife", "pickle", "gpt", "gemini", "claude", "grok", "muse"]
 SEAT_OF = {"boss": "ceo_desk_1:seat_1", "wife": "ceo_desk_2:seat_1", "pickle": "ai_desk_1:seat_1",
            "gpt": "ai_desk_2:seat_1", "gemini": "ai_desk_3:seat_1", "claude": "ai_desk_4:seat_1",
            "grok": "ai_desk_5:seat_1", "muse": "ai_desk_6:seat_1"}
-EXPECT_FILES = 127
+EXPECT_FILES = 135
 
 HELPERS = r"""
 window.__g1 = {
@@ -518,7 +518,7 @@ def summarize(res, mode):
     checks = {}
     st = res.get("static") or {}
     if mode == "local":
-        checks["static_actorsVersion012"] = st.get("actors", {}).get("version") == "v9-actors-013"
+        checks["static_actorsVersion012"] = st.get("actors", {}).get("version") == "v9-actors-014"
         ok = True
         for aid in GROUP:
             e = st["actors"][aid]
@@ -554,7 +554,7 @@ def summarize(res, mode):
         r = res[label]
         pre = f"{label}_"
         checks[pre + "boot"] = (r["boot"]["err"] is None and r["boot"]["validation"]["ok"] is True
-                                and r["boot"]["actorsVersion"] == "v9-actors-013")
+                                and r["boot"]["actorsVersion"] == "v9-actors-014")
         sc4 = r["seatChecks4"]
         checks[pre + "seated8"] = r.get("seated") == 8
         checks[pre + "seat4Pass"] = all(sc4[a]["pass"] and sc4[a]["pose"] == "sit" and sc4[a]["chairCoverPx"] == 0
@@ -592,7 +592,7 @@ def summarize(res, mode):
     if mode == "live":
         h = res.get("http", {})
         checks["http_build"] = h.get("buildMatch") is True and h.get("manifestFiles") == EXPECT_FILES \
-            and h.get("actorsVersion") == "v9-actors-013" and h.get("catalogVersion") == "v9-catalog-011" \
+            and h.get("actorsVersion") == "v9-actors-014" and h.get("catalogVersion") == "v9-catalog-011" \
             and all(v["status"] == 200 and v["bytes"] > 10000 for v in h.get("fetches", {}).values())
     res["checks"] = checks
     res["ok"] = all(checks.values())

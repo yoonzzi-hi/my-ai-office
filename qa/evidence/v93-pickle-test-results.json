@@ -1,7 +1,7 @@
 {
  "mode": "local",
- "build": "b0bd09a723",
- "ts": "2026-12-20 22:43:50",
+ "build": "ecf97bc899",
+ "ts": "2026-12-21 09:35:23",
  "static": {
   "files": {
    "idle.png": {
@@ -96,7 +96,7 @@
    }
   },
   "actors": {
-   "version": "v9-actors-013",
+   "version": "v9-actors-014",
    "ids": [
     "boss",
     "wife",
@@ -148,13 +148,14 @@
    "othersV93": true
   },
   "sw": {
-   "build": "b0bd09a723",
-   "manifestBuild": "b0bd09a723",
+   "build": "ecf97bc899",
+   "manifestBuild": "ecf97bc899",
    "match": true,
-   "fileCount": 119,
+   "fileCount": 135,
    "pickleFiles": [
     "assets/v9/actors/pickle/idle.png",
     "assets/v9/actors/pickle/sit.png",
+    "assets/v9/actors/pickle/sit_hands.png",
     "assets/v9/actors/pickle/walk_ne.png",
     "assets/v9/actors/pickle/walk_nw.png",
     "assets/v9/actors/pickle/walk_se.png",
@@ -175,16 +176,19 @@
   "dpr": 1,
   "bootWalk": {
    "facings": {
-    "NW": 3
+    "SW": 1,
+    "NW": 2
    },
    "srcs": {
+    "SW": "assets/v9/actors/pickle/walk_sw.png",
     "NW": "assets/v9/actors/pickle/walk_nw.png"
    },
    "framesByFacing": {
+    "SW": {
+     "0": 1
+    },
     "NW": {
-     "0": 1,
-     "1": 1,
-     "2": 1
+     "1": 2
     }
    },
    "mismatches": [],
@@ -193,16 +197,16 @@
   "boot": {
    "err": null,
    "modes": {
-    "seated": 2,
-    "toEntry": 1,
+    "seated": 1,
     "settling": 1,
+    "toEntry": 2,
     "idle": 4
    },
    "seats": 18,
    "actors": 8,
    "mapVersion": "v9-p2c-003",
-   "catalogVersion": "v9-catalog-010",
-   "actorsVersion": "v9-actors-013",
+   "catalogVersion": "v9-catalog-011",
+   "actorsVersion": "v9-actors-014",
    "validation": {
     "ok": true,
     "errors": [],
@@ -768,7 +772,7 @@
     }
    }
   },
-  "autoSteps": 173,
+  "autoSteps": 178,
   "modesAfterAuto": {
    "boss": "seated",
    "wife": "seated",
@@ -998,15 +1002,15 @@
    }
   ],
   "stillSpot": {
-   "x": 8,
+   "x": 7.5,
    "y": 6.5,
-   "score": 10,
+   "score": 12,
    "occl": 0,
    "tot": 3979,
    "aov": 0,
    "near": 0,
-   "sx": 617.2,
-   "sy": 326.8
+   "sx": 601.2,
+   "sy": 318.8
   },
   "stillIdleUnit": {
    "poseId": "idle",
@@ -1019,14 +1023,14 @@
     243
    ],
    "screen": {
-    "x": 617.19,
-    "y": 326.83000000000004,
+    "x": 601.19,
+    "y": 318.83000000000004,
     "w": 61.620000000000005,
     "h": 80.34
    },
    "drawRect": {
-    "x": 598.08,
-    "y": 311.23,
+    "x": 582.08,
+    "y": 303.23,
     "w": 99.84,
     "h": 99.84
    },
@@ -1206,8 +1210,8 @@
    "seats": 18,
    "actors": 8,
    "mapVersion": "v9-p2c-003",
-   "catalogVersion": "v9-catalog-010",
-   "actorsVersion": "v9-actors-013",
+   "catalogVersion": "v9-catalog-011",
+   "actorsVersion": "v9-actors-014",
    "validation": {
     "ok": true,
     "errors": [],
@@ -1244,7 +1248,7 @@
   "dpr": 2,
   "bootWalk": {
    "facings": {
-    "NW": 3
+    "NW": 2
    },
    "srcs": {
     "NW": "assets/v9/actors/pickle/walk_nw.png"
@@ -1252,26 +1256,25 @@
    "framesByFacing": {
     "NW": {
      "0": 1,
-     "1": 1,
-     "2": 1
+     "1": 1
     }
    },
    "mismatches": [],
-   "samples": 3
+   "samples": 2
   },
   "boot": {
    "err": null,
    "modes": {
-    "seated": 2,
-    "toEntry": 1,
+    "seated": 1,
     "settling": 1,
+    "toEntry": 2,
     "idle": 4
    },
    "seats": 18,
    "actors": 8,
    "mapVersion": "v9-p2c-003",
-   "catalogVersion": "v9-catalog-010",
-   "actorsVersion": "v9-actors-013",
+   "catalogVersion": "v9-catalog-011",
+   "actorsVersion": "v9-actors-014",
    "validation": {
     "ok": true,
     "errors": [],
@@ -1837,7 +1840,7 @@
     }
    }
   },
-  "autoSteps": 170,
+  "autoSteps": 180,
   "modesAfterAuto": {
    "boss": "seated",
    "wife": "seated",
@@ -2067,15 +2070,15 @@
    }
   ],
   "stillSpot": {
-   "x": 8,
+   "x": 7.5,
    "y": 6.5,
-   "score": 10,
+   "score": 12,
    "occl": 0,
    "tot": 3979,
    "aov": 0,
    "near": 0,
-   "sx": 617.2,
-   "sy": 326.8
+   "sx": 601.2,
+   "sy": 318.8
   },
   "stillIdleUnit": {
    "poseId": "idle",
@@ -2088,14 +2091,14 @@
     243
    ],
    "screen": {
-    "x": 617.19,
-    "y": 326.83000000000004,
+    "x": 601.19,
+    "y": 318.83000000000004,
     "w": 61.620000000000005,
     "h": 80.34
    },
    "drawRect": {
-    "x": 598.08,
-    "y": 311.23,
+    "x": 582.08,
+    "y": 303.23,
     "w": 99.84,
     "h": 99.84
    },
@@ -2275,8 +2278,8 @@
    "seats": 18,
    "actors": 8,
    "mapVersion": "v9-p2c-003",
-   "catalogVersion": "v9-catalog-010",
-   "actorsVersion": "v9-actors-013",
+   "catalogVersion": "v9-catalog-011",
+   "actorsVersion": "v9-actors-014",
    "validation": {
     "ok": true,
     "errors": [],

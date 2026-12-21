@@ -143,6 +143,16 @@ export function validateWorld(map, catalog, actors, env, imgInfo) {
           need(info.hasAlpha, `${pose.src} no alpha`);
         }
         need(Array.isArray(pose.anchor) && pose.anchor.length === 2, `${pose.src} anchor invalid`);
+        // (2026-12-21) 착석 손 전용 시트(sit_hands.png) — sit 과 같은 셀·프레임 규격이어야 한다(있을 때만)
+        if (pose.hands) {
+          const hi = imgInfo[pose.hands];
+          need(!!hi, `missing actor hands image ${pose.hands}`);
+          if (hi) {
+            need(hi.width === pose.cell[0] * pose.frames && hi.height === pose.cell[1],
+                 `${pose.hands} dims ${hi.width}x${hi.height} != ${pose.cell[0] * pose.frames}x${pose.cell[1]}`);
+            need(hi.hasAlpha, `${pose.hands} no alpha`);
+          }
+        }
       }
     }
   }
@@ -182,7 +192,10 @@ export async function loadWorld(base = '../') {
       for (const part of v.parts || []) srcs.add(part.src);
   for (const a of actors.actors || [])
     for (const dirs of Object.values(a.poses || {}))
-      for (const pose of Object.values(dirs)) srcs.add(pose.src);
+      for (const pose of Object.values(dirs)) {
+        srcs.add(pose.src);
+        if (pose.hands) srcs.add(pose.hands);   // (2026-12-21) 착석 손 전용 시트
+      }
   // window glass mask (weather clip + night tint); data/v9/map.json → weatherAreas[].mask.src
   for (const area of map.weatherAreas || []) if (area.mask?.src) srcs.add(area.mask.src);
 
