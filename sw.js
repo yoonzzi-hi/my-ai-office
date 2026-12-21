@@ -9,12 +9,14 @@
  *     version keeps running
  *   - GAS (script.google.com / googleusercontent.com) and /api/(refresh|pipe)
  *     requests are never intercepted or cached
+ *   - preview paths containing /proto- (e.g. /my-ai-office/proto-v91/) are never
+ *     intercepted or cached: they must always come straight from the network
  */
 const PREFIX = 'my-ai-office-pwa-v9-';
 const MANIFEST_URL = 'data/v9/cache-manifest.json';
 // build marker — bumped together with data/v9/cache-manifest.json so a new
 // build also re-installs this worker (a byte-identical sw.js is never re-run)
-const BUILD = 'ecf97bc899';
+const BUILD = '579db8c266';
 let CACHE_NAME = PREFIX + BUILD;
 
 self.addEventListener('install', (event) => {
@@ -48,6 +50,8 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.hostname === 'script.google.com' || url.hostname.indexOf('googleusercontent.com') !== -1) return;
   if (/\/api\/(refresh|pipe)$/.test(url.pathname)) return;
+  // /proto- 미리보기 경로는 서비스 워커가 절대 가로채거나 캐시하지 않는다(항상 최신 네트워크 응답)
+  if (url.pathname.indexOf('/proto-') !== -1) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);

@@ -1,0 +1,321 @@
+{
+ "version": "v9.1-proto-p1-fix4 (2026-12-21)",
+ "note": "제3안 표준 규격 하이브리드 Phase 1 시제품 — 2026-12-21 v4: 기존 치이카와풍 짧은 팔 피클(2172x724 4프레임 시트) 복원. v3 긴 팔 신규 원화는 폐기. sit_body = 원본 F1(양 앞발이 모두 낮은 프레임) 그대로, 책상 실루엣 아래를 잘라 desk 뒤 레이어로 → 머리·몸통·사원증·어깨·짧은 상완은 책상 뒤, sit_arms = 4프레임 원본에서 동글동글한 앞발(손) 두 개만 타원 실루엣으로 분리(소매·몸통 옆면·사원증 없음), keyboard 위 레이어. 키보드는 책상 뒤쪽(피클 몸 쪽)으로 (2.0,-1.0) 이동. 운영 v9.0 앱/에셋은 변경하지 않음.",
+ "camera": {
+  "type": "orthographic-2to1-dimetric",
+  "tile": [
+   64,
+   32
+  ],
+  "slope": 0.5,
+  "facing": "SW",
+  "canvas": [
+   1200,
+   800
+  ],
+  "spriteScale": 2
+ },
+ "roomShell": "assets/room-shell.png",
+ "roomShellMeta": {
+  "source": "assets/v9/room-base.png",
+  "editedRegion": "ai_desk_1 (desk-ai-1) only",
+  "removedPartUnionBbox": [
+   693,
+   297,
+   782,
+   379
+  ],
+  "changedPx": 11491,
+  "changedOutsideRoiPx": 0
+ },
+ "desk": {
+  "id": "desk-std-ai",
+  "name": "표준 AI 책상 1세트",
+  "seatId": "ai_desk_1:seat_1",
+  "originGrid": [
+   7.63,
+   2.64
+  ],
+  "footprintTiles": [
+   2.0,
+   0.9
+  ],
+  "specs": {
+   "deskSurfaceHeightPx": 36,
+   "seatHeightPx": 21,
+   "sourceMasterPx": 1254,
+   "normalizedLogicalWidth": 93
+  },
+  "parts": {
+   "chair-back": {
+    "src": "assets/desk-std-ai/chair-back.png",
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6,
+    "role": "chair"
+   },
+   "chair-seat": {
+    "src": "assets/desk-std-ai/chair-seat.png",
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6,
+    "role": "chair"
+   },
+   "desk": {
+    "src": "assets/desk-std-ai/desk-std-ai.png",
+    "x": 691.5,
+    "y": 305,
+    "w": 93,
+    "h": 74.1,
+    "role": "desk"
+   },
+   "keyboard": {
+    "src": "assets/desk-std-ai/keyboard-std.png",
+    "x": 728.0,
+    "y": 320.0,
+    "w": 38.0,
+    "h": 20.0,
+    "role": "keyboard",
+    "topQuad": [
+     [
+      735.3,
+      320.0
+     ],
+     [
+      765.4,
+      329.4
+     ],
+     [
+      758.7,
+      339.4
+     ],
+     [
+      728.0,
+      328.3
+     ]
+    ]
+   },
+   "monitor": {
+    "src": "assets/desk-std-ai/monitor-std.png",
+    "x": 703,
+    "y": 300,
+    "w": 31,
+    "h": 32.7,
+    "role": "monitor"
+   }
+  },
+  "order": [
+   "chair-back",
+   "chair-seat",
+   "actor:body",
+   "desk",
+   "desk-contact-ao",
+   "keyboard",
+   "hand-contact-shadow",
+   "actor:arms",
+   "monitor"
+  ],
+  "topSurfaceQuad": [
+   [
+    693,
+    319
+   ],
+   [
+    718,
+    304
+   ],
+   [
+    784,
+    337
+   ],
+   [
+    759,
+    352
+   ]
+  ],
+  "mounts": {
+   "seatContact": [
+    752.0,
+    337.4
+   ],
+   "keyboardMount": [
+    746.85,
+    329.28
+   ],
+   "leftHandTarget": [
+    731.86,
+    331.02
+   ],
+   "rightHandTarget": [
+    758.77,
+    333.0
+   ],
+   "monitorMount": [
+    718.5,
+    316.4
+   ]
+  },
+  "propSlots": []
+ },
+ "actor": {
+  "id": "pickle",
+  "displayName": "피클",
+  "scale": 0.39,
+  "anchor": [
+   128,
+   235
+  ],
+  "contact": {
+   "x": 752.0,
+   "y": 337.4
+  },
+  "body": {
+   "src": "assets/pickle/sit_body.png",
+   "cell": 256,
+   "frames": 1,
+   "note": "원본 F1(2172x724 시트, 양 앞발 모두 낮은 프레임) 그대로 1프레임. 책상 실루엣(desk 스프라이트 알파) 아래를 제거해 desk 뒤 레이어로 그림 — 머리·몸통·사원증·어깨·짧은 상완이 모두 책상 뒤에 들어가고 책상이 배·옆면·하체를 가린다. F1을 쓰는 이유: 몸통 레이어에 정지된 앞발이 남지 않음."
+  },
+  "arms": {
+   "src": "assets/pickle/sit_arms.png",
+   "cell": 256,
+   "frames": 4,
+   "fps": 8,
+   "clipToDeskTop": false,
+   "motionBaked": true,
+   "pressScaleY": 0.96,
+   "note": "원본 2172x724 시트 4프레임에서 동글동글한 앞발(손) 두 개만 타원 실루엣(측정 피팅)으로 분리, 8fps(125ms) motion baked. 소매·몸통 옆면·사원증 픽셀 0. 원본 4프레임의 실제 좌우 교대 이동 그대로: F0/F2 = 왼발 아래·오른발 위, F1/F3 = 왼발 위·오른발 아래. 키보드 위 레이어."
+  }
+ },
+ "typing": {
+  "liftLogicalPx": [
+   [
+    0.0,
+    5.42
+   ],
+   [
+    4.0,
+    0.0
+   ],
+   [
+    0.0,
+    5.42
+   ],
+   [
+    3.99,
+    0.0
+   ]
+  ],
+  "liftNote": "F0/F2 왼발 눌림(0)·오른발 들림, F1/F3 왼발 들림·오른발 눌림(0). 원본 시트 4프레임의 앞발 중심 실측(화면 logical px).",
+  "contactPawCenter": {
+   "L": [
+    731.86,
+    331.02
+   ],
+   "R": [
+    758.77,
+    333.0
+   ]
+  },
+  "contactTouchPoint": {
+   "L": [
+    731.86,
+    337.01
+   ],
+   "R": [
+    758.77,
+    339.08
+   ]
+  },
+  "pawCenterByFrame": {
+   "F0": {
+    "L": [
+     731.86,
+     331.02
+    ],
+    "R": [
+     760.41,
+     327.58
+    ]
+   },
+   "F1": {
+    "L": [
+     732.52,
+     327.02
+    ],
+    "R": [
+     758.77,
+     333.0
+    ]
+   },
+   "F2": {
+    "L": [
+     731.81,
+     331.01
+    ],
+    "R": [
+     760.36,
+     327.58
+    ]
+   },
+   "F3": {
+    "L": [
+     732.48,
+     327.02
+    ],
+    "R": [
+     758.83,
+     333.01
+    ]
+   }
+  },
+  "pressedHands": [
+   "L",
+   "R"
+  ]
+ },
+ "effects": {
+  "deskContactAO": {
+   "enabled": true,
+   "color": [
+    89,
+    67,
+    33
+   ],
+   "widthPx": 1.5,
+   "alpha": 0.12,
+   "blurPx": 0.8,
+   "xSpan": [
+    726,
+    784
+   ]
+  },
+  "handContactShadow": {
+   "enabled": true,
+   "color": "#594321",
+   "width": 6,
+   "height": 2.5,
+   "pressAlpha": 0.2,
+   "liftAlpha": 0.08,
+   "blurPx": 0.6,
+   "offsetY": 1.5
+  },
+  "keyboardHighlight": false,
+  "deskEdgeHighlight": false
+ },
+ "views": {
+  "2x": {
+   "cx": 748,
+   "cy": 326
+  },
+  "3x": {
+   "cx": 748,
+   "cy": 326
+  },
+  "4x": {
+   "cx": 746,
+   "cy": 330
+  }
+ }
+}

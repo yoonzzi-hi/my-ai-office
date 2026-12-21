@@ -114,6 +114,7 @@ const canvas = $('scene');
 const ctx = canvas.getContext('2d', { willReadFrequently: true });
 const viewport = $('viewport');
 const LOG = { w: 1200, h: 800, k: 2 };
+const ASSET_VER = 'fix4'; // 에셋 캐시 무효화용 쿼리(?v=) — v4 수정 세트 표식
 
 const state = { frame: 0, playing: true, view: 'full', debug: false, layers: true, actorVisible: true, lastT: 0 };
 let L = null, imgs = {}, handInfo = null, referencePixels = null;
@@ -123,12 +124,12 @@ async function loadImage(src) {
     const im = new Image();
     im.onload = () => res(im);
     im.onerror = () => rej(new Error('image load failed: ' + src));
-    im.src = src;
+    im.src = src + (src.indexOf('?') === -1 ? '?' : '&') + 'v=' + ASSET_VER;
   });
 }
 
 async function boot() {
-  const res = await fetch('layout.json?ts=' + Date.now(), { cache: 'no-store' });
+  const res = await fetch('layout.json?ts=' + Date.now() + '&v=' + ASSET_VER, { cache: 'no-store' });
   L = await res.json();
   $('buildPill').textContent = 'proto-v91 · ' + (L.version || '');
   const srcs = new Set([L.roomShell]);

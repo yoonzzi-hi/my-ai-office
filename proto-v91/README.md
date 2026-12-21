@@ -4,6 +4,14 @@
 운영 중인 v9.0 본앱(`/index.html`, `sw.js`, `assets/v9/*`, `data/v9/*`)은 **한 파일도 변경하지 않았습니다.**
 이 폴더는 GitHub Pages의 별도 경로 `https://yoonzzi-hi.github.io/my-ai-office/proto-v91/` 로만 열립니다.
 
+## 2026-12-21 서비스 워커 캐시 우회 (v4 그대로, 캐시만 수정)
+
+- 실기기에서 v1(`v9.1-proto-p1 · 5FPS · keyboard (747, 333.5)`)이 계속 보이던 원인은 `/my-ai-office/` 스코프 `sw.js`가 `/proto-v91/` 요청까지 가로채 `cache.match(..., { ignoreSearch: true })`로 옛 캐시를 반환했기 때문입니다.
+- `sw.js` fetch 핸들러에 `if (url.pathname.indexOf('/proto-') !== -1) return;`을 추가 — `/proto-` 미리보기는 서비스 워커가 절대 가로채거나 캐시하지 않습니다.
+- `sw.js` `BUILD = 579db8c266` == `data/v9/cache-manifest.json` `build` (135 files) — 새 워커 설치 시 기존 `my-ai-office-pwa-v9-ecf97bc899` 캐시는 activate에서 삭제됩니다. v9.0 본앱 UI/로직/에셋은 변경 없음.
+- `index.html` `loadImage`/`layout.json` 에 `?v=fix4` 쿼리를 붙여 HTTP 캐시도 우회합니다.
+- 같은 v4 내용을 새 경로 `https://yoonzzi-hi.github.io/my-ai-office/proto-v91-v4/` 에도 둡니다(구 서비스 워커가 제어 중인 첫 방문에서도 캐시 미스 → 바로 v4).
+
 ## 2026-12-21 수정 (v4) — 짧은 팔 원본 피클 복원 + 몸통은 책상 뒤 + 앞발만 키보드 위 (현재)
 
 사용자 피드백: v3의 "팔을 앞으로 뻗은" 원화는 *"너무 기괴해 못생겼어"* → **v3 폐기**, *"팔은 기존 디자인 그대로 두고 타이핑 치는 모션이 어려운거야?"* →
