@@ -63,7 +63,7 @@
   </section>
   <aside id="panel">
     <div class="group">
-      <h2>타이핑 프레임 (5fps · 4프레임)</h2>
+      <h2>타이핑 프레임 (8fps · 4프레임)</h2>
       <div class="row" id="frameRow">
         <button id="btnPlay" class="primary">▶ 재생</button>
         <button data-frame="0">F0</button>
@@ -71,11 +71,11 @@
         <button data-frame="2">F2</button>
         <button data-frame="3">F3</button>
       </div>
-      <div class="small" style="margin-top:6px">프레임은 <b>sit_arms</b> 레이어만 바뀝니다. 가구·모니터·본체 픽셀은 고정.</div>
+      <div class="small" style="margin-top:6px">프레임에 따라 <b>sit_arms</b> 4프레임과 손 접촉 그림자가 바뀝니다. 가구·모니터·본체 픽셀은 고정.</div>
     </div>
     <div class="group">
       <h2>레이어 순서 (뒤 → 앞)</h2>
-      <div class="order" id="orderList">room-shell → chair-back → chair-seat → actor-body → desk → keyboard → actor-arms → monitor</div>
+      <div class="order" id="orderList">room-shell → chair-back → chair-seat → actor-body → desk → desk-contact-AO → keyboard → hand-contact-shadow → actor-arms → monitor</div>
       <div class="row" style="margin-top:7px">
         <label class="chk"><input type="checkbox" id="chkDebug"> 접촉점·바운드 표시</label>
         <label class="chk"><input type="checkbox" id="chkLayers" checked> 레이어 표시</label>
@@ -95,11 +95,11 @@
     </div>
     <div class="group">
       <h2>시제품 메모</h2>
-      <div class="small">
+        <div class="small">
         이 페이지는 <b>v9.1 표준 규격 하이브리드(제3안) Phase 1 시제품</b>입니다.
+        2026-12-21 3사(클로드·제미나이·지피티) 최종 취합안 반영: 피클 anchor 235 상향, 키보드 38×20, 연속 팔 4프레임(8fps, 런타임 클립 없음), 접촉 그림자.
         배경은 <code>room-base.png</code>에서 <b>피클 자리(ai_desk_1)만</b> 마스크로 걷어내고 카펫을 복원한
         <code>room-shell.png</code>이며, 나머지 픽셀은 원본 그대로입니다.
-        표준 책상·의자·키보드·모니터·피클 착석 본체/팔은 독립 PNG 레이어로 합성합니다.
       </div>
     </div>
   </aside>
@@ -193,43 +193,62 @@ function drawImageAt2x(img, x, y, w, h) {
     Math.round(w * LOG.k), Math.round(h * LOG.k));
 }
 
-/* ---------- desk-top clip for actor-arms (forearm/hand resting on the desk surface) ---------- */
-const clipCache = {};
-function pointInDeskTop(px, py) {
-  const q = L.desk.topSurfaceQuad;           // [L, T, R, B] (screen logical px)
-  const center = { x: (q[0][0] + q[2][0]) / 2, y: (q[0][1] + q[2][1]) / 2 };
-  const edges = [[0, 1, 0.0], [1, 2, 0.0], [2, 3, 2.0], [3, 0, 2.0]]; // back edges exact, front edges +2px margin
-  let inside = true;
-  for (const [i, j, margin] of edges) {
-    const a = q[i], b = q[j];
-    const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
-    const sd = ((dx * (py - a[1]) - dy * (px - a[0])) / len);
-    const cd = ((dx * (center.y - a[1]) - dy * (center.x - a[0])) / len);
-    const sign = cd >= 0 ? 1 : -1;
-    if (sd * sign < -margin) { inside = false; break; }
-  }
-  return inside;
+/* ---------- 3사 최종 취합안(2026-12-21): 런타임 팔 클립 제거 + 접촉 그림자 ---------- */
+function hexToRgba(hex, a) {
+  const h = hex.replace('#', '');
+  const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+  return `rgba(${r},${g},${b},${a})`;
 }
-function getClippedArms(frame) {
-  if (clipCache[frame]) return clipCache[frame];
-  const aa = L.actor.arms, im = imgs[aa.src], ra = actorDrawRect('arms');
-  const c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height;
-  const g = c.getContext('2d', { willReadFrequently: true });
-  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-  g.drawImage(im, frame * aa.cell, 0, aa.cell, aa.cell, Math.round(ra.x * LOG.k), Math.round(ra.y * LOG.k), Math.round(ra.w * LOG.k), Math.round(ra.h * LOG.k));
-  const x0 = Math.max(0, Math.floor(ra.x * LOG.k)), y0 = Math.max(0, Math.floor(ra.y * LOG.k));
-  const x1 = Math.min(c.width, Math.ceil((ra.x + ra.w) * LOG.k)), y1 = Math.min(c.height, Math.ceil((ra.y + ra.h) * LOG.k));
-  const id = g.getImageData(x0, y0, x1 - x0, y1 - y0);
-  const d = id.data;
-  for (let py = 0; py < y1 - y0; py++) {
-    for (let px = 0; px < x1 - x0; px++) {
-      const lx = (x0 + px + 0.5) / LOG.k, ly = (y0 + py + 0.5) / LOG.k;
-      if (!pointInDeskTop(lx, ly)) d[(py * (x1 - x0) + px) * 4 + 3] = 0;
-    }
+function quadClip(g, quad) {
+  g.beginPath();
+  g.moveTo(quad[0][0] * LOG.k, quad[0][1] * LOG.k);
+  for (let i = 1; i < quad.length; i++) g.lineTo(quad[i][0] * LOG.k, quad[i][1] * LOG.k);
+  g.closePath();
+  g.clip();
+}
+/* 책상 상판 뒤 모서리(T→R: y=304+0.5(x-718))와 몸통이 겹치는 구간에만 미세 AO (상판 내부로 클립) */
+function drawDeskContactAO(g) {
+  const e = L.effects && L.effects.deskContactAO;
+  if (!e || !e.enabled) return;
+  const q = L.desk.topSurfaceQuad;
+  const xs = e.xSpan || [q[0][0], q[2][0]];
+  const line = (x) => 304 + 0.5 * (x - 718);
+  g.save();
+  quadClip(g, q);
+  g.filter = `blur(${(e.blurPx || 0.8) * LOG.k}px)`;
+  g.strokeStyle = `rgba(${e.color[0]},${e.color[1]},${e.color[2]},${e.alpha})`;
+  g.lineWidth = (e.widthPx || 1.5) * LOG.k;
+  g.lineCap = 'round';
+  const yoff = (e.widthPx || 1.5) * 0.5;
+  g.beginPath();
+  g.moveTo(xs[0] * LOG.k, (line(xs[0]) + yoff) * LOG.k);
+  g.lineTo(xs[1] * LOG.k, (line(xs[1]) + yoff) * LOG.k);
+  g.stroke();
+  g.restore();
+  g.filter = 'none';
+}
+/* 손 접촉 그림자: 키보드 상면 내부, 눌린 손 0.20 / 들어 올린 손 0.08 (lift 5px 기준 보간) */
+function drawHandContactShadow(g, frame) {
+  const e = L.effects && L.effects.handContactShadow;
+  if (!e || !e.enabled) return;
+  const kb = L.desk.parts.keyboard, quad = kb.topQuad;
+  const lifts = L.typing.liftLogicalPx[frame] || [0, 0];
+  const pts = L.typing.contactPawCenter;
+  g.save();
+  if (quad) quadClip(g, quad);
+  g.filter = `blur(${(e.blurPx || 0.6) * LOG.k}px)`;
+  for (let i = 0; i < 2; i++) {
+    const side = i === 0 ? 'L' : 'R';
+    const lift = lifts[i];
+    const a = e.liftAlpha + (e.pressAlpha - e.liftAlpha) * Math.max(0, 1 - lift / 5);
+    const x = pts[side][0], y = pts[side][1] + (e.offsetY || 0);
+    g.fillStyle = hexToRgba(e.color, a);
+    g.beginPath();
+    g.ellipse(x * LOG.k, y * LOG.k, (e.width / 2) * LOG.k, (e.height / 2) * LOG.k, 0, 0, Math.PI * 2);
+    g.fill();
   }
-  g.putImageData(id, x0, y0);
-  clipCache[frame] = c;
-  return c;
+  g.restore();
+  g.filter = 'none';
 }
 
 function drawSceneTo(g, frame, opts = {}) {
@@ -237,6 +256,8 @@ function drawSceneTo(g, frame, opts = {}) {
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.clearRect(0, 0, canvas.width, canvas.height);
   g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  g.filter = 'none';
+  g.globalCompositeOperation = 'source-over';
   // 01 room-shell (1200x800 -> 2400x1600)
   g.drawImage(imgs[L.roomShell], 0, 0, canvas.width, canvas.height);
 
@@ -252,22 +273,29 @@ function drawSceneTo(g, frame, opts = {}) {
   // 02 chair-back, chair-seat
   drawPart('chair-back');
   drawPart('chair-seat');
-  // 03 actor body (single frame)
+  // 03 actor body (fixed upper body — 1 frame)
   if (opts.actorVisible !== false) {
     const ab = L.actor.body, bimg = imgs[ab.src];
     const r = actorDrawRect('body');
-    g.drawImage(bimg, 0, 0, ab.cell, ab.cell, Math.round(r.x * k), Math.round(r.y * k), Math.round(r.w * k), Math.round(r.h * k));
+    const bf = (ab.frames > 1) ? (frame % ab.frames) : 0;
+    g.drawImage(bimg, bf * ab.cell, 0, ab.cell, ab.cell, Math.round(r.x * k), Math.round(r.y * k), Math.round(r.w * k), Math.round(r.h * k));
   }
   // 04 desk
   drawPart('desk');
-  // 05 keyboard
+  // 05 desk-contact AO (상판 내부)
+  drawDeskContactAO(g);
+  // 06 keyboard
   drawPart('keyboard');
-  // 06 actor arms (frame) — clipped to the desk top surface (forearm/hand resting on the desk)
+  // 07 hand contact shadow (키보드 상면 내부)
+  drawHandContactShadow(g, frame);
+  // 08 actor arms (motion baked 4 frames, 클립 없음)
   if (opts.actorVisible !== false) {
-    const clipped = getClippedArms(frame);
-    g.drawImage(clipped, 0, 0);
+    const aa = L.actor.arms, aimg = imgs[aa.src];
+    const r = actorDrawRect('arms');
+    const af = frame % aa.frames;
+    g.drawImage(aimg, af * aa.cell, 0, aa.cell, aa.cell, Math.round(r.x * k), Math.round(r.y * k), Math.round(r.w * k), Math.round(r.h * k));
   }
-  // 07 monitor
+  // 09 monitor
   drawPart('monitor');
 }
 

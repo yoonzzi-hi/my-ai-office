@@ -1,6 +1,6 @@
 {
- "version": "v9.1-proto-p1 (2026-12-21)",
- "note": "제3안 표준 규격 하이브리드 Phase 1 시제품 — 피클 + 표준 AI 책상 1세트. 운영 v9.0 앱/에셋은 변경하지 않음.",
+ "version": "v9.1-proto-p1-fix (2026-12-21)",
+ "note": "제3안 표준 규격 하이브리드 Phase 1 시제품 — 피클 + 표준 AI 책상 1세트. 2026-12-21 3사(클로드·제미나이·지피티) 최종 취합안 반영: anchor 235·키보드 38×20·연속 팔 4프레임(8fps)·런타임 클립 제거·접촉 그림자. 운영 v9.0 앱/에셋은 변경하지 않음.",
  "camera": {
   "type": "orthographic-2to1-dimetric",
   "tile": [
@@ -73,11 +73,29 @@
    },
    "keyboard": {
     "src": "assets/desk-std-ai/keyboard-std.png",
-    "x": 730,
-    "y": 325.7,
-    "w": 34,
-    "h": 18.0,
-    "role": "keyboard"
+    "x": 726,
+    "y": 321,
+    "w": 38,
+    "h": 20.0,
+    "role": "keyboard",
+    "topQuad": [
+     [
+      733.3,
+      321.0
+     ],
+     [
+      763.4,
+      330.4
+     ],
+     [
+      756.7,
+      340.4
+     ],
+     [
+      726.0,
+      329.3
+     ]
+    ]
    },
    "monitor": {
     "src": "assets/desk-std-ai/monitor-std.png",
@@ -93,7 +111,9 @@
    "chair-seat",
    "actor:body",
    "desk",
+   "desk-contact-ao",
    "keyboard",
+   "hand-contact-shadow",
    "actor:arms",
    "monitor"
   ],
@@ -121,16 +141,16 @@
     338.3
    ],
    "keyboardMount": [
-    747.0,
-    333.5
+    745.0,
+    331.0
    ],
    "leftHandTarget": [
-    733.5,
-    334.1
+    735.0,
+    328.5
    ],
    "rightHandTarget": [
-    760.3,
-    334.7
+    760.0,
+    333.0
    ],
    "monitorMount": [
     718.5,
@@ -145,7 +165,7 @@
   "scale": 0.39,
   "anchor": [
    128,
-   220
+   235
   ],
   "contact": {
    "x": 752.0,
@@ -155,15 +175,91 @@
    "src": "assets/pickle/sit_body.png",
    "cell": 256,
    "frames": 1,
-   "note": "허리 위 상체 1프레임 — 하체·발 없음"
+   "note": "F0 마스터 고정 상체(머리·몸통·사원증·어깨), 움직이는 팔 영역은 몸통색으로 채움"
   },
   "arms": {
    "src": "assets/pickle/sit_arms.png",
    "cell": 256,
    "frames": 4,
-   "fps": 5,
-   "note": "타이핑 4프레임(좌우 앞발 교대) — 책상 상판 폴리곤 안으로 클립해서 desk/keyboard 위에 합성"
+   "fps": 8,
+   "clipToDeskTop": false,
+   "motionBaked": true,
+   "pressScaleY": 0.96,
+   "note": "어깨 고정·손끝 변형(motion baked) 4프레임, 8fps(125ms). 런타임 클립 없음 — desk·keyboard·접촉그림자 위, monitor 아래."
   }
+ },
+ "typing": {
+  "liftLogicalPx": [
+   [
+    0,
+    5
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "contactPawCenter": {
+   "L": [
+    735.0,
+    328.5
+   ],
+   "R": [
+    760.0,
+    333.0
+   ]
+  },
+  "contactTouchPoint": {
+   "L": [
+    735.0,
+    335.3
+   ],
+   "R": [
+    760.0,
+    339.8
+   ]
+  },
+  "pressedHands": [
+   "L",
+   "R"
+  ]
+ },
+ "effects": {
+  "deskContactAO": {
+   "enabled": true,
+   "color": [
+    89,
+    67,
+    33
+   ],
+   "widthPx": 1.5,
+   "alpha": 0.12,
+   "blurPx": 0.8,
+   "xSpan": [
+    722,
+    782
+   ]
+  },
+  "handContactShadow": {
+   "enabled": true,
+   "color": "#594321",
+   "width": 6,
+   "height": 2.5,
+   "pressAlpha": 0.2,
+   "liftAlpha": 0.08,
+   "blurPx": 0.6,
+   "offsetY": 1.5
+  },
+  "keyboardHighlight": false,
+  "deskEdgeHighlight": false
  },
  "views": {
   "2x": {
