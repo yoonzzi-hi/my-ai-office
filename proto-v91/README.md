@@ -76,18 +76,19 @@ anchor 235, 키보드 34×18@(730,325.7) → 38×20@(726,321), 손 접촉 그림
 ## 4. 로컬·라이브 검증 요약
 
 - 로컬: `downloads/v91-proto-v4-2026-12-21/local-v4-verify.json` · `local-v4-pixelcheck.json` — 콘솔·페이지·요청 오류 0 (`qa/proto-v4-verify-local.json`, `qa/proto-v4-pixelcheck-local.json`)
-- 라이브: `https://yoonzzi-hi.github.io/my-ai-office/proto-v91/` — 배포 커밋 (아래 docs 커밋 참고), `layout.json` version `v9.1-proto-p1-fix4 (2026-12-21)`
-- 운영 v9.0: `https://yoonzzi-hi.github.io/my-ai-office/` — `sw.js` BUILD `ecf97bc899` 그대로 (v9.0 앱/자산 무변경)
+- 라이브: `https://yoonzzi-hi.github.io/my-ai-office/proto-v91/` — 배포 커밋 **`7377776`** (main 5886173 → 7377776 fast-forward), `layout.json` version `v9.1-proto-p1-fix4 (2026-12-21)`, `live-v4-verify.json`·`live-v4-pixelcheck.json` 콘솔·페이지·요청 오류 0, 로컬과 동일 픽셀 결과 (`qa/proto-v4-verify-live.json`, `qa/proto-v4-pixelcheck-live.json`)
+- 운영 v9.0: `https://yoonzzi-hi.github.io/my-ai-office/` — `sw.js` BUILD `ecf97bc899` 그대로 (v9.0 앱/자산 무변경, `git diff --stat HEAD~1 -- . ':!proto-v91'` 0건)
 
-### 2026-12-21 v4 실측 (로컬)
+### 2026-12-21 v4 실측 (로컬 = 라이브 동일)
 
 - 콘솔 오류 0 · 페이지 오류 0 · 요청 실패 0 · HTTP 4xx/5xx 0
 - drawRect(body)=drawRect(arms)=(702.08, 245.75, 99.84, 99.84) — 차이 0
 - `desk_front`(앞판·다리·옆면) 변경 픽셀 **0** (4프레임) · 앞판 초록 픽셀 0 · 허용 영역(`topSurfaceQuad` ∪ 뒤 모서리선 위) 밖 변경 0
 - 상판 위 변경 픽셀 F0 932 / F1 1187 / F2 928 / F3 1182 · 뒤 모서리선 위(몸통 고정) 14,212 (4프레임 동일)
 - `sit_arms` 책상 앞면 침범 0px(4프레임) · 앞발 픽셀 중 키보드 상면 38.6 / 67.1 / 38.5 / 67.0 %
+- `sit_arms` `topSurfaceQuad` 밖(뒤 모서리선 위, 몸통 앞) 픽셀 F0 220 / F2 216 (최대 4.37 / 4.17px) · F1·F3 0
 - 몸통(sit_body) 책상 앞판 위 가시 0 · 뒤 모서리선 아래 비-책상 영역 가시 0 (AA 혼합 띠만)
-- 정지 앞발(몸통 레이어) 가시 픽셀 0
+- 정지 앞발(몸통 레이어) 가시 픽셀 0 · `handInfo` 좌우 분할 정상(mid 111~113.5, F0 L(75.9,218.1)/R(149.1,209.3), F1 L(77.6,207.9)/R(144.8,223.2) cell px)
 
 ## 5. 알려진 한계 / 남은 아쉬움
 
