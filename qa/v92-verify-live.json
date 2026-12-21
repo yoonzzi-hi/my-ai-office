@@ -1,0 +1,1726 @@
+{
+ "mode": "live",
+ "url": "https://yoonzzi-hi.github.io/my-ai-office/",
+ "generatedAt": "2026-12-22 08:49:08",
+ "checks": {
+  "static_assets_pass": true,
+  "static_roomShell_pass": true,
+  "boot_validation": true,
+  "room_shell": true,
+  "manifest_sw_build_match": true,
+  "actors_all_pass": true,
+  "meeting_pass": true,
+  "mobile_seated8": true,
+  "errors_zero_desktop": true,
+  "errors_zero_mobile": true
+ },
+ "perActor": {
+  "pickle": {
+   "orderOK": true,
+   "hasPawsUnit": true,
+   "pawsFrameSync": true,
+   "anchorResidual<=0.01": true,
+   "feetZonePawsAlpha0": true,
+   "feetZoneDiff0": true,
+   "pawsVisibleBelowLine": true,
+   "deskFrontIntrusion0": true,
+   "protrusion0": true,
+   "hemIntrusion0": true,
+   "monitorCoreDiff0": true
+  },
+  "gpt": {
+   "orderOK": true,
+   "hasPawsUnit": true,
+   "pawsFrameSync": true,
+   "anchorResidual<=0.01": true,
+   "feetZonePawsAlpha0": true,
+   "feetZoneDiff0": true,
+   "pawsVisibleBelowLine": true,
+   "deskFrontIntrusion0": true,
+   "protrusion0": true,
+   "hemIntrusion0": true,
+   "monitorCoreDiff0": true
+  },
+  "gemini": {
+   "orderOK": true,
+   "hasPawsUnit": true,
+   "pawsFrameSync": true,
+   "anchorResidual<=0.01": true,
+   "feetZonePawsAlpha0": true,
+   "feetZoneDiff0": true,
+   "pawsVisibleBelowLine": true,
+   "deskFrontIntrusion0": true,
+   "protrusion0": true,
+   "hemIntrusion0": true,
+   "monitorCoreDiff0": true
+  },
+  "claude": {
+   "orderOK": true,
+   "hasPawsUnit": true,
+   "pawsFrameSync": true,
+   "anchorResidual<=0.01": true,
+   "feetZonePawsAlpha0": true,
+   "feetZoneDiff0": true,
+   "pawsVisibleBelowLine": true,
+   "deskFrontIntrusion0": true,
+   "protrusion0": true,
+   "hemIntrusion0": true,
+   "monitorCoreDiff0": true
+  },
+  "grok": {
+   "orderOK": true,
+   "hasPawsUnit": true,
+   "pawsFrameSync": true,
+   "anchorResidual<=0.01": true,
+   "feetZonePawsAlpha0": true,
+   "feetZoneDiff0": true,
+   "pawsVisibleBelowLine": true,
+   "deskFrontIntrusion0": true,
+   "protrusion0": true,
+   "hemIntrusion0": true,
+   "monitorCoreDiff0": true
+  },
+  "muse": {
+   "orderOK": true,
+   "hasPawsUnit": true,
+   "pawsFrameSync": true,
+   "anchorResidual<=0.01": true,
+   "feetZonePawsAlpha0": true,
+   "feetZoneDiff0": true,
+   "pawsVisibleBelowLine": true,
+   "deskFrontIntrusion0": true,
+   "protrusion0": true,
+   "hemIntrusion0": true,
+   "monitorCoreDiff0": true
+  },
+  "boss": {
+   "orderOK": true,
+   "hasPawsUnit": true,
+   "pawsFrameSync": true,
+   "anchorResidual<=0.01": true,
+   "feetZonePawsAlpha0": true,
+   "feetZoneDiff0": true,
+   "pawsVisibleBelowLine": true,
+   "deskFrontIntrusion0": true,
+   "protrusion0": true,
+   "hemIntrusion0": true,
+   "monitorCoreDiff0": true
+  },
+  "wife": {
+   "orderOK": true,
+   "hasPawsUnit": true,
+   "pawsFrameSync": true,
+   "anchorResidual<=0.01": true,
+   "feetZonePawsAlpha0": true,
+   "feetZoneDiff0": true,
+   "pawsVisibleBelowLine": true,
+   "deskFrontIntrusion0": true,
+   "protrusion0": true,
+   "hemIntrusion0": true,
+   "monitorCoreDiff0": true
+  }
+ },
+ "desktop": {
+  "label": "desktop",
+  "viewport": {
+   "width": 1320,
+   "height": 1000
+  },
+  "errors": {
+   "console": [],
+   "page": [],
+   "request": []
+  },
+  "boot": {
+   "validation": true,
+   "errors": [],
+   "mapVersion": "v9.1-map-001",
+   "catalogVersion": "v9.1-catalog-001",
+   "actorsVersion": "v9.1-actors-001",
+   "room": "assets/v9/room-shell.png",
+   "bootstrap": null
+  },
+  "manifestBuild": "5f8253e38d",
+  "swBuild": "5f8253e38d",
+  "seatedCount": 8,
+  "actors": {
+   "pickle": {
+    "id": "pickle",
+    "instId": "ai_desk_1",
+    "seatId": "ai_desk_1:seat_1",
+    "frames": [
+     {
+      "frame": 0,
+      "pawsFrame": 0,
+      "actorFrame": 0,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 53,
+      "pawsBelowLinePx": 141,
+      "pawsBelowLinePxSide": {
+       "L": 141,
+       "R": 0
+      },
+      "pawInsideEllipsePx": {
+       "L": 144,
+       "R": 2
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3760,
+      "changedTopQuad": 264
+     },
+     {
+      "frame": 1,
+      "pawsFrame": 1,
+      "actorFrame": 1,
+      "feetZoneDiffPx": 16,
+      "feetZonePawsAlphaPx": 16,
+      "feetZoneEdgeBleedPx": 7,
+      "feetZoneSoftPx": 95,
+      "pawsBelowLinePx": 195,
+      "pawsBelowLinePxSide": {
+       "L": 134,
+       "R": 61
+      },
+      "pawInsideEllipsePx": {
+       "L": 135,
+       "R": 80
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3717,
+      "changedTopQuad": 324
+     },
+     {
+      "frame": 2,
+      "pawsFrame": 2,
+      "actorFrame": 2,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 3,
+      "feetZoneSoftPx": 57,
+      "pawsBelowLinePx": 143,
+      "pawsBelowLinePxSide": {
+       "L": 143,
+       "R": 0
+      },
+      "pawInsideEllipsePx": {
+       "L": 147,
+       "R": 2
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3762,
+      "changedTopQuad": 273
+     },
+     {
+      "frame": 3,
+      "pawsFrame": 3,
+      "actorFrame": 3,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 40,
+      "pawsBelowLinePx": 130,
+      "pawsBelowLinePxSide": {
+       "L": 104,
+       "R": 26
+      },
+      "pawInsideEllipsePx": {
+       "L": 118,
+       "R": 42
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3869,
+      "changedTopQuad": 219
+     }
+    ],
+    "geom": {
+     "orderIdx": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+     ],
+     "orderOK": true,
+     "anchorResidual": 0,
+     "hasPawsUnit": true,
+     "hasShadowUnit": true,
+     "hasAoUnit": true,
+     "drawRect": [
+      704.0800000000002,
+      236.74999999999997,
+      99.84,
+      99.84
+     ],
+     "deskRect": [
+      692,
+      305,
+      93,
+      74
+     ],
+     "screen": [
+      724.7500000000001,
+      244.15999999999997
+     ]
+    }
+   },
+   "gpt": {
+    "id": "gpt",
+    "instId": "ai_desk_2",
+    "seatId": "ai_desk_2:seat_1",
+    "frames": [
+     {
+      "frame": 0,
+      "pawsFrame": 0,
+      "actorFrame": 0,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 77,
+      "pawsBelowLinePx": 80,
+      "pawsBelowLinePxSide": {
+       "L": 71,
+       "R": 9
+      },
+      "pawInsideEllipsePx": {
+       "L": 81,
+       "R": 17
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3124,
+      "changedTopQuad": 123
+     },
+     {
+      "frame": 1,
+      "pawsFrame": 1,
+      "actorFrame": 1,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 7,
+      "feetZoneSoftPx": 107,
+      "pawsBelowLinePx": 105,
+      "pawsBelowLinePxSide": {
+       "L": 74,
+       "R": 31
+      },
+      "pawInsideEllipsePx": {
+       "L": 88,
+       "R": 42
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3045,
+      "changedTopQuad": 175
+     },
+     {
+      "frame": 2,
+      "pawsFrame": 2,
+      "actorFrame": 2,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 85,
+      "pawsBelowLinePx": 88,
+      "pawsBelowLinePxSide": {
+       "L": 79,
+       "R": 9
+      },
+      "pawInsideEllipsePx": {
+       "L": 90,
+       "R": 17
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3113,
+      "changedTopQuad": 135
+     },
+     {
+      "frame": 3,
+      "pawsFrame": 3,
+      "actorFrame": 3,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 9,
+      "pawsBelowLinePx": 40,
+      "pawsBelowLinePxSide": {
+       "L": 38,
+       "R": 2
+      },
+      "pawInsideEllipsePx": {
+       "L": 51,
+       "R": 9
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3215,
+      "changedTopQuad": 66
+     }
+    ],
+    "geom": {
+     "orderIdx": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+     ],
+     "orderOK": true,
+     "anchorResidual": 0,
+     "hasPawsUnit": true,
+     "hasShadowUnit": true,
+     "hasAoUnit": true,
+     "drawRect": [
+      802.6400000000001,
+      267.15,
+      99.84,
+      99.84
+     ],
+     "deskRect": [
+      790.56,
+      335.4,
+      93,
+      74
+     ],
+     "screen": [
+      822.1400000000001,
+      283.14
+     ]
+    }
+   },
+   "gemini": {
+    "id": "gemini",
+    "instId": "ai_desk_3",
+    "seatId": "ai_desk_3:seat_1",
+    "frames": [
+     {
+      "frame": 0,
+      "pawsFrame": 0,
+      "actorFrame": 0,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 4,
+      "feetZoneSoftPx": 61,
+      "pawsBelowLinePx": 93,
+      "pawsBelowLinePxSide": {
+       "L": 93,
+       "R": 0
+      },
+      "pawInsideEllipsePx": {
+       "L": 118,
+       "R": 1
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3955,
+      "changedTopQuad": 152
+     },
+     {
+      "frame": 1,
+      "pawsFrame": 1,
+      "actorFrame": 1,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 96,
+      "pawsBelowLinePx": 95,
+      "pawsBelowLinePxSide": {
+       "L": 67,
+       "R": 28
+      },
+      "pawInsideEllipsePx": {
+       "L": 82,
+       "R": 50
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3863,
+      "changedTopQuad": 174
+     },
+     {
+      "frame": 2,
+      "pawsFrame": 2,
+      "actorFrame": 2,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 5,
+      "feetZoneSoftPx": 68,
+      "pawsBelowLinePx": 103,
+      "pawsBelowLinePxSide": {
+       "L": 103,
+       "R": 0
+      },
+      "pawInsideEllipsePx": {
+       "L": 129,
+       "R": 1
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3931,
+      "changedTopQuad": 160
+     },
+     {
+      "frame": 3,
+      "pawsFrame": 3,
+      "actorFrame": 3,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 1,
+      "pawsBelowLinePx": 30,
+      "pawsBelowLinePxSide": {
+       "L": 30,
+       "R": 0
+      },
+      "pawInsideEllipsePx": {
+       "L": 50,
+       "R": 13
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 4044,
+      "changedTopQuad": 70
+     }
+    ],
+    "geom": {
+     "orderIdx": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+     ],
+     "orderOK": true,
+     "anchorResidual": 0,
+     "hasPawsUnit": true,
+     "hasShadowUnit": true,
+     "hasAoUnit": true,
+     "drawRect": [
+      886.1600000000001,
+      307.30999999999995,
+      99.84,
+      99.84
+     ],
+     "deskRect": [
+      874.0799999999999,
+      375.56,
+      93,
+      74
+     ],
+     "screen": [
+      903.32,
+      316.66999999999996
+     ]
+    }
+   },
+   "claude": {
+    "id": "claude",
+    "instId": "ai_desk_4",
+    "seatId": "ai_desk_4:seat_1",
+    "frames": [
+     {
+      "frame": 0,
+      "pawsFrame": 0,
+      "actorFrame": 0,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 5,
+      "feetZoneSoftPx": 110,
+      "pawsBelowLinePx": 162,
+      "pawsBelowLinePxSide": {
+       "L": 112,
+       "R": 50
+      },
+      "pawInsideEllipsePx": {
+       "L": 115,
+       "R": 68
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 4409,
+      "changedTopQuad": 253
+     },
+     {
+      "frame": 1,
+      "pawsFrame": 1,
+      "actorFrame": 1,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 5,
+      "feetZoneSoftPx": 117,
+      "pawsBelowLinePx": 180,
+      "pawsBelowLinePxSide": {
+       "L": 98,
+       "R": 82
+      },
+      "pawInsideEllipsePx": {
+       "L": 107,
+       "R": 100
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 4244,
+      "changedTopQuad": 292
+     },
+     {
+      "frame": 2,
+      "pawsFrame": 2,
+      "actorFrame": 2,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 9,
+      "feetZoneSoftPx": 118,
+      "pawsBelowLinePx": 166,
+      "pawsBelowLinePxSide": {
+       "L": 115,
+       "R": 51
+      },
+      "pawInsideEllipsePx": {
+       "L": 116,
+       "R": 70
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 4403,
+      "changedTopQuad": 256
+     },
+     {
+      "frame": 3,
+      "pawsFrame": 3,
+      "actorFrame": 3,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 17,
+      "pawsBelowLinePx": 99,
+      "pawsBelowLinePxSide": {
+       "L": 59,
+       "R": 40
+      },
+      "pawInsideEllipsePx": {
+       "L": 75,
+       "R": 58
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 4449,
+      "changedTopQuad": 182
+     }
+    ],
+    "geom": {
+     "orderIdx": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+     ],
+     "orderOK": true,
+     "anchorResidual": 0,
+     "hasPawsUnit": true,
+     "hasShadowUnit": true,
+     "hasAoUnit": true,
+     "drawRect": [
+      725.8400000000001,
+      314.8299999999999,
+      99.84,
+      99.84
+     ],
+     "deskRect": [
+      713.76,
+      383.08,
+      93,
+      74
+     ],
+     "screen": [
+      739.4900000000001,
+      322.23999999999995
+     ]
+    }
+   },
+   "grok": {
+    "id": "grok",
+    "instId": "ai_desk_5",
+    "seatId": "ai_desk_5:seat_1",
+    "frames": [
+     {
+      "frame": 0,
+      "pawsFrame": 0,
+      "actorFrame": 0,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 46,
+      "pawsBelowLinePx": 49,
+      "pawsBelowLinePxSide": {
+       "L": 49,
+       "R": 0
+      },
+      "pawInsideEllipsePx": {
+       "L": 71,
+       "R": 0
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3193,
+      "changedTopQuad": 92
+     },
+     {
+      "frame": 1,
+      "pawsFrame": 1,
+      "actorFrame": 1,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 90,
+      "pawsBelowLinePx": 62,
+      "pawsBelowLinePxSide": {
+       "L": 58,
+       "R": 4
+      },
+      "pawInsideEllipsePx": {
+       "L": 80,
+       "R": 20
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3119,
+      "changedTopQuad": 123
+     },
+     {
+      "frame": 2,
+      "pawsFrame": 2,
+      "actorFrame": 2,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 6,
+      "feetZoneSoftPx": 57,
+      "pawsBelowLinePx": 57,
+      "pawsBelowLinePxSide": {
+       "L": 57,
+       "R": 0
+      },
+      "pawInsideEllipsePx": {
+       "L": 78,
+       "R": 0
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3174,
+      "changedTopQuad": 102
+     },
+     {
+      "frame": 3,
+      "pawsFrame": 3,
+      "actorFrame": 3,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 0,
+      "pawsBelowLinePx": 16,
+      "pawsBelowLinePxSide": {
+       "L": 16,
+       "R": 0
+      },
+      "pawInsideEllipsePx": {
+       "L": 35,
+       "R": 0
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3263,
+      "changedTopQuad": 38
+     }
+    ],
+    "geom": {
+     "orderIdx": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+     ],
+     "orderOK": true,
+     "anchorResidual": 0,
+     "hasPawsUnit": true,
+     "hasShadowUnit": true,
+     "hasAoUnit": true,
+     "drawRect": [
+      814.4800000000001,
+      347.30999999999995,
+      99.84,
+      99.84
+     ],
+     "deskRect": [
+      802.4000000000001,
+      415.56,
+      93,
+      74
+     ],
+     "screen": [
+      834.3700000000001,
+      362.12999999999994
+     ]
+    }
+   },
+   "muse": {
+    "id": "muse",
+    "instId": "ai_desk_6",
+    "seatId": "ai_desk_6:seat_1",
+    "frames": [
+     {
+      "frame": 0,
+      "pawsFrame": 0,
+      "actorFrame": 0,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 4,
+      "feetZoneSoftPx": 96,
+      "pawsBelowLinePx": 100,
+      "pawsBelowLinePxSide": {
+       "L": 73,
+       "R": 27
+      },
+      "pawInsideEllipsePx": {
+       "L": 84,
+       "R": 42
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3012,
+      "changedTopQuad": 172
+     },
+     {
+      "frame": 1,
+      "pawsFrame": 1,
+      "actorFrame": 1,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 85,
+      "pawsBelowLinePx": 71,
+      "pawsBelowLinePxSide": {
+       "L": 63,
+       "R": 8
+      },
+      "pawInsideEllipsePx": {
+       "L": 78,
+       "R": 21
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 2895,
+      "changedTopQuad": 121
+     },
+     {
+      "frame": 2,
+      "pawsFrame": 2,
+      "actorFrame": 2,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 5,
+      "feetZoneSoftPx": 105,
+      "pawsBelowLinePx": 93,
+      "pawsBelowLinePxSide": {
+       "L": 66,
+       "R": 27
+      },
+      "pawInsideEllipsePx": {
+       "L": 83,
+       "R": 42
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3015,
+      "changedTopQuad": 168
+     },
+     {
+      "frame": 3,
+      "pawsFrame": 3,
+      "actorFrame": 3,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 6,
+      "pawsBelowLinePx": 67,
+      "pawsBelowLinePxSide": {
+       "L": 67,
+       "R": 0
+      },
+      "pawInsideEllipsePx": {
+       "L": 80,
+       "R": 0
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3073,
+      "changedTopQuad": 98
+     }
+    ],
+    "geom": {
+     "orderIdx": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+     ],
+     "orderOK": true,
+     "anchorResidual": 0,
+     "hasPawsUnit": true,
+     "hasShadowUnit": true,
+     "hasAoUnit": true,
+     "drawRect": [
+      966.1600000000001,
+      352.75,
+      99.84,
+      99.84
+     ],
+     "deskRect": [
+      954.0799999999999,
+      421,
+      93,
+      74
+     ],
+     "screen": [
+      988.3900000000001,
+      372.25
+     ]
+    }
+   },
+   "boss": {
+    "id": "boss",
+    "instId": "ceo_desk_1",
+    "seatId": "ceo_desk_1:seat_1",
+    "frames": [
+     {
+      "frame": 0,
+      "pawsFrame": 0,
+      "actorFrame": 0,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 75,
+      "pawsBelowLinePx": 32,
+      "pawsBelowLinePxSide": {
+       "L": 32,
+       "R": 0
+      },
+      "pawInsideEllipsePx": {
+       "L": 63,
+       "R": 10
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3314,
+      "changedTopQuad": 52
+     },
+     {
+      "frame": 1,
+      "pawsFrame": 1,
+      "actorFrame": 1,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 1,
+      "feetZoneSoftPx": 85,
+      "pawsBelowLinePx": 80,
+      "pawsBelowLinePxSide": {
+       "L": 78,
+       "R": 2
+      },
+      "pawInsideEllipsePx": {
+       "L": 96,
+       "R": 17
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3184,
+      "changedTopQuad": 125
+     },
+     {
+      "frame": 2,
+      "pawsFrame": 2,
+      "actorFrame": 2,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 90,
+      "pawsBelowLinePx": 42,
+      "pawsBelowLinePxSide": {
+       "L": 42,
+       "R": 0
+      },
+      "pawInsideEllipsePx": {
+       "L": 72,
+       "R": 12
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3295,
+      "changedTopQuad": 67
+     },
+     {
+      "frame": 3,
+      "pawsFrame": 3,
+      "actorFrame": 3,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 1,
+      "pawsBelowLinePx": 51,
+      "pawsBelowLinePxSide": {
+       "L": 51,
+       "R": 0
+      },
+      "pawInsideEllipsePx": {
+       "L": 74,
+       "R": 0
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 3347,
+      "changedTopQuad": 82
+     }
+    ],
+    "geom": {
+     "orderIdx": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "orderOK": true,
+     "anchorResidual": 0,
+     "hasPawsUnit": true,
+     "hasShadowUnit": true,
+     "hasAoUnit": true,
+     "drawRect": [
+      516.78,
+      169.85999999999999,
+      99.84,
+      99.84
+     ],
+     "deskRect": [
+      495.4,
+      234.60000000000002,
+      107,
+      85
+     ],
+     "screen": [
+      537.8399999999999,
+      184.67999999999998
+     ]
+    }
+   },
+   "wife": {
+    "id": "wife",
+    "instId": "ceo_desk_2",
+    "seatId": "ceo_desk_2:seat_1",
+    "frames": [
+     {
+      "frame": 0,
+      "pawsFrame": 0,
+      "actorFrame": 0,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 63,
+      "pawsBelowLinePx": 53,
+      "pawsBelowLinePxSide": {
+       "L": 53,
+       "R": 0
+      },
+      "pawInsideEllipsePx": {
+       "L": 73,
+       "R": 6
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 4411,
+      "changedTopQuad": 77
+     },
+     {
+      "frame": 1,
+      "pawsFrame": 1,
+      "actorFrame": 1,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 94,
+      "pawsBelowLinePx": 64,
+      "pawsBelowLinePxSide": {
+       "L": 42,
+       "R": 22
+      },
+      "pawInsideEllipsePx": {
+       "L": 56,
+       "R": 38
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 4288,
+      "changedTopQuad": 117
+     },
+     {
+      "frame": 2,
+      "pawsFrame": 2,
+      "actorFrame": 2,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 69,
+      "pawsBelowLinePx": 62,
+      "pawsBelowLinePxSide": {
+       "L": 62,
+       "R": 0
+      },
+      "pawInsideEllipsePx": {
+       "L": 78,
+       "R": 6
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 4422,
+      "changedTopQuad": 90
+     },
+     {
+      "frame": 3,
+      "pawsFrame": 3,
+      "actorFrame": 3,
+      "feetZoneDiffPx": 0,
+      "feetZonePawsAlphaPx": 0,
+      "feetZoneEdgeBleedPx": 0,
+      "feetZoneSoftPx": 0,
+      "pawsBelowLinePx": 10,
+      "pawsBelowLinePxSide": {
+       "L": 10,
+       "R": 0
+      },
+      "pawInsideEllipsePx": {
+       "L": 21,
+       "R": 4
+      },
+      "deskFrontIntrusion": 0,
+      "protrusion": 0,
+      "hemIntrusion": 0,
+      "monitorCoreDiff": 0,
+      "changedAbove": 4478,
+      "changedTopQuad": 17
+     }
+    ],
+    "geom": {
+     "orderIdx": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "orderOK": true,
+     "anchorResidual": 0,
+     "hasPawsUnit": true,
+     "hasShadowUnit": true,
+     "hasAoUnit": true,
+     "drawRect": [
+      375.66,
+      229.54,
+      99.84,
+      99.84
+     ],
+     "deskRect": [
+      354.28000000000003,
+      294.28000000000003,
+      107,
+      85
+     ],
+     "screen": [
+      390.09000000000003,
+      236.95
+     ]
+    }
+   }
+  },
+  "meeting": {
+   "seatedAtMeeting": 6,
+   "expect": 6,
+   "pawsUnitsAtMeeting": 0,
+   "returnedHome": true
+  },
+  "finalErrors": {
+   "console": 0,
+   "page": 0,
+   "request": 0
+  }
+ },
+ "mobile": {
+  "label": "mobile",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "errors": {
+   "console": [],
+   "page": [],
+   "request": []
+  },
+  "boot": {
+   "validation": true,
+   "errors": [],
+   "mapVersion": "v9.1-map-001",
+   "catalogVersion": "v9.1-catalog-001",
+   "actorsVersion": "v9.1-actors-001",
+   "room": "assets/v9/room-shell.png",
+   "bootstrap": null
+  },
+  "manifestBuild": "5f8253e38d",
+  "swBuild": "5f8253e38d",
+  "seatedCount": 8,
+  "finalErrors": {
+   "console": 0,
+   "page": 0,
+   "request": 0
+  }
+ },
+ "static": {
+  "actors": {
+   "pickle": {
+    "shape": [
+     1024,
+     256
+    ],
+    "frames": [
+     {
+      "frame": 0,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 1785,
+      "pawsAlphaPx128": 1399,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": null
+     },
+     {
+      "frame": 1,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 2152,
+      "pawsAlphaPx128": 1651,
+      "feetZoneAlphaPx": 84,
+      "feetZoneAlphaPx_v91": null
+     },
+     {
+      "frame": 2,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 1890,
+      "pawsAlphaPx128": 1474,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": null
+     },
+     {
+      "frame": 3,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 1473,
+      "pawsAlphaPx128": 1094,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": null
+     }
+    ],
+    "pawsFrameMotion": [
+     1069,
+     1130,
+     1277,
+     1201
+    ]
+   },
+   "gpt": {
+    "shape": [
+     1024,
+     256
+    ],
+    "frames": [
+     {
+      "frame": 0,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 791,
+      "pawsAlphaPx128": 538,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 647
+     },
+     {
+      "frame": 1,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 1021,
+      "pawsAlphaPx128": 765,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 590
+     },
+     {
+      "frame": 2,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 837,
+      "pawsAlphaPx128": 586,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 656
+     },
+     {
+      "frame": 3,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 506,
+      "pawsAlphaPx128": 323,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 175
+     }
+    ],
+    "pawsFrameMotion": [
+     538,
+     533,
+     430,
+     370
+    ]
+   },
+   "gemini": {
+    "shape": [
+     1024,
+     256
+    ],
+    "frames": [
+     {
+      "frame": 0,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 995,
+      "pawsAlphaPx128": 814,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 888
+     },
+     {
+      "frame": 1,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 1128,
+      "pawsAlphaPx128": 909,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 880
+     },
+     {
+      "frame": 2,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 1064,
+      "pawsAlphaPx128": 873,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 882
+     },
+     {
+      "frame": 3,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 618,
+      "pawsAlphaPx128": 442,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 229
+     }
+    ],
+    "pawsFrameMotion": [
+     1206,
+     1225,
+     1119,
+     1068
+    ]
+   },
+   "claude": {
+    "shape": [
+     1024,
+     256
+    ],
+    "frames": [
+     {
+      "frame": 0,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 1424,
+      "pawsAlphaPx128": 1141,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 38
+     },
+     {
+      "frame": 1,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 1629,
+      "pawsAlphaPx128": 1369,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 52
+     },
+     {
+      "frame": 2,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 1427,
+      "pawsAlphaPx128": 1149,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 35
+     },
+     {
+      "frame": 3,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 1109,
+      "pawsAlphaPx128": 879,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 0
+     }
+    ],
+    "pawsFrameMotion": [
+     883,
+     1006,
+     1022,
+     902
+    ]
+   },
+   "grok": {
+    "shape": [
+     1024,
+     256
+    ],
+    "frames": [
+     {
+      "frame": 0,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 624,
+      "pawsAlphaPx128": 481,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 101
+     },
+     {
+      "frame": 1,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 890,
+      "pawsAlphaPx128": 675,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 186
+     },
+     {
+      "frame": 2,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 694,
+      "pawsAlphaPx128": 541,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 128
+     },
+     {
+      "frame": 3,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 338,
+      "pawsAlphaPx128": 232,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 0
+     }
+    ],
+    "pawsFrameMotion": [
+     367,
+     392,
+     455,
+     380
+    ]
+   },
+   "muse": {
+    "shape": [
+     1024,
+     256
+    ],
+    "frames": [
+     {
+      "frame": 0,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 989,
+      "pawsAlphaPx128": 756,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 308
+     },
+     {
+      "frame": 1,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 756,
+      "pawsAlphaPx128": 539,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 908
+     },
+     {
+      "frame": 2,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 1004,
+      "pawsAlphaPx128": 769,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 312
+     },
+     {
+      "frame": 3,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 540,
+      "pawsAlphaPx128": 400,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 393
+     }
+    ],
+    "pawsFrameMotion": [
+     518,
+     607,
+     1101,
+     1025
+    ]
+   },
+   "boss": {
+    "shape": [
+     1024,
+     256
+    ],
+    "frames": [
+     {
+      "frame": 0,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 543,
+      "pawsAlphaPx128": 358,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 89
+     },
+     {
+      "frame": 1,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 865,
+      "pawsAlphaPx128": 648,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 0
+     },
+     {
+      "frame": 2,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 582,
+      "pawsAlphaPx128": 400,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 97
+     },
+     {
+      "frame": 3,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 548,
+      "pawsAlphaPx128": 421,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 0
+     }
+    ],
+    "pawsFrameMotion": [
+     962,
+     984,
+     696,
+     659
+    ]
+   },
+   "wife": {
+    "shape": [
+     1024,
+     256
+    ],
+    "frames": [
+     {
+      "frame": 0,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 624,
+      "pawsAlphaPx128": 427,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 229
+     },
+     {
+      "frame": 1,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 804,
+      "pawsAlphaPx128": 607,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 415
+     },
+     {
+      "frame": 2,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 682,
+      "pawsAlphaPx128": 475,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 264
+     },
+     {
+      "frame": 3,
+      "rgbMaxDiffVsSit": 0,
+      "alphaSubsetOfSit": true,
+      "pawsAlphaPx": 300,
+      "pawsAlphaPx128": 171,
+      "feetZoneAlphaPx": 0,
+      "feetZoneAlphaPx_v91": 139
+     }
+    ],
+    "pawsFrameMotion": [
+     466,
+     532,
+     462,
+     419
+    ]
+   }
+  },
+  "roomShell": {
+   "size": [
+    1200,
+    800
+   ],
+   "changedVsV91": 4558,
+   "changedOutsideCeoBox": 0,
+   "aiAreaUnchanged": true,
+   "wallBookshelfAreaPx": 120819,
+   "wallRestoredEqualsBase": true,
+   "shelfCornerRepairedPx": 243,
+   "v91WallSpillPx": 2402,
+   "v91WallSpillRestoredPx": 2402,
+   "floorFillInsidePolyPx": 24216,
+   "floorFillMean": [
+    194.0,
+    124.8,
+    40.7
+   ],
+   "untouchedFloorInPolyPx": 10759,
+   "v91OutsideCeoBoxChanged": 0,
+   "toneFillMean": [
+    227.0,
+    144.4,
+    35.5
+   ],
+   "toneCleanFloorMean": [
+    225.1,
+    136.3,
+    29.7
+   ],
+   "toneFillSat": 0.846,
+   "toneCleanFloorSat": 0.874
+  },
+  "actorsPass": true,
+  "pickleNote": "피클 sit_paws.png 는 v9.1 승인본(v6 out_v7) 그대로 — 변경 0 (feetZone 수치는 승인된 긴 팔 마스크를 근사 발영역이 일부 겹쳐 잡은 것)",
+  "roomShellPass": true
+ }
+}
