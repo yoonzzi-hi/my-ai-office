@@ -1,0 +1,386 @@
+{
+ "mode": "live",
+ "url": "https://yoonzzi-hi.github.io/my-ai-office/proto-v91/",
+ "time": "2026-12-21 11:15:27",
+ "shots": [
+  "downloads/v91-proto-2026-12-21/live-01-desktop-full-page.png",
+  "downloads/v91-proto-2026-12-21/live-02-desktop-full-viewport.png",
+  "downloads/v91-proto-2026-12-21/live-03-desktop-pickle-2x.png",
+  "downloads/v91-proto-2026-12-21/live-04-desktop-pickle-3x.png",
+  "downloads/v91-proto-2026-12-21/live-05-desktop-hands-4x.png",
+  "downloads/v91-proto-2026-12-21/live-06-desktop-3x-frame0.png",
+  "downloads/v91-proto-2026-12-21/live-06-desktop-3x-frame1.png",
+  "downloads/v91-proto-2026-12-21/live-06-desktop-3x-frame2.png",
+  "downloads/v91-proto-2026-12-21/live-06-desktop-3x-frame3.png",
+  "downloads/v91-proto-2026-12-21/live-07-desktop-debug-overlay-2x.png",
+  "downloads/v91-proto-2026-12-21/live-08-desktop-standard-set-no-actor-2x.png",
+  "downloads/v91-proto-2026-12-21/live-09-mobile-full-page.png",
+  "downloads/v91-proto-2026-12-21/live-10-mobile-full-viewport.png",
+  "downloads/v91-proto-2026-12-21/live-11-mobile-pickle-2x.png",
+  "downloads/v91-proto-2026-12-21/live-12-mobile-pickle-3x.png",
+  "downloads/v91-proto-2026-12-21/live-13-mobile-hands-4x.png",
+  "downloads/v91-proto-2026-12-21/live-14-mobile-3x-frame0.png",
+  "downloads/v91-proto-2026-12-21/live-14-mobile-3x-frame1.png",
+  "downloads/v91-proto-2026-12-21/live-14-mobile-3x-frame2.png",
+  "downloads/v91-proto-2026-12-21/live-14-mobile-3x-frame3.png",
+  "downloads/v91-proto-2026-12-21/live-15-sheet-desktop-3x-frames.png",
+  "downloads/v91-proto-2026-12-21/live-16-sheet-mobile-3x-frames.png",
+  "downloads/v91-proto-2026-12-21/live-17-room-base-vs-room-shell-ai1-3x.png",
+  "downloads/v91-proto-2026-12-21/live-18-canvas-2400x1600-frame0.png",
+  "downloads/v91-proto-2026-12-21/live-19-canvas-2400x1600-no-actor.png"
+ ],
+ "checks": {
+  "frameDiffOutsideArmsRect": {
+   "1": 0,
+   "2": 0,
+   "3": 0
+  },
+  "frameDiffInsideArmsRect": {
+   "1": 2836,
+   "2": 2701,
+   "3": 2815
+  },
+  "frameChangedPxSampledOutsideDeskTopQuad": 0,
+  "actorBodyPx": 16873,
+  "actorBodyPxBelowSeatContact": 917,
+  "actorBodyPxBelowSeatContactVisible(notCoveredByDeskKbMon)": 0,
+  "actorBodyLowestScreenY": 344.0,
+  "actorBodyScreenBbox": [
+   721.5,
+   259.5,
+   782.0,
+   344.0
+  ],
+  "hands": [
+   {
+    "frame": 0,
+    "L": {
+     "spritePx": [
+      81.5,
+      214.5
+     ],
+     "screen": [
+      733.88,
+      336.15
+     ],
+     "bottomScreenY": 343.37,
+     "insideDeskTopQuad": true,
+     "insideKeyboardRect": true,
+     "dxToKeyboardCenter": -13.12,
+     "dyToKeyboardCenter": 2.65,
+     "nPx": 964
+    },
+    "R": {
+     "spritePx": [
+      147.4,
+      205.9
+     ],
+     "screen": [
+      759.55,
+      332.81
+     ],
+     "bottomScreenY": 343.76,
+     "insideDeskTopQuad": true,
+     "insideKeyboardRect": true,
+     "dxToKeyboardCenter": 12.55,
+     "dyToKeyboardCenter": -0.69,
+     "nPx": 877
+    }
+   },
+   {
+    "frame": 1,
+    "L": {
+     "spritePx": [
+      82.8,
+      206.9
+     ],
+     "screen": [
+      734.38,
+      333.2
+     ],
+     "bottomScreenY": 343.37,
+     "insideDeskTopQuad": true,
+     "insideKeyboardRect": true,
+     "dxToKeyboardCenter": -12.62,
+     "dyToKeyboardCenter": -0.3,
+     "nPx": 977
+    },
+    "R": {
+     "spritePx": [
+      146.0,
+      216.1
+     ],
+     "screen": [
+      759.03,
+      336.79
+     ],
+     "bottomScreenY": 343.76,
+     "insideDeskTopQuad": true,
+     "insideKeyboardRect": true,
+     "dxToKeyboardCenter": 12.03,
+     "dyToKeyboardCenter": 3.29,
+     "nPx": 713
+    }
+   },
+   {
+    "frame": 2,
+    "L": {
+     "spritePx": [
+      81.6,
+      214.2
+     ],
+     "screen": [
+      733.9,
+      336.04
+     ],
+     "bottomScreenY": 343.37,
+     "insideDeskTopQuad": true,
+     "insideKeyboardRect": true,
+     "dxToKeyboardCenter": -13.1,
+     "dyToKeyboardCenter": 2.54,
+     "nPx": 947
+    },
+    "R": {
+     "spritePx": [
+      147.2,
+      206.3
+     ],
+     "screen": [
+      759.48,
+      332.95
+     ],
+     "bottomScreenY": 343.76,
+     "insideDeskTopQuad": true,
+     "insideKeyboardRect": true,
+     "dxToKeyboardCenter": 12.48,
+     "dyToKeyboardCenter": -0.55,
+     "nPx": 854
+    }
+   },
+   {
+    "frame": 3,
+    "L": {
+     "spritePx": [
+      83.5,
+      207.0
+     ],
+     "screen": [
+      734.66,
+      333.22
+     ],
+     "bottomScreenY": 343.37,
+     "insideDeskTopQuad": true,
+     "insideKeyboardRect": true,
+     "dxToKeyboardCenter": -12.34,
+     "dyToKeyboardCenter": -0.28,
+     "nPx": 979
+    },
+    "R": {
+     "spritePx": [
+      146.1,
+      216.5
+     ],
+     "screen": [
+      759.06,
+      336.93
+     ],
+     "bottomScreenY": 343.76,
+     "insideDeskTopQuad": true,
+     "insideKeyboardRect": true,
+     "dxToKeyboardCenter": 12.06,
+     "dyToKeyboardCenter": 3.43,
+     "nPx": 725
+    }
+   }
+  ],
+  "allHandsInsideKeyboardRect": true,
+  "allHandsInsideDeskTopQuad": true,
+  "pawCentroidRangePx": {
+   "L": {
+    "x": 0.78,
+    "y": 2.95
+   },
+   "R": {
+    "x": 0.52,
+    "y": 4.12
+   }
+  },
+  "seatContactInsideChairAlpha": true,
+  "seatContact": [
+   752.0,
+   338.3
+  ],
+  "bodyBottomCenterScreen": [
+   751.5,
+   344.0
+  ],
+  "pawCenterOnKeyboardOpaquePixels": {
+   "0L": true,
+   "0R": true,
+   "1L": true,
+   "1R": true,
+   "2L": true,
+   "2R": true,
+   "3L": true,
+   "3R": true
+  },
+  "roomShell": {
+   "changedPx": 11491,
+   "changedBbox": [
+    677,
+    283,
+    799,
+    394
+   ],
+   "changedOutsideRoiPx": 0
+  },
+  "pawOnKeyboardOverlapPct": {
+   "0L": {
+    "pawPx": 964,
+    "onKeyboardPct": 40.7,
+    "behindMonitorPct": 1.6
+   },
+   "0R": {
+    "pawPx": 877,
+    "onKeyboardPct": 54.3,
+    "behindMonitorPct": 0.0
+   },
+   "1L": {
+    "pawPx": 977,
+    "onKeyboardPct": 52.2,
+    "behindMonitorPct": 16.2
+   },
+   "1R": {
+    "pawPx": 713,
+    "onKeyboardPct": 78.7,
+    "behindMonitorPct": 0.0
+   },
+   "2L": {
+    "pawPx": 947,
+    "onKeyboardPct": 41.7,
+    "behindMonitorPct": 1.5
+   },
+   "2R": {
+    "pawPx": 854,
+    "onKeyboardPct": 55.0,
+    "behindMonitorPct": 0.0
+   },
+   "3L": {
+    "pawPx": 979,
+    "onKeyboardPct": 53.9,
+    "behindMonitorPct": 15.8
+   },
+   "3R": {
+    "pawPx": 725,
+    "onKeyboardPct": 77.7,
+    "behindMonitorPct": 0.0
+   }
+  }
+ },
+ "rects": {
+  "roomShell": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 800
+  },
+  "parts": {
+   "chair-back": {
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6
+   },
+   "chair-seat": {
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6
+   },
+   "desk": {
+    "x": 691.5,
+    "y": 305,
+    "w": 93,
+    "h": 74.1
+   },
+   "keyboard": {
+    "x": 730,
+    "y": 325.7,
+    "w": 34,
+    "h": 18
+   },
+   "monitor": {
+    "x": 703,
+    "y": 300,
+    "w": 31,
+    "h": 32.7
+   }
+  },
+  "actorBody": {
+   "x": 702.08,
+   "y": 252.5,
+   "w": 99.84,
+   "h": 99.84
+  },
+  "actorArms": {
+   "x": 702.08,
+   "y": 252.5,
+   "w": 99.84,
+   "h": 99.84
+  },
+  "mounts": {
+   "seatContact": [
+    752,
+    338.3
+   ],
+   "keyboardMount": [
+    747,
+    333.5
+   ],
+   "leftHandTarget": [
+    733.5,
+    334.1
+   ],
+   "rightHandTarget": [
+    760.3,
+    334.7
+   ],
+   "monitorMount": [
+    718.5,
+    316.4
+   ]
+  },
+  "actor": {
+   "id": "pickle",
+   "displayName": "피클",
+   "scale": 0.39,
+   "anchor": [
+    128,
+    220
+   ],
+   "contact": {
+    "x": 752,
+    "y": 338.3
+   },
+   "body": {
+    "src": "assets/pickle/sit_body.png",
+    "cell": 256,
+    "frames": 1,
+    "note": "허리 위 상체 1프레임 — 하체·발 없음"
+   },
+   "arms": {
+    "src": "assets/pickle/sit_arms.png",
+    "cell": 256,
+    "frames": 4,
+    "fps": 5,
+    "note": "타이핑 4프레임(좌우 앞발 교대) — 책상 상판 폴리곤 안으로 클립해서 desk/keyboard 위에 합성"
+   }
+  }
+ },
+ "logs": {
+  "console": [],
+  "pageerror": [],
+  "requestfailed": [],
+  "http4xx5xx": []
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "mode": "local",
+ "checks": {
+  "frame0": {
+   "changedPx": 16739,
+   "deskFrontIntrusionPx": 0,
+   "deskFrontGreenPx": 0,
+   "forbiddenDiffPx": 0,
+   "topQuadChangedPx": 1241,
+   "intrusionSample": []
+  },
+  "frame1": {
+   "changedPx": 16765,
+   "deskFrontIntrusionPx": 0,
+   "deskFrontGreenPx": 0,
+   "forbiddenDiffPx": 0,
+   "topQuadChangedPx": 1267
+  },
+  "frame2": {
+   "changedPx": 16856,
+   "deskFrontIntrusionPx": 0,
+   "deskFrontGreenPx": 0,
+   "forbiddenDiffPx": 0,
+   "topQuadChangedPx": 1358
+  },
+  "frame3": {
+   "changedPx": 16761,
+   "deskFrontIntrusionPx": 0,
+   "deskFrontGreenPx": 0,
+   "forbiddenDiffPx": 0,
+   "topQuadChangedPx": 1263
+  }
+ },
+ "assetChecks": {
+  "armsPxOutsideTopQuad": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "bodyPxBelowBackEdgePlus0.3px": 91,
+  "drawRect": [
+   708.85,
+   240.56,
+   99.84,
+   99.84
+  ]
+ }
+}

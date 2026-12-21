@@ -1,0 +1,282 @@
+{
+ "mode": "live",
+ "url": "https://yoonzzi-hi.github.io/my-ai-office/proto-v91/",
+ "time": "2026-12-21 13:16:12",
+ "shots": [
+  "downloads/v91-proto-v4-2026-12-21/live-v4-01-desktop-full-page.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-02-desktop-full-viewport.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-03-desktop-pickle-2x.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-04-desktop-pickle-3x.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-05-desktop-hands-4x.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-06-desktop-3x-frame0.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-06-desktop-3x-frame1.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-06-desktop-3x-frame2.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-06-desktop-3x-frame3.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-07-desktop-4x-frame0.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-07-desktop-4x-frame1.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-07-desktop-4x-frame2.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-07-desktop-4x-frame3.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-08-desktop-debug-overlay-2x.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-09-desktop-standard-set-no-actor-2x.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-10-mobile-full-page.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-11-mobile-full-viewport.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-12-mobile-pickle-2x.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-13-mobile-pickle-3x.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-14-mobile-hands-4x.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-15-mobile-3x-frame0.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-15-mobile-3x-frame1.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-15-mobile-3x-frame2.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-15-mobile-3x-frame3.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-16-mobile-4x-frame0.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-16-mobile-4x-frame1.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-16-mobile-4x-frame2.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-16-mobile-4x-frame3.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-sheet-frames-closeup.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-sheet-frames-wide.png",
+  "downloads/v91-proto-v4-2026-12-21/live-v4-sheet-frames-4xbig.png",
+  "downloads/v91-proto-v4-2026-12-21/compare-before-after-v3-to-v4.png",
+  "downloads/v91-proto-v4-2026-12-21/compare-before-after-v2-to-v4.png",
+  "downloads/v91-proto-v4-2026-12-21/compare-before-after-v3-to-v4-wide.png",
+  "downloads/v91-proto-v4-2026-12-21/compare-before-after-v2-to-v4-wide.png"
+ ],
+ "checks": {
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailed": [],
+  "http4xx5xx": []
+ },
+ "rects": {
+  "roomShell": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 800
+  },
+  "parts": {
+   "chair-back": {
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6
+   },
+   "chair-seat": {
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6
+   },
+   "desk": {
+    "x": 691.5,
+    "y": 305,
+    "w": 93,
+    "h": 74.1
+   },
+   "keyboard": {
+    "x": 728,
+    "y": 320,
+    "w": 38,
+    "h": 20
+   },
+   "monitor": {
+    "x": 703,
+    "y": 300,
+    "w": 31,
+    "h": 32.7
+   }
+  },
+  "actorBody": {
+   "x": 702.08,
+   "y": 245.74999999999997,
+   "w": 99.84,
+   "h": 99.84
+  },
+  "actorArms": {
+   "x": 702.08,
+   "y": 245.74999999999997,
+   "w": 99.84,
+   "h": 99.84
+  },
+  "mounts": {
+   "seatContact": [
+    752,
+    337.4
+   ],
+   "keyboardMount": [
+    746.85,
+    329.28
+   ],
+   "leftHandTarget": [
+    731.86,
+    331.02
+   ],
+   "rightHandTarget": [
+    758.77,
+    333
+   ],
+   "monitorMount": [
+    718.5,
+    316.4
+   ]
+  },
+  "actor": {
+   "id": "pickle",
+   "displayName": "피클",
+   "scale": 0.39,
+   "anchor": [
+    128,
+    235
+   ],
+   "contact": {
+    "x": 752,
+    "y": 337.4
+   },
+   "body": {
+    "src": "assets/pickle/sit_body.png",
+    "cell": 256,
+    "frames": 1,
+    "note": "원본 F1(2172x724 시트, 양 앞발 모두 낮은 프레임) 그대로 1프레임. 책상 실루엣(desk 스프라이트 알파) 아래를 제거해 desk 뒤 레이어로 그림 — 머리·몸통·사원증·어깨·짧은 상완이 모두 책상 뒤에 들어가고 책상이 배·옆면·하체를 가린다. F1을 쓰는 이유: 몸통 레이어에 정지된 앞발이 남지 않음."
+   },
+   "arms": {
+    "src": "assets/pickle/sit_arms.png",
+    "cell": 256,
+    "frames": 4,
+    "fps": 8,
+    "clipToDeskTop": false,
+    "motionBaked": true,
+    "pressScaleY": 0.96,
+    "note": "원본 2172x724 시트 4프레임에서 동글동글한 앞발(손) 두 개만 타원 실루엣(측정 피팅)으로 분리, 8fps(125ms) motion baked. 소매·몸통 옆면·사원증 픽셀 0. 원본 4프레임의 실제 좌우 교대 이동 그대로: F0/F2 = 왼발 아래·오른발 위, F1/F3 = 왼발 위·오른발 아래. 키보드 위 레이어."
+   }
+  }
+ },
+ "handinfo": [
+  {
+   "f": 0,
+   "mid": 113.5,
+   "hands": [
+    {
+     "side": "L",
+     "cx": 75.8906439854192,
+     "cy": 218.1397326852977,
+     "n": 823,
+     "bbox": [
+      59,
+      203,
+      93,
+      233
+     ],
+     "bottom": 233
+    },
+    {
+     "side": "R",
+     "cx": 149.08047493403694,
+     "cy": 209.3377308707124,
+     "n": 758,
+     "bbox": [
+      134,
+      195,
+      165,
+      224
+     ],
+     "bottom": 224
+    }
+   ]
+  },
+  {
+   "f": 1,
+   "mid": 111,
+   "hands": [
+    {
+     "side": "L",
+     "cx": 77.56082725060827,
+     "cy": 207.92092457420924,
+     "n": 822,
+     "bbox": [
+      61,
+      193,
+      94,
+      223
+     ],
+     "bottom": 223
+    },
+    {
+     "side": "R",
+     "cx": 144.83985765124555,
+     "cy": 223.18505338078293,
+     "n": 843,
+     "bbox": [
+      128,
+      208,
+      162,
+      238
+     ],
+     "bottom": 238
+    }
+   ]
+  },
+  {
+   "f": 2,
+   "mid": 113,
+   "hands": [
+    {
+     "side": "L",
+     "cx": 75.67356881851401,
+     "cy": 218.0937880633374,
+     "n": 821,
+     "bbox": [
+      59,
+      203,
+      92,
+      233
+     ],
+     "bottom": 233
+    },
+    {
+     "side": "R",
+     "cx": 148.94940079893476,
+     "cy": 209.3209054593875,
+     "n": 751,
+     "bbox": [
+      134,
+      195,
+      164,
+      224
+     ],
+     "bottom": 224
+    }
+   ]
+  },
+  {
+   "f": 3,
+   "mid": 111,
+   "hands": [
+    {
+     "side": "L",
+     "cx": 77.44717444717445,
+     "cy": 207.9041769041769,
+     "n": 814,
+     "bbox": [
+      61,
+      193,
+      94,
+      223
+     ],
+     "bottom": 223
+    },
+    {
+     "side": "R",
+     "cx": 145.02048192771085,
+     "cy": 223.24096385542168,
+     "n": 830,
+     "bbox": [
+      128,
+      208,
+      162,
+      238
+     ],
+     "bottom": 238
+    }
+   ]
+  }
+ ],
+ "layoutVersion": "v9.1-proto-p1-fix4 (2026-12-21)"
+}

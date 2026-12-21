@@ -1,0 +1,324 @@
+{
+ "mode": "local",
+ "time": "2026-12-21 13:25:55",
+ "sw": {
+  "newBuild": "579db8c266",
+  "oldBuild": "ecf97bc899",
+  "files": 135,
+  "checks": {
+   "build579": true,
+   "protoBypass": true,
+   "manifestBuildMatch": true,
+   "manifestFiles": 135
+  },
+  "cacheAfterMain": {
+   "names": [
+    "my-ai-office-pwa-v9-579db8c266"
+   ],
+   "caches": {
+    "my-ai-office-pwa-v9-579db8c266": {
+     "count": 135,
+     "protoUrls": []
+    }
+   }
+  }
+ },
+ "freshNewSw": {
+  "proto-v91-v4": {
+   "url": null,
+   "label": "http://127.0.0.1:8259/proto-v91-v4/?ts=1797827159",
+   "pill": "proto-v91 · v9.1-proto-p1-fix4 (2026-12-21)",
+   "roFrame": "F3 / 4 · playing 8fps",
+   "roKb": "center (746.85, 329.28)",
+   "roSeat": "(752, 337.4)",
+   "footerVersion": "v9.1-proto-p1-fix4 (2026-12-21)",
+   "fps": 8,
+   "frames": 4,
+   "keyboard": {
+    "src": "assets/desk-std-ai/keyboard-std.png",
+    "x": 728,
+    "y": 320,
+    "w": 38,
+    "h": 20,
+    "role": "keyboard",
+    "topQuad": [
+     [
+      735.3,
+      320
+     ],
+     [
+      765.4,
+      329.4
+     ],
+     [
+      758.7,
+      339.4
+     ],
+     [
+      728,
+      328.3
+     ]
+    ]
+   },
+   "keyboardMount": [
+    746.85,
+    329.28
+   ],
+   "httpStatus": 200,
+   "documentFromServiceWorker": false,
+   "controller": "http://127.0.0.1:8259/sw.js",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "requestFailed": [],
+   "http4xx5xx": [],
+   "ok": true,
+   "screenshot": "downloads/v91-sw-cache-fix-2026-12-21/local-v4mirror.png",
+   "cacheAtLoad": [
+    "my-ai-office-pwa-v9-579db8c266"
+   ],
+   "cacheAfter": [
+    "my-ai-office-pwa-v9-579db8c266"
+   ],
+   "protoUrlsInCaches": {
+    "my-ai-office-pwa-v9-579db8c266": []
+   },
+   "responsesFromServiceWorker": [
+    false
+   ]
+  },
+  "proto-v91": {
+   "url": null,
+   "label": "http://127.0.0.1:8259/proto-v91/?ts=1797827159",
+   "pill": "proto-v91 · v9.1-proto-p1-fix4 (2026-12-21)",
+   "roFrame": "F3 / 4 · playing 8fps",
+   "roKb": "center (746.85, 329.28)",
+   "roSeat": "(752, 337.4)",
+   "footerVersion": "v9.1-proto-p1-fix4 (2026-12-21)",
+   "fps": 8,
+   "frames": 4,
+   "keyboard": {
+    "src": "assets/desk-std-ai/keyboard-std.png",
+    "x": 728,
+    "y": 320,
+    "w": 38,
+    "h": 20,
+    "role": "keyboard",
+    "topQuad": [
+     [
+      735.3,
+      320
+     ],
+     [
+      765.4,
+      329.4
+     ],
+     [
+      758.7,
+      339.4
+     ],
+     [
+      728,
+      328.3
+     ]
+    ]
+   },
+   "keyboardMount": [
+    746.85,
+    329.28
+   ],
+   "httpStatus": 200,
+   "documentFromServiceWorker": false,
+   "controller": "http://127.0.0.1:8259/sw.js",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "requestFailed": [],
+   "http4xx5xx": [],
+   "ok": true,
+   "screenshot": "downloads/v91-sw-cache-fix-2026-12-21/local-canonical.png",
+   "cacheAtLoad": [
+    "my-ai-office-pwa-v9-579db8c266"
+   ],
+   "cacheAfter": [
+    "my-ai-office-pwa-v9-579db8c266"
+   ],
+   "protoUrlsInCaches": {
+    "my-ai-office-pwa-v9-579db8c266": []
+   },
+   "responsesFromServiceWorker": [
+    false
+   ]
+  }
+ },
+ "staleOldSwSimulation": {
+  "oldSwBeforeDeploy": {
+   "url": null,
+   "label": null,
+   "pill": "proto-v91 · v9.1-proto-p1 (2026-12-21)",
+   "roFrame": "F2 / 4 · playing 5fps",
+   "roKb": "center (747, 333.5)",
+   "roSeat": "(752, 338.3)",
+   "footerVersion": "v9.1-proto-p1 (2026-12-21)",
+   "fps": 5,
+   "frames": 4,
+   "keyboard": {
+    "src": "assets/desk-std-ai/keyboard-std.png",
+    "x": 730,
+    "y": 325.7,
+    "w": 34,
+    "h": 18,
+    "role": "keyboard"
+   },
+   "keyboardMount": [
+    747,
+    333.5
+   ],
+   "httpStatus": null,
+   "documentFromServiceWorker": null,
+   "controller": "http://127.0.0.1:8259/sw.js",
+   "consoleErrors": [],
+   "pageErrors": null,
+   "requestFailed": null,
+   "http4xx5xx": null,
+   "ok": null,
+   "screenshot": null,
+   "cacheAtLoad": [
+    "my-ai-office-pwa-v9-ecf97bc899"
+   ],
+   "protoUrlsInCaches": {
+    "my-ai-office-pwa-v9-ecf97bc899": [
+     "http://127.0.0.1:8259/proto-v91/?ts=1797827163",
+     "http://127.0.0.1:8259/proto-v91/layout.json?ts=1797827163703",
+     "http://127.0.0.1:8259/proto-v91/assets/room-shell.png",
+     "http://127.0.0.1:8259/proto-v91/assets/desk-std-ai/chair-back.png",
+     "http://127.0.0.1:8259/proto-v91/assets/desk-std-ai/chair-seat.png",
+     "http://127.0.0.1:8259/proto-v91/assets/desk-std-ai/desk-std-ai.png",
+     "http://127.0.0.1:8259/proto-v91/assets/desk-std-ai/keyboard-std.png",
+     "http://127.0.0.1:8259/proto-v91/assets/desk-std-ai/monitor-std.png",
+     "http://127.0.0.1:8259/proto-v91/assets/pickle/sit_body.png",
+     "http://127.0.0.1:8259/proto-v91/assets/pickle/sit_arms.png"
+    ]
+   }
+  },
+  "firstVisitMirrorWhileOldSw": {
+   "url": null,
+   "label": null,
+   "pill": "proto-v91 · v9.1-proto-p1-fix4 (2026-12-21)",
+   "roFrame": "F3 / 4 · playing 8fps",
+   "roKb": "center (746.85, 329.28)",
+   "roSeat": "(752, 337.4)",
+   "footerVersion": "v9.1-proto-p1-fix4 (2026-12-21)",
+   "fps": 8,
+   "frames": 4,
+   "keyboard": {
+    "src": "assets/desk-std-ai/keyboard-std.png",
+    "x": 728,
+    "y": 320,
+    "w": 38,
+    "h": 20,
+    "role": "keyboard",
+    "topQuad": [
+     [
+      735.3,
+      320
+     ],
+     [
+      765.4,
+      329.4
+     ],
+     [
+      758.7,
+      339.4
+     ],
+     [
+      728,
+      328.3
+     ]
+    ]
+   },
+   "keyboardMount": [
+    746.85,
+    329.28
+   ],
+   "httpStatus": null,
+   "documentFromServiceWorker": null,
+   "controller": "http://127.0.0.1:8259/sw.js",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "requestFailed": null,
+   "http4xx5xx": null,
+   "ok": true,
+   "screenshot": "downloads/v91-sw-cache-fix-2026-12-21/local-oldsw-first-mirror.png",
+   "cacheAtLoad": null,
+   "protoUrlsInCaches": {}
+  },
+  "newSwAfterUpdate": {
+   "controller": "http://127.0.0.1:8259/sw.js",
+   "active": "http://127.0.0.1:8259/sw.js",
+   "installing": false,
+   "waiting": false,
+   "cacheNames": [
+    "my-ai-office-pwa-v9-579db8c266"
+   ]
+  },
+  "canonicalAfterUpdate": {
+   "url": null,
+   "label": null,
+   "pill": "proto-v91 · v9.1-proto-p1-fix4 (2026-12-21)",
+   "roFrame": "F2 / 4 · playing 8fps",
+   "roKb": "center (746.85, 329.28)",
+   "roSeat": "(752, 337.4)",
+   "footerVersion": "v9.1-proto-p1-fix4 (2026-12-21)",
+   "fps": 8,
+   "frames": 4,
+   "keyboard": {
+    "src": "assets/desk-std-ai/keyboard-std.png",
+    "x": 728,
+    "y": 320,
+    "w": 38,
+    "h": 20,
+    "role": "keyboard",
+    "topQuad": [
+     [
+      735.3,
+      320
+     ],
+     [
+      765.4,
+      329.4
+     ],
+     [
+      758.7,
+      339.4
+     ],
+     [
+      728,
+      328.3
+     ]
+    ]
+   },
+   "keyboardMount": [
+    746.85,
+    329.28
+   ],
+   "httpStatus": null,
+   "documentFromServiceWorker": false,
+   "controller": "http://127.0.0.1:8259/sw.js",
+   "consoleErrors": [],
+   "pageErrors": [],
+   "requestFailed": [],
+   "http4xx5xx": [],
+   "ok": true,
+   "screenshot": "downloads/v91-sw-cache-fix-2026-12-21/local-aftersw-canonical.png",
+   "cacheAtLoad": null,
+   "cacheAfter": [
+    "my-ai-office-pwa-v9-579db8c266"
+   ],
+   "protoUrlsInCaches": {
+    "my-ai-office-pwa-v9-579db8c266": []
+   },
+   "responsesFromServiceWorker": [
+    false
+   ]
+  }
+ }
+}

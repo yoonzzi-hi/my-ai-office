@@ -1,0 +1,208 @@
+{
+ "version": "v9.1-proto-p1-v5 (2026-12-21)",
+ "note": "제3안 표준 규격 하이브리드 Phase 1 시제품 — 2026-12-21 v5: v8.4 느낌의 살아 있는 착석 모션(4프레임 전체 몸통 시트). 기존 v9.3 치이카와풍 피클 2172x724 4프레임 원화를 연속 변형장으로 합성해 머리·몸통·새싹·표정(눈/입/눈썹)·어깨·앞발이 한 시트 안에서 함께 살짝 움직인다(고개 갸웃 ±2.4° · 위아래 끄덕임 ±1.6px · 스쿼시 ±1.1% · 새싹 ±1.8° · 입 벌림 ±7.5% · 눈 ±6.5% · 눈썹 ±2.6px). v4 의 sit_body(1프레임 고정)+sit_arms(앞발만) 분리 레이어는 폐기. 단일 레이어 actor(sit.png 4프레임)를 desk 뒤에 두어 책상이 배/하체를 가리고, 키보드·모니터는 표준 세트 위치 그대로 책상 위에 놓는다(손을 공중에 띄우지 않음). 운영 v9.0 앱/에셋은 변경하지 않음.",
+ "camera": {
+  "type": "orthographic-2to1-dimetric",
+  "tile": [
+   64,
+   32
+  ],
+  "slope": 0.5,
+  "facing": "SW",
+  "canvas": [
+   1200,
+   800
+  ],
+  "spriteScale": 2
+ },
+ "roomShell": "assets/room-shell.png",
+ "roomShellMeta": {
+  "source": "assets/v9/room-base.png",
+  "editedRegion": "ai_desk_1 (desk-ai-1) only",
+  "removedPartUnionBbox": [
+   693,
+   297,
+   782,
+   379
+  ],
+  "changedPx": 11491,
+  "changedOutsideRoiPx": 0
+ },
+ "desk": {
+  "id": "desk-std-ai",
+  "name": "표준 AI 책상 1세트",
+  "seatId": "ai_desk_1:seat_1",
+  "originGrid": [
+   7.63,
+   2.64
+  ],
+  "footprintTiles": [
+   2.0,
+   0.9
+  ],
+  "specs": {
+   "deskSurfaceHeightPx": 36,
+   "seatHeightPx": 21,
+   "sourceMasterPx": 1254,
+   "normalizedLogicalWidth": 93
+  },
+  "parts": {
+   "chair-back": {
+    "src": "assets/desk-std-ai/chair-back.png",
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6,
+    "role": "chair"
+   },
+   "chair-seat": {
+    "src": "assets/desk-std-ai/chair-seat.png",
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6,
+    "role": "chair"
+   },
+   "desk": {
+    "src": "assets/desk-std-ai/desk-std-ai.png",
+    "x": 691.5,
+    "y": 305,
+    "w": 93,
+    "h": 74.1,
+    "role": "desk"
+   },
+   "keyboard": {
+    "src": "assets/desk-std-ai/keyboard-std.png",
+    "x": 726.0,
+    "y": 321.0,
+    "w": 38.0,
+    "h": 20.0,
+    "role": "keyboard",
+    "topQuad": [
+     [
+      733.3,
+      321.0
+     ],
+     [
+      763.4,
+      330.4
+     ],
+     [
+      756.7,
+      340.4
+     ],
+     [
+      726.0,
+      329.3
+     ]
+    ]
+   },
+   "monitor": {
+    "src": "assets/desk-std-ai/monitor-std.png",
+    "x": 703,
+    "y": 300,
+    "w": 31,
+    "h": 32.7,
+    "role": "monitor"
+   }
+  },
+  "order": [
+   "chair-back",
+   "chair-seat",
+   "actor",
+   "desk",
+   "desk-contact-ao",
+   "keyboard",
+   "monitor"
+  ],
+  "topSurfaceQuad": [
+   [
+    693,
+    319
+   ],
+   [
+    718,
+    304
+   ],
+   [
+    784,
+    337
+   ],
+   [
+    759,
+    352
+   ]
+  ],
+  "mounts": {
+   "seatContact": [
+    752.0,
+    328.4
+   ],
+   "keyboardMount": [
+    744.85,
+    330.28
+   ],
+   "monitorMount": [
+    718.5,
+    316.4
+   ]
+  },
+  "propSlots": []
+ },
+ "actor": {
+  "id": "pickle",
+  "displayName": "피클",
+  "scale": 0.39,
+  "anchor": [
+   128,
+   235
+  ],
+  "contact": {
+   "x": 752.0,
+   "y": 328.4
+  },
+  "sit": {
+   "src": "assets/pickle/sit.png",
+   "cell": 256,
+   "frames": 4,
+   "fps": 5.0,
+   "note": "v9.3 치이카와풍 피클 4프레임 전체 몸통 시트(1024x256). 원본 2172x724 시트의 F0/F1 을 베이스로 프레임별 위상 0/90/180/270° 변형장(고개 갸웃·끄덕임·스쿼시·새싹 흔들림·표정) 합성. 프레임별 앞발 교대(좌/우)도 원본 그대로 포함. desk 뒤 단일 레이어."
+  }
+ },
+ "effects": {
+  "deskContactAO": {
+   "enabled": true,
+   "color": [
+    89,
+    67,
+    33
+   ],
+   "widthPx": 1.5,
+   "alpha": 0.12,
+   "blurPx": 0.8,
+   "xSpan": [
+    726,
+    784
+   ]
+  },
+  "handContactShadow": {
+   "enabled": false
+  },
+  "keyboardHighlight": false,
+  "deskEdgeHighlight": false
+ },
+ "views": {
+  "2x": {
+   "cx": 748,
+   "cy": 316
+  },
+  "3x": {
+   "cx": 748,
+   "cy": 314
+  },
+  "4x": {
+   "cx": 750,
+   "cy": 308
+  }
+ }
+}

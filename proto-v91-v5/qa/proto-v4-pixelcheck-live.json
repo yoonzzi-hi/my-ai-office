@@ -1,0 +1,119 @@
+{
+ "mode": "live",
+ "checks": {
+  "frame0": {
+   "changedPx": 15144,
+   "diffOnDeskFrontPx": 0,
+   "deskFrontGreenPx": 0,
+   "forbiddenDiffPx": 0,
+   "topQuadChangedPx": 932,
+   "aboveBackEdgeChangedPx": 14212
+  },
+  "frame1": {
+   "changedPx": 15399,
+   "diffOnDeskFrontPx": 0,
+   "deskFrontGreenPx": 0,
+   "forbiddenDiffPx": 0,
+   "topQuadChangedPx": 1187,
+   "aboveBackEdgeChangedPx": 14212
+  },
+  "frame2": {
+   "changedPx": 15140,
+   "diffOnDeskFrontPx": 0,
+   "deskFrontGreenPx": 0,
+   "forbiddenDiffPx": 0,
+   "topQuadChangedPx": 928,
+   "aboveBackEdgeChangedPx": 14212
+  },
+  "frame3": {
+   "changedPx": 15394,
+   "diffOnDeskFrontPx": 0,
+   "deskFrontGreenPx": 0,
+   "forbiddenDiffPx": 0,
+   "topQuadChangedPx": 1182,
+   "aboveBackEdgeChangedPx": 14212
+  }
+ },
+ "assetChecks": {
+  "armsPxOutsideTopQuad": [
+   220,
+   0,
+   216,
+   0
+  ],
+  "armsPxOnDeskFront": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "armsPxPeekAboveBackEdge": [
+   220,
+   0,
+   216,
+   0
+  ],
+  "armsPeekMaxLogicalPx": [
+   4.37,
+   0.0,
+   4.17,
+   0.0
+  ],
+  "armsOnKeyboardTopPct": [
+   38.6,
+   67.1,
+   38.5,
+   67.0
+  ],
+  "bodyPxBelowBackEdgeVisible": 111,
+  "bodyPxOnDeskFrontVisible": 0,
+  "drawRect": [
+   702.08,
+   245.75,
+   99.84,
+   99.84
+  ],
+  "keyboard": {
+   "x": 728.0,
+   "y": 320.0,
+   "w": 38.0,
+   "h": 20.0,
+   "topQuad": [
+    [
+     735.3,
+     320.0
+    ],
+    [
+     765.4,
+     329.4
+    ],
+    [
+     758.7,
+     339.4
+    ],
+    [
+     728.0,
+     328.3
+    ]
+   ]
+  },
+  "typingLiftLogicalPx": [
+   [
+    0.0,
+    5.42
+   ],
+   [
+    4.0,
+    0.0
+   ],
+   [
+    0.0,
+    5.42
+   ],
+   [
+    3.99,
+    0.0
+   ]
+  ]
+ }
+}

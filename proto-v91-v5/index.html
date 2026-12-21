@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MY AI OFFICE v9.1 시제품 · 표준 AI 책상 + 피클 (Phase 1 · v5)</title>
+<style>
+  :root{
+    --bg:#10141a; --panel:#1a2029; --panel2:#222a35; --line:#2f3a48; --text:#e9eef6; --muted:#93a1b5;
+    --accent:#7fb2ff; --ok:#5ad08f; --warn:#f2b35f; --bad:#ef6f6f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:"Pretendard",system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;}
+  header{padding:10px 14px 8px;border-bottom:1px solid var(--line);background:#141920;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+  header h1{margin:0;font-size:15px;letter-spacing:.2px}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;border:1px solid #3b4a5d;color:#b9c8dd;background:#1b2431}
+  .pill.ok{color:#8df0b7;border-color:#2e7d55;background:#173224}
+  .pill.warn{color:#ffd08f;border-color:#7d5a2a;background:#31261a}
+  main{display:flex;gap:12px;padding:12px;align-items:flex-start;max-width:1500px;margin:0 auto}
+  #stageWrap{flex:1 1 auto;min-width:0}
+  #viewport{position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;background:#0c0f14;border:1px solid var(--line);border-radius:12px;touch-action:none}
+  #scene{position:absolute;left:0;top:0;width:2400px;height:1600px;transform-origin:0 0;will-change:transform;display:block}
+  .viewrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  #panel{flex:0 0 320px;width:320px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px}
+  .group{margin-bottom:12px}
+  .group h2{margin:0 0 6px;font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+  .row{display:flex;flex-wrap:wrap;gap:6px}
+  button{background:var(--panel2);color:var(--text);border:1px solid #3a4657;border-radius:8px;padding:7px 10px;font-size:12px;cursor:pointer}
+  button:hover{background:#2b3543}
+  button.active{background:#23406b;border-color:var(--accent);color:#fff}
+  button.primary{background:#1f4b86;border-color:#3b74c9}
+  label.chk{display:flex;align-items:center;gap:5px;padding:4px 7px;border:1px solid #3a4657;border-radius:7px;cursor:pointer;user-select:none}
+  table.ro{width:100%;border-collapse:collapse;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px}
+  table.ro td{padding:3px 2px;border-bottom:1px solid #27303d;vertical-align:top}
+  table.ro td:first-child{color:var(--muted);width:86px;white-space:nowrap}
+  .order{font-family:ui-monospace,monospace;font-size:10.5px;line-height:1.55;color:#cfdcf0}
+  .small{color:var(--muted);font-size:11px;line-height:1.5}
+  .legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .lg{font-size:10px;padding:2px 6px;border-radius:5px;border:1px solid #3a4657;color:#c6d4e8}
+  @media (max-width:900px){
+    main{flex-direction:column;padding:8px;gap:8px}
+    #panel{width:100%;flex:1 1 auto}
+    header h1{font-size:13.5px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>MY AI OFFICE v9.1 시제품 — 표준 AI 책상 1세트 + 피클 착석 (Phase 1 · v5)</h1>
+  <span class="pill warn">미리보기 전용 · 운영 v9.0 앱 무변경</span>
+  <span class="pill" id="buildPill">proto-v91</span>
+</header>
+<main>
+  <section id="stageWrap">
+    <div id="viewport"><canvas id="scene" width="2400" height="1600"></canvas></div>
+    <div class="viewrow" id="viewRow">
+      <button data-view="full" class="active">전체 화면</button>
+      <button data-view="2x">피클 책상 2×</button>
+      <button data-view="3x">피클 책상 3×</button>
+      <button data-view="4x">피클·책상 4×</button>
+    </div>
+  </section>
+  <aside id="panel">
+    <div class="group">
+      <h2>착석 모션 프레임 (5fps · 4프레임 전체)</h2>
+      <div class="row" id="frameRow">
+        <button id="btnPlay" class="primary">▶ 재생</button>
+        <button data-frame="0">F0</button>
+        <button data-frame="1">F1</button>
+        <button data-frame="2">F2</button>
+        <button data-frame="3">F3</button>
+      </div>
+      <div class="small" style="margin-top:6px">프레임마다 <b>피클 전체(머리·몸통·새싹·표정·어깨·앞발)</b>가 한 장의 시트 <code>sit.png</code> 안에서 함께 살짝 움직입니다. 책상·의자·키보드·모니터·배경 픽셀은 고정.</div>
+    </div>
+    <div class="group">
+      <h2>레이어 순서 (뒤 → 앞)</h2>
+      <div class="order" id="orderList">room-shell → chair-back → chair-seat → actor(피클 4프레임 전체) → desk → desk-contact-AO → keyboard → monitor</div>
+      <div class="row" style="margin-top:7px">
+        <label class="chk"><input type="checkbox" id="chkDebug"> 접촉점·바운드 표시</label>
+        <label class="chk"><input type="checkbox" id="chkLayers" checked> 레이어 표시</label>
+        <label class="chk"><input type="checkbox" id="chkActor" checked> 피클 표시</label>
+      </div>
+    </div>
+    <div class="group">
+      <h2>실시간 상태</h2>
+      <table class="ro">
+        <tr><td>frame</td><td id="roFrame">-</td></tr>
+        <tr><td>view</td><td id="roView">full</td></tr>
+        <tr><td>seatContact</td><td id="roSeat">-</td></tr>
+        <tr><td>keyboard</td><td id="roKb">-</td></tr>
+        <tr><td>actor bbox</td><td id="roBbox">-</td></tr>
+        <tr><td>layer px</td><td id="roLayers">-</td></tr>
+      </table>
+    </div>
+    <div class="group">
+      <h2>시제품 메모</h2>
+      <div class="small">
+        이 페이지는 <b>v9.1 표준 규격 하이브리드(제3안) Phase 1 시제품</b>입니다.
+        2026-12-21 <b>v5</b>: 사용자가 고른 <b>“v8.4 느낌처럼 — 몸·표정·고개도 같이 살짝 움직이면서 책상 뒤에 자연스럽게 앉기”</b> 안을 반영했습니다.
+        기존 v9.3 치이카와풍 피클 원화(2172×724)를 그대로 유지한 채 <b>4프레임 전체 몸통 시트</b>(<code>sit.png</code>, 5fps)로 합성해
+        고개 갸웃(±2.4°)·위아래 끄덕임·몸통 스쿼시·새싹 흔들림·표정(눈/입/눈썹)·어깨·앞발 교대가 함께 살아 움직입니다.
+        v4의 <code>sit_body</code>(1프레임 고정) + <code>sit_arms</code>(앞발만) 분리 레이어는 폐기했습니다.
+        피클은 <b>desk 뒤 단일 레이어</b>로 들어가 책상이 배·하체를 가리고, 키보드·모니터는 표준 세트 위치 그대로 책상 위에 놓입니다(손을 공중에 띄워 깜박이지 않음).
+        배경은 <code>room-base.png</code>에서 <b>피클 자리(ai_desk_1)만</b> 마스크로 걷어내고 카펫을 복원한 <code>room-shell.png</code>이며, 나머지 픽셀은 원본 그대로입니다.
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const canvas = $('scene');
+const ctx = canvas.getContext('2d', { willReadFrequently: true });
+const viewport = $('viewport');
+const LOG = { w: 1200, h: 800, k: 2 };
+const ASSET_VER = 'v5'; // 에셋 캐시 무효화용 쿼리(?v=) — v5 수정 세트 표식
+
+const state = { frame: 0, playing: true, view: 'full', debug: false, layers: true, actorVisible: true, lastT: 0 };
+let L = null, imgs = {}, actorInfo = null;
+
+async function loadImage(src) {
+  return new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = () => rej(new Error('image load failed: ' + src));
+    im.src = src + (src.indexOf('?') === -1 ? '?' : '&') + 'v=' + ASSET_VER;
+  });
+}
+
+async function boot() {
+  const res = await fetch('layout.json?ts=' + Date.now() + '&v=' + ASSET_VER, { cache: 'no-store' });
+  L = await res.json();
+  $('buildPill').textContent = 'proto-v91 · ' + (L.version || '');
+  const srcs = new Set([L.roomShell]);
+  for (const p of Object.values(L.desk.parts)) srcs.add(p.src);
+  srcs.add(L.actor.sit.src);
+  for (const s of srcs) imgs[s] = await loadImage(s);
+  actorInfo = measureActor();
+  window.__PROTO__.ready = true;
+  window.__PROTO__.layout = L;
+  applyView();
+  draw();
+  requestAnimationFrame(tick);
+}
+
+/* ---------- layout helpers ---------- */
+function partRect(p) { return { x: p.x, y: p.y, w: p.w, h: p.h }; }
+
+function actorDrawRect() {
+  const a = L.actor, sp = a.sit;
+  const sc = sp.scale ?? a.scale;
+  const an = sp.anchor ?? a.anchor;
+  const cx = sp.contactX ?? a.contact.x;
+  const cy = sp.contactY ?? a.contact.y;
+  return { x: cx - an[0] * sc, y: cy - an[1] * sc, w: sp.cell * sc, h: sp.cell * sc };
+}
+
+/* per-frame alpha bounds + centroid from sit.png (for readout / QA) */
+function measureActor() {
+  const a = L.actor, sp = a.sit, cell = sp.cell;
+  const im = imgs[sp.src];
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(im, 0, 0);
+  const frames = [];
+  for (let f = 0; f < sp.frames; f++) {
+    const d = g.getImageData(f * cell, 0, cell, cell).data;
+    let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1, sx = 0, sy = 0, sw = 0;
+    for (let y = 0; y < cell; y++) for (let x = 0; x < cell; x++) {
+      const al = d[(y * cell + x) * 4 + 3];
+      if (al <= 20) continue;
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      const w = al / 255; sx += (x + 0.5) * w; sy += (y + 0.5) * w; sw += w;
+    }
+    frames.push({ f, bbox: sw ? [x0, y0, x1, y1] : null, com: sw ? [sx / sw, sy / sw] : null });
+  }
+  return frames;
+}
+
+/* ---------- drawing ---------- */
+/* 책상 상판 뒤 모서리(T→R: y=304+0.5(x-718))와 몸통이 겹치는 구간에만 미세 AO (상판 내부로 클립) */
+function hexToRgba(hex, a) {
+  const h = hex.replace('#', '');
+  const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+  return `rgba(${r},${g},${b},${a})`;
+}
+function quadClip(g, quad) {
+  g.beginPath();
+  g.moveTo(quad[0][0] * LOG.k, quad[0][1] * LOG.k);
+  for (let i = 1; i < quad.length; i++) g.lineTo(quad[i][0] * LOG.k, quad[i][1] * LOG.k);
+  g.closePath();
+  g.clip();
+}
+function drawDeskContactAO(g) {
+  const e = L.effects && L.effects.deskContactAO;
+  if (!e || !e.enabled) return;
+  const q = L.desk.topSurfaceQuad;
+  const xs = e.xSpan || [q[0][0], q[2][0]];
+  const line = (x) => 304 + 0.5 * (x - 718);
+  g.save();
+  quadClip(g, q);
+  g.filter = `blur(${(e.blurPx || 0.8) * LOG.k}px)`;
+  g.strokeStyle = `rgba(${e.color[0]},${e.color[1]},${e.color[2]},${e.alpha})`;
+  g.lineWidth = (e.widthPx || 1.5) * LOG.k;
+  g.lineCap = 'round';
+  const yoff = (e.widthPx || 1.5) * 0.5;
+  g.beginPath();
+  g.moveTo(xs[0] * LOG.k, (line(xs[0]) + yoff) * LOG.k);
+  g.lineTo(xs[1] * LOG.k, (line(xs[1]) + yoff) * LOG.k);
+  g.stroke();
+  g.restore();
+  g.filter = 'none';
+}
+
+function drawSceneTo(g, frame, opts = {}) {
+  const k = LOG.k;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, canvas.width, canvas.height);
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  g.filter = 'none';
+  g.globalCompositeOperation = 'source-over';
+  // 01 room-shell (1200x800 -> 2400x1600)
+  g.drawImage(imgs[L.roomShell], 0, 0, canvas.width, canvas.height);
+
+  const layers = opts.layers !== false;
+  if (!layers) return;
+
+  const parts = L.desk.parts;
+  const drawPart = (id) => {
+    const p = parts[id]; if (!p) return;
+    const im = imgs[p.src];
+    g.drawImage(im, 0, 0, im.width, im.height, Math.round(p.x * k), Math.round(p.y * k), Math.round(p.w * k), Math.round(p.h * k));
+  };
+  // 02 chair-back, chair-seat
+  drawPart('chair-back');
+  drawPart('chair-seat');
+  // 03 actor — whole 4-frame sit sheet (behind desk: desk hides belly/lower body)
+  if (opts.actorVisible !== false) {
+    const as = L.actor.sit, aimg = imgs[as.src];
+    const r = actorDrawRect();
+    const af = ((frame % as.frames) + as.frames) % as.frames;
+    g.drawImage(aimg, af * as.cell, 0, as.cell, as.cell, Math.round(r.x * k), Math.round(r.y * k), Math.round(r.w * k), Math.round(r.h * k));
+  }
+  // 04 desk
+  drawPart('desk');
+  // 05 desk-contact AO (상판 내부)
+  drawDeskContactAO(g);
+  // 06 keyboard
+  drawPart('keyboard');
+  // 07 monitor
+  drawPart('monitor');
+}
+
+function drawDebug() {
+  ctx.save();
+  ctx.scale(LOG.k, LOG.k);
+  ctx.lineWidth = 0.6;
+  ctx.font = '7px ui-monospace, monospace';
+  const parts = L.desk.parts;
+  const colors = { 'chair-back': '#ffd166', 'chair-seat': '#f4a261', 'desk': '#e76f51', 'keyboard': '#a8dadc', 'monitor': '#b388ff' };
+  for (const [id, p] of Object.entries(parts)) {
+    ctx.strokeStyle = colors[id] || '#fff';
+    ctx.setLineDash([3, 2]);
+    ctx.strokeRect(p.x + 0.3, p.y + 0.3, p.w - 0.6, p.h - 0.6);
+    ctx.fillStyle = colors[id] || '#fff';
+    ctx.fillText(id, p.x + 1.5, p.y + 7);
+  }
+  const ra = actorDrawRect();
+  ctx.strokeStyle = '#7dff9b'; ctx.setLineDash([4, 2]); ctx.strokeRect(ra.x, ra.y, ra.w, ra.h); ctx.fillStyle = '#7dff9b'; ctx.fillText('actor (4f)', ra.x + 2, ra.y + 8);
+  const pt = (x, y, c, label) => { ctx.setLineDash([]); ctx.strokeStyle = c; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, 2.4, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x - 4, y); ctx.lineTo(x + 4, y); ctx.moveTo(x, y - 4); ctx.lineTo(x, y + 4); ctx.stroke(); if (label) ctx.fillText(label, x + 4, y - 3); };
+  const m = L.desk.mounts || {};
+  if (m.seatContact) pt(m.seatContact[0], m.seatContact[1], '#ff5fa2', 'seatContact');
+  if (m.keyboardMount) pt(m.keyboardMount[0], m.keyboardMount[1], '#5ad08f', 'keyboardMount');
+  if (m.monitorMount) pt(m.monitorMount[0], m.monitorMount[1], '#b388ff', 'monitorMount');
+  ctx.restore();
+}
+
+function draw() {
+  drawSceneTo(ctx, state.frame, { layers: state.layers, actorVisible: state.actorVisible });
+  if (state.debug) drawDebug();
+  updateReadout();
+}
+
+/* ---------- view transform ---------- */
+function applyView() {
+  const vw = viewport.clientWidth, vh = viewport.clientHeight;
+  const base = Math.min(vw / canvas.width, vh / canvas.height);
+  let s = base, tx = (vw - canvas.width * base) / 2, ty = (vh - canvas.height * base) / 2;
+  const zoom = { '2x': 2, '3x': 3, '4x': 4 }[state.view] || 1;
+  if (zoom > 1) {
+    const c = L.views[state.view];
+    s = base * zoom;
+    tx = vw / 2 - c.cx * LOG.k * s;
+    ty = vh / 2 - c.cy * LOG.k * s;
+    tx = Math.min(0, Math.max(vw - canvas.width * s, tx));
+    ty = Math.min(0, Math.max(vh - canvas.height * s, ty));
+  }
+  canvas.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+  $('roView').textContent = state.view + ' · ' + zoom + '×';
+  document.querySelectorAll('#viewRow button').forEach(b => b.classList.toggle('active', b.dataset.view === state.view));
+}
+
+/* ---------- readout ---------- */
+function updateReadout() {
+  $('roFrame').textContent = `F${state.frame} / ${L.actor.sit.frames} · ${state.playing ? 'playing ' + L.actor.sit.fps + 'fps' : 'paused'}`;
+  if (L.desk.mounts) {
+    $('roSeat').textContent = `(${L.desk.mounts.seatContact[0]}, ${L.desk.mounts.seatContact[1]})`;
+    $('roKb').textContent = `center (${L.desk.mounts.keyboardMount[0]}, ${L.desk.mounts.keyboardMount[1]})`;
+  }
+  if (actorInfo && actorInfo[state.frame] && actorInfo[state.frame].bbox) {
+    const s = L.actor.sit.scale ?? L.actor.scale, ra = actorDrawRect(), bb = actorInfo[state.frame].bbox;
+    $('roBbox').textContent = `(${(ra.x + bb[0] * s).toFixed(1)}, ${(ra.y + bb[1] * s).toFixed(1)})–(${(ra.x + (bb[2] + 1) * s).toFixed(1)}, ${(ra.y + (bb[3] + 1) * s).toFixed(1)})`;
+  }
+  if (actorInfo) $('roLayers').textContent = `${Object.keys(L.desk.parts).length + 4} layers · sit ${L.actor.sit.frames}f`;
+}
+
+/* ---------- loop & controls ---------- */
+function tick(t) {
+  if (state.playing) {
+    const fps = L.actor.sit.fps || 5;
+    if (t - state.lastT >= 1000 / fps) { state.lastT = t; state.frame = (state.frame + 1) % L.actor.sit.frames; draw(); }
+  }
+  requestAnimationFrame(tick);
+}
+
+function setFrame(f) { state.frame = ((f % L.actor.sit.frames) + L.actor.sit.frames) % L.actor.sit.frames; state.playing = false; updatePlayBtn(); draw(); return state.frame; }
+function setPlaying(b) { state.playing = !!b; state.lastT = 0; updatePlayBtn(); updateReadout(); }
+function updatePlayBtn() { const b = $('btnPlay'); b.textContent = state.playing ? '⏸ 일시정지' : '▶ 재생'; b.classList.toggle('primary', !state.playing); }
+function setView(v) { state.view = v; applyView(); }
+function setDebug(b) { state.debug = !!b; $('chkDebug').checked = state.debug; draw(); }
+
+document.querySelectorAll('#viewRow button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+document.querySelectorAll('#frameRow button[data-frame]').forEach(b => b.addEventListener('click', () => setFrame(+b.dataset.frame)));
+$('btnPlay').addEventListener('click', () => setPlaying(!state.playing));
+$('chkDebug').addEventListener('change', (e) => setDebug(e.target.checked));
+$('chkLayers').addEventListener('change', (e) => { state.layers = e.target.checked; draw(); });
+$('chkActor').addEventListener('change', (e) => { state.actorVisible = e.target.checked; draw(); });
+window.addEventListener('resize', () => applyView());
+viewport.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'touch') { const order = ['full', '2x', '3x']; setView(order[(order.indexOf(state.view) + 1) % order.length]); }
+});
+updatePlayBtn();
+
+/* ---------- automation API ---------- */
+window.__PROTO__ = {
+  ready: false, layout: null, state,
+  setFrame, setPlaying, setView, setDebug, draw,
+  setActorVisible(b) { state.actorVisible = !!b; $('chkActor').checked = state.actorVisible; draw(); },
+  pause() { state.playing = false; updatePlayBtn(); },
+  play() { state.playing = true; updatePlayBtn(); },
+  getActorInfo() { return actorInfo; },
+  getRects() {
+    return {
+      roomShell: { x: 0, y: 0, w: LOG.w, h: LOG.h },
+      parts: Object.fromEntries(Object.entries(L.desk.parts).map(([id, p]) => [id, partRect(p)])),
+      actor: actorDrawRect(),
+      mounts: L.desk.mounts, actorCfg: L.actor,
+    };
+  },
+  snapshot() { drawSceneTo(ctx, state.frame, { layers: state.layers, actorVisible: state.actorVisible }); if (state.debug) drawDebug(); return canvas.toDataURL('image/png'); },
+  renderFrameToDataURL(frame, layers = true, actorVisible = true) {
+    const c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height;
+    const g = c.getContext('2d');
+    drawSceneTo(g, frame, { layers, actorVisible });
+    return c.toDataURL('image/png');
+  },
+  setViewportCss(w, h) { viewport.style.width = w + 'px'; viewport.style.height = h + 'px'; viewport.style.aspectRatio = 'auto'; applyView(); },
+};
+
+boot().catch((e) => { console.error(e); document.body.insertAdjacentHTML('beforeend', '<pre style="color:#f88;padding:12px">' + e.stack + '</pre>'); window.__PROTO__ = window.__PROTO__ || {}; window.__PROTO__.error = String(e); });
+</script>
+</body>
+</html>
