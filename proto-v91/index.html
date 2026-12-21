@@ -97,7 +97,9 @@
       <h2>시제품 메모</h2>
         <div class="small">
         이 페이지는 <b>v9.1 표준 규격 하이브리드(제3안) Phase 1 시제품</b>입니다.
-        2026-12-21 3사(클로드·제미나이·지피티) 최종 취합안 반영: 피클 anchor 235 상향, 키보드 38×20, 연속 팔 4프레임(8fps, 런타임 클립 없음), 접촉 그림자.
+        2026-12-21 "팔을 앞으로 뻗은" 새 착석 원화(ChatGPT 생성) 반영: 머리·몸통·어깨는 책상 뒤(<code>sit_body</code>),
+        책상 상판 위로 앞으로 뻗은 앞팔·앞발만 4프레임(8fps, <code>sit_arms</code>, motion baked)으로 분리했습니다.
+        키보드·책상·의자·모니터 표준 세트는 그대로입니다.
         배경은 <code>room-base.png</code>에서 <b>피클 자리(ai_desk_1)만</b> 마스크로 걷어내고 카펫을 복원한
         <code>room-shell.png</code>이며, 나머지 픽셀은 원본 그대로입니다.
       </div>
@@ -165,11 +167,19 @@ function measureHands() {
   for (let f = 0; f < a.arms.frames; f++) {
     const d = g.getImageData(f * cell, 0, cell, cell).data;
     const halves = [{ side: 'L' }, { side: 'R' }];
-    // split at the arms layer's median x of opaque pixels (robust to pose asymmetry)
-    let xs = [];
-    for (let y = 0; y < cell; y++) for (let x = 0; x < cell; x++) if (d[(y * cell + x) * 4 + 3] > 40) xs.push(x);
-    xs.sort((p, q) => p - q);
-    const mid = xs.length ? xs[Math.floor(xs.length / 2)] : cell / 2;
+    // split at the widest empty column gap between the two arms (left/right arm blobs are separated on the desk top)
+    const col = new Array(cell).fill(0);
+    for (let y = 0; y < cell; y++) for (let x = 0; x < cell; x++) if (d[(y * cell + x) * 4 + 3] > 40) col[x]++;
+    const first = col.findIndex(v => v > 0);
+    let last = -1; for (let x = cell - 1; x >= 0; x--) { if (col[x] > 0) { last = x; break; } }
+    let mid = cell / 2, bestGap = 0;
+    if (first >= 0 && last > first) {
+      let run = 0;
+      for (let x = first; x <= last; x++) {
+        if (col[x] === 0) { run++; if (run > bestGap) { bestGap = run; mid = x - run / 2 + 0.5; } } else run = 0;
+      }
+      if (bestGap === 0) mid = cell / 2;
+    }
     for (const h of halves) {
       let sx = 0, sy = 0, n = 0, x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1;
       for (let y = 0; y < cell; y++) for (let x = 0; x < cell; x++) {

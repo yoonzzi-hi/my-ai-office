@@ -1,6 +1,6 @@
 {
- "version": "v9.1-proto-p1-fix (2026-12-21)",
- "note": "제3안 표준 규격 하이브리드 Phase 1 시제품 — 피클 + 표준 AI 책상 1세트. 2026-12-21 3사(클로드·제미나이·지피티) 최종 취합안 반영: anchor 235·키보드 38×20·연속 팔 4프레임(8fps)·런타임 클립 제거·접촉 그림자. 운영 v9.0 앱/에셋은 변경하지 않음.",
+ "version": "v9.1-proto-p1-fix3 (2026-12-21)",
+ "note": "제3안 표준 규격 하이브리드 Phase 1 시제품 — 2026-12-21 \"팔을 앞으로 뻗은\" 새 착석 원화 반영. ChatGPT 생성 독립 상체 원화(1254²)를 sit_body(책상 뒤 모서리 위쪽만, desk 뒤) + sit_arms(책상 상판 위로 올라온 앞팔·앞발만, 4프레임 8fps)로 분리. 키보드·책상·의자·모니터 표준 세트는 v2와 동일. 운영 v9.0 앱/에셋은 변경하지 않음.",
  "camera": {
   "type": "orthographic-2to1-dimetric",
   "tile": [
@@ -137,20 +137,20 @@
   ],
   "mounts": {
    "seatContact": [
-    752.0,
-    338.3
+    758.77,
+    332.21
    ],
    "keyboardMount": [
     745.0,
     331.0
    ],
    "leftHandTarget": [
-    735.0,
-    328.5
+    732.9,
+    326.9
    ],
    "rightHandTarget": [
-    760.0,
-    333.0
+    757.1,
+    333.5
    ],
    "monitorMount": [
     718.5,
@@ -168,14 +168,14 @@
    235
   ],
   "contact": {
-   "x": 752.0,
-   "y": 338.3
+   "x": 758.77,
+   "y": 332.21
   },
   "body": {
    "src": "assets/pickle/sit_body.png",
    "cell": 256,
    "frames": 1,
-   "note": "F0 마스터 고정 상체(머리·몸통·사원증·어깨), 움직이는 팔 영역은 몸통색으로 채움"
+   "note": "새 착석 원화의 머리·몸통·어깨(1프레임). 책상 상판 뒷모서리 실루엣 위쪽만 남기고 아래는 잘라 desk 뒤 레이어로 그림"
   },
   "arms": {
    "src": "assets/pickle/sit_arms.png",
@@ -185,7 +185,7 @@
    "clipToDeskTop": false,
    "motionBaked": true,
    "pressScaleY": 0.96,
-   "note": "어깨 고정·손끝 변형(motion baked) 4프레임, 8fps(125ms). 런타임 클립 없음 — desk·keyboard·접촉그림자 위, monitor 아래."
+   "note": "책상 상판(topSurfaceQuad) 위로 앞으로 뻗은 앞팔·앞발만 분리한 4프레임, 8fps(125ms), motion baked. 상판 밖(책상 앞판·옆면)으로 나가는 픽셀 0 — 에셋 단계에서 quad 안으로 클립"
   }
  },
  "typing": {
@@ -209,22 +209,22 @@
   ],
   "contactPawCenter": {
    "L": [
-    735.0,
-    328.5
+    732.9,
+    326.9
    ],
    "R": [
-    760.0,
-    333.0
+    757.08,
+    333.51
    ]
   },
   "contactTouchPoint": {
    "L": [
-    735.0,
-    335.3
+    733.0,
+    331.43
    ],
    "R": [
-    760.0,
-    339.8
+    757.4,
+    338.1
    ]
   },
   "pressedHands": [
@@ -244,8 +244,8 @@
    "alpha": 0.12,
    "blurPx": 0.8,
    "xSpan": [
-    722,
-    782
+    728,
+    784
    ]
   },
   "handContactShadow": {
@@ -263,16 +263,16 @@
  },
  "views": {
   "2x": {
-   "cx": 744,
+   "cx": 748,
    "cy": 326
   },
   "3x": {
-   "cx": 744,
+   "cx": 748,
    "cy": 326
   },
   "4x": {
-   "cx": 747,
-   "cy": 333
+   "cx": 745,
+   "cy": 331
   }
  }
 }
