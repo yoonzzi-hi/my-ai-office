@@ -97,9 +97,10 @@
       <h2>시제품 메모</h2>
         <div class="small">
         이 페이지는 <b>v9.1 표준 규격 하이브리드(제3안) Phase 1 시제품</b>입니다.
-        2026-12-21 "팔을 앞으로 뻗은" 새 착석 원화(ChatGPT 생성) 반영: 머리·몸통·어깨는 책상 뒤(<code>sit_body</code>),
-        책상 상판 위로 앞으로 뻗은 앞팔·앞발만 4프레임(8fps, <code>sit_arms</code>, motion baked)으로 분리했습니다.
-        키보드·책상·의자·모니터 표준 세트는 그대로입니다.
+        2026-12-21 v4: 기존 치이카와풍 <b>짧은 팔 피클</b> 원본(2172×724 4프레임 시트)을 복원했습니다(긴 팔 v3 원화 폐기).
+        머리·몸통·사원증·어깨·짧은 상완 전체는 책상 뒤(<code>sit_body</code>) 레이어에 들어가고, 책상이 배·옆면·하체를 가립니다.
+        책상 위에는 <b>동글동글한 두 앞발만</b> 4프레임(8fps, <code>sit_arms</code>, motion baked)으로 키보드 위에 올라와 좌우 4~5px 교대 상하 타이핑을 합니다.
+        키보드는 책상 뒤쪽(피클 몸 쪽)으로 (2.0, −1.0) 옮겼습니다.
         배경은 <code>room-base.png</code>에서 <b>피클 자리(ai_desk_1)만</b> 마스크로 걷어내고 카펫을 복원한
         <code>room-shell.png</code>이며, 나머지 픽셀은 원본 그대로입니다.
       </div>
@@ -237,11 +238,11 @@ function drawDeskContactAO(g) {
   g.restore();
   g.filter = 'none';
 }
-/* 손 접촉 그림자: 키보드 상면 내부, 눌린 손 0.20 / 들어 올린 손 0.08 (lift 5px 기준 보간) */
+/* 손 접촉 그림자: 책상 상판(topSurfaceQuad) 내부로 클립 — 눌린 손 0.20 / 들어 올린 손 0.08 (lift 기준 보간) */
 function drawHandContactShadow(g, frame) {
   const e = L.effects && L.effects.handContactShadow;
   if (!e || !e.enabled) return;
-  const kb = L.desk.parts.keyboard, quad = kb.topQuad;
+  const quad = L.desk.topSurfaceQuad;
   const lifts = L.typing.liftLogicalPx[frame] || [0, 0];
   const pts = L.typing.contactPawCenter;
   g.save();

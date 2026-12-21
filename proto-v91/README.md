@@ -4,35 +4,39 @@
 운영 중인 v9.0 본앱(`/index.html`, `sw.js`, `assets/v9/*`, `data/v9/*`)은 **한 파일도 변경하지 않았습니다.**
 이 폴더는 GitHub Pages의 별도 경로 `https://yoonzzi-hi.github.io/my-ai-office/proto-v91/` 로만 열립니다.
 
-## 2026-12-21 수정 (v3) — "팔을 앞으로 뻗은" 새 착석 원화 (현재)
+## 2026-12-21 수정 (v4) — 짧은 팔 원본 피클 복원 + 몸통은 책상 뒤 + 앞발만 키보드 위 (현재)
 
-v2 반영 후에도 *"앞발 두 개가 몸 옆에 붙어 있다"*는 한계가 남아, ChatGPT(**PART 6 방식**)로 **새 착석 원화**를 생성해 반영했습니다.
+사용자 피드백: v3의 "팔을 앞으로 뻗은" 원화는 *"너무 기괴해 못생겼어"* → **v3 폐기**, *"팔은 기존 디자인 그대로 두고 타이핑 치는 모션이 어려운거야?"* →
+기존 귀여운 치이카와풍 **짧은 팔 피클 원본(2172×724 4프레임 시트, `work/v90/proto91/raw/pickle_sit_draft.png`)** 을 그대로 복원하고 레이어 구조만 고쳤습니다. 신규 이미지 생성·인페인트 없음.
 
-- **ChatGPT 생성 (2026-12-21, 스레드 `6b268ce9-af98-83ec-9d01-0c2586ec3f95`)**
-  - 이미지 1 `원목 책상 뒤에서 타이핑하는 피클-1.png` (1254×1254 RGBA) — 착석 마스터(가구 포함, 자세 검수용). 원본 `work/v90/proto91/v3/raw/master_with_desk.png`
-  - 이미지 2 `타이핑하는 피클 마스코트-2.png` (1254×1254 RGBA) — **독립 착석 상체 원화(가구 없음)**. 원본 `work/v90/proto91/v3/raw/upper_only.png`
-  - 자세: 몸통은 책상 뒤, 양 어깨에서 **두 팔을 앞으로 뻗어** 책상 상판을 넘어간 양 앞발이 키보드 위에 나란히 올라간 타이핑 자세
-- **`sit_body.png` (256×256, 1프레임)** — 머리·몸통·어깨(팔 위쪽 포함). **책상 상판 뒷모서리 실루엣 위쪽만 남기고 아래를 잘라** `desk` 뒤 레이어로 그림 → 책상이 하체·배·옆면을 100% 가림.
-- **`sit_arms.png` (1024×256, 4프레임, 8fps)** — **책상 상판(`topSurfaceQuad`) 위로 올라온 앞팔·앞발만** 분리.
-  - 에셋 단계에서 `topSurfaceQuad` 안으로 클립(밖으로 나가는 픽셀 **0**) → **책상 앞판·다리·옆면을 가리는 픽셀이 원천적으로 0**.
-  - 4프레임: 뒤 모서리선(변위 0) 고정 + 팔꿈치~손끝 가중 변위(smoothstep), 누른 손 scaleY 0.96(손바닥 아래끝 고정).
-  - 상승량(화면 logical px): F0 L 0(누름)/R 5 · F1 L 3/R 2 · F2 L 5/R 0(누름) · F3 L 2/R 3 — 실측 L 최대 5.00px · R 최대 4.82px.
-- **좌표(`layout.json`)**: `actor.contact (758.77, 332.21)` → `drawRect (708.85, 240.56, 99.84, 99.84)` · `anchor [128,235]` · `scale 0.39` 유지(피클 머리 폭 155 sprite = v2와 동일) · 책상·의자·키보드·모니터 표준 세트 **무변경**.
-- **렌더러(`index.html`)**: 레이어 순서 동일 `room-shell → chair-back → chair-seat → actor-body → desk → desk-contact-AO → keyboard → hand-contact-shadow → actor-arms → monitor`. `measureHands()` 좌우 분할을 최대 빈 열(gap) 기준으로 변경(앞팔 두 덩어리 대응).
-- **실측**: 책상 앞판/다리/옆면 피클 픽셀 침범 **0px**(4프레임 모두, `verify_v3.py`), 앞판 초록 픽셀 0, 허용 영역(상판 ∪ 뒤 모서리 위) 밖 변경 픽셀 0. 키보드 가시 **64.3 / 65.0 / 67.4 / 64.8 %**(v2 평균 35% → 개선).
+- **`sit_body.png` (256×256, 1프레임)** — 원본 **F1 프레임 그대로**(양 앞발이 모두 낮은 프레임). 책상 스프라이트의 실루엣(알파) 아래를 잘라 **`desk` 뒤 레이어**로 그림.
+  → 머리·몸통·사원증·어깨·짧은 상완 전체가 책상 뒤에 들어가고 책상이 배·옆면·하체를 100% 가림. F1을 쓰는 이유: 몸통 레이어에 정지된 앞발이 겹쳐 보이지 않음(렌더 실측 정지 앞발 가시 px 0).
+- **`sit_arms.png` (1024×256, 4프레임, 8fps)** — 원본 4프레임에서 **동글동글한 앞발(손) 두 개만** 타원 실루엣(경계 실측 피팅, `work/v90/proto91/v4/paw_ellipses.json`)으로 분리. 소매·몸통 옆면·사원증 픽셀 0. `keyboard` 위 레이어.
+  - 원본 시트의 실제 좌우 교대 이동을 그대로 사용: **F0/F2 = 왼발 누름·오른발 들림, F1/F3 = 왼발 들림·오른발 누름**.
+  - 상승량(화면 logical px 실측): **왼발 4.00px, 오른발 5.42px**(F0→F1 기준) · 8fps(125ms).
+  - 앞발 중심(화면 logical px): F0 L(731.86, 331.02)/R(760.41, 327.58) · F1 L(732.52, 327.02)/R(758.77, 333.00) · F2·F3 동일(±0.07).
+- **좌표(`layout.json`)** — `actor.scale 0.39`·`anchor [128,235]` 유지(머리 폭 155 sprite = v2/v3와 동일). `actor.contact (752.0, 338.3)` → **(752.0, 337.4)** (0.9px 위: 내려온 왼발이 책상 앞모서리·앞판을 덮지 않게) → `drawRect (702.08, 245.75, 99.84, 99.84)`.
+- **키보드 이동** — `keyboard-std` **`(726, 321)` → `(728, 320)` = (2.0, −1.0)**, 책상 깊이 방향(뒤쪽, 피클 몸 쪽)으로 약 2.3px 당김. `topQuad T(735.3,320.0) R(765.4,329.4) B(758.7,339.4) L(728.0,328.3)` · `keyboardMount (746.85, 329.28)`. 크기 38×20 유지.
+- **렌더러(`index.html`)** — 레이어 순서 동일 `room-shell → chair-back → chair-seat → actor-body → desk → desk-contact-AO → keyboard → hand-contact-shadow → actor-arms → monitor`. `handContactShadow` 클립을 키보드 상면 → **책상 상판(`topSurfaceQuad`)** 으로 확장(눌린 앞발 아래 접촉 그림자가 양쪽 모두 보이게). 그 외 런타임 변경 없음.
+- **실측(로컬·라이브)** — 책상 앞판/다리/옆면 피클 침범 **0px**(4프레임 모두), 앞판 초록 픽셀 0, 상판 밖 변경 0(`forbiddenDiffPx 0`).
+  - `sit_arms`는 4프레임 모두 `topSurfaceQuad` 밖 책상 픽셀 **0** (`armsPxOnDeskFront [0,0,0,0]`).
+  - **F0/F2(오른발 들림)에서 오른발 윗부분이 책상 뒤 모서리선 위로 최대 4.37px 올라와 몸통(어깨) 앞에 보임** — 원본 시트에서 앞발이 몸 앞에 있는 그림 그대로이며, 책상이 없는(몸통 위) 영역임. `topSurfaceQuad` 안 키보드·상판 위에서는 나머지 앞발이 4~5px 교대 타이핑.
+  - 앞발 픽셀 중 키보드 상면(topQuad) 위 비율: F0/F2 **38.6%**, F1/F3 **67.1%** (앞발 두 개 폭 합 41px > 키보드 상면 폭 31px — 양 끝은 키보드 바깥 상판·모니터에 일부 걸침).
 
-캡처·검증: `downloads/v91-proto-v3-2026-12-21/` (`local-v3-*`, `live-v3-*`, `compare-before-after-f*.png`).
+캡처·검증: `downloads/v91-proto-v4-2026-12-21/` (`local-v4-*`, `live-v4-*`, `compare-before-after-v3-to-v4*.png`, `compare-before-after-v2-to-v4*.png`).
 
-## 2026-12-21 수정 (v2) — "피클-책상 합체" & "타이핑 모션 안 보임" (3사 최종 취합안 반영, 이력)
+## 이전 이력
 
-사용자 실기기 피드백: *"피클 몸과 손이 책상과 겹쳐져있고 … 이 상태로는 피클과 책상이 합체한거고 타이핑치는 모션이라고는 생각하기가 어렵네"*
-클로드·제미나이·지피티 3사 검수 → 지피티 최종 취합안(2026-12-21)을 `proto-v91/`에만 반영했습니다. (신규 이미지 생성 없이 기존 2172×724 4프레임 시트 재가공)
+### 2026-12-21 v3 — "팔을 앞으로 뻗은" 새 착석 원화 (폐기)
 
-- **좌표**: `actor.anchor [128,220] → [128,235]`, `scale 0.39` 유지, 책상·의자·모니터 무변경.
-- **키보드**: 34×18 @(730,325.7) → **38×20 @(726,321)** (중심 745,331). 키캡 실측 quad: T(733.3,321) R(763.4,330.4) B(756.7,340.4) L(726,329.3).
-- **타이핑 모션(화면 logical px, −Y=위)**: F0 L 0(눌림)/R −5, F1 L −3/R −2, F2 L −5/R 0(눌림), F3 L −2/R −3 · **8fps(125ms)** · 누른 손만 손끝 scaleY 0.96 · 몸통 bob·머리 끄덕임·키 하이라이트 없음.
-- **렌더러**: 런타임 클립 제거, `desk-contact-AO`(뒤 모서리 겹침 구간, 폭 1.5px·알파 0.12·블러 0.8px), `hand-contact-shadow`(6×2.5px · `#594321` · 눌림 0.20/들림 0.08 · 블러 0.6px · 키보드 상면 내부 클립).
-- (v3에서 에셋·좌표가 위 항목으로 교체됨. v2 기록: `downloads/v91-proto-fix-2026-12-21/`)
+ChatGPT로 새 착석 상체 원화를 생성해 `sit_body`(책상 상판 실루엣 위쪽만) + `sit_arms`(상판 위로 뻗은 앞팔·앞발만, `topSurfaceQuad` 클립)로 반영.
+실측은 통과했으나(앞판 침범 0px) 사용자가 긴 팔 디자인을 *"너무 기괴해 못생겼어"* 라며 거절 → v4에서 전부 폐기. (캡처: `downloads/v91-proto-v3-2026-12-21/`, 커밋 `608f90d`·`5886173`)
+
+### 2026-12-21 v2 — "피클-책상 합체" & "타이핑 모션 안 보임" (이력)
+
+사용자 실기기 피드백 *"피클 몸과 손이 책상과 겹쳐져있고 … 피클과 책상이 합체한거고 타이핑치는 모션이라고는 생각하기가 어렵네"* →
+클로드·제미나이·지피티 3사 최종 취합안을 `proto-v91/`에만 반영(신규 이미지 생성 없이 기존 2172×724 4프레임 시트 재가공).
+anchor 235, 키보드 34×18@(730,325.7) → 38×20@(726,321), 손 접촉 그림자 추가. 그러나 어깨~소매 전체를 `sit_arms`로 분리해 책상 위로 소매가 올라오는 한계가 있었음(v3에서 교체됨). (기록: `downloads/v91-proto-fix-2026-12-21/`)
 
 ## 1. 화면에서 볼 수 있는 것
 
@@ -43,56 +47,53 @@ v2 반영 후에도 *"앞발 두 개가 몸 옆에 붙어 있다"*는 한계가 
 - `접촉점·바운드 표시` — seatContact / keyboardMount / handL·handR / 레이어 박스
 - `피클 표시` 해제 — 표준 책상 1세트(의자·책상·키보드·모니터)만 보기
 
-## 2. 에셋과 좌표 (`layout.json`, v3)
+## 2. 에셋과 좌표 (`layout.json`, v4)
 
 | 레이어 | 파일 | 월드 표시(logical px) | 비고 |
 |---|---|---|---|
 | room-shell | `assets/room-shell.png` (1200×800) | (0,0) | `assets/v9/room-base.png`에서 **ai_desk_1만** 마스크 제거·카펫 복원 (변경 11,491px, ROI 밖 0px) |
 | chair-back / chair-seat | `assets/desk-std-ai/chair-back.png` · `chair-seat.png` (84×115 @2x) | x734 y296 w42 h57.6 | ChatGPT 생성 chair-std를 등받이/좌판 분할 |
-| desk | `assets/desk-std-ai/desk-std-ai.png` (186×148 @2x) | x691.5 y305 w93 h74.1 | ChatGPT 생성 `desk-std-ai` 정규화 |
-| keyboard | `assets/desk-std-ai/keyboard-std.png` (68×36 @2x) | **x726 y321 w38 h20** | 키캡 quad T(733.3,321) R(763.4,330.4) B(756.7,340.4) L(726,329.3) |
+| desk | `assets/desk-std-ai/desk-std-ai.png` (186×148 @2x) | x691.5 y305 w93 h74.1 | ChatGPT 생성 `desk-std-ai` 정규화 (v3와 동일) |
+| keyboard | `assets/desk-std-ai/keyboard-std.png` (68×36 @2x) | **x728 y320 w38 h20** | v2/v3 `(726,321)`에서 **(+2.0, −1.0)** 이동. topQuad T(735.3,320) R(765.4,329.4) B(758.7,339.4) L(728,328.3) |
 | monitor | `assets/desk-std-ai/monitor-std.png` (62×65 @2x) | x703 y300 w31 h32.7 | ChatGPT 생성 `monitor-std` 정규화 |
-| actor-body | `assets/pickle/sit_body.png` (256×256, 1프레임) | scale 0.39, anchor [128,235], contact (758.77,332.21) → drawRect (708.85,240.56) | 머리·몸통·어깨, **책상 뒷모서리 실루엣 위쪽만** |
-| actor-arms | `assets/pickle/sit_arms.png` (1024×256, 4프레임, **8fps**) | 동일 좌표계 | **상판 위로 뻗은 앞팔·앞발만**, 4프레임(motion baked), 상판 quad 안으로 클립됨 |
+| actor-body | `assets/pickle/sit_body.png` (256×256, 1프레임) | scale 0.39, anchor [128,235], contact (752.0,337.4) → drawRect (702.08,245.75) | 원본 F1 그대로, 책상 실루엣 아래 제거 — **desk 뒤** |
+| actor-arms | `assets/pickle/sit_arms.png` (1024×256, 4프레임, **8fps**) | 동일 좌표계 | **앞발(손) 두 개만** 분리, 원본 4프레임 좌우 교대 이동 그대로 — **keyboard 위** |
 
-접촉점: `seatContact (758.77, 332.21)` · `keyboardMount (745.0, 331.0)` · `leftHandTarget (732.9, 326.9)` · `rightHandTarget (757.1, 333.5)` · `monitorMount (718.5, 316.4)`
+접촉점: `seatContact (752.0, 337.4)` · `keyboardMount (746.85, 329.28)` · `leftHandTarget (731.86, 331.02)` · `rightHandTarget (758.77, 333.0)` · `monitorMount (718.5, 316.4)`
 책상 상판(2:1 디메트릭) 코너: L(693,319) T(718,304) R(784,337) B(759,352)
 
 ## 3. 생성·정규화 경위
 
-- ChatGPT 스레드 "에셋 제작 규격 합의" (`https://chatgpt.com/c/6b268ce9-af98-83ec-9d01-0c2586ec3f95`) — 2026-12-21
-  - 표준 AI 책상 세트 4종(desk·chair·monitor·keyboard) 생성: 1254×1254 RGBA 투명 PNG → 알파 bbox 크롭 → 프리멀티플라이드 LANCZOS로 logical px(+2× 판) 정규화
-  - (v1/v2) 피클 착석 마스터 시안 1장 + 독립 SIT(허리 위) 4프레임 시트(2172×724, 3:1) 생성 → v3에서 아래 새 원화로 교체
-- **2026-12-21 v3 (`work/v90/proto91/v3/make_pickle_sit_v3.py`)**
-  - 입력: `work/v90/proto91/v3/raw/upper_only.png` (독립 착석 상체 원화, 1254×1254 RGBA). 참고 `master_with_desk.png`
-  - 알파 정리(최대 연결 실루엣만, 잔여 알파 제거) → bbox 크롭 → **머리 폭 155 sprite px** 기준 스케일(0.223) → 256 셀 (48,18) 배치 → `sit_master_reference.png`
-  - `sit_body`: 책상 상판 실루엣 상단(`desk-std-ai.png` alpha 실측)과 뒤 모서리선 중 아래쪽에서 자름(그 아래 alpha 0)
-  - `sit_arms`: 좌/우 팔 폴리곤 마스크(소매+앞발, 사원증·배·몸통 제외) → 뒤 모서리선 고정·가중 변위 4프레임 → `topSurfaceQuad` 안으로 클립(0.75px 페더)
-  - 검수 데이터 `sit_pose.json` (프레임별 앞발 중심·bbox·상승량)
-  - 이전 스크립트(v1/v2): `work/v90/proto91/make_pickle_sit.py`, `make_pickle_sit_v2.py`
+- 원본 시트: `work/v90/proto91/raw/pickle_sit_draft.png` (ChatGPT 생성 2172×724 4프레임, 2:1 시트 — v1/v2에서 사용)
+- **v4 생성 스크립트**: `work/v90/proto91/v4/make_pickle_sit_v4.py`
+  - 시트 4프레임 crop(공통 원점 424×605) → 알파 램프(`clip((a−25)/45)`) → premultiplied LANCZOS로 cell 256 배치(스케일 0.36993 = 155/419, PAD(50,18)). 프레임 간 정렬 실측(눈 위치 차이 ≤1px) 유지.
+  - `sit_body` = F1 cell. 책상 스프라이트 알파(`desk-std-ai.png`, canvas 2x 실좌표)로 실루엣 아래를 페이드 컷.
+  - `sit_arms` = 프레임별 좌·우 앞발 타원(경계 실측 → `cv2.fitEllipse` 트림 피팅, `work/v90/proto91/v4/paw_ellipses.json`) 마스크. shrink 0.7 cell px·feather 1.8 cell px.
+  - 배치 미리보기·기하 체크: `work/v90/proto91/v4/preview_v4.py` · `check_geom_v4.py` (키보드 오프셋·접촉점 그리드 탐색 결과 `(2,−1)`·contact y 337.4 채택)
+  - QA(Playwright): `work/v90/proto91/v4/review_shots_v4.py` · `verify_v4.py`
+- 이전 스크립트(v1/v2/v3): `work/v90/proto91/make_pickle_sit.py`, `make_pickle_sit_v2.py`, `v3/make_pickle_sit_v3.py` (v3 원화 `work/v90/proto91/v3/raw/`)
 
 ## 4. 로컬·라이브 검증 요약
 
-- 로컬: `downloads/v91-proto-v3-2026-12-21/local-v3-verify.json` · `local-v3-pixelcheck.json` — 콘솔·페이지·요청 오류 0 (`qa/proto-v3-verify-local.json` · `qa/proto-v3-pixelcheck-local.json`)
-- 라이브: `https://yoonzzi-hi.github.io/my-ai-office/proto-v91/` — 배포 커밋 `608f90d`, `layout.json` version `v9.1-proto-p1-fix3 (2026-12-21)`, `live-v3-verify.json`·`live-v3-pixelcheck.json` 콘솔·페이지·요청 오류 0, 로컬과 동일 픽셀 결과 (`qa/proto-v3-verify-live.json` · `qa/proto-v3-pixelcheck-live.json`)
+- 로컬: `downloads/v91-proto-v4-2026-12-21/local-v4-verify.json` · `local-v4-pixelcheck.json` — 콘솔·페이지·요청 오류 0 (`qa/proto-v4-verify-local.json`, `qa/proto-v4-pixelcheck-local.json`)
+- 라이브: `https://yoonzzi-hi.github.io/my-ai-office/proto-v91/` — 배포 커밋 (아래 docs 커밋 참고), `layout.json` version `v9.1-proto-p1-fix4 (2026-12-21)`
 - 운영 v9.0: `https://yoonzzi-hi.github.io/my-ai-office/` — `sw.js` BUILD `ecf97bc899` 그대로 (v9.0 앱/자산 무변경)
-- 이전(v2) 검증: `qa/proto-v2-verify-local.json` · `qa/proto-v2-verify-live.json` (배포 커밋 `d20ecb6`·`2a21b3e`)
 
-### 2026-12-21 v3 실측
+### 2026-12-21 v4 실측 (로컬)
 
 - 콘솔 오류 0 · 페이지 오류 0 · 요청 실패 0 · HTTP 4xx/5xx 0
-- drawRect(body)=drawRect(arms)=(708.85, 240.56, 99.84, 99.84) — 차이 0
-- 앞발 중심(화면 logical px) 4프레임: L (732.9, 326.9→323.9→321.9→324.9) · R (757.1, 328.7→331.5→333.5→330.5)
-  - 상승량 L [0, 3.01, 5.00, 1.98] · R [4.82, 2.00, 0, 3.02] (목표 5, 허용 4~6 ✓) · 좌우 2프레임 위상차 ✓
-- **책상 앞판/다리/옆면 침범: 0px (4프레임 모두)** · 앞판 초록 픽셀 0 · 허용 영역(상판 ∪ 뒤 모서리 위) 밖 변경 픽셀 0
-- `sit_arms` 상판 quad 밖 픽셀 0 (4프레임) · `sit_body` 뒤 모서리선 아래 잔여 0 (0.25px 안티앨리어스 띠만)
-- 키보드 가시(팔·그림자 커버 제외): F0 64.3% · F1 65.0% · F2 67.4% · F3 64.8% (v2 평균 35% → 40% 기준 통과)
-- 운영 v9.0 파일 변경 0건 (`git diff --stat 2a21b3e..HEAD -- . ':!proto-v91' ':!docs'`)
+- drawRect(body)=drawRect(arms)=(702.08, 245.75, 99.84, 99.84) — 차이 0
+- `desk_front`(앞판·다리·옆면) 변경 픽셀 **0** (4프레임) · 앞판 초록 픽셀 0 · 허용 영역(`topSurfaceQuad` ∪ 뒤 모서리선 위) 밖 변경 0
+- 상판 위 변경 픽셀 F0 932 / F1 1187 / F2 928 / F3 1182 · 뒤 모서리선 위(몸통 고정) 14,212 (4프레임 동일)
+- `sit_arms` 책상 앞면 침범 0px(4프레임) · 앞발 픽셀 중 키보드 상면 38.6 / 67.1 / 38.5 / 67.0 %
+- 몸통(sit_body) 책상 앞판 위 가시 0 · 뒤 모서리선 아래 비-책상 영역 가시 0 (AA 혼합 띠만)
+- 정지 앞발(몸통 레이어) 가시 픽셀 0
 
-## 5. 알려진 한계
+## 5. 알려진 한계 / 남은 아쉬움
 
-- 새 원화는 몸통이 책상 뒤에 있고 양팔이 앞으로 뻗은 자세이지만, **2:1 디메트릭 정면**이라 손이 키보드보다 약간 크게 보이고 왼발(화면 왼쪽 앞발)이 모니터 오른쪽 아래 모서리에 일부 가립니다(모니터는 `actor-arms` 위 레이어).
-- 몸통 하단을 책상 뒷모서리에서 자르므로 사원증 아랫부분이 책상에 가립니다(가슴·어깨·사원증 상단은 보임).
+- **들어 올린 오른발의 윗부분(F0/F2)이 책상 뒤 모서리선 위로 최대 4.37px** 올라와 몸통 어깨 앞에 보입니다. 원본 일러스트(앞발이 몸 앞) 그대로이고 책상 픽셀 침범은 0이지만, `topSurfaceQuad` "안쪽"만으로 엄밀히 자르면 공 모양이 뒤 모서리선에서 잘려 이상해져 클립하지 않았습니다.
+- 원본 짧은 팔 자세라 두 앞발 사이 간격(중심 간 약 28px)이 키보드 상면 폭(약 31px)에 비해 넓어, **앞발 두 개 폭 합(41px)이 키보드보다 큽니다** → 양 앞발의 바깥쪽 일부가 키보드 옆 상판·모니터 뒤로 걸칩니다(키보드 위 비율 38.6~67.1%). 키보드 크기를 키우면 개선되지만 표준 세트 규격(38×20)을 유지했습니다.
+- 원본 시트 4프레임은 실질적으로 2포즈(F0≈F2, F1≈F3) 교대라 8fps에서 L/R 4Hz 교대 리듬입니다(손가락 단위 움직임 없음).
+- 왼발(화면 왼쪽 앞발)은 모니터(위 레이어) 뒤에 일부 가립니다(v1~v3와 동일).
 - 피클 몸통이 의자(폭 42)보다 커서 의자 등받이는 거의 가려집니다(표준 세트 무변경 유지).
-- 4프레임은 정지 원화 1장에서 팔만 변형한 것이므로 손가락 단위 움직임은 없습니다(손바닥·앞팔 단위 5px 교대 상승).
 - 이 시제품은 `ai_desk_1` 한 자리만 교체한 정적 프리뷰입니다. 나머지 7석·걷기/일어서기·깊이 DAG 연동은 Phase 2 이후 작업입니다.
