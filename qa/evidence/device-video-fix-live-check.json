@@ -1,7 +1,7 @@
 {
  "mode": "live",
- "build": "0edba0b594",
- "ts": "2026-12-21 08:02:22",
+ "build": "ecf97bc899",
+ "ts": "2026-12-21 09:45:56",
  "sessions": {
   "desktop": {
    "label": "desktop",
@@ -13,7 +13,7 @@
    "dpr": 1,
    "info": {
     "catalogVersion": "v9-catalog-011",
-    "actorsVersion": "v9-actors-013",
+    "actorsVersion": "v9-actors-014",
     "mapVersion": "v9-p2c-003",
     "validationOK": true
    },
@@ -837,12 +837,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 14,
-      "chairSeat": 15,
-      "actor": 16,
-      "desk": 17,
-      "keyboard": 18,
-      "monitor": 19
+      "chairBack": 16,
+      "chairSeat": 17,
+      "actor": 18,
+      "desk": 19,
+      "keyboard": 20,
+      "monitor": 22
      },
      "ok": true,
      "screen": {
@@ -857,12 +857,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 20,
-      "chairSeat": 21,
-      "actor": 22,
-      "desk": 23,
-      "keyboard": 24,
-      "monitor": 25
+      "chairBack": 23,
+      "chairSeat": 24,
+      "actor": 25,
+      "desk": 26,
+      "keyboard": 27,
+      "monitor": 29
      },
      "ok": true,
      "screen": {
@@ -877,12 +877,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 29,
-      "chairSeat": 30,
-      "actor": 31,
-      "desk": 32,
-      "keyboard": 33,
-      "monitor": 34
+      "chairBack": 33,
+      "chairSeat": 34,
+      "actor": 35,
+      "desk": 36,
+      "keyboard": 37,
+      "monitor": 39
      },
      "ok": true,
      "screen": {
@@ -897,12 +897,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 35,
-      "chairSeat": 36,
-      "actor": 37,
-      "desk": 38,
-      "keyboard": 39,
-      "monitor": 40
+      "chairBack": 40,
+      "chairSeat": 41,
+      "actor": 42,
+      "desk": 43,
+      "keyboard": 44,
+      "monitor": 46
      },
      "ok": true,
      "screen": {
@@ -917,12 +917,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 41,
-      "chairSeat": 42,
-      "actor": 43,
-      "desk": 44,
-      "keyboard": 45,
-      "monitor": 46
+      "chairBack": 47,
+      "chairSeat": 48,
+      "actor": 49,
+      "desk": 50,
+      "keyboard": 51,
+      "monitor": 53
      },
      "ok": true,
      "screen": {
@@ -937,12 +937,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 47,
-      "chairSeat": 48,
-      "actor": 49,
-      "desk": 50,
-      "keyboard": 51,
-      "monitor": 52
+      "chairBack": 54,
+      "chairSeat": 55,
+      "actor": 56,
+      "desk": 57,
+      "keyboard": 58,
+      "monitor": 60
      },
      "ok": true,
      "screen": {
@@ -962,7 +962,7 @@
       "actor": 2,
       "desk": 3,
       "keyboard": 4,
-      "monitor": 5
+      "monitor": 6
      },
      "ok": true,
      "screen": {
@@ -977,12 +977,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 7,
-      "chairSeat": 8,
-      "actor": 9,
-      "desk": 10,
-      "keyboard": 11,
-      "monitor": 12
+      "chairBack": 8,
+      "chairSeat": 9,
+      "actor": 10,
+      "desk": 11,
+      "keyboard": 12,
+      "monitor": 14
      },
      "ok": true,
      "screen": {
@@ -1180,12 +1180,888 @@
      ]
     }
    },
+   "handsFix": {
+    "ai_desk_1": {
+     "actorId": "pickle",
+     "frames": [
+      {
+       "f": 0,
+       "frame": 0,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 298,
+       "restore": 0.993,
+       "restoreL": 1,
+       "restoreR": 0.9913,
+       "overallExposure": 0.894,
+       "leftExposure": 0.77,
+       "rightExposure": 0.999,
+       "monitorShare": 0.106,
+       "feetExposurePx": 0,
+       "feetMaskPx": 361,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 1,
+       "frame": 1,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 293,
+       "restore": 0.9954,
+       "restoreL": 1,
+       "restoreR": 0.9935,
+       "overallExposure": 0.894,
+       "leftExposure": 0.763,
+       "rightExposure": 1,
+       "monitorShare": 0.106,
+       "feetExposurePx": 0,
+       "feetMaskPx": 362,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 2,
+       "frame": 2,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 299,
+       "restore": 0.9925,
+       "restoreL": 1,
+       "restoreR": 0.9904,
+       "overallExposure": 0.893,
+       "leftExposure": 0.77,
+       "rightExposure": 0.997,
+       "monitorShare": 0.106,
+       "feetExposurePx": 0,
+       "feetMaskPx": 361,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 3,
+       "frame": 3,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 291,
+       "restore": 0.9946,
+       "restoreL": 1,
+       "restoreR": 0.9924,
+       "overallExposure": 0.891,
+       "leftExposure": 0.776,
+       "rightExposure": 0.983,
+       "monitorShare": 0.1,
+       "feetExposurePx": 0,
+       "feetMaskPx": 361,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      }
+     ],
+     "finalOrder": [
+      "chair-back",
+      "chair-seat",
+      "actor:seat_1",
+      "desk",
+      "keyboard",
+      "actor-hands:seat_1",
+      "monitor"
+     ],
+     "dagOrder": [
+      "chair-back",
+      "chair-seat",
+      "actor:seat_1",
+      "desk",
+      "keyboard",
+      "monitor"
+     ],
+     "unit": {
+      "id": "actor:pickle:hands",
+      "kind": "actorHands",
+      "role": "actor-hands",
+      "slot": "actor-hands:seat_1",
+      "localOrder": 32,
+      "hitTest": false,
+      "groupSame": true,
+      "actorSame": true
+     }
+    },
+    "ai_desk_2": {
+     "actorId": "gpt",
+     "frames": [
+      {
+       "f": 0,
+       "frame": 0,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 356,
+       "restore": 0.9987,
+       "restoreL": 0.9999,
+       "restoreR": 1,
+       "overallExposure": 0.952,
+       "leftExposure": 0.886,
+       "rightExposure": 1,
+       "monitorShare": 0.048,
+       "feetExposurePx": 0,
+       "feetMaskPx": 284,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 1,
+       "frame": 1,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 351,
+       "restore": 0.9992,
+       "restoreL": 1,
+       "restoreR": 1,
+       "overallExposure": 0.969,
+       "leftExposure": 0.93,
+       "rightExposure": 1,
+       "monitorShare": 0.031,
+       "feetExposurePx": 0,
+       "feetMaskPx": 286,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 2,
+       "frame": 2,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 350,
+       "restore": 0.9977,
+       "restoreL": 0.9998,
+       "restoreR": 1,
+       "overallExposure": 0.975,
+       "leftExposure": 0.944,
+       "rightExposure": 1,
+       "monitorShare": 0.025,
+       "feetExposurePx": 0,
+       "feetMaskPx": 283,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 3,
+       "frame": 3,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 348,
+       "restore": 0.9992,
+       "restoreL": 1,
+       "restoreR": 1,
+       "overallExposure": 0.964,
+       "leftExposure": 0.914,
+       "rightExposure": 1,
+       "monitorShare": 0.036,
+       "feetExposurePx": 0,
+       "feetMaskPx": 281,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      }
+     ],
+     "finalOrder": [
+      "chair-back",
+      "chair-seat",
+      "actor:seat_1",
+      "desk",
+      "keyboard",
+      "actor-hands:seat_1",
+      "monitor"
+     ],
+     "dagOrder": [
+      "chair-back",
+      "chair-seat",
+      "actor:seat_1",
+      "desk",
+      "keyboard",
+      "monitor"
+     ],
+     "unit": {
+      "id": "actor:gpt:hands",
+      "kind": "actorHands",
+      "role": "actor-hands",
+      "slot": "actor-hands:seat_1",
+      "localOrder": 32,
+      "hitTest": false,
+      "groupSame": true,
+      "actorSame": true
+     }
+    },
+    "ai_desk_3": {
+     "actorId": "gemini",
+     "frames": [
+      {
+       "f": 0,
+       "frame": 0,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 256,
+       "restore": 0.9959,
+       "restoreL": 1,
+       "restoreR": 0.9993,
+       "overallExposure": 0.747,
+       "leftExposure": 0.463,
+       "rightExposure": 1,
+       "monitorShare": 0.253,
+       "feetExposurePx": 0,
+       "feetMaskPx": 321,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 1,
+       "frame": 1,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 252,
+       "restore": 0.9984,
+       "restoreL": 1,
+       "restoreR": 0.9999,
+       "overallExposure": 0.729,
+       "leftExposure": 0.43,
+       "rightExposure": 1,
+       "monitorShare": 0.271,
+       "feetExposurePx": 0,
+       "feetMaskPx": 319,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 2,
+       "frame": 2,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 256,
+       "restore": 0.9958,
+       "restoreL": 1,
+       "restoreR": 0.9993,
+       "overallExposure": 0.748,
+       "leftExposure": 0.465,
+       "rightExposure": 1,
+       "monitorShare": 0.252,
+       "feetExposurePx": 0,
+       "feetMaskPx": 315,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 3,
+       "frame": 3,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 251,
+       "restore": 0.9989,
+       "restoreL": 1,
+       "restoreR": 1,
+       "overallExposure": 0.715,
+       "leftExposure": 0.396,
+       "rightExposure": 1,
+       "monitorShare": 0.285,
+       "feetExposurePx": 0,
+       "feetMaskPx": 303,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      }
+     ],
+     "finalOrder": [
+      "chair-back",
+      "chair-seat",
+      "actor:seat_1",
+      "desk",
+      "keyboard",
+      "actor-hands:seat_1",
+      "monitor"
+     ],
+     "dagOrder": [
+      "chair-back",
+      "chair-seat",
+      "actor:seat_1",
+      "desk",
+      "keyboard",
+      "monitor"
+     ],
+     "unit": {
+      "id": "actor:gemini:hands",
+      "kind": "actorHands",
+      "role": "actor-hands",
+      "slot": "actor-hands:seat_1",
+      "localOrder": 32,
+      "hitTest": false,
+      "groupSame": true,
+      "actorSame": true
+     }
+    },
+    "ai_desk_4": {
+     "actorId": "claude",
+     "frames": [
+      {
+       "f": 0,
+       "frame": 0,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 268,
+       "restore": 0.9945,
+       "restoreL": 1,
+       "restoreR": 0.9975,
+       "overallExposure": 0.639,
+       "leftExposure": 0.262,
+       "rightExposure": 1,
+       "monitorShare": 0.361,
+       "feetExposurePx": 0,
+       "feetMaskPx": 214,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 1,
+       "frame": 1,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 249,
+       "restore": 0.9926,
+       "restoreL": 1,
+       "restoreR": 0.9965,
+       "overallExposure": 0.616,
+       "leftExposure": 0.124,
+       "rightExposure": 1,
+       "monitorShare": 0.384,
+       "feetExposurePx": 0,
+       "feetMaskPx": 209,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 2,
+       "frame": 2,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 269,
+       "restore": 0.9966,
+       "restoreL": 1,
+       "restoreR": 0.9996,
+       "overallExposure": 0.64,
+       "leftExposure": 0.281,
+       "rightExposure": 1,
+       "monitorShare": 0.36,
+       "feetExposurePx": 0,
+       "feetMaskPx": 212,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 3,
+       "frame": 3,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 235,
+       "restore": 0.9956,
+       "restoreL": 1,
+       "restoreR": 0.9986,
+       "overallExposure": 0.621,
+       "leftExposure": 0.146,
+       "rightExposure": 1,
+       "monitorShare": 0.379,
+       "feetExposurePx": 0,
+       "feetMaskPx": 174,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      }
+     ],
+     "finalOrder": [
+      "chair-back",
+      "chair-seat",
+      "actor:seat_1",
+      "desk",
+      "keyboard",
+      "actor-hands:seat_1",
+      "monitor"
+     ],
+     "dagOrder": [
+      "chair-back",
+      "chair-seat",
+      "actor:seat_1",
+      "desk",
+      "keyboard",
+      "monitor"
+     ],
+     "unit": {
+      "id": "actor:claude:hands",
+      "kind": "actorHands",
+      "role": "actor-hands",
+      "slot": "actor-hands:seat_1",
+      "localOrder": 32,
+      "hitTest": false,
+      "groupSame": true,
+      "actorSame": true
+     }
+    },
+    "ai_desk_5": {
+     "actorId": "grok",
+     "frames": [
+      {
+       "f": 0,
+       "frame": 0,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 253,
+       "restore": 0.9974,
+       "restoreL": 0.9998,
+       "restoreR": 0.9999,
+       "overallExposure": 0.67,
+       "leftExposure": 0.263,
+       "rightExposure": 1,
+       "monitorShare": 0.33,
+       "feetExposurePx": 0,
+       "feetMaskPx": 322,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 1,
+       "frame": 1,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 245,
+       "restore": 0.9968,
+       "restoreL": 0.9992,
+       "restoreR": 1,
+       "overallExposure": 0.707,
+       "leftExposure": 0.317,
+       "rightExposure": 1,
+       "monitorShare": 0.293,
+       "feetExposurePx": 0,
+       "feetMaskPx": 313,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 2,
+       "frame": 2,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 254,
+       "restore": 0.9974,
+       "restoreL": 0.9998,
+       "restoreR": 0.9999,
+       "overallExposure": 0.678,
+       "leftExposure": 0.273,
+       "rightExposure": 1,
+       "monitorShare": 0.322,
+       "feetExposurePx": 0,
+       "feetMaskPx": 323,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 3,
+       "frame": 3,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 245,
+       "restore": 0.9977,
+       "restoreL": 0.9994,
+       "restoreR": 1,
+       "overallExposure": 0.707,
+       "leftExposure": 0.315,
+       "rightExposure": 1,
+       "monitorShare": 0.293,
+       "feetExposurePx": 0,
+       "feetMaskPx": 301,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      }
+     ],
+     "finalOrder": [
+      "chair-back",
+      "chair-seat",
+      "actor:seat_1",
+      "desk",
+      "keyboard",
+      "actor-hands:seat_1",
+      "monitor"
+     ],
+     "dagOrder": [
+      "chair-back",
+      "chair-seat",
+      "actor:seat_1",
+      "desk",
+      "keyboard",
+      "monitor"
+     ],
+     "unit": {
+      "id": "actor:grok:hands",
+      "kind": "actorHands",
+      "role": "actor-hands",
+      "slot": "actor-hands:seat_1",
+      "localOrder": 32,
+      "hitTest": false,
+      "groupSame": true,
+      "actorSame": true
+     }
+    },
+    "ai_desk_6": {
+     "actorId": "muse",
+     "frames": [
+      {
+       "f": 0,
+       "frame": 0,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 239,
+       "restore": 0.9996,
+       "restoreL": 1,
+       "restoreR": 0.9995,
+       "overallExposure": 0.989,
+       "leftExposure": 0.984,
+       "rightExposure": 1,
+       "monitorShare": 0.011,
+       "feetExposurePx": 0,
+       "feetMaskPx": 193,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 1,
+       "frame": 1,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 232,
+       "restore": 0.9987,
+       "restoreL": 1,
+       "restoreR": 0.9998,
+       "overallExposure": 0.986,
+       "leftExposure": 0.976,
+       "rightExposure": 1,
+       "monitorShare": 0.014,
+       "feetExposurePx": 0,
+       "feetMaskPx": 195,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 2,
+       "frame": 2,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 238,
+       "restore": 0.9996,
+       "restoreL": 0.9997,
+       "restoreR": 0.9999,
+       "overallExposure": 0.991,
+       "leftExposure": 0.987,
+       "rightExposure": 1,
+       "monitorShare": 0.009,
+       "feetExposurePx": 0,
+       "feetMaskPx": 202,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 3,
+       "frame": 3,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 234,
+       "restore": 0.999,
+       "restoreL": 1,
+       "restoreR": 0.9999,
+       "overallExposure": 0.986,
+       "leftExposure": 0.976,
+       "rightExposure": 1,
+       "monitorShare": 0.014,
+       "feetExposurePx": 0,
+       "feetMaskPx": 199,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      }
+     ],
+     "finalOrder": [
+      "chair-back",
+      "chair-seat",
+      "actor:seat_1",
+      "desk",
+      "keyboard",
+      "actor-hands:seat_1",
+      "monitor"
+     ],
+     "dagOrder": [
+      "chair-back",
+      "chair-seat",
+      "actor:seat_1",
+      "desk",
+      "keyboard",
+      "monitor"
+     ],
+     "unit": {
+      "id": "actor:muse:hands",
+      "kind": "actorHands",
+      "role": "actor-hands",
+      "slot": "actor-hands:seat_1",
+      "localOrder": 32,
+      "hitTest": false,
+      "groupSame": true,
+      "actorSame": true
+     }
+    },
+    "ceo_desk_1": {
+     "actorId": "boss",
+     "frames": [
+      {
+       "f": 0,
+       "frame": 0,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 304,
+       "restore": 0.9987,
+       "restoreL": 1,
+       "restoreR": 0.9995,
+       "overallExposure": 1,
+       "leftExposure": 1,
+       "rightExposure": 1,
+       "monitorShare": 0,
+       "feetExposurePx": 0,
+       "feetMaskPx": 276,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 1,
+       "frame": 1,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 309,
+       "restore": 0.9986,
+       "restoreL": 1,
+       "restoreR": 0.9995,
+       "overallExposure": 1,
+       "leftExposure": 1,
+       "rightExposure": 1,
+       "monitorShare": 0,
+       "feetExposurePx": 0,
+       "feetMaskPx": 274,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 2,
+       "frame": 2,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 303,
+       "restore": 0.9986,
+       "restoreL": 1,
+       "restoreR": 0.9996,
+       "overallExposure": 1,
+       "leftExposure": 1,
+       "rightExposure": 1,
+       "monitorShare": 0,
+       "feetExposurePx": 0,
+       "feetMaskPx": 274,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 3,
+       "frame": 3,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 312,
+       "restore": 0.9985,
+       "restoreL": 1,
+       "restoreR": 0.9995,
+       "overallExposure": 1,
+       "leftExposure": 1,
+       "rightExposure": 1,
+       "monitorShare": 0,
+       "feetExposurePx": 0,
+       "feetMaskPx": 277,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      }
+     ],
+     "finalOrder": [
+      "chair-back",
+      "chair-seat",
+      "actor:seat_1",
+      "desk",
+      "keyboard",
+      "actor-hands:seat_1",
+      "monitor"
+     ],
+     "dagOrder": [
+      "chair-back",
+      "chair-seat",
+      "actor:seat_1",
+      "desk",
+      "keyboard",
+      "monitor"
+     ],
+     "unit": {
+      "id": "actor:boss:hands",
+      "kind": "actorHands",
+      "role": "actor-hands",
+      "slot": "actor-hands:seat_1",
+      "localOrder": 32,
+      "hitTest": false,
+      "groupSame": true,
+      "actorSame": true
+     }
+    },
+    "ceo_desk_2": {
+     "actorId": "wife",
+     "frames": [
+      {
+       "f": 0,
+       "frame": 0,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 192,
+       "restore": 0.9997,
+       "restoreL": 1,
+       "restoreR": 1,
+       "overallExposure": 0.882,
+       "leftExposure": 0.761,
+       "rightExposure": 1,
+       "monitorShare": 0.118,
+       "feetExposurePx": 0,
+       "feetMaskPx": 221,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 1,
+       "frame": 1,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 188,
+       "restore": 0.9984,
+       "restoreL": 0.9998,
+       "restoreR": 1,
+       "overallExposure": 0.905,
+       "leftExposure": 0.802,
+       "rightExposure": 1,
+       "monitorShare": 0.095,
+       "feetExposurePx": 0,
+       "feetMaskPx": 222,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 2,
+       "frame": 2,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 193,
+       "restore": 0.9984,
+       "restoreL": 0.999,
+       "restoreR": 1,
+       "overallExposure": 0.878,
+       "leftExposure": 0.749,
+       "rightExposure": 1,
+       "monitorShare": 0.122,
+       "feetExposurePx": 0,
+       "feetMaskPx": 221,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      },
+      {
+       "f": 3,
+       "frame": 3,
+       "frameMatch": true,
+       "drawRectDiff": 0,
+       "handsAlpha": 182,
+       "restore": 0.9999,
+       "restoreL": 1,
+       "restoreR": 1,
+       "overallExposure": 0.916,
+       "leftExposure": 0.814,
+       "rightExposure": 1,
+       "monitorShare": 0.084,
+       "feetExposurePx": 0,
+       "feetMaskPx": 222,
+       "handFeetIntersectionPx": 0,
+       "fullyOccluded": false,
+       "visualReview": false
+      }
+     ],
+     "finalOrder": [
+      "chair-back",
+      "chair-seat",
+      "actor:seat_1",
+      "desk",
+      "keyboard",
+      "actor-hands:seat_1",
+      "monitor"
+     ],
+     "dagOrder": [
+      "chair-back",
+      "chair-seat",
+      "actor:seat_1",
+      "desk",
+      "keyboard",
+      "monitor"
+     ],
+     "unit": {
+      "id": "actor:wife:hands",
+      "kind": "actorHands",
+      "role": "actor-hands",
+      "slot": "actor-hands:seat_1",
+      "localOrder": 32,
+      "hitTest": false,
+      "groupSame": true,
+      "actorSame": true
+     }
+    }
+   },
+   "handsSettling": {
+    "startMode": "seated",
+    "afterLeave": "idle",
+    "settlingReached": "settling",
+    "handsWhileSettling": 0,
+    "actorUnitWhileSettling": "sit",
+    "handsSeated": 1,
+    "totalHandUnitsSeated": 8,
+    "reqOk": true
+   },
    "served": {
-    "build": "0edba0b594",
-    "manifestBuild": "0edba0b594",
-    "manifestFiles": 127,
+    "build": "ecf97bc899",
+    "manifestBuild": "ecf97bc899",
+    "manifestFiles": 135,
     "catalogVersion": "v9-catalog-011",
-    "actorsVersion": "v9-actors-013",
+    "actorsVersion": "v9-actors-014",
     "deskOrder": [
      "chair-back",
      "chair-seat",
@@ -1199,11 +2075,16 @@
     "monitorKey": true,
     "kbStatus": 200,
     "kbBytes": 1552,
+    "handsKey": true,
+    "handsPngStatus": 200,
+    "handsPngBytes": 202398,
+    "handsMasksStatus": 200,
+    "handsApi": true,
     "rendererWalkable": true,
     "depthWallRule": true,
     "officeCamera": true,
     "cacheKeys": [
-     "my-ai-office-pwa-v9-0edba0b594"
+     "my-ai-office-pwa-v9-ecf97bc899"
     ]
    },
    "shots": [
@@ -1236,7 +2117,7 @@
    "dpr": 2,
    "info": {
     "catalogVersion": "v9-catalog-011",
-    "actorsVersion": "v9-actors-013",
+    "actorsVersion": "v9-actors-014",
     "mapVersion": "v9-p2c-003",
     "validationOK": true
    },
@@ -2060,12 +2941,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 14,
-      "chairSeat": 15,
-      "actor": 16,
-      "desk": 17,
-      "keyboard": 18,
-      "monitor": 19
+      "chairBack": 16,
+      "chairSeat": 17,
+      "actor": 18,
+      "desk": 19,
+      "keyboard": 20,
+      "monitor": 22
      },
      "ok": true,
      "screen": {
@@ -2080,12 +2961,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 20,
-      "chairSeat": 21,
-      "actor": 22,
-      "desk": 23,
-      "keyboard": 24,
-      "monitor": 25
+      "chairBack": 23,
+      "chairSeat": 24,
+      "actor": 25,
+      "desk": 26,
+      "keyboard": 27,
+      "monitor": 29
      },
      "ok": true,
      "screen": {
@@ -2100,12 +2981,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 29,
-      "chairSeat": 30,
-      "actor": 31,
-      "desk": 32,
-      "keyboard": 33,
-      "monitor": 34
+      "chairBack": 33,
+      "chairSeat": 34,
+      "actor": 35,
+      "desk": 36,
+      "keyboard": 37,
+      "monitor": 39
      },
      "ok": true,
      "screen": {
@@ -2120,12 +3001,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 35,
-      "chairSeat": 36,
-      "actor": 37,
-      "desk": 38,
-      "keyboard": 39,
-      "monitor": 40
+      "chairBack": 40,
+      "chairSeat": 41,
+      "actor": 42,
+      "desk": 43,
+      "keyboard": 44,
+      "monitor": 46
      },
      "ok": true,
      "screen": {
@@ -2140,12 +3021,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 41,
-      "chairSeat": 42,
-      "actor": 43,
-      "desk": 44,
-      "keyboard": 45,
-      "monitor": 46
+      "chairBack": 47,
+      "chairSeat": 48,
+      "actor": 49,
+      "desk": 50,
+      "keyboard": 51,
+      "monitor": 53
      },
      "ok": true,
      "screen": {
@@ -2160,12 +3041,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 47,
-      "chairSeat": 48,
-      "actor": 49,
-      "desk": 50,
-      "keyboard": 51,
-      "monitor": 52
+      "chairBack": 54,
+      "chairSeat": 55,
+      "actor": 56,
+      "desk": 57,
+      "keyboard": 58,
+      "monitor": 60
      },
      "ok": true,
      "screen": {
@@ -2185,7 +3066,7 @@
       "actor": 2,
       "desk": 3,
       "keyboard": 4,
-      "monitor": 5
+      "monitor": 6
      },
      "ok": true,
      "screen": {
@@ -2200,12 +3081,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 7,
-      "chairSeat": 8,
-      "actor": 9,
-      "desk": 10,
-      "keyboard": 11,
-      "monitor": 12
+      "chairBack": 8,
+      "chairSeat": 9,
+      "actor": 10,
+      "desk": 11,
+      "keyboard": 12,
+      "monitor": 14
      },
      "ok": true,
      "screen": {
@@ -2404,11 +3285,11 @@
     }
    },
    "served": {
-    "build": "0edba0b594",
-    "manifestBuild": "0edba0b594",
-    "manifestFiles": 127,
+    "build": "ecf97bc899",
+    "manifestBuild": "ecf97bc899",
+    "manifestFiles": 135,
     "catalogVersion": "v9-catalog-011",
-    "actorsVersion": "v9-actors-013",
+    "actorsVersion": "v9-actors-014",
     "deskOrder": [
      "chair-back",
      "chair-seat",
@@ -2422,11 +3303,16 @@
     "monitorKey": true,
     "kbStatus": 200,
     "kbBytes": 1552,
+    "handsKey": true,
+    "handsPngStatus": 200,
+    "handsPngBytes": 202398,
+    "handsMasksStatus": 200,
+    "handsApi": true,
     "rendererWalkable": true,
     "depthWallRule": true,
     "officeCamera": true,
     "cacheKeys": [
-     "my-ai-office-pwa-v9-0edba0b594"
+     "my-ai-office-pwa-v9-ecf97bc899"
     ]
    },
    "shots": [
@@ -2454,7 +3340,7 @@
    "dpr": 2,
    "info": {
     "catalogVersion": "v9-catalog-011",
-    "actorsVersion": "v9-actors-013",
+    "actorsVersion": "v9-actors-014",
     "mapVersion": "v9-p2c-003",
     "validationOK": true
    },
@@ -3271,12 +4157,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 14,
-      "chairSeat": 15,
-      "actor": 16,
-      "desk": 17,
-      "keyboard": 18,
-      "monitor": 19
+      "chairBack": 16,
+      "chairSeat": 17,
+      "actor": 18,
+      "desk": 19,
+      "keyboard": 20,
+      "monitor": 22
      },
      "ok": true,
      "screen": {
@@ -3291,12 +4177,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 20,
-      "chairSeat": 21,
-      "actor": 22,
-      "desk": 23,
-      "keyboard": 24,
-      "monitor": 25
+      "chairBack": 23,
+      "chairSeat": 24,
+      "actor": 25,
+      "desk": 26,
+      "keyboard": 27,
+      "monitor": 29
      },
      "ok": true,
      "screen": {
@@ -3311,12 +4197,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 29,
-      "chairSeat": 30,
-      "actor": 31,
-      "desk": 32,
-      "keyboard": 33,
-      "monitor": 34
+      "chairBack": 33,
+      "chairSeat": 34,
+      "actor": 35,
+      "desk": 36,
+      "keyboard": 37,
+      "monitor": 39
      },
      "ok": true,
      "screen": {
@@ -3331,12 +4217,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 35,
-      "chairSeat": 36,
-      "actor": 37,
-      "desk": 38,
-      "keyboard": 39,
-      "monitor": 40
+      "chairBack": 40,
+      "chairSeat": 41,
+      "actor": 42,
+      "desk": 43,
+      "keyboard": 44,
+      "monitor": 46
      },
      "ok": true,
      "screen": {
@@ -3351,12 +4237,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 41,
-      "chairSeat": 42,
-      "actor": 43,
-      "desk": 44,
-      "keyboard": 45,
-      "monitor": 46
+      "chairBack": 47,
+      "chairSeat": 48,
+      "actor": 49,
+      "desk": 50,
+      "keyboard": 51,
+      "monitor": 53
      },
      "ok": true,
      "screen": {
@@ -3371,12 +4257,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 47,
-      "chairSeat": 48,
-      "actor": 49,
-      "desk": 50,
-      "keyboard": 51,
-      "monitor": 52
+      "chairBack": 54,
+      "chairSeat": 55,
+      "actor": 56,
+      "desk": 57,
+      "keyboard": 58,
+      "monitor": 60
      },
      "ok": true,
      "screen": {
@@ -3396,7 +4282,7 @@
       "actor": 2,
       "desk": 3,
       "keyboard": 4,
-      "monitor": 5
+      "monitor": 6
      },
      "ok": true,
      "screen": {
@@ -3411,12 +4297,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 7,
-      "chairSeat": 8,
-      "actor": 9,
-      "desk": 10,
-      "keyboard": 11,
-      "monitor": 12
+      "chairBack": 8,
+      "chairSeat": 9,
+      "actor": 10,
+      "desk": 11,
+      "keyboard": 12,
+      "monitor": 14
      },
      "ok": true,
      "screen": {
@@ -3615,11 +4501,11 @@
     }
    },
    "served": {
-    "build": "0edba0b594",
-    "manifestBuild": "0edba0b594",
-    "manifestFiles": 127,
+    "build": "ecf97bc899",
+    "manifestBuild": "ecf97bc899",
+    "manifestFiles": 135,
     "catalogVersion": "v9-catalog-011",
-    "actorsVersion": "v9-actors-013",
+    "actorsVersion": "v9-actors-014",
     "deskOrder": [
      "chair-back",
      "chair-seat",
@@ -3633,11 +4519,16 @@
     "monitorKey": true,
     "kbStatus": 200,
     "kbBytes": 1552,
+    "handsKey": true,
+    "handsPngStatus": 200,
+    "handsPngBytes": 202398,
+    "handsMasksStatus": 200,
+    "handsApi": true,
     "rendererWalkable": true,
     "depthWallRule": true,
     "officeCamera": true,
     "cacheKeys": [
-     "my-ai-office-pwa-v9-0edba0b594"
+     "my-ai-office-pwa-v9-ecf97bc899"
     ]
    },
    "shots": [
@@ -3664,7 +4555,7 @@
    "dpr": 2,
    "info": {
     "catalogVersion": "v9-catalog-011",
-    "actorsVersion": "v9-actors-013",
+    "actorsVersion": "v9-actors-014",
     "mapVersion": "v9-p2c-003",
     "validationOK": true
    },
@@ -4481,12 +5372,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 14,
-      "chairSeat": 15,
-      "actor": 16,
-      "desk": 17,
-      "keyboard": 18,
-      "monitor": 19
+      "chairBack": 16,
+      "chairSeat": 17,
+      "actor": 18,
+      "desk": 19,
+      "keyboard": 20,
+      "monitor": 22
      },
      "ok": true,
      "screen": {
@@ -4501,12 +5392,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 20,
-      "chairSeat": 21,
-      "actor": 22,
-      "desk": 23,
-      "keyboard": 24,
-      "monitor": 25
+      "chairBack": 23,
+      "chairSeat": 24,
+      "actor": 25,
+      "desk": 26,
+      "keyboard": 27,
+      "monitor": 29
      },
      "ok": true,
      "screen": {
@@ -4521,12 +5412,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 29,
-      "chairSeat": 30,
-      "actor": 31,
-      "desk": 32,
-      "keyboard": 33,
-      "monitor": 34
+      "chairBack": 33,
+      "chairSeat": 34,
+      "actor": 35,
+      "desk": 36,
+      "keyboard": 37,
+      "monitor": 39
      },
      "ok": true,
      "screen": {
@@ -4541,12 +5432,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 35,
-      "chairSeat": 36,
-      "actor": 37,
-      "desk": 38,
-      "keyboard": 39,
-      "monitor": 40
+      "chairBack": 40,
+      "chairSeat": 41,
+      "actor": 42,
+      "desk": 43,
+      "keyboard": 44,
+      "monitor": 46
      },
      "ok": true,
      "screen": {
@@ -4561,12 +5452,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 41,
-      "chairSeat": 42,
-      "actor": 43,
-      "desk": 44,
-      "keyboard": 45,
-      "monitor": 46
+      "chairBack": 47,
+      "chairSeat": 48,
+      "actor": 49,
+      "desk": 50,
+      "keyboard": 51,
+      "monitor": 53
      },
      "ok": true,
      "screen": {
@@ -4581,12 +5472,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 47,
-      "chairSeat": 48,
-      "actor": 49,
-      "desk": 50,
-      "keyboard": 51,
-      "monitor": 52
+      "chairBack": 54,
+      "chairSeat": 55,
+      "actor": 56,
+      "desk": 57,
+      "keyboard": 58,
+      "monitor": 60
      },
      "ok": true,
      "screen": {
@@ -4606,7 +5497,7 @@
       "actor": 2,
       "desk": 3,
       "keyboard": 4,
-      "monitor": 5
+      "monitor": 6
      },
      "ok": true,
      "screen": {
@@ -4621,12 +5512,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 7,
-      "chairSeat": 8,
-      "actor": 9,
-      "desk": 10,
-      "keyboard": 11,
-      "monitor": 12
+      "chairBack": 8,
+      "chairSeat": 9,
+      "actor": 10,
+      "desk": 11,
+      "keyboard": 12,
+      "monitor": 14
      },
      "ok": true,
      "screen": {
@@ -4825,11 +5716,11 @@
     }
    },
    "served": {
-    "build": "0edba0b594",
-    "manifestBuild": "0edba0b594",
-    "manifestFiles": 127,
+    "build": "ecf97bc899",
+    "manifestBuild": "ecf97bc899",
+    "manifestFiles": 135,
     "catalogVersion": "v9-catalog-011",
-    "actorsVersion": "v9-actors-013",
+    "actorsVersion": "v9-actors-014",
     "deskOrder": [
      "chair-back",
      "chair-seat",
@@ -4843,11 +5734,16 @@
     "monitorKey": true,
     "kbStatus": 200,
     "kbBytes": 1552,
+    "handsKey": true,
+    "handsPngStatus": 200,
+    "handsPngBytes": 202398,
+    "handsMasksStatus": 200,
+    "handsApi": true,
     "rendererWalkable": true,
     "depthWallRule": true,
     "officeCamera": true,
     "cacheKeys": [
-     "my-ai-office-pwa-v9-0edba0b594"
+     "my-ai-office-pwa-v9-ecf97bc899"
     ]
    },
    "shots": [
@@ -4874,7 +5770,7 @@
    "dpr": 2,
    "info": {
     "catalogVersion": "v9-catalog-011",
-    "actorsVersion": "v9-actors-013",
+    "actorsVersion": "v9-actors-014",
     "mapVersion": "v9-p2c-003",
     "validationOK": true
    },
@@ -5691,12 +6587,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 14,
-      "chairSeat": 15,
-      "actor": 16,
-      "desk": 17,
-      "keyboard": 18,
-      "monitor": 19
+      "chairBack": 16,
+      "chairSeat": 17,
+      "actor": 18,
+      "desk": 19,
+      "keyboard": 20,
+      "monitor": 22
      },
      "ok": true,
      "screen": {
@@ -5711,12 +6607,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 20,
-      "chairSeat": 21,
-      "actor": 22,
-      "desk": 23,
-      "keyboard": 24,
-      "monitor": 25
+      "chairBack": 23,
+      "chairSeat": 24,
+      "actor": 25,
+      "desk": 26,
+      "keyboard": 27,
+      "monitor": 29
      },
      "ok": true,
      "screen": {
@@ -5731,12 +6627,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 29,
-      "chairSeat": 30,
-      "actor": 31,
-      "desk": 32,
-      "keyboard": 33,
-      "monitor": 34
+      "chairBack": 33,
+      "chairSeat": 34,
+      "actor": 35,
+      "desk": 36,
+      "keyboard": 37,
+      "monitor": 39
      },
      "ok": true,
      "screen": {
@@ -5751,12 +6647,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 35,
-      "chairSeat": 36,
-      "actor": 37,
-      "desk": 38,
-      "keyboard": 39,
-      "monitor": 40
+      "chairBack": 40,
+      "chairSeat": 41,
+      "actor": 42,
+      "desk": 43,
+      "keyboard": 44,
+      "monitor": 46
      },
      "ok": true,
      "screen": {
@@ -5771,12 +6667,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 41,
-      "chairSeat": 42,
-      "actor": 43,
-      "desk": 44,
-      "keyboard": 45,
-      "monitor": 46
+      "chairBack": 47,
+      "chairSeat": 48,
+      "actor": 49,
+      "desk": 50,
+      "keyboard": 51,
+      "monitor": 53
      },
      "ok": true,
      "screen": {
@@ -5791,12 +6687,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 47,
-      "chairSeat": 48,
-      "actor": 49,
-      "desk": 50,
-      "keyboard": 51,
-      "monitor": 52
+      "chairBack": 54,
+      "chairSeat": 55,
+      "actor": 56,
+      "desk": 57,
+      "keyboard": 58,
+      "monitor": 60
      },
      "ok": true,
      "screen": {
@@ -5816,7 +6712,7 @@
       "actor": 2,
       "desk": 3,
       "keyboard": 4,
-      "monitor": 5
+      "monitor": 6
      },
      "ok": true,
      "screen": {
@@ -5831,12 +6727,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 7,
-      "chairSeat": 8,
-      "actor": 9,
-      "desk": 10,
-      "keyboard": 11,
-      "monitor": 12
+      "chairBack": 8,
+      "chairSeat": 9,
+      "actor": 10,
+      "desk": 11,
+      "keyboard": 12,
+      "monitor": 14
      },
      "ok": true,
      "screen": {
@@ -6035,11 +6931,11 @@
     }
    },
    "served": {
-    "build": "0edba0b594",
-    "manifestBuild": "0edba0b594",
-    "manifestFiles": 127,
+    "build": "ecf97bc899",
+    "manifestBuild": "ecf97bc899",
+    "manifestFiles": 135,
     "catalogVersion": "v9-catalog-011",
-    "actorsVersion": "v9-actors-013",
+    "actorsVersion": "v9-actors-014",
     "deskOrder": [
      "chair-back",
      "chair-seat",
@@ -6053,11 +6949,16 @@
     "monitorKey": true,
     "kbStatus": 200,
     "kbBytes": 1552,
+    "handsKey": true,
+    "handsPngStatus": 200,
+    "handsPngBytes": 202398,
+    "handsMasksStatus": 200,
+    "handsApi": true,
     "rendererWalkable": true,
     "depthWallRule": true,
     "officeCamera": true,
     "cacheKeys": [
-     "my-ai-office-pwa-v9-0edba0b594"
+     "my-ai-office-pwa-v9-ecf97bc899"
     ]
    },
    "shots": [
@@ -6084,7 +6985,7 @@
    "dpr": 2,
    "info": {
     "catalogVersion": "v9-catalog-011",
-    "actorsVersion": "v9-actors-013",
+    "actorsVersion": "v9-actors-014",
     "mapVersion": "v9-p2c-003",
     "validationOK": true
    },
@@ -6901,12 +7802,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 14,
-      "chairSeat": 15,
-      "actor": 16,
-      "desk": 17,
-      "keyboard": 18,
-      "monitor": 19
+      "chairBack": 16,
+      "chairSeat": 17,
+      "actor": 18,
+      "desk": 19,
+      "keyboard": 20,
+      "monitor": 22
      },
      "ok": true,
      "screen": {
@@ -6921,12 +7822,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 20,
-      "chairSeat": 21,
-      "actor": 22,
-      "desk": 23,
-      "keyboard": 24,
-      "monitor": 25
+      "chairBack": 23,
+      "chairSeat": 24,
+      "actor": 25,
+      "desk": 26,
+      "keyboard": 27,
+      "monitor": 29
      },
      "ok": true,
      "screen": {
@@ -6941,12 +7842,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 29,
-      "chairSeat": 30,
-      "actor": 31,
-      "desk": 32,
-      "keyboard": 33,
-      "monitor": 34
+      "chairBack": 33,
+      "chairSeat": 34,
+      "actor": 35,
+      "desk": 36,
+      "keyboard": 37,
+      "monitor": 39
      },
      "ok": true,
      "screen": {
@@ -6961,12 +7862,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 35,
-      "chairSeat": 36,
-      "actor": 37,
-      "desk": 38,
-      "keyboard": 39,
-      "monitor": 40
+      "chairBack": 40,
+      "chairSeat": 41,
+      "actor": 42,
+      "desk": 43,
+      "keyboard": 44,
+      "monitor": 46
      },
      "ok": true,
      "screen": {
@@ -6981,12 +7882,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 41,
-      "chairSeat": 42,
-      "actor": 43,
-      "desk": 44,
-      "keyboard": 45,
-      "monitor": 46
+      "chairBack": 47,
+      "chairSeat": 48,
+      "actor": 49,
+      "desk": 50,
+      "keyboard": 51,
+      "monitor": 53
      },
      "ok": true,
      "screen": {
@@ -7001,12 +7902,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 47,
-      "chairSeat": 48,
-      "actor": 49,
-      "desk": 50,
-      "keyboard": 51,
-      "monitor": 52
+      "chairBack": 54,
+      "chairSeat": 55,
+      "actor": 56,
+      "desk": 57,
+      "keyboard": 58,
+      "monitor": 60
      },
      "ok": true,
      "screen": {
@@ -7026,7 +7927,7 @@
       "actor": 2,
       "desk": 3,
       "keyboard": 4,
-      "monitor": 5
+      "monitor": 6
      },
      "ok": true,
      "screen": {
@@ -7041,12 +7942,12 @@
      "hasKeyboard": true,
      "hasMonitor": true,
      "idx": {
-      "chairBack": 7,
-      "chairSeat": 8,
-      "actor": 9,
-      "desk": 10,
-      "keyboard": 11,
-      "monitor": 12
+      "chairBack": 8,
+      "chairSeat": 9,
+      "actor": 10,
+      "desk": 11,
+      "keyboard": 12,
+      "monitor": 14
      },
      "ok": true,
      "screen": {
@@ -7245,11 +8146,11 @@
     }
    },
    "served": {
-    "build": "0edba0b594",
-    "manifestBuild": "0edba0b594",
-    "manifestFiles": 127,
+    "build": "ecf97bc899",
+    "manifestBuild": "ecf97bc899",
+    "manifestFiles": 135,
     "catalogVersion": "v9-catalog-011",
-    "actorsVersion": "v9-actors-013",
+    "actorsVersion": "v9-actors-014",
     "deskOrder": [
      "chair-back",
      "chair-seat",
@@ -7263,11 +8164,16 @@
     "monitorKey": true,
     "kbStatus": 200,
     "kbBytes": 1552,
+    "handsKey": true,
+    "handsPngStatus": 200,
+    "handsPngBytes": 202398,
+    "handsMasksStatus": 200,
+    "handsApi": true,
     "rendererWalkable": true,
     "depthWallRule": true,
     "officeCamera": true,
     "cacheKeys": [
-     "my-ai-office-pwa-v9-0edba0b594"
+     "my-ai-office-pwa-v9-ecf97bc899"
     ]
    },
    "shots": [
@@ -7286,11 +8192,11 @@
   }
  },
  "http": {
-  "manifestBuild": "0edba0b594",
-  "manifestFiles": 127,
-  "swBuild": "0edba0b594",
+  "manifestBuild": "ecf97bc899",
+  "manifestFiles": 135,
+  "swBuild": "ecf97bc899",
   "buildMatch": true,
-  "actorsVersion": "v9-actors-013",
+  "actorsVersion": "v9-actors-014",
   "hasKeyboard": true
  },
  "checks": {
@@ -7305,11 +8211,23 @@
   "desktop_keyboardOrder8": true,
   "desktop_deskFootHidden8": true,
   "desktop_keyboardBehindMonitor8": true,
+  "desktop_handsOrderFinal8": true,
+  "desktop_handsOrderDagCore8": true,
+  "desktop_handsUnitSpec8": true,
+  "desktop_hands32Frames": true,
+  "desktop_handsFrameDrawSame32": true,
+  "desktop_handsFeetExposure0": true,
+  "desktop_handsFeetInter0": true,
+  "desktop_handsRestore95": true,
+  "desktop_handsRestoreLR90": true,
+  "desktop_handsSettling0": true,
+  "desktop_handsSeated1": true,
   "desktop_wallViolations0": true,
   "desktop_errors0": true,
   "desktop_liveBuild": true,
   "desktop_liveData": true,
   "desktop_liveCode": true,
+  "desktop_liveHands": true,
   "desktop_swCache": true,
   "mobile390_home8FacesVisible": true,
   "mobile390_boardMin8FacesVisible": true,
@@ -7327,6 +8245,7 @@
   "mobile390_liveBuild": true,
   "mobile390_liveData": true,
   "mobile390_liveCode": true,
+  "mobile390_liveHands": true,
   "mobile390_swCache": true,
   "mobile360_home8FacesVisible": true,
   "mobile360_boardMin8FacesVisible": true,
@@ -7343,6 +8262,7 @@
   "mobile360_liveBuild": true,
   "mobile360_liveData": true,
   "mobile360_liveCode": true,
+  "mobile360_liveHands": true,
   "mobile360_swCache": true,
   "mobile412_home8FacesVisible": true,
   "mobile412_boardMin8FacesVisible": true,
@@ -7359,6 +8279,7 @@
   "mobile412_liveBuild": true,
   "mobile412_liveData": true,
   "mobile412_liveCode": true,
+  "mobile412_liveHands": true,
   "mobile412_swCache": true,
   "mobile430_home8FacesVisible": true,
   "mobile430_boardMin8FacesVisible": true,
@@ -7375,6 +8296,7 @@
   "mobile430_liveBuild": true,
   "mobile430_liveData": true,
   "mobile430_liveCode": true,
+  "mobile430_liveHands": true,
   "mobile430_swCache": true,
   "mobile590_home8FacesVisible": true,
   "mobile590_boardMin8FacesVisible": true,
@@ -7391,6 +8313,7 @@
   "mobile590_liveBuild": true,
   "mobile590_liveData": true,
   "mobile590_liveCode": true,
+  "mobile590_liveHands": true,
   "mobile590_swCache": true
  },
  "ok": true
