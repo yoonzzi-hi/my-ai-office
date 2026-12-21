@@ -226,7 +226,7 @@ export class Renderer {
         });
       }
       // seat group order template (resolved against present units below)
-      seatGroups.push({ id: `seatGroup:${inst.id}`, instId: inst.id, variant });
+      seatGroups.push({ id: `seatGroup:${inst.id}`, instId: inst.id, inst, variant });
     }
 
     // --- actor unit(s) ---
@@ -268,9 +268,13 @@ export class Renderer {
           seatId: seat.id,
           ground: { x: seat.ground.x, y: seat.ground.y },
           onWalkable: true,       // 착석 좌석은 통행 가능 구역으로 본다(가시 통행 타일)
-          // (2026-12-21) 착석 손 복원(actor-hands) 후보 — 착석 완료(mode==='seated') 상태에서만 손 유닛을 만든다
+          // (2026-12-21) 착석 손 복원(actor-hands) 후보 — v9.0 호환(활성 actors 에 hands 가 있을 때만)
           handsSettled: actor.mode === 'seated',
           handsSrc: (actor.mode === 'seated' && pose.hands && this.world.images[pose.hands]) ? pose.hands : null,
+          // (2026-12-21 v9.1) 책상 위 양손 레이어(paws) — 착석 완료(mode==='seated')일 때만, 책상 있는 좌석 그룹에서만 그린다
+          pawsSettled: actor.mode === 'seated',
+          pawsSrc: (actor.mode === 'seated' && pose.paws && this.world.images[pose.paws.src]) ? pose.paws.src : null,
+          pawsPose: pose.paws || null,
           seatSlotId: seat.slotId || 'seat_1',
         });
       } else {
@@ -368,13 +372,73 @@ export class Renderer {
       }
       orderFinal.splice(at, 0, hu.id);
     }
+    // (2026-12-21 v9.1) 표준 책상 세트 — 파생 레이어 유닛을 같은 좌석 그룹 안에 고정 순서로 끼운다:
+    //   chair-back → chair-seat → actor → desk → desk-contact-ao → keyboard → paws-shadow → actor-paws → monitor
+    //   · desk-contact-ao: 책상 상판 뒤 모서리(T→R) 접촉 AO (topSurfaceQuad 안으로 클립)
+    //   · paws-shadow: sit_paws 알파를 아래로 dy 만큼 내리고 blur 해서 topSurfaceQuad 안에만 깐 그림자
+    //   · actor-paws: sit_paws.png 4프레임(actor 와 같은 drawRect·frame) — desk·keyboard 다음, monitor 앞
+    const derivedUnits = [];
+    for (const grp of seatGroups) {
+      const variant = grp.variant || {};
+      const effects = variant.effects || {};
+      const gid = `seatGroup:${grp.instId}`;
+      const deskU = baseById.get(`${grp.instId}:desk`);
+      const monId = `${grp.instId}:monitor`;
+      const kbId = `${grp.instId}:keyboard`;
+      if (!deskU || !Array.isArray(variant.topSurfaceQuad) || variant.topSurfaceQuad.length !== 4) continue;
+      // topSurfaceQuad 는 desk 파츠 drawRect 좌상단 기준 logical px 오프셋(L,T,R,B) — 실제 그려지는 책상 스프라이트와 정확히 정합
+      const dq = deskU.drawRect;
+      const dqx = Math.round(dq.x), dqy = Math.round(dq.y);
+      const quad = variant.topSurfaceQuad.map(([qx, qy]) => [dqx + qx, dqy + qy]);
+      const ao = effects.deskContactAO;
+      if (ao && ao.enabled) {
+        const u = {
+          id: `${grp.instId}:desk-contact-ao`, kind: 'deskContactAO', role: 'desk-contact-ao',
+          groupId: gid, localOrder: 30.5, effects: ao, quad,
+          drawRect: deskU.drawRect, screen: deskU.screen, bounds: deskU.bounds,
+          groundScreenY: deskU.groundScreenY, hitTest: false,
+        };
+        derivedUnits.push(u);
+        const at = orderFinal.indexOf(`${grp.instId}:desk`);
+        if (at >= 0) orderFinal.splice(at + 1, 0, u.id);
+      }
+      const au = units.find(u => u.kind === 'actor' && u.groupId === gid && u.pawsSettled && u.pawsSrc);
+      if (!au) continue;
+      const sh = effects.pawsContactShadow;
+      let insAt = orderFinal.indexOf(monId);
+      if (insAt < 0) {
+        const kbAt = orderFinal.indexOf(kbId);
+        insAt = kbAt >= 0 ? kbAt + 1 : orderFinal.length;
+      }
+      const insertIds = [];
+      if (sh && sh.enabled) {
+        const su = {
+          id: `actor:${au.actorId}:paws-shadow`, kind: 'actorPawsShadow', role: 'paws-shadow',
+          groupId: gid, actorId: au.actorId, slot: `paws-shadow:${au.seatSlotId || 'seat_1'}`,
+          localOrder: 31.5, src: au.pawsSrc, frame: au.frame, drawRect: au.drawRect, screen: au.screen,
+          bounds: au.bounds, groundScreenY: au.groundScreenY, pose: au.pose, seatId: au.seatId,
+          effects: sh, quad, hitTest: false,
+        };
+        derivedUnits.push(su); insertIds.push(su.id);
+      }
+      const pu = {
+        id: `actor:${au.actorId}:paws`, kind: 'actorPaws', role: 'actor-paws',
+        groupId: gid, actorId: au.actorId, slot: `actor-paws:${au.seatSlotId || 'seat_1'}`,
+        localOrder: 32, src: au.pawsSrc, frame: au.frame, drawRect: au.drawRect, screen: au.screen,
+        bounds: au.bounds, groundScreenY: au.groundScreenY, pose: au.pose, seatId: au.seatId,
+        hitTest: false,
+      };
+      derivedUnits.push(pu); insertIds.push(pu.id);
+      orderFinal.splice(insAt, 0, ...insertIds);
+    }
     const byId = new Map(baseById);
     for (const hu of handUnits) byId.set(hu.id, hu);
-    const allUnits = units.concat(handUnits);
+    for (const du of derivedUnits) byId.set(du.id, du);
+    const allUnits = units.concat(handUnits, derivedUnits);
     const orderIndex = new Map(orderFinal.map((id, i) => [id, i]));
     return {
       units: allUnits, baseUnits: units, byId, seatGroups: resolvedGroups, ...orderResult,
-      orderDag: orderResult.order, order: orderFinal, handUnits, orderIndex,
+      orderDag: orderResult.order, order: orderFinal, handUnits, derivedUnits, orderIndex,
     };
   }
 
@@ -419,12 +483,79 @@ export class Renderer {
     ctx.drawImage(buf, 0, 0, w, h, ox, oy, w, h);
   }
 
+  /** (2026-12-21 v9.1) 책상 상판 뒤 모서리(T→R) 접촉 AO — topSurfaceQuad 안으로 클립한 얇은 선. */
+  drawDeskContactAO(ctx, u) {
+    const e = u.effects, q = u.quad;
+    if (!e || !e.enabled || !q || q.length !== 4) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(q[0][0], q[0][1]);
+    for (let i = 1; i < q.length; i++) ctx.lineTo(q[i][0], q[i][1]);
+    ctx.closePath();
+    ctx.clip();
+    ctx.filter = `blur(${e.blurPx != null ? e.blurPx : 0.8}px)`;
+    ctx.strokeStyle = `rgba(${e.color[0]},${e.color[1]},${e.color[2]},${e.alpha})`;
+    ctx.lineWidth = e.widthPx || 1.5;
+    ctx.lineCap = 'round';
+    const off = (e.widthPx || 1.5) * 0.5;
+    ctx.beginPath();
+    ctx.moveTo(q[1][0] + off * 0.2, q[1][1] + off);
+    ctx.lineTo(q[2][0] + off * 0.2, q[2][1] + off);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /** (2026-12-21 v9.1) 양손 접촉 그림자 — sit_paws 알파를 tint 후 아래로 dy 내리고 blur 해서 topSurfaceQuad 안에만 깐다. */
+  drawActorPawsShadow(ctx, u) {
+    const e = u.effects, q = u.quad, img = this.world.images[u.src];
+    if (!e || !e.enabled || !img || !q || q.length !== 4) return;
+    const cell = (u.pose && u.pose.cell) || [256, 256];
+    const dr = u.drawRect;
+    const w = Math.max(1, Math.ceil(dr.w)), h = Math.max(1, Math.ceil(dr.h));
+    if (!this.pawsShadowBuf || this.pawsShadowBuf.width < w || this.pawsShadowBuf.height < h) {
+      this.pawsShadowBuf = document.createElement('canvas');
+      this.pawsShadowBuf.width = Math.max(w, 128); this.pawsShadowBuf.height = Math.max(h, 128);
+    }
+    const buf = this.pawsShadowBuf, bx = buf.getContext('2d');
+    bx.setTransform(1, 0, 0, 1, 0, 0);
+    bx.globalCompositeOperation = 'source-over';
+    bx.globalAlpha = 1;
+    bx.clearRect(0, 0, buf.width, buf.height);
+    bx.drawImage(img, u.frame * cell[0], 0, cell[0], cell[1], 0, 0, dr.w, dr.h);
+    bx.globalCompositeOperation = 'source-in';
+    bx.fillStyle = `rgb(${e.color[0]},${e.color[1]},${e.color[2]})`;
+    bx.fillRect(0, 0, dr.w, dr.h);
+    bx.globalCompositeOperation = 'source-over';
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(q[0][0], q[0][1]);
+    for (let i = 1; i < q.length; i++) ctx.lineTo(q[i][0], q[i][1]);
+    ctx.closePath();
+    ctx.clip();
+    ctx.globalAlpha = e.alpha != null ? e.alpha : 0.3;
+    ctx.filter = `blur(${e.blurPx != null ? e.blurPx : 2.2}px)`;
+    ctx.drawImage(buf, 0, 0, dr.w, dr.h, dr.x, dr.y + (e.dy || 0), dr.w, dr.h);
+    ctx.restore();
+  }
+
+  /** (2026-12-21 v9.1) 책상 위 양손 레이어(actor-paws) — 착석 배우와 같은 drawRect·frame 으로 sit_paws.png 를 그린다. */
+  drawActorPaws(ctx, u) {
+    const img = this.world.images[u.src];
+    if (!img) return;
+    const cell = (u.pose && u.pose.cell) || [256, 256];
+    const s = this.world.actors.actors.find(a => a.id === u.actorId).scale;
+    ctx.drawImage(img, u.frame * cell[0], 0, cell[0], cell[1], u.drawRect.x, u.drawRect.y, cell[0] * s, cell[1] * s);
+  }
+
   drawUnit(ctx, u, state) {
     if (u.kind === 'part') {
       ctx.drawImage(this.world.images[u.src], Math.round(u.drawRect.x), Math.round(u.drawRect.y));
       return;
     }
     if (u.kind === 'actorHands') { this.drawActorHands(ctx, u, state); return; }
+    if (u.kind === 'deskContactAO') { this.drawDeskContactAO(ctx, u); return; }
+    if (u.kind === 'actorPawsShadow') { this.drawActorPawsShadow(ctx, u); return; }
+    if (u.kind === 'actorPaws') { this.drawActorPaws(ctx, u); return; }
     // actor
     const img = this.world.images[u.src];
     const cell = u.pose.cell;

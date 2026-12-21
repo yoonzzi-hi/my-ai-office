@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "mapVersion": "v9-p2c-003",
+ "mapVersion": "v9.1-map-001",
  "gridCols": 20,
  "gridRows": 20,
  "projection": {
@@ -14,7 +14,7 @@
   "measured": true
  },
  "room": {
-  "src": "assets/v9/room-base.png",
+  "src": "assets/v9/room-shell.png",
   "width": 1200,
   "height": 800,
   "floorCorners": [
@@ -309,7 +309,7 @@
  "furniture": [
   {
    "id": "ai_desk_1",
-   "defId": "desk-ai-1",
+   "defId": "desk-std-ai-1",
    "x": 7.63,
    "y": 2.64,
    "facing": "SW",
@@ -318,7 +318,7 @@
   },
   {
    "id": "ai_desk_2",
-   "defId": "desk-ai-2",
+   "defId": "desk-std-ai-2",
    "x": 10.12,
    "y": 2.05,
    "facing": "SW",
@@ -327,7 +327,7 @@
   },
   {
    "id": "ai_desk_3",
-   "defId": "desk-ai-3",
+   "defId": "desk-std-ai-3",
    "x": 12.68,
    "y": 2.0,
    "facing": "SW",
@@ -336,7 +336,7 @@
   },
   {
    "id": "ai_desk_4",
-   "defId": "desk-ai-4",
+   "defId": "desk-std-ai-4",
    "x": 10.41,
    "y": 4.74,
    "facing": "SW",
@@ -345,7 +345,7 @@
   },
   {
    "id": "ai_desk_5",
-   "defId": "desk-ai-5",
+   "defId": "desk-std-ai-5",
    "x": 12.81,
    "y": 4.37,
    "facing": "SW",
@@ -354,7 +354,7 @@
   },
   {
    "id": "ai_desk_6",
-   "defId": "desk-ai-6",
+   "defId": "desk-std-ai-6",
    "x": 15.35,
    "y": 2.17,
    "facing": "SW",
@@ -363,7 +363,7 @@
   },
   {
    "id": "ceo_desk_1",
-   "defId": "desk-ceo-1",
+   "defId": "desk-std-ceo-1",
    "x": 2.42,
    "y": 3.45,
    "facing": "SW",
@@ -372,7 +372,7 @@
   },
   {
    "id": "ceo_desk_2",
-   "defId": "desk-ceo-2",
+   "defId": "desk-std-ceo-2",
    "x": 2.08,
    "y": 7.52,
    "facing": "SW",

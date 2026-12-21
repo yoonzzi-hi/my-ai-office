@@ -1,10 +1,10 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "v9-catalog-011",
+ "catalogVersion": "v9.1-catalog-001",
  "defs": [
   {
-   "id": "desk-ai-1",
-   "name": "AI 업무 데스크 1",
+   "id": "desk-std-ai-1",
+   "name": "표준 AI 책상 세트 1 (v9.1)",
    "variants": {
     "SW": {
      "footprint": {
@@ -26,21 +26,41 @@
       }
      ],
      "noShadow": true,
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 24.0,
+       "pxOffset": {
+        "x": -5.68,
+        "y": 14.08
+       },
+       "entryLocal": {
+        "x": -0.88,
+        "y": 0.11
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
      "parts": [
       {
        "id": "chair-back",
-       "src": "assets/v9/furniture/desk-ai-1/chair-back.png",
+       "src": "assets/v9/furniture/desk-std-ai/chair-back.png",
        "size": {
-        "w": 92,
-        "h": 85
+        "w": 42,
+        "h": 58
        },
        "anchorPx": {
-        "x": 68.68,
-        "y": 43.36
+        "x": 25.68,
+        "y": 42.32
        },
        "local": {
-        "x": 0.0012,
-        "y": 0.0014,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "chair",
@@ -59,18 +79,18 @@
       },
       {
        "id": "chair-seat",
-       "src": "assets/v9/furniture/desk-ai-1/chair-seat.png",
+       "src": "assets/v9/furniture/desk-std-ai/chair-seat.png",
        "size": {
-        "w": 92,
-        "h": 85
+        "w": 42,
+        "h": 58
        },
        "anchorPx": {
-        "x": 68.68,
-        "y": 43.36
+        "x": 25.68,
+        "y": 42.32
        },
        "local": {
-        "x": 0.0012,
-        "y": 0.0014,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "chair",
@@ -89,18 +109,18 @@
       },
       {
        "id": "desk",
-       "src": "assets/v9/furniture/desk-ai-1/desk.png",
+       "src": "assets/v9/furniture/desk-std-ai/desk.png",
        "size": {
-        "w": 92,
-        "h": 85
+        "w": 93,
+        "h": 74
        },
        "anchorPx": {
-        "x": 68.68,
-        "y": 43.36
+        "x": 67.68,
+        "y": 33.32
        },
        "local": {
-        "x": 0.0012,
-        "y": 0.0014,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "desk",
@@ -113,27 +133,22 @@
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "emissive": {
-        "cx": 28.1,
-        "cy": 30.9,
-        "radiusPx": 31.9
-       },
-       "note": "책상 상판+모니터(합성)."
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       },
       {
        "id": "keyboard",
-       "src": "assets/v9/furniture/keyboard-sw.png",
+       "src": "assets/v9/furniture/desk-std-ai/keyboard.png",
        "size": {
-        "w": 32,
+        "w": 38,
         "h": 20
        },
        "anchorPx": {
-        "x": 16,
-        "y": 9
+        "x": 33.68,
+        "y": 17.32
        },
        "local": {
-        "x": -0.6144,
-        "y": -0.1555,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "keyboard",
@@ -146,22 +161,22 @@
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음·monitor 앞 레이어 — 모니터 뒤로 일부 가려진다."
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       },
       {
        "id": "monitor",
-       "src": "assets/v9/furniture/desk-ai-1/monitor.png",
+       "src": "assets/v9/furniture/desk-std-ai/monitor.png",
        "size": {
-        "w": 92,
-        "h": 85
+        "w": 31,
+        "h": 33
        },
        "anchorPx": {
-        "x": 68.68,
-        "y": 43.36
+        "x": 18.6,
+        "y": 19.1
        },
        "local": {
-        "x": 0.0012,
-        "y": 0.0014,
+        "x": -1.58625,
+        "y": -0.0525,
         "z": 0
        },
        "role": "monitor",
@@ -174,27 +189,7 @@
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "모니터 픽셀(desk.png 에서 분리한 가림 레이어). keyboard 다음 — 키보드가 모니터 뒤로 들어가 보인다."
-      }
-     ],
-     "slots": [
-      {
-       "id": "seat_1",
-       "groundLocal": {
-        "x": 0,
-        "y": 0
-       },
-       "seatHeightPx": 29.79017566688354,
-       "pxOffset": {
-        "x": -1,
-        "y": 15
-       },
-       "entryLocal": {
-        "x": -0.88,
-        "y": 0.11
-       },
-       "facing": "SW",
-       "capacity": 1
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       }
      ],
      "order": [
@@ -206,7 +201,6 @@
       "monitor"
      ],
      "ao": {
-      "note": "접지 그림자는 배경 그림에 포함(noShadow).",
       "legs": [],
       "bodyPool": false
      },
@@ -214,13 +208,61 @@
       54,
       31
      ],
-     "seatFitNote": "좌석 착석 pxOffset — 책상 상판 back edge 아래로 발·다리 픽셀이 1px도 안 뜨도록 하향(14px)·좌향 보정(apply_desk_keyboard.py SEAT_FIT_PX)."
+     "effects": {
+      "deskContactAO": {
+       "enabled": true,
+       "color": [
+        89,
+        67,
+        33
+       ],
+       "widthPx": 1.5,
+       "alpha": 0.12,
+       "blurPx": 0.8
+      },
+      "pawsContactShadow": {
+       "enabled": true,
+       "color": [
+        80,
+        55,
+        25
+       ],
+       "alpha": 0.3,
+       "blurPx": 2.2,
+       "dy": 1.56,
+       "clip": "topSurfaceQuad"
+      },
+      "handContactShadow": {
+       "enabled": false
+      },
+      "keyboardHighlight": false,
+      "deskEdgeHighlight": false
+     },
+     "topSurfaceQuad": [
+      [
+       0.0,
+       14.5
+      ],
+      [
+       26.5,
+       0.0
+      ],
+      [
+       92.0,
+       33.0
+      ],
+      [
+       66.5,
+       47.5
+      ]
+     ],
+     "note": "v9.1 표준 AI 세트 — 의자·책상·키보드·모니터 + 책상 위 양손(paws) 레이어. topSurfaceQuad 는 desk 파츠 drawRect 좌상단 기준 logical px 오프셋(L,T,R,B)."
     }
    }
   },
   {
-   "id": "desk-ai-2",
-   "name": "AI 업무 데스크 2",
+   "id": "desk-std-ai-2",
+   "name": "표준 AI 책상 세트 2 (v9.1)",
    "variants": {
     "SW": {
      "footprint": {
@@ -242,21 +284,41 @@
       }
      ],
      "noShadow": true,
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 24.0,
+       "pxOffset": {
+        "x": -5.68,
+        "y": 14.08
+       },
+       "entryLocal": {
+        "x": 0.13,
+        "y": -0.8
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
      "parts": [
       {
        "id": "chair-back",
-       "src": "assets/v9/furniture/desk-ai-2/chair-back.png",
+       "src": "assets/v9/furniture/desk-std-ai/chair-back.png",
        "size": {
-        "w": 92,
-        "h": 84
+        "w": 42,
+        "h": 58
        },
        "anchorPx": {
-        "x": 70.25,
-        "y": 43.69
+        "x": 25.68,
+        "y": 42.32
        },
        "local": {
-        "x": -0.0006,
-        "y": -0.0011,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "chair",
@@ -265,28 +327,28 @@
        ],
        "localOrder": 10,
        "bounds": {
-        "minX": -2.44,
-        "maxX": 1.59,
-        "minY": -1.69,
-        "maxY": 2.33,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        }
       },
       {
        "id": "chair-seat",
-       "src": "assets/v9/furniture/desk-ai-2/chair-seat.png",
+       "src": "assets/v9/furniture/desk-std-ai/chair-seat.png",
        "size": {
-        "w": 92,
-        "h": 84
+        "w": 42,
+        "h": 58
        },
        "anchorPx": {
-        "x": 70.25,
-        "y": 43.69
+        "x": 25.68,
+        "y": 42.32
        },
        "local": {
-        "x": -0.0006,
-        "y": -0.0011,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "chair",
@@ -295,122 +357,97 @@
        ],
        "localOrder": 22,
        "bounds": {
-        "minX": -2.44,
-        "maxX": 1.59,
-        "minY": -1.69,
-        "maxY": 2.33,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        }
       },
       {
        "id": "desk",
-       "src": "assets/v9/furniture/desk-ai-2/desk.png",
+       "src": "assets/v9/furniture/desk-std-ai/desk.png",
        "size": {
-        "w": 92,
-        "h": 84
+        "w": 93,
+        "h": 74
        },
        "anchorPx": {
-        "x": 70.25,
-        "y": 43.69
+        "x": 67.68,
+        "y": 33.32
        },
        "local": {
-        "x": -0.0006,
-        "y": -0.0011,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "desk",
        "localOrder": 30,
        "bounds": {
-        "minX": -2.44,
-        "maxX": 1.59,
-        "minY": -1.69,
-        "maxY": 2.33,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "emissive": {
-        "cx": 28.1,
-        "cy": 30.9,
-        "radiusPx": 31.9
-       },
-       "note": "책상 상판+모니터(합성)."
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       },
       {
        "id": "keyboard",
-       "src": "assets/v9/furniture/keyboard-sw.png",
+       "src": "assets/v9/furniture/desk-std-ai/keyboard.png",
        "size": {
-        "w": 32,
+        "w": 38,
         "h": 20
        },
        "anchorPx": {
-        "x": 16,
-        "y": 9
+        "x": 33.68,
+        "y": 17.32
        },
        "local": {
-        "x": -0.6511,
-        "y": -0.1438,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "keyboard",
        "localOrder": 31,
        "bounds": {
-        "minX": -2.44,
-        "maxX": 1.59,
-        "minY": -1.69,
-        "maxY": 2.33,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음·monitor 앞 레이어 — 모니터 뒤로 일부 가려진다."
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       },
       {
        "id": "monitor",
-       "src": "assets/v9/furniture/desk-ai-2/monitor.png",
+       "src": "assets/v9/furniture/desk-std-ai/monitor.png",
        "size": {
-        "w": 92,
-        "h": 84
+        "w": 31,
+        "h": 33
        },
        "anchorPx": {
-        "x": 70.25,
-        "y": 43.69
+        "x": 18.6,
+        "y": 19.1
        },
        "local": {
-        "x": -0.0006,
-        "y": -0.0011,
+        "x": -1.58625,
+        "y": -0.0525,
         "z": 0
        },
        "role": "monitor",
        "localOrder": 33,
        "bounds": {
-        "minX": -2.44,
-        "maxX": 1.59,
-        "minY": -1.69,
-        "maxY": 2.33,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "모니터 픽셀(desk.png 에서 분리한 가림 레이어). keyboard 다음 — 키보드가 모니터 뒤로 들어가 보인다."
-      }
-     ],
-     "slots": [
-      {
-       "id": "seat_1",
-       "groundLocal": {
-        "x": 0,
-        "y": 0
-       },
-       "seatHeightPx": 29.79017566688354,
-       "pxOffset": {
-        "x": -2,
-        "y": 14
-       },
-       "entryLocal": {
-        "x": 0.13,
-        "y": -0.8
-       },
-       "facing": "SW",
-       "capacity": 1
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       }
      ],
      "order": [
@@ -422,7 +459,6 @@
       "monitor"
      ],
      "ao": {
-      "note": "접지 그림자는 배경 그림에 포함(noShadow).",
       "legs": [],
       "bodyPool": false
      },
@@ -430,13 +466,61 @@
       54,
       31
      ],
-     "seatFitNote": "좌석 착석 pxOffset — 책상 상판 back edge 아래로 발·다리 픽셀이 1px도 안 뜨도록 하향(14px)·좌향 보정(apply_desk_keyboard.py SEAT_FIT_PX)."
+     "effects": {
+      "deskContactAO": {
+       "enabled": true,
+       "color": [
+        89,
+        67,
+        33
+       ],
+       "widthPx": 1.5,
+       "alpha": 0.12,
+       "blurPx": 0.8
+      },
+      "pawsContactShadow": {
+       "enabled": true,
+       "color": [
+        80,
+        55,
+        25
+       ],
+       "alpha": 0.3,
+       "blurPx": 2.2,
+       "dy": 1.56,
+       "clip": "topSurfaceQuad"
+      },
+      "handContactShadow": {
+       "enabled": false
+      },
+      "keyboardHighlight": false,
+      "deskEdgeHighlight": false
+     },
+     "topSurfaceQuad": [
+      [
+       0.0,
+       14.5
+      ],
+      [
+       26.5,
+       0.0
+      ],
+      [
+       92.0,
+       33.0
+      ],
+      [
+       66.5,
+       47.5
+      ]
+     ],
+     "note": "v9.1 표준 AI 세트 — 의자·책상·키보드·모니터 + 책상 위 양손(paws) 레이어. topSurfaceQuad 는 desk 파츠 drawRect 좌상단 기준 logical px 오프셋(L,T,R,B)."
     }
    }
   },
   {
-   "id": "desk-ai-3",
-   "name": "AI 업무 데스크 3",
+   "id": "desk-std-ai-3",
+   "name": "표준 AI 책상 세트 3 (v9.1)",
    "variants": {
     "SW": {
      "footprint": {
@@ -458,21 +542,41 @@
       }
      ],
      "noShadow": true,
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 24.0,
+       "pxOffset": {
+        "x": -5.68,
+        "y": 14.08
+       },
+       "entryLocal": {
+        "x": -0.93,
+        "y": -0.25
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
      "parts": [
       {
        "id": "chair-back",
-       "src": "assets/v9/furniture/desk-ai-3/chair-back.png",
+       "src": "assets/v9/furniture/desk-std-ai/chair-back.png",
        "size": {
-        "w": 92,
-        "h": 82
+        "w": 42,
+        "h": 58
        },
        "anchorPx": {
-        "x": 66.67,
-        "y": 43.77
+        "x": 25.68,
+        "y": 42.32
        },
        "local": {
-        "x": -0.0048,
-        "y": -0.0018,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "chair",
@@ -481,28 +585,28 @@
        ],
        "localOrder": 10,
        "bounds": {
-        "minX": -2.39,
-        "maxX": 1.57,
-        "minY": -1.75,
-        "maxY": 2.22,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        }
       },
       {
        "id": "chair-seat",
-       "src": "assets/v9/furniture/desk-ai-3/chair-seat.png",
+       "src": "assets/v9/furniture/desk-std-ai/chair-seat.png",
        "size": {
-        "w": 92,
-        "h": 82
+        "w": 42,
+        "h": 58
        },
        "anchorPx": {
-        "x": 66.67,
-        "y": 43.77
+        "x": 25.68,
+        "y": 42.32
        },
        "local": {
-        "x": -0.0048,
-        "y": -0.0018,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "chair",
@@ -511,122 +615,97 @@
        ],
        "localOrder": 22,
        "bounds": {
-        "minX": -2.39,
-        "maxX": 1.57,
-        "minY": -1.75,
-        "maxY": 2.22,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        }
       },
       {
        "id": "desk",
-       "src": "assets/v9/furniture/desk-ai-3/desk.png",
+       "src": "assets/v9/furniture/desk-std-ai/desk.png",
        "size": {
-        "w": 92,
-        "h": 82
+        "w": 93,
+        "h": 74
        },
        "anchorPx": {
-        "x": 66.67,
-        "y": 43.77
+        "x": 67.68,
+        "y": 33.32
        },
        "local": {
-        "x": -0.0048,
-        "y": -0.0018,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "desk",
        "localOrder": 30,
        "bounds": {
-        "minX": -2.39,
-        "maxX": 1.57,
-        "minY": -1.75,
-        "maxY": 2.22,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "emissive": {
-        "cx": 28.1,
-        "cy": 30.9,
-        "radiusPx": 31.9
-       },
-       "note": "책상 상판+모니터(합성)."
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       },
       {
        "id": "keyboard",
-       "src": "assets/v9/furniture/keyboard-sw.png",
+       "src": "assets/v9/furniture/desk-std-ai/keyboard.png",
        "size": {
-        "w": 32,
+        "w": 38,
         "h": 20
        },
        "anchorPx": {
-        "x": 16,
-        "y": 9
+        "x": 33.68,
+        "y": 17.32
        },
        "local": {
-        "x": -0.6331,
-        "y": -0.2341,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "keyboard",
        "localOrder": 31,
        "bounds": {
-        "minX": -2.39,
-        "maxX": 1.57,
-        "minY": -1.75,
-        "maxY": 2.22,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음·monitor 앞 레이어 — 모니터 뒤로 일부 가려진다."
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       },
       {
        "id": "monitor",
-       "src": "assets/v9/furniture/desk-ai-3/monitor.png",
+       "src": "assets/v9/furniture/desk-std-ai/monitor.png",
        "size": {
-        "w": 92,
-        "h": 82
+        "w": 31,
+        "h": 33
        },
        "anchorPx": {
-        "x": 66.67,
-        "y": 43.77
+        "x": 18.6,
+        "y": 19.1
        },
        "local": {
-        "x": -0.0048,
-        "y": -0.0018,
+        "x": -1.58625,
+        "y": -0.0525,
         "z": 0
        },
        "role": "monitor",
        "localOrder": 33,
        "bounds": {
-        "minX": -2.39,
-        "maxX": 1.57,
-        "minY": -1.75,
-        "maxY": 2.22,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "모니터 픽셀(desk.png 에서 분리한 가림 레이어). keyboard 다음 — 키보드가 모니터 뒤로 들어가 보인다."
-      }
-     ],
-     "slots": [
-      {
-       "id": "seat_1",
-       "groundLocal": {
-        "x": 0,
-        "y": 0
-       },
-       "seatHeightPx": 29.79017566688354,
-       "pxOffset": {
-        "x": -6,
-        "y": 13
-       },
-       "entryLocal": {
-        "x": -0.93,
-        "y": -0.25
-       },
-       "facing": "SW",
-       "capacity": 1
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       }
      ],
      "order": [
@@ -638,21 +717,68 @@
       "monitor"
      ],
      "ao": {
-      "note": "접지 그림자는 배경 그림에 포함(noShadow).",
       "legs": [],
       "bodyPool": false
      },
      "keyboardMountPx": [
       54,
-      30
+      31
      ],
-     "seatFitNote": "좌석 착석 pxOffset — 책상 상판 back edge 아래로 발·다리 픽셀이 1px도 안 뜨도록 하향(14px)·좌향 보정(apply_desk_keyboard.py SEAT_FIT_PX)."
+     "effects": {
+      "deskContactAO": {
+       "enabled": true,
+       "color": [
+        89,
+        67,
+        33
+       ],
+       "widthPx": 1.5,
+       "alpha": 0.12,
+       "blurPx": 0.8
+      },
+      "pawsContactShadow": {
+       "enabled": true,
+       "color": [
+        80,
+        55,
+        25
+       ],
+       "alpha": 0.3,
+       "blurPx": 2.2,
+       "dy": 1.56,
+       "clip": "topSurfaceQuad"
+      },
+      "handContactShadow": {
+       "enabled": false
+      },
+      "keyboardHighlight": false,
+      "deskEdgeHighlight": false
+     },
+     "topSurfaceQuad": [
+      [
+       0.0,
+       14.5
+      ],
+      [
+       26.5,
+       0.0
+      ],
+      [
+       92.0,
+       33.0
+      ],
+      [
+       66.5,
+       47.5
+      ]
+     ],
+     "note": "v9.1 표준 AI 세트 — 의자·책상·키보드·모니터 + 책상 위 양손(paws) 레이어. topSurfaceQuad 는 desk 파츠 drawRect 좌상단 기준 logical px 오프셋(L,T,R,B)."
     }
    }
   },
   {
-   "id": "desk-ai-4",
-   "name": "AI 업무 데스크 4",
+   "id": "desk-std-ai-4",
+   "name": "표준 AI 책상 세트 4 (v9.1)",
    "variants": {
     "SW": {
      "footprint": {
@@ -674,21 +800,41 @@
       }
      ],
      "noShadow": true,
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 24.0,
+       "pxOffset": {
+        "x": -5.68,
+        "y": 14.08
+       },
+       "entryLocal": {
+        "x": -1.16,
+        "y": 0.01
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
      "parts": [
       {
        "id": "chair-back",
-       "src": "assets/v9/furniture/desk-ai-4/chair-back.png",
+       "src": "assets/v9/furniture/desk-std-ai/chair-back.png",
        "size": {
-        "w": 91,
-        "h": 87
+        "w": 42,
+        "h": 58
        },
        "anchorPx": {
-        "x": 67.34,
-        "y": 42.36
+        "x": 25.68,
+        "y": 42.32
        },
        "local": {
-        "x": -0.0029,
-        "y": 0.0002,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "chair",
@@ -697,28 +843,28 @@
        ],
        "localOrder": 10,
        "bounds": {
-        "minX": -2.37,
-        "maxX": 1.74,
-        "minY": -1.68,
-        "maxY": 2.44,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        }
       },
       {
        "id": "chair-seat",
-       "src": "assets/v9/furniture/desk-ai-4/chair-seat.png",
+       "src": "assets/v9/furniture/desk-std-ai/chair-seat.png",
        "size": {
-        "w": 91,
-        "h": 87
+        "w": 42,
+        "h": 58
        },
        "anchorPx": {
-        "x": 67.34,
-        "y": 42.36
+        "x": 25.68,
+        "y": 42.32
        },
        "local": {
-        "x": -0.0029,
-        "y": 0.0002,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "chair",
@@ -727,122 +873,97 @@
        ],
        "localOrder": 22,
        "bounds": {
-        "minX": -2.37,
-        "maxX": 1.74,
-        "minY": -1.68,
-        "maxY": 2.44,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        }
       },
       {
        "id": "desk",
-       "src": "assets/v9/furniture/desk-ai-4/desk.png",
+       "src": "assets/v9/furniture/desk-std-ai/desk.png",
        "size": {
-        "w": 91,
-        "h": 87
+        "w": 93,
+        "h": 74
        },
        "anchorPx": {
-        "x": 67.34,
-        "y": 42.36
+        "x": 67.68,
+        "y": 33.32
        },
        "local": {
-        "x": -0.0029,
-        "y": 0.0002,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "desk",
        "localOrder": 30,
        "bounds": {
-        "minX": -2.37,
-        "maxX": 1.74,
-        "minY": -1.68,
-        "maxY": 2.44,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "emissive": {
-        "cx": 27.8,
-        "cy": 30.6,
-        "radiusPx": 31.5
-       },
-       "note": "책상 상판+모니터(합성)."
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       },
       {
        "id": "keyboard",
-       "src": "assets/v9/furniture/keyboard-sw.png",
+       "src": "assets/v9/furniture/desk-std-ai/keyboard.png",
        "size": {
-        "w": 32,
+        "w": 38,
         "h": 20
        },
        "anchorPx": {
-        "x": 16,
-        "y": 9
+        "x": 33.68,
+        "y": 17.32
        },
        "local": {
-        "x": -0.6288,
-        "y": -0.1464,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "keyboard",
        "localOrder": 31,
        "bounds": {
-        "minX": -2.37,
-        "maxX": 1.74,
-        "minY": -1.68,
-        "maxY": 2.44,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음·monitor 앞 레이어 — 모니터 뒤로 일부 가려진다."
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       },
       {
        "id": "monitor",
-       "src": "assets/v9/furniture/desk-ai-4/monitor.png",
+       "src": "assets/v9/furniture/desk-std-ai/monitor.png",
        "size": {
-        "w": 91,
-        "h": 87
+        "w": 31,
+        "h": 33
        },
        "anchorPx": {
-        "x": 67.34,
-        "y": 42.36
+        "x": 18.6,
+        "y": 19.1
        },
        "local": {
-        "x": -0.0029,
-        "y": 0.0002,
+        "x": -1.58625,
+        "y": -0.0525,
         "z": 0
        },
        "role": "monitor",
        "localOrder": 33,
        "bounds": {
-        "minX": -2.37,
-        "maxX": 1.74,
-        "minY": -1.68,
-        "maxY": 2.44,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "모니터 픽셀(desk.png 에서 분리한 가림 레이어). keyboard 다음 — 키보드가 모니터 뒤로 들어가 보인다."
-      }
-     ],
-     "slots": [
-      {
-       "id": "seat_1",
-       "groundLocal": {
-        "x": 0,
-        "y": 0
-       },
-       "seatHeightPx": 29.79017566688354,
-       "pxOffset": {
-        "x": -6,
-        "y": 15
-       },
-       "entryLocal": {
-        "x": -1.16,
-        "y": 0.01
-       },
-       "facing": "SW",
-       "capacity": 1
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       }
      ],
      "order": [
@@ -854,21 +975,68 @@
       "monitor"
      ],
      "ao": {
-      "note": "접지 그림자는 배경 그림에 포함(noShadow).",
       "legs": [],
       "bodyPool": false
      },
      "keyboardMountPx": [
-      52,
-      30
+      54,
+      31
      ],
-     "seatFitNote": "좌석 착석 pxOffset — 책상 상판 back edge 아래로 발·다리 픽셀이 1px도 안 뜨도록 하향(14px)·좌향 보정(apply_desk_keyboard.py SEAT_FIT_PX)."
+     "effects": {
+      "deskContactAO": {
+       "enabled": true,
+       "color": [
+        89,
+        67,
+        33
+       ],
+       "widthPx": 1.5,
+       "alpha": 0.12,
+       "blurPx": 0.8
+      },
+      "pawsContactShadow": {
+       "enabled": true,
+       "color": [
+        80,
+        55,
+        25
+       ],
+       "alpha": 0.3,
+       "blurPx": 2.2,
+       "dy": 1.56,
+       "clip": "topSurfaceQuad"
+      },
+      "handContactShadow": {
+       "enabled": false
+      },
+      "keyboardHighlight": false,
+      "deskEdgeHighlight": false
+     },
+     "topSurfaceQuad": [
+      [
+       0.0,
+       14.5
+      ],
+      [
+       26.5,
+       0.0
+      ],
+      [
+       92.0,
+       33.0
+      ],
+      [
+       66.5,
+       47.5
+      ]
+     ],
+     "note": "v9.1 표준 AI 세트 — 의자·책상·키보드·모니터 + 책상 위 양손(paws) 레이어. topSurfaceQuad 는 desk 파츠 drawRect 좌상단 기준 logical px 오프셋(L,T,R,B)."
     }
    }
   },
   {
-   "id": "desk-ai-5",
-   "name": "AI 업무 데스크 5",
+   "id": "desk-std-ai-5",
+   "name": "표준 AI 책상 세트 5 (v9.1)",
    "variants": {
     "SW": {
      "footprint": {
@@ -890,21 +1058,41 @@
       }
      ],
      "noShadow": true,
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 24.0,
+       "pxOffset": {
+        "x": -5.68,
+        "y": 14.08
+       },
+       "entryLocal": {
+        "x": 0.94,
+        "y": -0.12
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
      "parts": [
       {
        "id": "chair-back",
-       "src": "assets/v9/furniture/desk-ai-5/chair-back.png",
+       "src": "assets/v9/furniture/desk-std-ai/chair-back.png",
        "size": {
-        "w": 95,
-        "h": 90
+        "w": 42,
+        "h": 58
        },
        "anchorPx": {
-        "x": 66.17,
-        "y": 43.86
+        "x": 25.68,
+        "y": 42.32
        },
        "local": {
-        "x": 0.0006,
-        "y": -0.0022,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "chair",
@@ -913,28 +1101,28 @@
        ],
        "localOrder": 10,
        "bounds": {
-        "minX": -2.39,
-        "maxX": 1.86,
-        "minY": -1.8,
-        "maxY": 2.45,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        }
       },
       {
        "id": "chair-seat",
-       "src": "assets/v9/furniture/desk-ai-5/chair-seat.png",
+       "src": "assets/v9/furniture/desk-std-ai/chair-seat.png",
        "size": {
-        "w": 95,
-        "h": 90
+        "w": 42,
+        "h": 58
        },
        "anchorPx": {
-        "x": 66.17,
-        "y": 43.86
+        "x": 25.68,
+        "y": 42.32
        },
        "local": {
-        "x": 0.0006,
-        "y": -0.0022,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "chair",
@@ -943,122 +1131,97 @@
        ],
        "localOrder": 22,
        "bounds": {
-        "minX": -2.39,
-        "maxX": 1.86,
-        "minY": -1.8,
-        "maxY": 2.45,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        }
       },
       {
        "id": "desk",
-       "src": "assets/v9/furniture/desk-ai-5/desk.png",
+       "src": "assets/v9/furniture/desk-std-ai/desk.png",
        "size": {
-        "w": 95,
-        "h": 90
+        "w": 93,
+        "h": 74
        },
        "anchorPx": {
-        "x": 66.17,
-        "y": 43.86
+        "x": 67.68,
+        "y": 33.32
        },
        "local": {
-        "x": 0.0006,
-        "y": -0.0022,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "desk",
        "localOrder": 30,
        "bounds": {
-        "minX": -2.39,
-        "maxX": 1.86,
-        "minY": -1.8,
-        "maxY": 2.45,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "emissive": {
-        "cx": 29.1,
-        "cy": 31.8,
-        "radiusPx": 33.0
-       },
-       "note": "책상 상판+모니터(합성)."
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       },
       {
        "id": "keyboard",
-       "src": "assets/v9/furniture/keyboard-sw.png",
+       "src": "assets/v9/furniture/desk-std-ai/keyboard.png",
        "size": {
-        "w": 32,
+        "w": 38,
         "h": 20
        },
        "anchorPx": {
-        "x": 16,
-        "y": 9
+        "x": 33.68,
+        "y": 17.32
        },
        "local": {
-        "x": -0.4821,
-        "y": -0.0733,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "keyboard",
        "localOrder": 31,
        "bounds": {
-        "minX": -2.39,
-        "maxX": 1.86,
-        "minY": -1.8,
-        "maxY": 2.45,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음·monitor 앞 레이어 — 모니터 뒤로 일부 가려진다."
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       },
       {
        "id": "monitor",
-       "src": "assets/v9/furniture/desk-ai-5/monitor.png",
+       "src": "assets/v9/furniture/desk-std-ai/monitor.png",
        "size": {
-        "w": 95,
-        "h": 90
+        "w": 31,
+        "h": 33
        },
        "anchorPx": {
-        "x": 66.17,
-        "y": 43.86
+        "x": 18.6,
+        "y": 19.1
        },
        "local": {
-        "x": 0.0006,
-        "y": -0.0022,
+        "x": -1.58625,
+        "y": -0.0525,
         "z": 0
        },
        "role": "monitor",
        "localOrder": 33,
        "bounds": {
-        "minX": -2.39,
-        "maxX": 1.86,
-        "minY": -1.8,
-        "maxY": 2.45,
+        "minX": -2.42,
+        "maxX": 1.64,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "모니터 픽셀(desk.png 에서 분리한 가림 레이어). keyboard 다음 — 키보드가 모니터 뒤로 들어가 보인다."
-      }
-     ],
-     "slots": [
-      {
-       "id": "seat_1",
-       "groundLocal": {
-        "x": 0,
-        "y": 0
-       },
-       "seatHeightPx": 29.79017566688354,
-       "pxOffset": {
-        "x": -1,
-        "y": 14
-       },
-       "entryLocal": {
-        "x": 0.94,
-        "y": -0.12
-       },
-       "facing": "SW",
-       "capacity": 1
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       }
      ],
      "order": [
@@ -1070,21 +1233,68 @@
       "monitor"
      ],
      "ao": {
-      "note": "접지 그림자는 배경 그림에 포함(noShadow).",
       "legs": [],
       "bodyPool": false
      },
      "keyboardMountPx": [
-      53,
-      35
+      54,
+      31
      ],
-     "seatFitNote": "좌석 착석 pxOffset — 책상 상판 back edge 아래로 발·다리 픽셀이 1px도 안 뜨도록 하향(14px)·좌향 보정(apply_desk_keyboard.py SEAT_FIT_PX)."
+     "effects": {
+      "deskContactAO": {
+       "enabled": true,
+       "color": [
+        89,
+        67,
+        33
+       ],
+       "widthPx": 1.5,
+       "alpha": 0.12,
+       "blurPx": 0.8
+      },
+      "pawsContactShadow": {
+       "enabled": true,
+       "color": [
+        80,
+        55,
+        25
+       ],
+       "alpha": 0.3,
+       "blurPx": 2.2,
+       "dy": 1.56,
+       "clip": "topSurfaceQuad"
+      },
+      "handContactShadow": {
+       "enabled": false
+      },
+      "keyboardHighlight": false,
+      "deskEdgeHighlight": false
+     },
+     "topSurfaceQuad": [
+      [
+       0.0,
+       14.5
+      ],
+      [
+       26.5,
+       0.0
+      ],
+      [
+       92.0,
+       33.0
+      ],
+      [
+       66.5,
+       47.5
+      ]
+     ],
+     "note": "v9.1 표준 AI 세트 — 의자·책상·키보드·모니터 + 책상 위 양손(paws) 레이어. topSurfaceQuad 는 desk 파츠 drawRect 좌상단 기준 logical px 오프셋(L,T,R,B)."
     }
    }
   },
   {
-   "id": "desk-ai-6",
-   "name": "AI 업무 데스크 6",
+   "id": "desk-std-ai-6",
+   "name": "표준 AI 책상 세트 6 (v9.1)",
    "variants": {
     "SW": {
      "footprint": {
@@ -1106,21 +1316,41 @@
       }
      ],
      "noShadow": true,
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 24.0,
+       "pxOffset": {
+        "x": -5.68,
+        "y": 14.08
+       },
+       "entryLocal": {
+        "x": -0.1,
+        "y": -0.92
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
      "parts": [
       {
        "id": "chair-back",
-       "src": "assets/v9/furniture/desk-ai-6/chair-back.png",
+       "src": "assets/v9/furniture/desk-std-ai/chair-back.png",
        "size": {
-        "w": 92,
-        "h": 87
+        "w": 42,
+        "h": 58
        },
        "anchorPx": {
-        "x": 70.83,
-        "y": 44.27
+        "x": 25.68,
+        "y": 42.32
        },
        "local": {
-        "x": -0.0004,
-        "y": -0.0026,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "chair",
@@ -1129,28 +1359,28 @@
        ],
        "localOrder": 10,
        "bounds": {
-        "minX": -2.45,
+        "minX": -2.42,
         "maxX": 1.64,
-        "minY": -1.68,
-        "maxY": 2.42,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        }
       },
       {
        "id": "chair-seat",
-       "src": "assets/v9/furniture/desk-ai-6/chair-seat.png",
+       "src": "assets/v9/furniture/desk-std-ai/chair-seat.png",
        "size": {
-        "w": 92,
-        "h": 87
+        "w": 42,
+        "h": 58
        },
        "anchorPx": {
-        "x": 70.83,
-        "y": 44.27
+        "x": 25.68,
+        "y": 42.32
        },
        "local": {
-        "x": -0.0004,
-        "y": -0.0026,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "chair",
@@ -1159,122 +1389,97 @@
        ],
        "localOrder": 22,
        "bounds": {
-        "minX": -2.45,
+        "minX": -2.42,
         "maxX": 1.64,
-        "minY": -1.68,
-        "maxY": 2.42,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        }
       },
       {
        "id": "desk",
-       "src": "assets/v9/furniture/desk-ai-6/desk.png",
+       "src": "assets/v9/furniture/desk-std-ai/desk.png",
        "size": {
-        "w": 92,
-        "h": 87
+        "w": 93,
+        "h": 74
        },
        "anchorPx": {
-        "x": 70.83,
-        "y": 44.27
+        "x": 67.68,
+        "y": 33.32
        },
        "local": {
-        "x": -0.0004,
-        "y": -0.0026,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "desk",
        "localOrder": 30,
        "bounds": {
-        "minX": -2.45,
+        "minX": -2.42,
         "maxX": 1.64,
-        "minY": -1.68,
-        "maxY": 2.42,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "emissive": {
-        "cx": 28.1,
-        "cy": 30.9,
-        "radiusPx": 31.9
-       },
-       "note": "책상 상판+모니터(합성)."
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       },
       {
        "id": "keyboard",
-       "src": "assets/v9/furniture/keyboard-sw.png",
+       "src": "assets/v9/furniture/desk-std-ai/keyboard.png",
        "size": {
-        "w": 32,
+        "w": 38,
         "h": 20
        },
        "anchorPx": {
-        "x": 16,
-        "y": 9
+        "x": 33.68,
+        "y": 17.32
        },
        "local": {
-        "x": -0.6312,
-        "y": -0.1387,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "keyboard",
        "localOrder": 31,
        "bounds": {
-        "minX": -2.45,
+        "minX": -2.42,
         "maxX": 1.64,
-        "minY": -1.68,
-        "maxY": 2.42,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음·monitor 앞 레이어 — 모니터 뒤로 일부 가려진다."
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       },
       {
        "id": "monitor",
-       "src": "assets/v9/furniture/desk-ai-6/monitor.png",
+       "src": "assets/v9/furniture/desk-std-ai/monitor.png",
        "size": {
-        "w": 92,
-        "h": 87
+        "w": 31,
+        "h": 33
        },
        "anchorPx": {
-        "x": 70.83,
-        "y": 44.27
+        "x": 18.6,
+        "y": 19.1
        },
        "local": {
-        "x": -0.0004,
-        "y": -0.0026,
+        "x": -1.58625,
+        "y": -0.0525,
         "z": 0
        },
        "role": "monitor",
        "localOrder": 33,
        "bounds": {
-        "minX": -2.45,
+        "minX": -2.42,
         "maxX": 1.64,
-        "minY": -1.68,
-        "maxY": 2.42,
+        "minY": -1.71,
+        "maxY": 2.35,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "모니터 픽셀(desk.png 에서 분리한 가림 레이어). keyboard 다음 — 키보드가 모니터 뒤로 들어가 보인다."
-      }
-     ],
-     "slots": [
-      {
-       "id": "seat_1",
-       "groundLocal": {
-        "x": 0,
-        "y": 0
-       },
-       "seatHeightPx": 29.79017566688354,
-       "pxOffset": {
-        "x": -4,
-        "y": 15
-       },
-       "entryLocal": {
-        "x": -0.1,
-        "y": -0.92
-       },
-       "facing": "SW",
-       "capacity": 1
+       "note": "표준 AI 책상 세트(proto-v91-v6 확정)"
       }
      ],
      "order": [
@@ -1286,21 +1491,68 @@
       "monitor"
      ],
      "ao": {
-      "note": "접지 그림자는 배경 그림에 포함(noShadow).",
       "legs": [],
       "bodyPool": false
      },
      "keyboardMountPx": [
-      55,
-      32
+      54,
+      31
      ],
-     "seatFitNote": "좌석 착석 pxOffset — 책상 상판 back edge 아래로 발·다리 픽셀이 1px도 안 뜨도록 하향(14px)·좌향 보정(apply_desk_keyboard.py SEAT_FIT_PX)."
+     "effects": {
+      "deskContactAO": {
+       "enabled": true,
+       "color": [
+        89,
+        67,
+        33
+       ],
+       "widthPx": 1.5,
+       "alpha": 0.12,
+       "blurPx": 0.8
+      },
+      "pawsContactShadow": {
+       "enabled": true,
+       "color": [
+        80,
+        55,
+        25
+       ],
+       "alpha": 0.3,
+       "blurPx": 2.2,
+       "dy": 1.56,
+       "clip": "topSurfaceQuad"
+      },
+      "handContactShadow": {
+       "enabled": false
+      },
+      "keyboardHighlight": false,
+      "deskEdgeHighlight": false
+     },
+     "topSurfaceQuad": [
+      [
+       0.0,
+       14.5
+      ],
+      [
+       26.5,
+       0.0
+      ],
+      [
+       92.0,
+       33.0
+      ],
+      [
+       66.5,
+       47.5
+      ]
+     ],
+     "note": "v9.1 표준 AI 세트 — 의자·책상·키보드·모니터 + 책상 위 양손(paws) 레이어. topSurfaceQuad 는 desk 파츠 drawRect 좌상단 기준 logical px 오프셋(L,T,R,B)."
     }
    }
   },
   {
-   "id": "desk-ceo-1",
-   "name": "대표실 데스크 1",
+   "id": "desk-std-ceo-1",
+   "name": "표준 대표실 책상 세트 1 (v9.1)",
    "variants": {
     "SW": {
      "footprint": {
@@ -1322,21 +1574,41 @@
       }
      ],
      "noShadow": true,
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 24.0,
+       "pxOffset": {
+        "x": -0.34,
+        "y": 17.59
+       },
+       "entryLocal": {
+        "x": -1.17,
+        "y": -0.2
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
      "parts": [
       {
        "id": "chair-back",
-       "src": "assets/v9/furniture/desk-ceo-1/chair-back.png",
+       "src": "assets/v9/furniture/desk-std-ceo/chair-back.png",
        "size": {
-        "w": 152,
-        "h": 102
+        "w": 48,
+        "h": 67
        },
        "anchorPx": {
-        "x": 114.85,
-        "y": 56.95
+        "x": 23.34,
+        "y": 43.67
        },
        "local": {
-        "x": -0.0021,
-        "y": 0.0038,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "chair",
@@ -1355,18 +1627,18 @@
       },
       {
        "id": "chair-seat",
-       "src": "assets/v9/furniture/desk-ceo-1/chair-seat.png",
+       "src": "assets/v9/furniture/desk-std-ceo/chair-seat.png",
        "size": {
-        "w": 152,
-        "h": 102
+        "w": 48,
+        "h": 67
        },
        "anchorPx": {
-        "x": 114.85,
-        "y": 56.95
+        "x": 23.34,
+        "y": 43.67
        },
        "local": {
-        "x": -0.0021,
-        "y": 0.0038,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "chair",
@@ -1385,18 +1657,18 @@
       },
       {
        "id": "desk",
-       "src": "assets/v9/furniture/desk-ceo-1/desk.png",
+       "src": "assets/v9/furniture/desk-std-ceo/desk.png",
        "size": {
-        "w": 152,
-        "h": 102
+        "w": 107,
+        "h": 85
        },
        "anchorPx": {
-        "x": 114.85,
-        "y": 56.95
+        "x": 71.64,
+        "y": 33.32
        },
        "local": {
-        "x": -0.0021,
-        "y": 0.0038,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "desk",
@@ -1409,22 +1681,27 @@
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "대표실 책상 상판+모니터."
+       "emissive": {
+        "cx": 53.5,
+        "cy": 44.2,
+        "radiusPx": 36.7
+       },
+       "note": "v9.1 표준 대표실 책상 세트(1.15x 월넛)"
       },
       {
        "id": "keyboard",
-       "src": "assets/v9/furniture/keyboard-sw.png",
+       "src": "assets/v9/furniture/desk-std-ceo/keyboard.png",
        "size": {
-        "w": 32,
-        "h": 20
+        "w": 44,
+        "h": 23
        },
        "anchorPx": {
-        "x": 16,
-        "y": 9
+        "x": 32.54,
+        "y": 14.92
        },
        "local": {
-        "x": -0.9982,
-        "y": 0.128,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "keyboard",
@@ -1437,22 +1714,22 @@
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음·monitor 앞 레이어 — 모니터 뒤로 일부 가려진다."
+       "note": "v9.1 표준 대표실 책상 세트(1.15x 월넛)"
       },
       {
        "id": "monitor",
-       "src": "assets/v9/furniture/desk-ceo-1/monitor.png",
+       "src": "assets/v9/furniture/desk-std-ceo/monitor.png",
        "size": {
-        "w": 152,
-        "h": 102
+        "w": 36,
+        "h": 38
        },
        "anchorPx": {
-        "x": 114.85,
-        "y": 56.95
+        "x": 21.6,
+        "y": 22.0
        },
        "local": {
-        "x": -0.0021,
-        "y": 0.0038,
+        "x": -1.566875,
+        "y": -0.003125,
         "z": 0
        },
        "role": "monitor",
@@ -1465,27 +1742,7 @@
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "모니터 픽셀(desk.png 에서 분리한 가림 레이어). keyboard 다음 — 키보드가 모니터 뒤로 들어가 보인다."
-      }
-     ],
-     "slots": [
-      {
-       "id": "seat_1",
-       "groundLocal": {
-        "x": 0,
-        "y": 0
-       },
-       "seatHeightPx": 30.33181522446324,
-       "pxOffset": {
-        "x": 0,
-        "y": 0
-       },
-       "entryLocal": {
-        "x": -1.17,
-        "y": -0.2
-       },
-       "facing": "SW",
-       "capacity": 1
+       "note": "v9.1 표준 대표실 책상 세트(1.15x 월넛)"
       }
      ],
      "order": [
@@ -1504,13 +1761,61 @@
       79,
       43
      ],
-     "seatFitNote": "좌석 착석 pxOffset — 책상 상판 back edge 아래로 발·다리 픽셀이 1px도 안 뜨도록 하향(14px)·좌향 보정(apply_desk_keyboard.py SEAT_FIT_PX)."
+     "effects": {
+      "deskContactAO": {
+       "enabled": true,
+       "color": [
+        89,
+        67,
+        33
+       ],
+       "widthPx": 1.7,
+       "alpha": 0.13,
+       "blurPx": 0.9
+      },
+      "pawsContactShadow": {
+       "enabled": true,
+       "color": [
+        80,
+        55,
+        25
+       ],
+       "alpha": 0.32,
+       "blurPx": 2.5,
+       "dy": 1.56,
+       "clip": "topSurfaceQuad"
+      },
+      "handContactShadow": {
+       "enabled": false
+      },
+      "keyboardHighlight": false,
+      "deskEdgeHighlight": false
+     },
+     "topSurfaceQuad": [
+      [
+       0.0,
+       16.67
+      ],
+      [
+       30.47,
+       0.0
+      ],
+      [
+       105.8,
+       37.95
+      ],
+      [
+       76.47,
+       54.62
+      ]
+     ],
+     "note": "v9.1 표준 대표실 세트 — 표준 AI 세트를 T(뒷모서리) 기준 1.15배 확대 + 월넛 그레이딩. topSurfaceQuad 는 desk 파츠 drawRect 좌상단 기준 logical px 오프셋(L,T,R,B)."
     }
    }
   },
   {
-   "id": "desk-ceo-2",
-   "name": "대표실 데스크 2",
+   "id": "desk-std-ceo-2",
+   "name": "표준 대표실 책상 세트 2 (v9.1)",
    "variants": {
     "SW": {
      "footprint": {
@@ -1532,21 +1837,41 @@
       }
      ],
      "noShadow": true,
+     "slots": [
+      {
+       "id": "seat_1",
+       "groundLocal": {
+        "x": 0,
+        "y": 0
+       },
+       "seatHeightPx": 24.0,
+       "pxOffset": {
+        "x": -0.34,
+        "y": 17.59
+       },
+       "entryLocal": {
+        "x": -0.83,
+        "y": -0.27
+       },
+       "facing": "SW",
+       "capacity": 1
+      }
+     ],
      "parts": [
       {
        "id": "chair-back",
-       "src": "assets/v9/furniture/desk-ceo-2/chair-back.png",
+       "src": "assets/v9/furniture/desk-std-ceo/chair-back.png",
        "size": {
-        "w": 149,
-        "h": 101
+        "w": 48,
+        "h": 67
        },
        "anchorPx": {
-        "x": 107.03,
-        "y": 51.53
+        "x": 23.34,
+        "y": 43.67
        },
        "local": {
-        "x": -0.0006,
-        "y": -0.0039,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "chair",
@@ -1555,28 +1880,28 @@
        ],
        "localOrder": 10,
        "bounds": {
-        "minX": -3.25,
-        "maxX": 2.17,
-        "minY": -2.24,
-        "maxY": 3.18,
+        "minX": -3.56,
+        "maxX": 1.96,
+        "minY": -2.33,
+        "maxY": 3.19,
         "minZ": 0.0,
         "maxZ": 1.35
        }
       },
       {
        "id": "chair-seat",
-       "src": "assets/v9/furniture/desk-ceo-2/chair-seat.png",
+       "src": "assets/v9/furniture/desk-std-ceo/chair-seat.png",
        "size": {
-        "w": 149,
-        "h": 101
+        "w": 48,
+        "h": 67
        },
        "anchorPx": {
-        "x": 107.03,
-        "y": 51.53
+        "x": 23.34,
+        "y": 43.67
        },
        "local": {
-        "x": -0.0006,
-        "y": -0.0039,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "chair",
@@ -1585,117 +1910,102 @@
        ],
        "localOrder": 22,
        "bounds": {
-        "minX": -3.25,
-        "maxX": 2.17,
-        "minY": -2.24,
-        "maxY": 3.18,
+        "minX": -3.56,
+        "maxX": 1.96,
+        "minY": -2.33,
+        "maxY": 3.19,
         "minZ": 0.0,
         "maxZ": 1.35
        }
       },
       {
        "id": "desk",
-       "src": "assets/v9/furniture/desk-ceo-2/desk.png",
+       "src": "assets/v9/furniture/desk-std-ceo/desk.png",
        "size": {
-        "w": 149,
-        "h": 101
+        "w": 107,
+        "h": 85
        },
        "anchorPx": {
-        "x": 107.03,
-        "y": 51.53
+        "x": 71.64,
+        "y": 33.32
        },
        "local": {
-        "x": -0.0006,
-        "y": -0.0039,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "desk",
        "localOrder": 30,
        "bounds": {
-        "minX": -3.25,
-        "maxX": 2.17,
-        "minY": -2.24,
-        "maxY": 3.18,
+        "minX": -3.56,
+        "maxX": 1.96,
+        "minY": -2.33,
+        "maxY": 3.19,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "대표실 책상 상판+모니터."
+       "emissive": {
+        "cx": 53.5,
+        "cy": 44.2,
+        "radiusPx": 36.7
+       },
+       "note": "v9.1 표준 대표실 책상 세트(1.15x 월넛)"
       },
       {
        "id": "keyboard",
-       "src": "assets/v9/furniture/keyboard-sw.png",
+       "src": "assets/v9/furniture/desk-std-ceo/keyboard.png",
        "size": {
-        "w": 32,
-        "h": 20
+        "w": 44,
+        "h": 23
        },
        "anchorPx": {
-        "x": 16,
-        "y": 9
+        "x": 32.54,
+        "y": 14.92
        },
        "local": {
-        "x": -0.5333,
-        "y": -0.0044,
+        "x": 0.0,
+        "y": 0.0,
         "z": 0
        },
        "role": "keyboard",
        "localOrder": 31,
        "bounds": {
-        "minX": -3.25,
-        "maxX": 2.17,
-        "minY": -2.24,
-        "maxY": 3.18,
+        "minX": -3.56,
+        "maxX": 1.96,
+        "minY": -2.33,
+        "maxY": 3.19,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "타이핑용 키보드(8석 공용 keyboard-sw.png). desk 다음·monitor 앞 레이어 — 모니터 뒤로 일부 가려진다."
+       "note": "v9.1 표준 대표실 책상 세트(1.15x 월넛)"
       },
       {
        "id": "monitor",
-       "src": "assets/v9/furniture/desk-ceo-2/monitor.png",
+       "src": "assets/v9/furniture/desk-std-ceo/monitor.png",
        "size": {
-        "w": 149,
-        "h": 101
+        "w": 36,
+        "h": 38
        },
        "anchorPx": {
-        "x": 107.03,
-        "y": 51.53
+        "x": 21.6,
+        "y": 22.0
        },
        "local": {
-        "x": -0.0006,
-        "y": -0.0039,
+        "x": -1.566875,
+        "y": -0.003125,
         "z": 0
        },
        "role": "monitor",
        "localOrder": 33,
        "bounds": {
-        "minX": -3.25,
-        "maxX": 2.17,
-        "minY": -2.24,
-        "maxY": 3.18,
+        "minX": -3.56,
+        "maxX": 1.96,
+        "minY": -2.33,
+        "maxY": 3.19,
         "minZ": 0.0,
         "maxZ": 1.35
        },
-       "note": "모니터 픽셀(desk.png 에서 분리한 가림 레이어). keyboard 다음 — 키보드가 모니터 뒤로 들어가 보인다."
-      }
-     ],
-     "slots": [
-      {
-       "id": "seat_1",
-       "groundLocal": {
-        "x": 0,
-        "y": 0
-       },
-       "seatHeightPx": 30.33181522446324,
-       "pxOffset": {
-        "x": 0,
-        "y": 11
-       },
-       "entryLocal": {
-        "x": -0.83,
-        "y": -0.27
-       },
-       "facing": "SW",
-       "capacity": 1
+       "note": "v9.1 표준 대표실 책상 세트(1.15x 월넛)"
       }
      ],
      "order": [
@@ -1711,10 +2021,58 @@
       "bodyPool": false
      },
      "keyboardMountPx": [
-      90,
+      79,
       43
      ],
-     "seatFitNote": "좌석 착석 pxOffset — 책상 상판 back edge 아래로 발·다리 픽셀이 1px도 안 뜨도록 하향(14px)·좌향 보정(apply_desk_keyboard.py SEAT_FIT_PX)."
+     "effects": {
+      "deskContactAO": {
+       "enabled": true,
+       "color": [
+        89,
+        67,
+        33
+       ],
+       "widthPx": 1.7,
+       "alpha": 0.13,
+       "blurPx": 0.9
+      },
+      "pawsContactShadow": {
+       "enabled": true,
+       "color": [
+        80,
+        55,
+        25
+       ],
+       "alpha": 0.32,
+       "blurPx": 2.5,
+       "dy": 1.56,
+       "clip": "topSurfaceQuad"
+      },
+      "handContactShadow": {
+       "enabled": false
+      },
+      "keyboardHighlight": false,
+      "deskEdgeHighlight": false
+     },
+     "topSurfaceQuad": [
+      [
+       0.0,
+       16.67
+      ],
+      [
+       30.47,
+       0.0
+      ],
+      [
+       105.8,
+       37.95
+      ],
+      [
+       76.47,
+       54.62
+      ]
+     ],
+     "note": "v9.1 표준 대표실 세트 — 표준 AI 세트를 T(뒷모서리) 기준 1.15배 확대 + 월넛 그레이딩. topSurfaceQuad 는 desk 파츠 drawRect 좌상단 기준 logical px 오프셋(L,T,R,B)."
     }
    }
   },

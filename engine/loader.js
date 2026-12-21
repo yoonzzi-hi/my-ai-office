@@ -30,9 +30,12 @@ export function alphaBounds(img) {
   x.drawImage(img, 0, 0);
   const d = x.getImageData(0, 0, c.width, c.height).data;
   let minX = c.width, minY = c.height, maxX = -1, maxY = -1;
+  let transparentPx = 0;
   for (let y = 0; y < c.height; y++) {
     for (let xx = 0; xx < c.width; xx++) {
-      if (d[(y * c.width + xx) * 4 + 3] > 16) {
+      const a = d[(y * c.width + xx) * 4 + 3];
+      if (a < 250) transparentPx++;
+      if (a > 16) {
         if (xx < minX) minX = xx;
         if (xx > maxX) maxX = xx;
         if (y < minY) minY = y;
@@ -41,7 +44,7 @@ export function alphaBounds(img) {
     }
   }
   if (maxX < 0) return null;
-  return { minX, minY, maxX, maxY };
+  return { minX, minY, maxX, maxY, transparentPx };
 }
 
 export function validateWorld(map, catalog, actors, env, imgInfo) {
@@ -143,7 +146,7 @@ export function validateWorld(map, catalog, actors, env, imgInfo) {
           need(info.hasAlpha, `${pose.src} no alpha`);
         }
         need(Array.isArray(pose.anchor) && pose.anchor.length === 2, `${pose.src} anchor invalid`);
-        // (2026-12-21) 착석 손 전용 시트(sit_hands.png) — sit 과 같은 셀·프레임 규격이어야 한다(있을 때만)
+        // (2026-12-21) 착석 손 전용 시트(sit_hands.png) — v9.0 호환(있을 때만)
         if (pose.hands) {
           const hi = imgInfo[pose.hands];
           need(!!hi, `missing actor hands image ${pose.hands}`);
@@ -152,6 +155,17 @@ export function validateWorld(map, catalog, actors, env, imgInfo) {
                  `${pose.hands} dims ${hi.width}x${hi.height} != ${pose.cell[0] * pose.frames}x${pose.cell[1]}`);
             need(hi.hasAlpha, `${pose.hands} no alpha`);
           }
+        }
+        // (2026-12-21 v9.1) 책상 위 양손 레이어(sit_paws.png) — sit 과 같은 셀·프레임 규격
+        if (pose.paws) {
+          const pi = imgInfo[pose.paws.src];
+          need(!!pi, `missing actor paws image ${pose.paws.src}`);
+          if (pi) {
+            need(pi.width === pose.cell[0] * pose.frames && pi.height === pose.cell[1],
+                 `${pose.paws.src} dims ${pi.width}x${pi.height} != ${pose.cell[0] * pose.frames}x${pose.cell[1]}`);
+            need(pi.hasAlpha, `${pose.paws.src} no alpha`);
+          }
+          need(Array.isArray(pose.paws.anchor) && pose.paws.anchor.length === 2, `${pose.paws.src} anchor invalid`);
         }
       }
     }
@@ -195,6 +209,7 @@ export async function loadWorld(base = '../') {
       for (const pose of Object.values(dirs)) {
         srcs.add(pose.src);
         if (pose.hands) srcs.add(pose.hands);   // (2026-12-21) 착석 손 전용 시트
+        if (pose.paws) srcs.add(pose.paws.src); // (2026-12-21 v9.1) 책상 위 양손 레이어
       }
   // window glass mask (weather clip + night tint); data/v9/map.json → weatherAreas[].mask.src
   for (const area of map.weatherAreas || []) if (area.mask?.src) srcs.add(area.mask.src);
@@ -221,12 +236,11 @@ export async function loadWorld(base = '../') {
   });
   await Promise.all(jobs);
 
-  // exact hasAlpha: alpha bbox smaller than full image OR any transparency sample
+  // exact hasAlpha: any pixel with alpha < 250 (v9.1: 스프라이트가 가장자리에 닿아도 실제 투명 픽셀이 있으면 통과)
   for (const src of srcs) {
     if (src === map.room?.src) { imgInfo[src].hasAlpha = false; continue; }
-    const img = images[src];
     const ab = alpha[src];
-    imgInfo[src].hasAlpha = !!ab && (ab.minX > 0 || ab.minY > 0 || ab.maxX < img.naturalWidth - 1 || ab.maxY < img.naturalHeight - 1);
+    imgInfo[src].hasAlpha = !!ab && ab.transparentPx > 0;
   }
 
   const validation = validateWorld(map, catalog, actors, environments, imgInfo);
