@@ -1,0 +1,259 @@
+{
+ "mode": "live",
+ "url": "https://yoonzzi-hi.github.io/my-ai-office/proto-v91-v6/",
+ "time": "2026-12-21 15:12:32",
+ "shots": [
+  "downloads/proto-v91-v6-2026-12-21/live-v6-01-desktop-full-page.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-02-desktop-full-viewport.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-03-desktop-pickle-2x.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-04-desktop-pickle-3x.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-05-desktop-actor-4x.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-06-desktop-3x-frame0.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-06-desktop-3x-frame1.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-06-desktop-3x-frame2.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-06-desktop-3x-frame3.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-07-desktop-4x-frame0.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-07-desktop-4x-frame1.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-07-desktop-4x-frame2.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-07-desktop-4x-frame3.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-08-desktop-debug-overlay-2x.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-09-desktop-standard-set-no-actor-2x.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-10-mobile-full-page.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-11-mobile-full-viewport.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-12-mobile-pickle-2x.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-13-mobile-pickle-3x.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-14-mobile-actor-4x.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-15-mobile-3x-frame0.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-15-mobile-3x-frame1.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-15-mobile-3x-frame2.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-15-mobile-3x-frame3.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-16-mobile-4x-frame0.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-16-mobile-4x-frame1.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-16-mobile-4x-frame2.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-16-mobile-4x-frame3.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-sheet-frames-face.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-sheet-frames-closeup.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-sheet-frames-wide.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-sheet-frames-4xbig.png",
+  "downloads/proto-v91-v6-2026-12-21/live-v6-sheet-frames-paws.png",
+  "downloads/proto-v91-v6-2026-12-21/compare-before-after-v5-to-v6.png",
+  "downloads/proto-v91-v6-2026-12-21/compare-before-after-v5-to-v6-wide.png"
+ ],
+ "checks": {
+  "playbackFramesSeen": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailed": [],
+  "http4xx5xx": []
+ },
+ "rects": {
+  "roomShell": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 800
+  },
+  "parts": {
+   "chair-back": {
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6
+   },
+   "chair-seat": {
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6
+   },
+   "desk": {
+    "x": 691.5,
+    "y": 305,
+    "w": 93,
+    "h": 74.1
+   },
+   "keyboard": {
+    "x": 726,
+    "y": 321,
+    "w": 38,
+    "h": 20
+   },
+   "monitor": {
+    "x": 695,
+    "y": 296,
+    "w": 31,
+    "h": 32.7
+   }
+  },
+  "actor": {
+   "x": 704.08,
+   "y": 236.74999999999997,
+   "w": 99.84,
+   "h": 99.84
+  },
+  "paws": {
+   "x": 704.08,
+   "y": 236.74999999999997,
+   "w": 99.84,
+   "h": 99.84
+  },
+  "mounts": {
+   "seatContact": [
+    754,
+    328.4
+   ],
+   "keyboardMount": [
+    744.85,
+    330.28
+   ],
+   "monitorMount": [
+    710.5,
+    312.4
+   ]
+  },
+  "actorCfg": {
+   "id": "pickle",
+   "displayName": "피클",
+   "scale": 0.39,
+   "anchor": [
+    128,
+    235
+   ],
+   "contact": {
+    "x": 754,
+    "y": 328.4
+   },
+   "sit": {
+    "src": "assets/pickle/sit.png",
+    "cell": 256,
+    "frames": 4,
+    "fps": 5,
+    "layer": "behind-desk",
+    "note": "v9.3 치이카와풍 피클 4프레임 전체 몸통 시트(1024x256) — v5와 바이트 동일(변경 없음). 머리·몸통·새싹·표정·어깨·앞발이 프레임마다 함께 움직인다. desk 뒤 단일 레이어."
+   },
+   "paws": {
+    "src": "assets/pickle/sit_paws.png",
+    "cell": 256,
+    "frames": 4,
+    "fps": 5,
+    "layer": "above-desk-keyboard-below-monitor",
+    "sameRect": true,
+    "note": "v6 신규 — sit.png 와 동일한 4프레임·동일 drawRect(contact 754.0,328.4, scale 0.39, anchor [128,235])로 1:1 동기화. sit.png 프레임에서 책상 뒤 모서리선(셀 y=154.59+0.5x) 아래의 왼팔·오른팔(앞발+소매) 픽셀만 그대로 마스킹한 시트. desk·keyboard 다음, monitor 앞에 그려져 양손이 책상에 가려지지 않는다. (desk → keyboard → actor-paws → monitor)"
+   }
+  }
+ },
+ "actorinfo": [
+  {
+   "f": 0,
+   "bbox": [
+    53,
+    19,
+    209,
+    236
+   ],
+   "com": [
+    131.14465381427237,
+    128.04206004203513
+   ]
+  },
+  {
+   "f": 1,
+   "bbox": [
+    49,
+    27,
+    205,
+    243
+   ],
+   "com": [
+    127.41262231217071,
+    132.64293708569033
+   ]
+  },
+  {
+   "f": 2,
+   "bbox": [
+    46,
+    18,
+    200,
+    236
+   ],
+   "com": [
+    123.3660470593007,
+    127.88580048601537
+   ]
+  },
+  {
+   "f": 3,
+   "bbox": [
+    50,
+    14,
+    204,
+    235
+   ],
+   "com": [
+    127.45699008422939,
+    122.05337580902577
+   ]
+  }
+ ],
+ "pawsinfo": [
+  {
+   "f": 0,
+   "bbox": [
+    58,
+    187,
+    165,
+    236
+   ],
+   "com": [
+    86.89761356459621,
+    215.48697762206356
+   ]
+  },
+  {
+   "f": 1,
+   "bbox": [
+    58,
+    189,
+    170,
+    243
+   ],
+   "com": [
+    98.16470965948393,
+    219.12343044630506
+   ]
+  },
+  {
+   "f": 2,
+   "bbox": [
+    58,
+    188,
+    164,
+    236
+   ],
+   "com": [
+    86.03642709824346,
+    215.75687698792711
+   ]
+  },
+  {
+   "f": 3,
+   "bbox": [
+    59,
+    186,
+    158,
+    235
+   ],
+   "com": [
+    91.57687705570268,
+    212.60453409615718
+   ]
+  }
+ ],
+ "layoutVersion": "v9.1-proto-p1-v6 (2026-12-21)"
+}
