@@ -1,0 +1,162 @@
+{
+ "mode": "live",
+ "time": "2026-12-21 13:28:14",
+ "base": "https://yoonzzi-hi.github.io/my-ai-office/",
+ "sw": {
+  "newBuild": "579db8c266",
+  "oldBuild": "ecf97bc899",
+  "files": 135,
+  "checks": {
+   "build579": true,
+   "protoBypass": true,
+   "manifestBuildMatch": true,
+   "manifestFiles": 135,
+   "oldCacheDeleted": true
+  },
+  "servedStatus": 200,
+  "seededOldCache": {
+   "seeded": [
+    "https://yoonzzi-hi.github.io/",
+    "https://yoonzzi-hi.github.io/proto-v91/",
+    "https://yoonzzi-hi.github.io/proto-v91/index.html"
+   ],
+   "controllerBefore": false
+  },
+  "swAfterMain": {
+   "supported": true,
+   "hasReg": true,
+   "installing": false,
+   "waiting": false,
+   "active": "https://yoonzzi-hi.github.io/my-ai-office/sw.js",
+   "activeState": "activated",
+   "controller": "https://yoonzzi-hi.github.io/my-ai-office/sw.js",
+   "cacheNames": [
+    "my-ai-office-pwa-v9-579db8c266"
+   ]
+  },
+  "cacheAfterMain": [
+   "my-ai-office-pwa-v9-579db8c266"
+  ]
+ },
+ "mainLoad": {
+  "consoleErrors": [],
+  "pageErrors": [],
+  "http4xx5xx": []
+ },
+ "proto-v91-v4": {
+  "label": "https://yoonzzi-hi.github.io/my-ai-office/proto-v91-v4/?ts=1797827301",
+  "pill": "proto-v91 · v9.1-proto-p1-fix4 (2026-12-21)",
+  "roFrame": "F3 / 4 · playing 8fps",
+  "roKb": "center (746.85, 329.28)",
+  "roSeat": "(752, 337.4)",
+  "footerVersion": "v9.1-proto-p1-fix4 (2026-12-21)",
+  "fps": 8,
+  "frames": 4,
+  "keyboard": {
+   "src": "assets/desk-std-ai/keyboard-std.png",
+   "x": 728,
+   "y": 320,
+   "w": 38,
+   "h": 20,
+   "role": "keyboard",
+   "topQuad": [
+    [
+     735.3,
+     320
+    ],
+    [
+     765.4,
+     329.4
+    ],
+    [
+     758.7,
+     339.4
+    ],
+    [
+     728,
+     328.3
+    ]
+   ]
+  },
+  "keyboardMount": [
+   746.85,
+   329.28
+  ],
+  "httpStatus": 200,
+  "documentFromServiceWorker": false,
+  "controller": "https://yoonzzi-hi.github.io/my-ai-office/sw.js",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailed": [],
+  "http4xx5xx": [],
+  "ok": true,
+  "screenshot": "downloads/v91-sw-cache-fix-2026-12-21/live-v4mirror.png",
+  "cacheAfter": [
+   "my-ai-office-pwa-v9-579db8c266"
+  ],
+  "protoUrlsInCaches": {
+   "my-ai-office-pwa-v9-579db8c266": []
+  },
+  "responsesFromServiceWorker": [
+   false
+  ]
+ },
+ "proto-v91": {
+  "label": "https://yoonzzi-hi.github.io/my-ai-office/proto-v91/?ts=1797827301",
+  "pill": "proto-v91 · v9.1-proto-p1-fix4 (2026-12-21)",
+  "roFrame": "F3 / 4 · playing 8fps",
+  "roKb": "center (746.85, 329.28)",
+  "roSeat": "(752, 337.4)",
+  "footerVersion": "v9.1-proto-p1-fix4 (2026-12-21)",
+  "fps": 8,
+  "frames": 4,
+  "keyboard": {
+   "src": "assets/desk-std-ai/keyboard-std.png",
+   "x": 728,
+   "y": 320,
+   "w": 38,
+   "h": 20,
+   "role": "keyboard",
+   "topQuad": [
+    [
+     735.3,
+     320
+    ],
+    [
+     765.4,
+     329.4
+    ],
+    [
+     758.7,
+     339.4
+    ],
+    [
+     728,
+     328.3
+    ]
+   ]
+  },
+  "keyboardMount": [
+   746.85,
+   329.28
+  ],
+  "httpStatus": 200,
+  "documentFromServiceWorker": false,
+  "controller": "https://yoonzzi-hi.github.io/my-ai-office/sw.js",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailed": [],
+  "http4xx5xx": [],
+  "ok": true,
+  "screenshot": "downloads/v91-sw-cache-fix-2026-12-21/live-canonical.png",
+  "cacheAfter": [
+   "my-ai-office-pwa-v9-579db8c266"
+  ],
+  "protoUrlsInCaches": {
+   "my-ai-office-pwa-v9-579db8c266": []
+  },
+  "responsesFromServiceWorker": [
+   false
+  ]
+ }
+}
