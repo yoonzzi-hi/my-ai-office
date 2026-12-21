@@ -34,6 +34,16 @@
   - 캡처·검증 파일: `downloads/proto-v91-v6-2026-12-21/` (`local-v6-*`, `live-v6-*`, `*-v6-sheet-frames-*.png`, `compare-before-after-v5-to-v6*.png`, `*-v6-verify.json`, `*-v6-pixelcheck.json`). QA 사본은 `proto-v91/qa/proto-v6-verify-{local,live}.json`, `proto-v6-pixelcheck-{local,live}.json`.
   - 검증 스크립트: `work/v90/proto91/v6/review_shots_v6.py` (Playwright 캡처) · `work/v90/proto91/v6/verify_v6.py` (픽셀 실측).
 
+### 2026-12-21 v6 후속 — `sit_paws.png` 마스크 정리 (동글동글한 앞발 + 소매 윗선만)
+
+v6 첫 결과에서 왼팔(화면 왼쪽) 앞발 아래로 뾰족한 초록색 밑단/겨드랑이 조각이 키보드 위로 삐져나오고, 사원증 옆 책상 뒤 모서리 부근에 직선 절단면이 보여 마스크를 다듬었습니다.
+
+- `sit_paws.png` 픽셀 소스(`sit.png`)·drawRect·프레임 동기화는 그대로. **마스크만 교체** (md5 `1b1f23e4a5c22547adb79beb44b193c9`).
+- 프레임별 앞발(크림색) 실루엣을 타원(`PAW_ELL`, `sit.png` 크림 블롭 `cv2.fitEllipse`, pad 1.2셀)으로 잡아 **앞발 아래로 처지던 초록색 밑단·겨드랑이 픽셀 100% 제거**.
+- 소매는 앞발 중심 높이(`ey`) 위까지만 유지: 안쪽 경계가 목·배지 쪽 주름선(`LEFT_INNER`/`RIGHT_INNER`)을 따라 내려오다가 앞발 가장자리로 코사인 이징으로 붙음 → 예전의 앞발 옆 직선 세로 절단면 제거.
+- 프레임별 bbox(셀): F0 [58,187,145,233] · F1 [58,189,162,243] · F2 [58,188,145,235] · F3 [59,186,157,235]. alpha>128 픽셀 1,399 / 1,651 / 1,474 / 1,094 (구 v6 1,659 / 2,027 / 1,722 / 1,428 → 밑단 제거분 감소).
+- 생성 스크립트: `work/v90/proto91/v6/make_pickle_paws_v6.py` (같은 경로에서 마스크만 v7로 교체).
+
 ## 1. 화면에서 볼 수 있는 것
 
 - `전체 화면` — 1200×800 방 전체(새 책상 1세트가 피클 자리에만 적용)

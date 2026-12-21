@@ -186,7 +186,7 @@
    "fps": 5.0,
    "layer": "above-desk-keyboard-below-monitor",
    "sameRect": true,
-   "note": "v6 신규 — sit.png 와 동일한 4프레임·동일 drawRect(contact 754.0,328.4, scale 0.39, anchor [128,235])로 1:1 동기화. sit.png 프레임에서 책상 뒤 모서리선(셀 y=154.59+0.5x) 아래의 왼팔·오른팔(앞발+소매) 픽셀만 그대로 마스킹한 시트. desk·keyboard 다음, monitor 앞에 그려져 양손이 책상에 가려지지 않는다. (desk → keyboard → actor-paws → monitor)"
+   "note": "v6 신규(후속 마스크 정리: 동글동글한 앞발 타원 + 소매 윗선만) — sit.png 와 동일한 4프레임·동일 drawRect(contact 754.0,328.4, scale 0.39, anchor [128,235])로 1:1 동기화. sit.png 프레임에서 책상 뒤 모서리선(셀 y=154.59+0.5x) 아래의 '프레임별 앞발 타원(크림색, pad 1.2셀) + 앞발 중심 높이 위의 소매 윗선(목·배지 쪽 주름선에서 앞발 가장자리로 코사인 이징)'만 그대로 마스킹한 시트. 앞발 아래로 처지던 초록색 밑단/겨드랑이 픽셀과 앞발 옆 직선 절단면은 제거. desk·keyboard 다음, monitor 앞에 그려져 양손이 책상에 가려지지 않는다. (desk → keyboard → actor-paws → monitor)"
   }
  },
  "effects": {
