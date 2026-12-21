@@ -73,8 +73,8 @@ v2 반영 후에도 *"앞발 두 개가 몸 옆에 붙어 있다"*는 한계가 
 
 ## 4. 로컬·라이브 검증 요약
 
-- 로컬: `downloads/v91-proto-v3-2026-12-21/local-v3-verify.json` · `local-v3-pixelcheck.json` — 콘솔·페이지·요청 오류 0
-- 라이브: `https://yoonzzi-hi.github.io/my-ai-office/proto-v91/` — `live-v3-verify.json` · `live-v3-pixelcheck.json`
+- 로컬: `downloads/v91-proto-v3-2026-12-21/local-v3-verify.json` · `local-v3-pixelcheck.json` — 콘솔·페이지·요청 오류 0 (`qa/proto-v3-verify-local.json` · `qa/proto-v3-pixelcheck-local.json`)
+- 라이브: `https://yoonzzi-hi.github.io/my-ai-office/proto-v91/` — 배포 커밋 `608f90d`, `layout.json` version `v9.1-proto-p1-fix3 (2026-12-21)`, `live-v3-verify.json`·`live-v3-pixelcheck.json` 콘솔·페이지·요청 오류 0, 로컬과 동일 픽셀 결과 (`qa/proto-v3-verify-live.json` · `qa/proto-v3-pixelcheck-live.json`)
 - 운영 v9.0: `https://yoonzzi-hi.github.io/my-ai-office/` — `sw.js` BUILD `ecf97bc899` 그대로 (v9.0 앱/자산 무변경)
 - 이전(v2) 검증: `qa/proto-v2-verify-local.json` · `qa/proto-v2-verify-live.json` (배포 커밋 `d20ecb6`·`2a21b3e`)
 
