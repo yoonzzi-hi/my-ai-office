@@ -1,0 +1,441 @@
+{
+ "actors": {
+  "pickle": {
+   "shape": [
+    1024,
+    256
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 1785,
+     "pawsAlphaPx128": 1399,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": null
+    },
+    {
+     "frame": 1,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 2152,
+     "pawsAlphaPx128": 1651,
+     "feetZoneAlphaPx": 84,
+     "feetZoneAlphaPx_v91": null
+    },
+    {
+     "frame": 2,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 1890,
+     "pawsAlphaPx128": 1474,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": null
+    },
+    {
+     "frame": 3,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 1473,
+     "pawsAlphaPx128": 1094,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": null
+    }
+   ],
+   "pawsFrameMotion": [
+    1069,
+    1130,
+    1277,
+    1201
+   ]
+  },
+  "gpt": {
+   "shape": [
+    1024,
+    256
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 791,
+     "pawsAlphaPx128": 538,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 647
+    },
+    {
+     "frame": 1,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 1021,
+     "pawsAlphaPx128": 765,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 590
+    },
+    {
+     "frame": 2,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 837,
+     "pawsAlphaPx128": 586,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 656
+    },
+    {
+     "frame": 3,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 506,
+     "pawsAlphaPx128": 323,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 175
+    }
+   ],
+   "pawsFrameMotion": [
+    538,
+    533,
+    430,
+    370
+   ]
+  },
+  "gemini": {
+   "shape": [
+    1024,
+    256
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 995,
+     "pawsAlphaPx128": 814,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 888
+    },
+    {
+     "frame": 1,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 1128,
+     "pawsAlphaPx128": 909,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 880
+    },
+    {
+     "frame": 2,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 1064,
+     "pawsAlphaPx128": 873,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 882
+    },
+    {
+     "frame": 3,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 618,
+     "pawsAlphaPx128": 442,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 229
+    }
+   ],
+   "pawsFrameMotion": [
+    1206,
+    1225,
+    1119,
+    1068
+   ]
+  },
+  "claude": {
+   "shape": [
+    1024,
+    256
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 1424,
+     "pawsAlphaPx128": 1141,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 38
+    },
+    {
+     "frame": 1,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 1629,
+     "pawsAlphaPx128": 1369,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 52
+    },
+    {
+     "frame": 2,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 1427,
+     "pawsAlphaPx128": 1149,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 35
+    },
+    {
+     "frame": 3,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 1109,
+     "pawsAlphaPx128": 879,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 0
+    }
+   ],
+   "pawsFrameMotion": [
+    883,
+    1006,
+    1022,
+    902
+   ]
+  },
+  "grok": {
+   "shape": [
+    1024,
+    256
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 624,
+     "pawsAlphaPx128": 481,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 101
+    },
+    {
+     "frame": 1,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 890,
+     "pawsAlphaPx128": 675,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 186
+    },
+    {
+     "frame": 2,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 694,
+     "pawsAlphaPx128": 541,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 128
+    },
+    {
+     "frame": 3,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 338,
+     "pawsAlphaPx128": 232,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 0
+    }
+   ],
+   "pawsFrameMotion": [
+    367,
+    392,
+    455,
+    380
+   ]
+  },
+  "muse": {
+   "shape": [
+    1024,
+    256
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 989,
+     "pawsAlphaPx128": 756,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 308
+    },
+    {
+     "frame": 1,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 756,
+     "pawsAlphaPx128": 539,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 908
+    },
+    {
+     "frame": 2,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 1004,
+     "pawsAlphaPx128": 769,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 312
+    },
+    {
+     "frame": 3,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 540,
+     "pawsAlphaPx128": 400,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 393
+    }
+   ],
+   "pawsFrameMotion": [
+    518,
+    607,
+    1101,
+    1025
+   ]
+  },
+  "boss": {
+   "shape": [
+    1024,
+    256
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 543,
+     "pawsAlphaPx128": 358,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 89
+    },
+    {
+     "frame": 1,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 865,
+     "pawsAlphaPx128": 648,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 0
+    },
+    {
+     "frame": 2,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 582,
+     "pawsAlphaPx128": 400,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 97
+    },
+    {
+     "frame": 3,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 548,
+     "pawsAlphaPx128": 421,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 0
+    }
+   ],
+   "pawsFrameMotion": [
+    962,
+    984,
+    696,
+    659
+   ]
+  },
+  "wife": {
+   "shape": [
+    1024,
+    256
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 624,
+     "pawsAlphaPx128": 427,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 229
+    },
+    {
+     "frame": 1,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 804,
+     "pawsAlphaPx128": 607,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 415
+    },
+    {
+     "frame": 2,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 682,
+     "pawsAlphaPx128": 475,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 264
+    },
+    {
+     "frame": 3,
+     "rgbMaxDiffVsSit": 0,
+     "alphaSubsetOfSit": true,
+     "pawsAlphaPx": 300,
+     "pawsAlphaPx128": 171,
+     "feetZoneAlphaPx": 0,
+     "feetZoneAlphaPx_v91": 139
+    }
+   ],
+   "pawsFrameMotion": [
+    466,
+    532,
+    462,
+    419
+   ]
+  }
+ },
+ "roomShell": {
+  "size": [
+   1200,
+   800
+  ],
+  "changedVsV91": 4558,
+  "changedOutsideCeoBox": 0,
+  "aiAreaUnchanged": true,
+  "wallBookshelfAreaPx": 120819,
+  "wallRestoredEqualsBase": true,
+  "shelfCornerRepairedPx": 243,
+  "v91WallSpillPx": 2402,
+  "v91WallSpillRestoredPx": 2402,
+  "floorFillInsidePolyPx": 24216,
+  "floorFillMean": [
+   194.0,
+   124.8,
+   40.7
+  ],
+  "untouchedFloorInPolyPx": 10759,
+  "v91OutsideCeoBoxChanged": 0,
+  "toneFillMean": [
+   227.0,
+   144.4,
+   35.5
+  ],
+  "toneCleanFloorMean": [
+   225.1,
+   136.3,
+   29.7
+  ],
+  "toneFillSat": 0.846,
+  "toneCleanFloorSat": 0.874
+ },
+ "actorsPass": true,
+ "pickleNote": "피클 sit_paws.png 는 v9.1 승인본(v6 out_v7) 그대로 — 변경 0 (feetZone 수치는 승인된 긴 팔 마스크를 근사 발영역이 일부 겹쳐 잡은 것)",
+ "roomShellPass": true
+}
