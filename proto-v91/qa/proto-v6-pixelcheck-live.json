@@ -3,55 +3,55 @@
  "version": "v9.1-proto-p1-v6 (2026-12-21)",
  "checks": {
   "frame0": {
-   "changedPx": 17560,
-   "visibleActorPx_over12": 16386,
-   "rawDiffPx_incl1LevelAA": 18736,
+   "changedPx": 17161,
+   "visibleActorPx_over12": 16162,
+   "rawDiffPx_incl1LevelAA": 18269,
    "diffOnDeskFrontPx": 0,
    "deskFrontGreenPx": 0,
    "diffOnMonitorPx_raw": 37,
    "diffOnMonitorCorePx_over12": 0,
-   "diffOnTopSurfaceQuadPx_over12": 1393,
-   "diffAboveBackEdgePx_over12": 14993,
-   "diffOnDeskKeyOverlapPx_over12": 1321,
+   "diffOnTopSurfaceQuadPx_over12": 1168,
+   "diffAboveBackEdgePx_over12": 14994,
+   "diffOnDeskKeyOverlapPx_over12": 1097,
    "diffBelowBackEdgeUncoveredPx_raw": 33
   },
   "frame1": {
-   "changedPx": 17572,
-   "visibleActorPx_over12": 16469,
-   "rawDiffPx_incl1LevelAA": 18589,
+   "changedPx": 17220,
+   "visibleActorPx_over12": 16185,
+   "rawDiffPx_incl1LevelAA": 18200,
    "diffOnDeskFrontPx": 0,
    "deskFrontGreenPx": 0,
-   "diffOnMonitorPx_raw": 32,
+   "diffOnMonitorPx_raw": 33,
    "diffOnMonitorCorePx_over12": 0,
-   "diffOnTopSurfaceQuadPx_over12": 1738,
-   "diffAboveBackEdgePx_over12": 14731,
-   "diffOnDeskKeyOverlapPx_over12": 1662,
+   "diffOnTopSurfaceQuadPx_over12": 1455,
+   "diffAboveBackEdgePx_over12": 14730,
+   "diffOnDeskKeyOverlapPx_over12": 1379,
    "diffBelowBackEdgeUncoveredPx_raw": 33
   },
   "frame2": {
-   "changedPx": 17558,
-   "visibleActorPx_over12": 16374,
-   "rawDiffPx_incl1LevelAA": 18736,
+   "changedPx": 17166,
+   "visibleActorPx_over12": 16164,
+   "rawDiffPx_incl1LevelAA": 18286,
    "diffOnDeskFrontPx": 0,
    "deskFrontGreenPx": 0,
-   "diffOnMonitorPx_raw": 41,
+   "diffOnMonitorPx_raw": 40,
    "diffOnMonitorCorePx_over12": 0,
-   "diffOnTopSurfaceQuadPx_over12": 1413,
-   "diffAboveBackEdgePx_over12": 14961,
-   "diffOnDeskKeyOverlapPx_over12": 1341,
+   "diffOnTopSurfaceQuadPx_over12": 1204,
+   "diffAboveBackEdgePx_over12": 14960,
+   "diffOnDeskKeyOverlapPx_over12": 1135,
    "diffBelowBackEdgeUncoveredPx_raw": 33
   },
   "frame3": {
-   "changedPx": 17678,
-   "visibleActorPx_over12": 16603,
-   "rawDiffPx_incl1LevelAA": 18666,
+   "changedPx": 17355,
+   "visibleActorPx_over12": 16345,
+   "rawDiffPx_incl1LevelAA": 18328,
    "diffOnDeskFrontPx": 0,
    "deskFrontGreenPx": 0,
    "diffOnMonitorPx_raw": 29,
    "diffOnMonitorCorePx_over12": 0,
-   "diffOnTopSurfaceQuadPx_over12": 1288,
+   "diffOnTopSurfaceQuadPx_over12": 1030,
    "diffAboveBackEdgePx_over12": 15315,
-   "diffOnDeskKeyOverlapPx_over12": 1216,
+   "diffOnDeskKeyOverlapPx_over12": 959,
    "diffBelowBackEdgeUncoveredPx_raw": 34
   }
  },
@@ -65,24 +65,24 @@
   "sitPngMd5": "63b268f3e7529a9f72925016b1b9a7d8",
   "sitPngMd5_v5": "63b268f3e7529a9f72925016b1b9a7d8",
   "sitPngIdenticalToV5": true,
-  "sitPawsMd5": "7a191cc13f61295a2d33584f61d0870f",
+  "sitPawsMd5": "1b1f23e4a5c22547adb79beb44b193c9",
   "frameStats": [
    {
     "frame": 0,
     "bbox": [
      58,
      187,
-     165,
-     236
+     145,
+     233
     ],
-    "alphaPx128": 1659,
+    "alphaPx128": 1399,
     "rgbMaxDiffVsSit": 0,
     "alphaSubsetOfSit": true,
-    "topBandAboveLinePx": 218,
+    "topBandAboveLinePx": 153,
     "aboveLineViolPx": 0,
     "com": [
-     87.0,
-     215.49
+     79.8,
+     212.69
     ]
    },
    {
@@ -90,17 +90,17 @@
     "bbox": [
      58,
      189,
-     170,
+     162,
      243
     ],
-    "alphaPx128": 2027,
+    "alphaPx128": 1651,
     "rgbMaxDiffVsSit": 0,
     "alphaSubsetOfSit": true,
-    "topBandAboveLinePx": 238,
+    "topBandAboveLinePx": 209,
     "aboveLineViolPx": 0,
     "com": [
-     98.21,
-     219.11
+     98.69,
+     217.22
     ]
    },
    {
@@ -108,17 +108,17 @@
     "bbox": [
      58,
      188,
-     164,
-     236
+     145,
+     235
     ],
-    "alphaPx128": 1722,
+    "alphaPx128": 1474,
     "rgbMaxDiffVsSit": 0,
     "alphaSubsetOfSit": true,
-    "topBandAboveLinePx": 218,
+    "topBandAboveLinePx": 155,
     "aboveLineViolPx": 0,
     "com": [
-     86.13,
-     215.76
+     79.59,
+     213.31
     ]
    },
    {
@@ -126,27 +126,27 @@
     "bbox": [
      59,
      186,
-     158,
+     157,
      235
     ],
-    "alphaPx128": 1428,
+    "alphaPx128": 1094,
     "rgbMaxDiffVsSit": 0,
     "alphaSubsetOfSit": true,
-    "topBandAboveLinePx": 207,
+    "topBandAboveLinePx": 190,
     "aboveLineViolPx": 0,
     "com": [
-     91.64,
-     212.6
+     92.0,
+     210.33
     ]
    }
   ],
   "pairwiseChangedPx": {
-   "F0_vs_F1": 22450,
-   "F0_vs_F2": 19381,
-   "F0_vs_F3": 21125,
-   "F1_vs_F2": 21342,
-   "F1_vs_F3": 26392,
-   "F2_vs_F3": 22577
+   "F0_vs_F1": 22441,
+   "F0_vs_F2": 19346,
+   "F0_vs_F3": 21150,
+   "F1_vs_F2": 21351,
+   "F1_vs_F3": 26395,
+   "F2_vs_F3": 22578
   },
   "sitSheetRegionChangedPx": {
    "F0_vs_F1": {
@@ -184,12 +184,12 @@
      "R": 720
     },
     "pawsCreamPx": {
-     "L": 714,
-     "R": 10
+     "L": 713,
+     "R": 4
     },
     "keptPct": {
-     "L": 100.0,
-     "R": 1.4
+     "L": 99.9,
+     "R": 0.6
     }
    },
    {
@@ -200,11 +200,11 @@
     },
     "pawsCreamPx": {
      "L": 696,
-     "R": 374
+     "R": 380
     },
     "keptPct": {
      "L": 100.0,
-     "R": 49.7
+     "R": 50.5
     }
    },
    {
@@ -214,12 +214,12 @@
      "R": 715
     },
     "pawsCreamPx": {
-     "L": 717,
-     "R": 11
+     "L": 715,
+     "R": 4
     },
     "keptPct": {
-     "L": 100.0,
-     "R": 1.5
+     "L": 99.7,
+     "R": 0.6
     }
    },
    {
@@ -230,11 +230,11 @@
     },
     "pawsCreamPx": {
      "L": 611,
-     "R": 172
+     "R": 168
     },
     "keptPct": {
      "L": 87.0,
-     "R": 22.6
+     "R": 22.0
     }
    }
   ],
@@ -277,34 +277,34 @@
   "F0_vs_F1": {
    "face_eyes_mouth_changedPx": 5107,
    "head_sprout_changedPx": 8475,
-   "body_arms_visible_changedPx": 2812,
-   "whole_actor_changedPx": 11096,
-   "aboveEdge_changedPx": 11080,
-   "topSurfaceQuad_changedPx": 630
+   "body_arms_visible_changedPx": 2813,
+   "whole_actor_changedPx": 11097,
+   "aboveEdge_changedPx": 11079,
+   "topSurfaceQuad_changedPx": 626
   },
   "F0_vs_F2": {
    "face_eyes_mouth_changedPx": 3839,
    "head_sprout_changedPx": 8823,
-   "body_arms_visible_changedPx": 1465,
-   "whole_actor_changedPx": 10063,
-   "aboveEdge_changedPx": 10056,
-   "topSurfaceQuad_changedPx": 157
+   "body_arms_visible_changedPx": 1464,
+   "whole_actor_changedPx": 10062,
+   "aboveEdge_changedPx": 10055,
+   "topSurfaceQuad_changedPx": 145
   },
   "F0_vs_F3": {
-   "face_eyes_mouth_changedPx": 4043,
+   "face_eyes_mouth_changedPx": 4042,
    "head_sprout_changedPx": 7848,
-   "body_arms_visible_changedPx": 2785,
-   "whole_actor_changedPx": 10476,
+   "body_arms_visible_changedPx": 2786,
+   "whole_actor_changedPx": 10477,
    "aboveEdge_changedPx": 10452,
-   "topSurfaceQuad_changedPx": 826
+   "topSurfaceQuad_changedPx": 872
   },
   "pairwiseWholeActorChangedPx": {
-   "F0_vs_F1": 12306,
-   "F0_vs_F2": 10293,
-   "F0_vs_F3": 11770,
-   "F1_vs_F2": 11657,
-   "F1_vs_F3": 15047,
-   "F2_vs_F3": 12485
+   "F0_vs_F1": 12307,
+   "F0_vs_F2": 10258,
+   "F0_vs_F3": 11844,
+   "F1_vs_F2": 11703,
+   "F1_vs_F3": 14833,
+   "F2_vs_F3": 12552
   }
  },
  "pawChecks": {
@@ -321,7 +321,7 @@
     "deskSidePct": 100.0,
     "visibleOnDeskSidePct": 100.0,
     "changedVsNoActorPct": 97.25,
-    "visibleColorMAE_vs_sitPng": 1.41
+    "visibleColorMAE_vs_sitPng": 1.44
    },
    "R": {
     "areaPx": 439.8,
@@ -333,10 +333,10 @@
     "onDeskFrontPct": 0.0,
     "deskSidePct": 0.47,
     "visibleOnDeskSidePct": 100.0,
-    "changedVsNoActorPct": 79.59,
-    "visibleColorMAE_vs_sitPng": 0.91
+    "changedVsNoActorPct": 79.58,
+    "visibleColorMAE_vs_sitPng": 0.93
    },
-   "pawsLayerPx": 1002.3,
+   "pawsLayerPx": 847.0,
    "pawsLayerVisiblePct": 100.0
   },
   "F1": {
@@ -352,7 +352,7 @@
     "deskSidePct": 99.98,
     "visibleOnDeskSidePct": 100.0,
     "changedVsNoActorPct": 98.35,
-    "visibleColorMAE_vs_sitPng": 1.38
+    "visibleColorMAE_vs_sitPng": 1.43
    },
    "R": {
     "areaPx": 460.2,
@@ -364,10 +364,10 @@
     "onDeskFrontPct": 0.0,
     "deskSidePct": 46.5,
     "visibleOnDeskSidePct": 100.0,
-    "changedVsNoActorPct": 95.64,
-    "visibleColorMAE_vs_sitPng": 1.77
+    "changedVsNoActorPct": 95.87,
+    "visibleColorMAE_vs_sitPng": 1.63
    },
-   "pawsLayerPx": 1228.9,
+   "pawsLayerPx": 998.4,
    "pawsLayerVisiblePct": 100.0
   },
   "F2": {
@@ -383,7 +383,7 @@
     "deskSidePct": 100.0,
     "visibleOnDeskSidePct": 100.0,
     "changedVsNoActorPct": 97.49,
-    "visibleColorMAE_vs_sitPng": 1.51
+    "visibleColorMAE_vs_sitPng": 1.54
    },
    "R": {
     "areaPx": 436.6,
@@ -395,10 +395,10 @@
     "onDeskFrontPct": 0.0,
     "deskSidePct": 0.47,
     "visibleOnDeskSidePct": 100.0,
-    "changedVsNoActorPct": 79.3,
-    "visibleColorMAE_vs_sitPng": 0.97
+    "changedVsNoActorPct": 79.08,
+    "visibleColorMAE_vs_sitPng": 0.98
    },
-   "pawsLayerPx": 1037.7,
+   "pawsLayerPx": 891.1,
    "pawsLayerVisiblePct": 99.99
   },
   "F3": {
@@ -414,7 +414,7 @@
     "deskSidePct": 81.22,
     "visibleOnDeskSidePct": 100.0,
     "changedVsNoActorPct": 100.0,
-    "visibleColorMAE_vs_sitPng": 1.36
+    "visibleColorMAE_vs_sitPng": 1.48
    },
    "R": {
     "areaPx": 465.9,
@@ -426,10 +426,10 @@
     "onDeskFrontPct": 0.0,
     "deskSidePct": 20.1,
     "visibleOnDeskSidePct": 100.0,
-    "changedVsNoActorPct": 93.81,
-    "visibleColorMAE_vs_sitPng": 2.11
+    "changedVsNoActorPct": 93.98,
+    "visibleColorMAE_vs_sitPng": 2.34
    },
-   "pawsLayerPx": 865.0,
+   "pawsLayerPx": 661.7,
    "pawsLayerVisiblePct": 100.0
   }
  },
@@ -440,10 +440,10 @@
     724.5,
     244.0,
     785.5,
-    332.0
+    331.0
    ],
    "topY": 244.0,
-   "cx": 754.72
+   "cx": 754.71
   },
   {
    "frame": 1,
@@ -454,7 +454,7 @@
     335.0
    ],
    "topY": 247.0,
-   "cx": 753.35
+   "cx": 753.54
   },
   {
    "frame": 2,
@@ -465,7 +465,7 @@
     332.0
    ],
    "topY": 243.5,
-   "cx": 751.67
+   "cx": 751.6
   },
   {
    "frame": 3,
@@ -476,7 +476,7 @@
     332.0
    ],
    "topY": 242.0,
-   "cx": 753.32
+   "cx": 753.55
   }
  ],
  "visibleBodyAboveEdgeBbox": [
