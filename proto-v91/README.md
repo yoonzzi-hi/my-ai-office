@@ -62,8 +62,9 @@
 
 ## 4. 로컬·라이브 검증 요약 (`qa/proto-verify-local.json` · `qa/proto-verify-live.json`)
 
-- 라이브: `https://yoonzzi-hi.github.io/my-ai-office/proto-v91/` — 배포 커밋 `2ed4bde`, 로컬과 동일 수치(콘솔·페이지·요청 오류 0)
+- 라이브: `https://yoonzzi-hi.github.io/my-ai-office/proto-v91/` — 2026-12-21 수정 배포 커밋 `d20ecb6`(+ qa), `layout.json` version `v9.1-proto-p1-fix (2026-12-21)`, `live-v2-verify.json` 콘솔·페이지·요청 오류 0
 - 운영 v9.0: `https://yoonzzi-hi.github.io/my-ai-office/` — `sw.js` BUILD `ecf97bc899` 그대로 (v9.0 앱/자산 무변경)
+- 수정 전 라이브 기록: 배포 커밋 `2ed4bde` (`qa/proto-verify-live.json`)
 
 ### 2026-12-21 수정 후 실측 (v2)
 
