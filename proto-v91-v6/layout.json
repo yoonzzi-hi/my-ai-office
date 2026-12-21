@@ -1,0 +1,241 @@
+{
+ "version": "v9.1-proto-p1-v6 (2026-12-21)",
+ "note": "제3안 표준 규격 하이브리드 Phase 1 시제품 — 2026-12-21 v6: v5의 살아 있는 4프레임 전체 몸통 모션(sit.png, 5fps)은 원본 그대로 유지하고, 같은 4프레임과 1:1 동기화된 앞발+소매 레이어(sit_paws.png, 5fps)를 desk·keyboard 위(monitor 앞)에 추가로 그려 양손이 책상 모서리에 먹히지 않고 상판 위에 올라와 보이게 했다. sit.png 픽셀은 변경 없음(v5와 바이트 동일). 배치 미세 조정: actor.contact x 752→754(+2, 의자 중앙 정렬), monitor (703,300)→(695,296)(상판 왼쪽 끝으로 −8,−4 — 모서리 방향 평행 이동이라 받침대가 상판 안에 유지), keyboard는 표준 위치 그대로. 몸통·배·배지·하체는 여전히 desk 뒤 레이어(책상 앞판 침범 0px). 상판 위 양손 접촉 그림자(pawsContactShadow)는 topSurfaceQuad 안에만 깔린다. 운영 v9.0 앱/에셋은 변경하지 않음.",
+ "camera": {
+  "type": "orthographic-2to1-dimetric",
+  "tile": [
+   64,
+   32
+  ],
+  "slope": 0.5,
+  "facing": "SW",
+  "canvas": [
+   1200,
+   800
+  ],
+  "spriteScale": 2
+ },
+ "roomShell": "assets/room-shell.png",
+ "roomShellMeta": {
+  "source": "assets/v9/room-base.png",
+  "editedRegion": "ai_desk_1 (desk-ai-1) only",
+  "removedPartUnionBbox": [
+   693,
+   297,
+   782,
+   379
+  ],
+  "changedPx": 11491,
+  "changedOutsideRoiPx": 0
+ },
+ "desk": {
+  "id": "desk-std-ai",
+  "name": "표준 AI 책상 1세트",
+  "seatId": "ai_desk_1:seat_1",
+  "originGrid": [
+   7.63,
+   2.64
+  ],
+  "footprintTiles": [
+   2.0,
+   0.9
+  ],
+  "specs": {
+   "deskSurfaceHeightPx": 36,
+   "seatHeightPx": 21,
+   "sourceMasterPx": 1254,
+   "normalizedLogicalWidth": 93
+  },
+  "parts": {
+   "chair-back": {
+    "src": "assets/desk-std-ai/chair-back.png",
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6,
+    "role": "chair"
+   },
+   "chair-seat": {
+    "src": "assets/desk-std-ai/chair-seat.png",
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6,
+    "role": "chair"
+   },
+   "desk": {
+    "src": "assets/desk-std-ai/desk-std-ai.png",
+    "x": 691.5,
+    "y": 305,
+    "w": 93,
+    "h": 74.1,
+    "role": "desk"
+   },
+   "keyboard": {
+    "src": "assets/desk-std-ai/keyboard-std.png",
+    "x": 726.0,
+    "y": 321.0,
+    "w": 38.0,
+    "h": 20.0,
+    "role": "keyboard",
+    "topQuad": [
+     [
+      733.3,
+      321.0
+     ],
+     [
+      763.4,
+      330.4
+     ],
+     [
+      756.7,
+      340.4
+     ],
+     [
+      726.0,
+      329.3
+     ]
+    ]
+   },
+   "monitor": {
+    "src": "assets/desk-std-ai/monitor-std.png",
+    "x": 695,
+    "y": 296,
+    "w": 31,
+    "h": 32.7,
+    "role": "monitor",
+    "stdPos": [
+     703,
+     300
+    ],
+    "shift": [
+     -8,
+     -4
+    ],
+    "shiftNote": "상판 왼쪽 끝으로 모서리 방향 평행 이동(기울기 0.5) — 받침대가 상판 앞모서리 밖으로 나가지 않고 왼손이 모니터에 가리지 않게"
+   }
+  },
+  "order": [
+   "chair-back",
+   "chair-seat",
+   "actor",
+   "desk",
+   "desk-contact-ao",
+   "keyboard",
+   "actor-paws",
+   "monitor"
+  ],
+  "topSurfaceQuad": [
+   [
+    693,
+    319
+   ],
+   [
+    718,
+    304
+   ],
+   [
+    784,
+    337
+   ],
+   [
+    759,
+    352
+   ]
+  ],
+  "mounts": {
+   "seatContact": [
+    754.0,
+    328.4
+   ],
+   "keyboardMount": [
+    744.85,
+    330.28
+   ],
+   "monitorMount": [
+    710.5,
+    312.4
+   ]
+  },
+  "propSlots": []
+ },
+ "actor": {
+  "id": "pickle",
+  "displayName": "피클",
+  "scale": 0.39,
+  "anchor": [
+   128,
+   235
+  ],
+  "contact": {
+   "x": 754.0,
+   "y": 328.4
+  },
+  "sit": {
+   "src": "assets/pickle/sit.png",
+   "cell": 256,
+   "frames": 4,
+   "fps": 5.0,
+   "layer": "behind-desk",
+   "note": "v9.3 치이카와풍 피클 4프레임 전체 몸통 시트(1024x256) — v5와 바이트 동일(변경 없음). 머리·몸통·새싹·표정·어깨·앞발이 프레임마다 함께 움직인다. desk 뒤 단일 레이어."
+  },
+  "paws": {
+   "src": "assets/pickle/sit_paws.png",
+   "cell": 256,
+   "frames": 4,
+   "fps": 5.0,
+   "layer": "above-desk-keyboard-below-monitor",
+   "sameRect": true,
+   "note": "v6 신규 — sit.png 와 동일한 4프레임·동일 drawRect(contact 754.0,328.4, scale 0.39, anchor [128,235])로 1:1 동기화. sit.png 프레임에서 책상 뒤 모서리선(셀 y=154.59+0.5x) 아래의 왼팔·오른팔(앞발+소매) 픽셀만 그대로 마스킹한 시트. desk·keyboard 다음, monitor 앞에 그려져 양손이 책상에 가려지지 않는다. (desk → keyboard → actor-paws → monitor)"
+  }
+ },
+ "effects": {
+  "deskContactAO": {
+   "enabled": true,
+   "color": [
+    89,
+    67,
+    33
+   ],
+   "widthPx": 1.5,
+   "alpha": 0.12,
+   "blurPx": 0.8,
+   "xSpan": [
+    726,
+    784
+   ]
+  },
+  "pawsContactShadow": {
+   "enabled": true,
+   "color": [
+    80,
+    55,
+    25
+   ],
+   "alpha": 0.3,
+   "blurPx": 2.2,
+   "dy": 1.56,
+   "clip": "topSurfaceQuad",
+   "note": "sit_paws 알파를 아래로 dy(logical px=4 cell px) 내리고 blur 해서 상판(topSurfaceQuad) 안에만 까는 양손 접촉 그림자. desk 앞판(desk_front)에는 닿지 않는다."
+  },
+  "handContactShadow": {
+   "enabled": false
+  },
+  "keyboardHighlight": false,
+  "deskEdgeHighlight": false
+ },
+ "views": {
+  "2x": {
+   "cx": 750,
+   "cy": 316
+  },
+  "3x": {
+   "cx": 750,
+   "cy": 314
+  },
+  "4x": {
+   "cx": 752,
+   "cy": 308
+  }
+ }
+}

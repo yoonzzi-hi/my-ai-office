@@ -1,0 +1,188 @@
+{
+ "mode": "live",
+ "url": "https://yoonzzi-hi.github.io/my-ai-office/proto-v91-v5/",
+ "time": "2026-12-21 14:28:36",
+ "shots": [
+  "downloads/proto-v91-v5-2026-12-21/live-v5-01-desktop-full-page.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-02-desktop-full-viewport.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-03-desktop-pickle-2x.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-04-desktop-pickle-3x.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-05-desktop-actor-4x.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-06-desktop-3x-frame0.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-06-desktop-3x-frame1.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-06-desktop-3x-frame2.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-06-desktop-3x-frame3.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-07-desktop-4x-frame0.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-07-desktop-4x-frame1.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-07-desktop-4x-frame2.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-07-desktop-4x-frame3.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-08-desktop-debug-overlay-2x.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-09-desktop-standard-set-no-actor-2x.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-10-mobile-full-page.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-11-mobile-full-viewport.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-12-mobile-pickle-2x.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-13-mobile-pickle-3x.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-14-mobile-actor-4x.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-15-mobile-3x-frame0.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-15-mobile-3x-frame1.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-15-mobile-3x-frame2.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-15-mobile-3x-frame3.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-16-mobile-4x-frame0.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-16-mobile-4x-frame1.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-16-mobile-4x-frame2.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-16-mobile-4x-frame3.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-sheet-frames-face.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-sheet-frames-closeup.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-sheet-frames-wide.png",
+  "downloads/proto-v91-v5-2026-12-21/live-v5-sheet-frames-4xbig.png",
+  "downloads/proto-v91-v5-2026-12-21/compare-before-after-v4-to-v5.png",
+  "downloads/proto-v91-v5-2026-12-21/compare-before-after-v4-to-v5-wide.png"
+ ],
+ "checks": {
+  "playbackFramesSeen": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailed": [],
+  "http4xx5xx": []
+ },
+ "rects": {
+  "roomShell": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 800
+  },
+  "parts": {
+   "chair-back": {
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6
+   },
+   "chair-seat": {
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6
+   },
+   "desk": {
+    "x": 691.5,
+    "y": 305,
+    "w": 93,
+    "h": 74.1
+   },
+   "keyboard": {
+    "x": 726,
+    "y": 321,
+    "w": 38,
+    "h": 20
+   },
+   "monitor": {
+    "x": 703,
+    "y": 300,
+    "w": 31,
+    "h": 32.7
+   }
+  },
+  "actor": {
+   "x": 702.08,
+   "y": 236.74999999999997,
+   "w": 99.84,
+   "h": 99.84
+  },
+  "mounts": {
+   "seatContact": [
+    752,
+    328.4
+   ],
+   "keyboardMount": [
+    744.85,
+    330.28
+   ],
+   "monitorMount": [
+    718.5,
+    316.4
+   ]
+  },
+  "actorCfg": {
+   "id": "pickle",
+   "displayName": "피클",
+   "scale": 0.39,
+   "anchor": [
+    128,
+    235
+   ],
+   "contact": {
+    "x": 752,
+    "y": 328.4
+   },
+   "sit": {
+    "src": "assets/pickle/sit.png",
+    "cell": 256,
+    "frames": 4,
+    "fps": 5,
+    "note": "v9.3 치이카와풍 피클 4프레임 전체 몸통 시트(1024x256). 원본 2172x724 시트의 F0/F1 을 베이스로 프레임별 위상 0/90/180/270° 변형장(고개 갸웃·끄덕임·스쿼시·새싹 흔들림·표정) 합성. 프레임별 앞발 교대(좌/우)도 원본 그대로 포함. desk 뒤 단일 레이어."
+   }
+  }
+ },
+ "actorinfo": [
+  {
+   "f": 0,
+   "bbox": [
+    53,
+    19,
+    209,
+    236
+   ],
+   "com": [
+    131.14465381427237,
+    128.04206004203513
+   ]
+  },
+  {
+   "f": 1,
+   "bbox": [
+    49,
+    27,
+    205,
+    243
+   ],
+   "com": [
+    127.41262231217071,
+    132.64293708569033
+   ]
+  },
+  {
+   "f": 2,
+   "bbox": [
+    46,
+    18,
+    200,
+    236
+   ],
+   "com": [
+    123.3660470593007,
+    127.88580048601537
+   ]
+  },
+  {
+   "f": 3,
+   "bbox": [
+    50,
+    14,
+    204,
+    235
+   ],
+   "com": [
+    127.45699008422939,
+    122.05337580902577
+   ]
+  }
+ ],
+ "layoutVersion": "v9.1-proto-p1-v5 (2026-12-21)"
+}

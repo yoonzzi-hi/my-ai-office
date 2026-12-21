@@ -1,0 +1,268 @@
+{
+ "mode": "local",
+ "url": "http://127.0.0.1:8243/proto-v91/",
+ "time": "2026-12-21 12:20:58",
+ "shots": [
+  "downloads/v91-proto-fix-2026-12-21/local-v2-01-desktop-full-page.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-02-desktop-full-viewport.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-03-desktop-pickle-2x.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-04-desktop-pickle-3x.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-05-desktop-hands-4x.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-06-desktop-3x-frame0.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-06-desktop-3x-frame1.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-06-desktop-3x-frame2.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-06-desktop-3x-frame3.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-07-desktop-debug-overlay-2x.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-08-desktop-standard-set-no-actor-2x.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-09-mobile-full-page.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-10-mobile-full-viewport.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-11-mobile-pickle-2x.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-12-mobile-pickle-3x.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-13-mobile-hands-4x.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-14-mobile-3x-frame0.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-14-mobile-3x-frame1.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-14-mobile-3x-frame2.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-14-mobile-3x-frame3.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-sheet-frames-closeup.png",
+  "downloads/v91-proto-fix-2026-12-21/local-v2-sheet-frames-wide.png"
+ ],
+ "checks": {
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailed": [],
+  "http4xx5xx": []
+ },
+ "rects": {
+  "roomShell": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 800
+  },
+  "parts": {
+   "chair-back": {
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6
+   },
+   "chair-seat": {
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6
+   },
+   "desk": {
+    "x": 691.5,
+    "y": 305,
+    "w": 93,
+    "h": 74.1
+   },
+   "keyboard": {
+    "x": 726,
+    "y": 321,
+    "w": 38,
+    "h": 20
+   },
+   "monitor": {
+    "x": 703,
+    "y": 300,
+    "w": 31,
+    "h": 32.7
+   }
+  },
+  "actorBody": {
+   "x": 702.08,
+   "y": 246.65,
+   "w": 99.84,
+   "h": 99.84
+  },
+  "actorArms": {
+   "x": 702.08,
+   "y": 246.65,
+   "w": 99.84,
+   "h": 99.84
+  },
+  "mounts": {
+   "seatContact": [
+    752,
+    338.3
+   ],
+   "keyboardMount": [
+    745,
+    331
+   ],
+   "leftHandTarget": [
+    735,
+    328.5
+   ],
+   "rightHandTarget": [
+    760,
+    333
+   ],
+   "monitorMount": [
+    718.5,
+    316.4
+   ]
+  },
+  "actor": {
+   "id": "pickle",
+   "displayName": "피클",
+   "scale": 0.39,
+   "anchor": [
+    128,
+    235
+   ],
+   "contact": {
+    "x": 752,
+    "y": 338.3
+   },
+   "body": {
+    "src": "assets/pickle/sit_body.png",
+    "cell": 256,
+    "frames": 1,
+    "note": "F0 마스터 고정 상체(머리·몸통·사원증·어깨), 움직이는 팔 영역은 몸통색으로 채움"
+   },
+   "arms": {
+    "src": "assets/pickle/sit_arms.png",
+    "cell": 256,
+    "frames": 4,
+    "fps": 8,
+    "clipToDeskTop": false,
+    "motionBaked": true,
+    "pressScaleY": 0.96,
+    "note": "어깨 고정·손끝 변형(motion baked) 4프레임, 8fps(125ms). 런타임 클립 없음 — desk·keyboard·접촉그림자 위, monitor 아래."
+   }
+  }
+ },
+ "handinfo": [
+  {
+   "f": 0,
+   "mid": 136,
+   "hands": [
+    {
+     "side": "L",
+     "cx": 92.64579178300758,
+     "cy": 201.73514160351016,
+     "n": 2507,
+     "bbox": [
+      65,
+      168,
+      135,
+      229
+     ],
+     "bottom": 229
+    },
+    {
+     "side": "R",
+     "cx": 156.25464610517992,
+     "cy": 203.27481217872676,
+     "n": 2529,
+     "bbox": [
+      136,
+      167,
+      178,
+      236
+     ],
+     "bottom": 236
+    }
+   ]
+  },
+  {
+   "f": 1,
+   "mid": 141,
+   "hands": [
+    {
+     "side": "L",
+     "cx": 98.67627050820329,
+     "cy": 199.50340136054422,
+     "n": 2499,
+     "bbox": [
+      65,
+      168,
+      140,
+      239
+     ],
+     "bottom": 239
+    },
+    {
+     "side": "R",
+     "cx": 158.34792899408285,
+     "cy": 207.11400394477317,
+     "n": 2535,
+     "bbox": [
+      141,
+      167,
+      178,
+      244
+     ],
+     "bottom": 244
+    }
+   ]
+  },
+  {
+   "f": 2,
+   "mid": 143,
+   "hands": [
+    {
+     "side": "L",
+     "cx": 102.51916095199677,
+     "cy": 199.1847519160952,
+     "n": 2479,
+     "bbox": [
+      65,
+      168,
+      142,
+      247
+     ],
+     "bottom": 247
+    },
+    {
+     "side": "R",
+     "cx": 159.27857419604806,
+     "cy": 209.71367686943046,
+     "n": 2581,
+     "bbox": [
+      143,
+      167,
+      178,
+      249
+     ],
+     "bottom": 249
+    }
+   ]
+  },
+  {
+   "f": 3,
+   "mid": 139,
+   "hands": [
+    {
+     "side": "L",
+     "cx": 96.00485829959514,
+     "cy": 199.99473684210525,
+     "n": 2470,
+     "bbox": [
+      65,
+      168,
+      138,
+      235
+     ],
+     "bottom": 235
+    },
+    {
+     "side": "R",
+     "cx": 157.46612149532712,
+     "cy": 205.84112149532712,
+     "n": 2568,
+     "bbox": [
+      139,
+      167,
+      178,
+      241
+     ],
+     "bottom": 241
+    }
+   ]
+  }
+ ]
+}

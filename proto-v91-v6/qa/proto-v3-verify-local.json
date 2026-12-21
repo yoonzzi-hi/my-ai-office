@@ -1,0 +1,273 @@
+{
+ "mode": "local",
+ "url": "http://127.0.0.1:8245/proto-v91/",
+ "time": "2026-12-21 12:50:54",
+ "shots": [
+  "downloads/v91-proto-v3-2026-12-21/local-v3-01-desktop-full-page.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-02-desktop-full-viewport.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-03-desktop-pickle-2x.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-04-desktop-pickle-3x.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-05-desktop-hands-4x.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-06-desktop-3x-frame0.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-06-desktop-3x-frame1.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-06-desktop-3x-frame2.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-06-desktop-3x-frame3.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-07-desktop-4x-frame0.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-07-desktop-4x-frame1.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-07-desktop-4x-frame2.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-07-desktop-4x-frame3.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-08-desktop-debug-overlay-2x.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-09-desktop-standard-set-no-actor-2x.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-10-mobile-full-page.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-11-mobile-full-viewport.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-12-mobile-pickle-2x.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-13-mobile-pickle-3x.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-14-mobile-hands-4x.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-15-mobile-3x-frame0.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-15-mobile-3x-frame1.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-15-mobile-3x-frame2.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-15-mobile-3x-frame3.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-sheet-frames-closeup.png",
+  "downloads/v91-proto-v3-2026-12-21/local-v3-sheet-frames-wide.png"
+ ],
+ "checks": {
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailed": [],
+  "http4xx5xx": []
+ },
+ "rects": {
+  "roomShell": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 800
+  },
+  "parts": {
+   "chair-back": {
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6
+   },
+   "chair-seat": {
+    "x": 734,
+    "y": 296,
+    "w": 42,
+    "h": 57.6
+   },
+   "desk": {
+    "x": 691.5,
+    "y": 305,
+    "w": 93,
+    "h": 74.1
+   },
+   "keyboard": {
+    "x": 726,
+    "y": 321,
+    "w": 38,
+    "h": 20
+   },
+   "monitor": {
+    "x": 703,
+    "y": 300,
+    "w": 31,
+    "h": 32.7
+   }
+  },
+  "actorBody": {
+   "x": 708.85,
+   "y": 240.55999999999997,
+   "w": 99.84,
+   "h": 99.84
+  },
+  "actorArms": {
+   "x": 708.85,
+   "y": 240.55999999999997,
+   "w": 99.84,
+   "h": 99.84
+  },
+  "mounts": {
+   "seatContact": [
+    758.77,
+    332.21
+   ],
+   "keyboardMount": [
+    745,
+    331
+   ],
+   "leftHandTarget": [
+    732.9,
+    326.9
+   ],
+   "rightHandTarget": [
+    757.1,
+    333.5
+   ],
+   "monitorMount": [
+    718.5,
+    316.4
+   ]
+  },
+  "actor": {
+   "id": "pickle",
+   "displayName": "피클",
+   "scale": 0.39,
+   "anchor": [
+    128,
+    235
+   ],
+   "contact": {
+    "x": 758.77,
+    "y": 332.21
+   },
+   "body": {
+    "src": "assets/pickle/sit_body.png",
+    "cell": 256,
+    "frames": 1,
+    "note": "새 착석 원화의 머리·몸통·어깨(1프레임). 책상 상판 뒷모서리 실루엣 위쪽만 남기고 아래는 잘라 desk 뒤 레이어로 그림"
+   },
+   "arms": {
+    "src": "assets/pickle/sit_arms.png",
+    "cell": 256,
+    "frames": 4,
+    "fps": 8,
+    "clipToDeskTop": false,
+    "motionBaked": true,
+    "pressScaleY": 0.96,
+    "note": "책상 상판(topSurfaceQuad) 위로 앞으로 뻗은 앞팔·앞발만 분리한 4프레임, 8fps(125ms), motion baked. 상판 밖(책상 앞판·옆면)으로 나가는 픽셀 0 — 에셋 단계에서 quad 안으로 클립"
+   }
+  }
+ },
+ "handinfo": [
+  {
+   "f": 0,
+   "mid": 98,
+   "hands": [
+    {
+     "side": "L",
+     "cx": 65.493893129771,
+     "cy": 212.1793893129771,
+     "n": 1310,
+     "bbox": [
+      48,
+      184,
+      86,
+      236
+     ],
+     "bottom": 236
+    },
+    {
+     "side": "R",
+     "cx": 126.39017341040463,
+     "cy": 227.78757225433526,
+     "n": 692,
+     "bbox": [
+      110,
+      214,
+      156,
+      240
+     ],
+     "bottom": 240
+    }
+   ]
+  },
+  {
+   "f": 1,
+   "mid": 98,
+   "hands": [
+    {
+     "side": "L",
+     "cx": 64.80521739130435,
+     "cy": 207.75739130434783,
+     "n": 1150,
+     "bbox": [
+      48,
+      184,
+      86,
+      229
+     ],
+     "bottom": 229
+    },
+    {
+     "side": "R",
+     "cx": 129.1219512195122,
+     "cy": 232.94124168514412,
+     "n": 902,
+     "bbox": [
+      110,
+      218,
+      156,
+      248
+     ],
+     "bottom": 248
+    }
+   ]
+  },
+  {
+   "f": 2,
+   "mid": 98,
+   "hands": [
+    {
+     "side": "L",
+     "cx": 64.21220930232558,
+     "cy": 204.64631782945736,
+     "n": 1032,
+     "bbox": [
+      48,
+      184,
+      86,
+      224
+     ],
+     "bottom": 224
+    },
+    {
+     "side": "R",
+     "cx": 130.55641272902605,
+     "cy": 236.21697203471552,
+     "n": 1037,
+     "bbox": [
+      110,
+      218,
+      156,
+      253
+     ],
+     "bottom": 253
+    }
+   ]
+  },
+  {
+   "f": 3,
+   "mid": 98,
+   "hands": [
+    {
+     "side": "L",
+     "cx": 65.07,
+     "cy": 209.11,
+     "n": 1200,
+     "bbox": [
+      48,
+      184,
+      86,
+      231
+     ],
+     "bottom": 231
+    },
+    {
+     "side": "R",
+     "cx": 128.19617224880383,
+     "cy": 231.3444976076555,
+     "n": 836,
+     "bbox": [
+      110,
+      218,
+      156,
+      246
+     ],
+     "bottom": 246
+    }
+   ]
+  }
+ ],
+ "layoutVersion": "v9.1-proto-p1-fix3 (2026-12-21)"
+}
