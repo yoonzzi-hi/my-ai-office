@@ -1,0 +1,752 @@
+{
+ "mode": "live",
+ "url": "https://yoonzzi-hi.github.io/my-ai-office/",
+ "generatedAt": "2026-12-22 09:42:14",
+ "checks": {
+  "boot_validation": true,
+  "manifest_sw_build_match": true,
+  "room_shell": true,
+  "ceo_frames_pass": true,
+  "ceo_no_overlap": true,
+  "seatShadow_no_wall": true,
+  "sitLeave_allPass": true,
+  "stroll_boss_wife": true,
+  "paths_ok": true,
+  "meeting_pass": true,
+  "mobile_seated8": true,
+  "errors_zero_desktop": true,
+  "errors_zero_mobile": true
+ },
+ "perCeo": {
+  "ceo_desk_1": {
+   "wallIntrusion0_all4": true,
+   "wallClearPerpPx>0_all4": true,
+   "furnitureWindowOverlap0_all4": true,
+   "furnitureShelfOverlap0_all4": true,
+   "furnitureWallBackBandNote": "가구 스프라이트 윗부분이 뒷벽(창문벽) 화면 영역에 겹치는 것은 정상(방 안 가구가 뒤 배경벽을 가림) — 창문/책장 마스크 겹침 0px 만 판정",
+   "orderOK": true,
+   "anchorResidual<=0.01": true,
+   "units>0": true,
+   "wallClearMinPerpPx": 7.16,
+   "wallPxSum": 0,
+   "furnWindowPxSum": 0,
+   "furnShelfPxSum": 0,
+   "actorWindowPxSum": 0,
+   "actorShelfPxSum": 766
+  },
+  "ceo_desk_2": {
+   "wallIntrusion0_all4": true,
+   "wallClearPerpPx>0_all4": true,
+   "furnitureWindowOverlap0_all4": true,
+   "furnitureShelfOverlap0_all4": true,
+   "furnitureWallBackBandNote": "가구 스프라이트 윗부분이 뒷벽(창문벽) 화면 영역에 겹치는 것은 정상(방 안 가구가 뒤 배경벽을 가림) — 창문/책장 마스크 겹침 0px 만 판정",
+   "orderOK": true,
+   "anchorResidual<=0.01": true,
+   "units>0": true,
+   "wallClearMinPerpPx": 7.16,
+   "wallPxSum": 0,
+   "furnWindowPxSum": 0,
+   "furnShelfPxSum": 0,
+   "actorWindowPxSum": 1081,
+   "actorShelfPxSum": 0
+  }
+ },
+ "desktop": {
+  "label": "desktop",
+  "viewport": {
+   "width": 1320,
+   "height": 1000
+  },
+  "errors": {
+   "console": [],
+   "page": [],
+   "request": []
+  },
+  "boot": {
+   "validation": true,
+   "errors": [],
+   "mapVersion": "v9.2-map-001",
+   "catalogVersion": "v9.2-catalog-001",
+   "actorsVersion": "v9.1-actors-001",
+   "room": "assets/v9/room-shell.png"
+  },
+  "manifestBuild": "934d2e58b3",
+  "swBuild": "934d2e58b3",
+  "data": {
+   "ceo_desk_1": {
+    "x": 1.35,
+    "y": 4.1,
+    "defId": "desk-std-ceo-1"
+   },
+   "ceo_desk_2": {
+    "x": 1.35,
+    "y": 8.3,
+    "defId": "desk-std-ceo-2"
+   },
+   "bossSpawn": {
+    "x": 0.25,
+    "y": 3.25
+   },
+   "wifeSpawn": {
+    "x": 2.75,
+    "y": 8.25
+   },
+   "ceo1Colliders": [
+    {
+     "x": -0.55,
+     "y": 0.55,
+     "w": 1.85,
+     "d": 0.95
+    },
+    {
+     "x": -0.34,
+     "y": -0.34,
+     "w": 0.68,
+     "d": 0.68
+    }
+   ],
+   "ceo2Colliders": [
+    {
+     "x": -0.55,
+     "y": 0.55,
+     "w": 1.85,
+     "d": 0.95
+    },
+    {
+     "x": -0.34,
+     "y": -0.34,
+     "w": 0.68,
+     "d": 0.68
+    }
+   ]
+  },
+  "seatedCount": 8,
+  "ceo": {
+   "ceo_desk_1": {
+    "actorId": "boss",
+    "seatId": "ceo_desk_1:seat_1",
+    "seatGround": [
+     512,
+     261.2
+    ],
+    "contact": [
+     511.66,
+     254.79
+    ],
+    "entry": [
+     0.18000000000000016,
+     3.8999999999999995
+    ],
+    "orderIds": [
+     "ceo_desk_1:chair-back",
+     "ceo_desk_1:chair-seat",
+     "ceo_desk_1:desk",
+     "ceo_desk_1:keyboard",
+     "ceo_desk_1:monitor",
+     "actor:boss",
+     "ceo_desk_1:desk-contact-ao",
+     "actor:boss:paws-shadow",
+     "actor:boss:paws"
+    ],
+    "frames": [
+     {
+      "px": 9158,
+      "wallPx": 0,
+      "wallClearPerpPx": 7.16,
+      "bbox": [
+       440,
+       178,
+       546,
+       312
+      ],
+      "windowPx": 0,
+      "shelfPx": 211,
+      "outsideFloorPx": 2723,
+      "wallBandOverlapPx": 2818,
+      "furnWallPx": 0,
+      "furnWindowPx": 0,
+      "furnShelfPx": 0,
+      "furnWallClearPerpPx": 7.16,
+      "furnOutsideFloorPx": 816,
+      "frame": 0,
+      "orderOK": true,
+      "anchorResidual": 0,
+      "actorFrame": 0,
+      "units": 9
+     },
+     {
+      "px": 9033,
+      "wallPx": 0,
+      "wallClearPerpPx": 7.16,
+      "bbox": [
+       440,
+       179,
+       546,
+       312
+      ],
+      "windowPx": 0,
+      "shelfPx": 114,
+      "outsideFloorPx": 2652,
+      "wallBandOverlapPx": 2747,
+      "furnWallPx": 0,
+      "furnWindowPx": 0,
+      "furnShelfPx": 0,
+      "furnWallClearPerpPx": 7.16,
+      "furnOutsideFloorPx": 816,
+      "frame": 1,
+      "orderOK": true,
+      "anchorResidual": 0,
+      "actorFrame": 1,
+      "units": 9
+     },
+     {
+      "px": 9164,
+      "wallPx": 0,
+      "wallClearPerpPx": 7.16,
+      "bbox": [
+       440,
+       178,
+       546,
+       312
+      ],
+      "windowPx": 0,
+      "shelfPx": 153,
+      "outsideFloorPx": 2817,
+      "wallBandOverlapPx": 2911,
+      "furnWallPx": 0,
+      "furnWindowPx": 0,
+      "furnShelfPx": 0,
+      "furnWallClearPerpPx": 7.16,
+      "furnOutsideFloorPx": 816,
+      "frame": 2,
+      "orderOK": true,
+      "anchorResidual": 0,
+      "actorFrame": 2,
+      "units": 9
+     },
+     {
+      "px": 9233,
+      "wallPx": 0,
+      "wallClearPerpPx": 7.16,
+      "bbox": [
+       440,
+       174,
+       546,
+       312
+      ],
+      "windowPx": 0,
+      "shelfPx": 288,
+      "outsideFloorPx": 2891,
+      "wallBandOverlapPx": 2983,
+      "furnWallPx": 0,
+      "furnWindowPx": 0,
+      "furnShelfPx": 0,
+      "furnWallClearPerpPx": 7.16,
+      "furnOutsideFloorPx": 816,
+      "frame": 3,
+      "orderOK": true,
+      "anchorResidual": 0,
+      "actorFrame": 3,
+      "units": 9
+     }
+    ]
+   },
+   "ceo_desk_2": {
+    "actorId": "wife",
+    "seatId": "ceo_desk_2:seat_1",
+    "seatGround": [
+     377.59999999999997,
+     328.4
+    ],
+    "contact": [
+     377.26,
+     321.98999999999995
+    ],
+    "entry": [
+     0.5200000000000001,
+     8.030000000000001
+    ],
+    "orderIds": [
+     "ceo_desk_2:chair-back",
+     "ceo_desk_2:chair-seat",
+     "ceo_desk_2:desk",
+     "ceo_desk_2:keyboard",
+     "ceo_desk_2:monitor",
+     "actor:wife",
+     "ceo_desk_2:desk-contact-ao",
+     "actor:wife:paws-shadow",
+     "actor:wife:paws"
+    ],
+    "frames": [
+     {
+      "px": 10206,
+      "wallPx": 0,
+      "wallClearPerpPx": 7.16,
+      "bbox": [
+       306,
+       237,
+       415,
+       379
+      ],
+      "windowPx": 256,
+      "shelfPx": 0,
+      "outsideFloorPx": 3115,
+      "wallBandOverlapPx": 3230,
+      "furnWallPx": 0,
+      "furnWindowPx": 0,
+      "furnShelfPx": 0,
+      "furnWallClearPerpPx": 7.16,
+      "furnOutsideFloorPx": 682,
+      "frame": 0,
+      "orderOK": true,
+      "anchorResidual": 0,
+      "actorFrame": 0,
+      "units": 9
+     },
+     {
+      "px": 10072,
+      "wallPx": 0,
+      "wallClearPerpPx": 7.16,
+      "bbox": [
+       306,
+       240,
+       413,
+       379
+      ],
+      "windowPx": 217,
+      "shelfPx": 0,
+      "outsideFloorPx": 3015,
+      "wallBandOverlapPx": 3131,
+      "furnWallPx": 0,
+      "furnWindowPx": 0,
+      "furnShelfPx": 0,
+      "furnWallClearPerpPx": 7.16,
+      "furnOutsideFloorPx": 682,
+      "frame": 1,
+      "orderOK": true,
+      "anchorResidual": 0,
+      "actorFrame": 1,
+      "units": 9
+     },
+     {
+      "px": 10210,
+      "wallPx": 0,
+      "wallClearPerpPx": 7.16,
+      "bbox": [
+       306,
+       237,
+       413,
+       379
+      ],
+      "windowPx": 284,
+      "shelfPx": 0,
+      "outsideFloorPx": 3212,
+      "wallBandOverlapPx": 3327,
+      "furnWallPx": 0,
+      "furnWindowPx": 0,
+      "furnShelfPx": 0,
+      "furnWallClearPerpPx": 7.16,
+      "furnOutsideFloorPx": 682,
+      "frame": 2,
+      "orderOK": true,
+      "anchorResidual": 0,
+      "actorFrame": 2,
+      "units": 9
+     },
+     {
+      "px": 10300,
+      "wallPx": 0,
+      "wallClearPerpPx": 7.16,
+      "bbox": [
+       306,
+       235,
+       413,
+       379
+      ],
+      "windowPx": 324,
+      "shelfPx": 0,
+      "outsideFloorPx": 3313,
+      "wallBandOverlapPx": 3427,
+      "furnWallPx": 0,
+      "furnWindowPx": 0,
+      "furnShelfPx": 0,
+      "furnWallClearPerpPx": 7.16,
+      "furnOutsideFloorPx": 682,
+      "frame": 3,
+      "orderOK": true,
+      "anchorResidual": 0,
+      "actorFrame": 3,
+      "units": 9
+     }
+    ]
+   }
+  },
+  "ceoOverlap": [
+   {
+    "frame": 0,
+    "overlapPx": 0
+   },
+   {
+    "frame": 1,
+    "overlapPx": 0
+   },
+   {
+    "frame": 2,
+    "overlapPx": 0
+   },
+   {
+    "frame": 3,
+    "overlapPx": 0
+   }
+  ],
+  "extra": {
+   "sitLeave": {
+    "cycles": 1,
+    "actorCount": 8,
+    "total": 8,
+    "passCount": 8,
+    "allPass": true,
+    "aggregate": {
+     "floating": 0,
+     "footExposure": 0,
+     "duplicateRender": 0,
+     "orderFail": 0,
+     "cyclesFail": 0,
+     "requestFail": 0,
+     "exitFail": 0,
+     "slip": 0
+    },
+    "occupancy": {
+     "firstRequest": true,
+     "dummyWhileOccupied": {
+      "ok": false,
+      "reason": "seat_reserved"
+     },
+     "sameActorWhileSeated": {
+      "ok": false,
+      "reason": "actor_busy"
+     },
+     "pass": true
+    },
+    "durationMs": 293,
+    "gridRoundTrip": {
+     "pass": true,
+     "total": 400,
+     "maxErrorPx": 0
+    },
+    "log": [
+     {
+      "actorId": "boss",
+      "cycle": 1,
+      "pass": true,
+      "req": null,
+      "lv": null,
+      "stepsIn": 29,
+      "stepsOut": 66,
+      "floatingPx": 0,
+      "footExposurePx": 0,
+      "duplicateRender": 0,
+      "orderOK": true,
+      "cycles": 0,
+      "slip": 0,
+      "exit": {
+       "mode": "idle",
+       "atSpawn": true,
+       "resCleared": true
+      }
+     },
+     {
+      "actorId": "wife",
+      "cycle": 1,
+      "pass": true,
+      "req": null,
+      "lv": null,
+      "stepsIn": 116,
+      "stepsOut": 138,
+      "floatingPx": 0,
+      "footExposurePx": 0,
+      "duplicateRender": 0,
+      "orderOK": true,
+      "cycles": 0,
+      "slip": 0,
+      "exit": {
+       "mode": "idle",
+       "atSpawn": true,
+       "resCleared": true
+      }
+     },
+     {
+      "actorId": "pickle",
+      "cycle": 1,
+      "pass": true,
+      "req": null,
+      "lv": null,
+      "stepsIn": 86,
+      "stepsOut": 111,
+      "floatingPx": 0,
+      "footExposurePx": 0,
+      "duplicateRender": 0,
+      "orderOK": true,
+      "cycles": 0,
+      "slip": 0,
+      "exit": {
+       "mode": "idle",
+       "atSpawn": true,
+       "resCleared": true
+      }
+     },
+     {
+      "actorId": "gpt",
+      "cycle": 1,
+      "pass": true,
+      "req": null,
+      "lv": null,
+      "stepsIn": 30,
+      "stepsOut": 52,
+      "floatingPx": 0,
+      "footExposurePx": 0,
+      "duplicateRender": 0,
+      "orderOK": true,
+      "cycles": 0,
+      "slip": 0,
+      "exit": {
+       "mode": "idle",
+       "atSpawn": true,
+       "resCleared": true
+      }
+     },
+     {
+      "actorId": "gemini",
+      "cycle": 1,
+      "pass": true,
+      "req": null,
+      "lv": null,
+      "stepsIn": 79,
+      "stepsOut": 119,
+      "floatingPx": 0,
+      "footExposurePx": 0,
+      "duplicateRender": 0,
+      "orderOK": true,
+      "cycles": 0,
+      "slip": 0,
+      "exit": {
+       "mode": "idle",
+       "atSpawn": true,
+       "resCleared": true
+      }
+     },
+     {
+      "actorId": "claude",
+      "cycle": 1,
+      "pass": true,
+      "req": null,
+      "lv": null,
+      "stepsIn": 117,
+      "stepsOut": 153,
+      "floatingPx": 0,
+      "footExposurePx": 0,
+      "duplicateRender": 0,
+      "orderOK": true,
+      "cycles": 0,
+      "slip": 0,
+      "exit": {
+       "mode": "idle",
+       "atSpawn": true,
+       "resCleared": true
+      }
+     },
+     {
+      "actorId": "grok",
+      "cycle": 1,
+      "pass": true,
+      "req": null,
+      "lv": null,
+      "stepsIn": 121,
+      "stepsOut": 141,
+      "floatingPx": 0,
+      "footExposurePx": 0,
+      "duplicateRender": 0,
+      "orderOK": true,
+      "cycles": 0,
+      "slip": 0,
+      "exit": {
+       "mode": "idle",
+       "atSpawn": true,
+       "resCleared": true
+      }
+     },
+     {
+      "actorId": "muse",
+      "cycle": 1,
+      "pass": true,
+      "req": null,
+      "lv": null,
+      "stepsIn": 41,
+      "stepsOut": 68,
+      "floatingPx": 0,
+      "footExposurePx": 0,
+      "duplicateRender": 0,
+      "orderOK": true,
+      "cycles": 0,
+      "slip": 0,
+      "exit": {
+       "mode": "idle",
+       "atSpawn": true,
+       "resCleared": true
+      }
+     }
+    ]
+   },
+   "stroll": {
+    "boss": {
+     "ok": true,
+     "reason": null,
+     "pathLen": 4,
+     "returnedSeated": true
+    },
+    "wife": {
+     "ok": true,
+     "reason": null,
+     "pathLen": 4,
+     "returnedSeated": true
+    }
+   },
+   "paths": {
+    "boss": {
+     "archToEntryLen": 2,
+     "entryToSpawnLen": 1,
+     "entry": [
+      0.18000000000000016,
+      3.8999999999999995
+     ],
+     "spawn": [
+      0.25,
+      3.25
+     ],
+     "entryCellBlocked": 0,
+     "spawnCellBlocked": 0
+    },
+    "wife": {
+     "archToEntryLen": 3,
+     "entryToSpawnLen": 3,
+     "entry": [
+      0.5200000000000001,
+      8.030000000000001
+     ],
+     "spawn": [
+      2.75,
+      8.25
+     ],
+     "entryCellBlocked": 1,
+     "spawnCellBlocked": 0
+    }
+   },
+   "meeting": {
+    "seatedAtMeeting": 6,
+    "expect": 6,
+    "pawsUnitsAtMeeting": 0,
+    "returnedHome": true
+   },
+   "seatedCount": 8
+  },
+  "seatShadow": {
+   "ceo_desk_1": {
+    "seatGround": [
+     512,
+     261.2
+    ],
+    "minWallDelta": -83.2,
+    "perpClearPx": 74.42
+   },
+   "ceo_desk_2": {
+    "seatGround": [
+     377.59999999999997,
+     328.4
+    ],
+    "minWallDelta": -83.2,
+    "perpClearPx": 74.42
+   }
+  },
+  "finalErrors": {
+   "console": 0,
+   "page": 0,
+   "request": 0
+  }
+ },
+ "mobile": {
+  "label": "mobile",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "errors": {
+   "console": [],
+   "page": [],
+   "request": []
+  },
+  "boot": {
+   "validation": true,
+   "errors": [],
+   "mapVersion": "v9.2-map-001",
+   "catalogVersion": "v9.2-catalog-001",
+   "actorsVersion": "v9.1-actors-001",
+   "room": "assets/v9/room-shell.png"
+  },
+  "manifestBuild": "934d2e58b3",
+  "swBuild": "934d2e58b3",
+  "data": {
+   "ceo_desk_1": {
+    "x": 1.35,
+    "y": 4.1,
+    "defId": "desk-std-ceo-1"
+   },
+   "ceo_desk_2": {
+    "x": 1.35,
+    "y": 8.3,
+    "defId": "desk-std-ceo-2"
+   },
+   "bossSpawn": {
+    "x": 0.25,
+    "y": 3.25
+   },
+   "wifeSpawn": {
+    "x": 2.75,
+    "y": 8.25
+   },
+   "ceo1Colliders": [
+    {
+     "x": -0.55,
+     "y": 0.55,
+     "w": 1.85,
+     "d": 0.95
+    },
+    {
+     "x": -0.34,
+     "y": -0.34,
+     "w": 0.68,
+     "d": 0.68
+    }
+   ],
+   "ceo2Colliders": [
+    {
+     "x": -0.55,
+     "y": 0.55,
+     "w": 1.85,
+     "d": 0.95
+    },
+    {
+     "x": -0.34,
+     "y": -0.34,
+     "w": 0.68,
+     "d": 0.68
+    }
+   ]
+  },
+  "seatedCount": 8,
+  "finalErrors": {
+   "console": 0,
+   "page": 0,
+   "request": 0
+  }
+ }
+}

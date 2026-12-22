@@ -63,3 +63,16 @@
   - `compare-1-ceo-desk-wall.png` (수정 전 v9.2 vs 수정 후 v9.2b, 대표실 3배 확대)
   - `local-desktop-page-seated.png` · `local-mobile-page-seated.png` · `local-desktop-canvas-frame0/2.png`
   - `local-ceo_desk_1/2-f0/f2-layer.png` · `-furnlayer.png` (세트 레이어 알파)
+
+## 4. 라이브 Pages 검증 (2026-12-22 09:42 · BUILD `934d2e58b3`)
+
+- 배포: `main`·`rebuild/v9.0` → `231ed09` 푸시, GitHub Pages 빌드 `built`(commit `231ed09…`) 확인.
+- 결과: `qa/v92-ceo-wall-verify-live.json` — **ALL PASS** (`https://yoonzzi-hi.github.io/my-ai-office/`)
+  - `manifest.build == sw.js BUILD == 934d2e58b3` · `mapVersion v9.2-map-001` · `catalogVersion v9.2-catalog-001` · boot 검증 ok · 콘솔/페이지/네트워크 오류 0
+  - 대표실 두 책상 4프레임: 내벽 침범 **0px** · 내벽 여유 **7.16px** · 가구 창문/책장 겹침 **0px** · 세트 간 겹침 **0px** · 착석 anchor 잔차 0 · 레이어 순서 OK
+  - `runSitLeaveTest` 8/8 pass(기립 시 `atSpawn` true) · 윤찌·은진 산책 왕복 성공 · 경로탐색(문↔entry 2/3, entry↔spawn 1/3) · 회의 6/6 왕복 · 모바일/데스크톱 착석 8명
+- 증거 이미지(라이브): `live-desktop-page-seated.png` · `live-mobile-page-seated.png` · `live-desktop-canvas-frame0/2.png` · `live-*.png` 일체
+
+## 5. 최종 상태
+
+- **수정 배포 완료 · 실기기(안드로이드) 검증 대기** — 로컬·라이브 자동 검증은 ALL PASS, 사용자 실기기 확인은 다음 단계.
