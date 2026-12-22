@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "mapVersion": "v9.1-map-001",
+ "mapVersion": "v9.2-map-001",
  "gridCols": 20,
  "gridRows": 20,
  "projection": {
@@ -364,8 +364,8 @@
   {
    "id": "ceo_desk_1",
    "defId": "desk-std-ceo-1",
-   "x": 2.42,
-   "y": 3.45,
+   "x": 1.35,
+   "y": 4.1,
    "facing": "SW",
    "rotation": 0,
    "zone": "boss"
@@ -373,8 +373,8 @@
   {
    "id": "ceo_desk_2",
    "defId": "desk-std-ceo-2",
-   "x": 2.08,
-   "y": 7.52,
+   "x": 1.35,
+   "y": 8.3,
    "facing": "SW",
    "rotation": 0,
    "zone": "boss"
@@ -629,12 +629,12 @@
   {
    "actorId": "boss",
    "x": 0.25,
-   "y": 3.75
+   "y": 3.25
   },
   {
    "actorId": "wife",
-   "x": 0.25,
-   "y": 8.75
+   "x": 2.75,
+   "y": 8.25
   },
   {
    "actorId": "pickle",
